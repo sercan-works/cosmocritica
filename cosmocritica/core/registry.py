@@ -72,6 +72,12 @@ class ModuleDescriptor:
     hero_context: str = ""
     # Dotted path to ``sitemaps() -> {name: Sitemap}``: the module's public pages for /sitemap.xml.
     sitemaps: str = ""
+    # Dotted path to ``panels() -> [{"title", "items": [{"label", "value", "percent"}]}]``:
+    # distributions for the owner's admin dashboard (a query or two each; cached there).
+    admin_dashboard: str = ""
+    # Dotted path to ``preview(person) -> safe HTML``: this module's view of a person on the
+    # admin's person page (e.g. a mini bodygraph). Empty string if there is nothing to show.
+    person_preview: str = ""
     extra: dict = field(default_factory=dict)
 
     def index_url(self) -> str | None:
@@ -113,6 +119,14 @@ class ModuleDescriptor:
     @cached_property
     def sitemap_factory(self) -> Callable | None:
         return self._resolve(self.sitemaps)
+
+    @cached_property
+    def dashboard_panels(self) -> Callable | None:
+        return self._resolve(self.admin_dashboard)
+
+    @cached_property
+    def person_previewer(self) -> Callable | None:
+        return self._resolve(self.person_preview)
 
 
 class RegistryError(Exception):

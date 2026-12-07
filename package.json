@@ -5,7 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build:fonts": "node frontend/scripts/copy-fonts.mjs",
-    "build:css": "tailwindcss -i frontend/css/app.css -o static/dist/app.css --minify",
+    "build:css": "tailwindcss -i frontend/css/app.css -o static/dist/app.css --minify && tailwindcss -i frontend/css/admin.css -o static/dist/admin.css --minify",
     "build:js": "node frontend/scripts/build-js.mjs",
     "build": "npm run build:fonts && npm run build:css && npm run build:js",
     "dev": "npm run build:fonts && node frontend/scripts/dev.mjs",

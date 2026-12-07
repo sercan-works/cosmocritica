@@ -208,6 +208,17 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 # Security
 # ---------------------------------------------------------------------------
 ADMIN_URL_PREFIX = "yonetim/"
+
+UNFOLD = {
+    "SITE_TITLE": "Cosmo Critica Yönetim",
+    "SITE_HEADER": "Cosmo Critica",
+    "DASHBOARD_CALLBACK": "cosmocritica.core.admin_dashboard.dashboard_callback",
+    # Active theme variables + bodygraph styles (the mini bodygraph on the person page).
+    "STYLES": [
+        "cosmocritica.core.admin_dashboard.theme_css_url",
+        "cosmocritica.core.admin_dashboard.admin_css_url",
+    ],
+}
 SECURE_CSP = {
     "default-src": [CSP.SELF],
     "script-src": [CSP.SELF, CSP.NONCE],
@@ -250,6 +261,13 @@ COSMO_RATE_LIMITS = {
     "account.export": ("5/h",),
     "account.delete": ("10/h",),  # password attempts on the delete-account form
     "person.edit": ("60/h",),  # every edit recomputes the person's results
+}
+# Retention in days, used by prune_activity / purge_unclaimed / purge_deleted (run them daily).
+# Keep in step with the privacy notice ("Saklama süreleri"); legal review pending.
+COSMO_RETENTION_DAYS = {
+    "activity": env.int("COSMO_RETENTION_ACTIVITY_DAYS", default=730),  # logs and stale visitors
+    "unclaimed": env.int("COSMO_RETENTION_UNCLAIMED_DAYS", default=365),  # anonymous charts after last visit
+    "deleted": env.int("COSMO_RETENTION_DELETED_DAYS", default=30),  # soft-deleted people and charts
 }
 COSMO_ANTIBOT_MIN_SECONDS = env.float("COSMO_ANTIBOT_MIN_SECONDS", default=2.0)
 

@@ -55,7 +55,7 @@ class OwnedQuerySet(models.QuerySet):
 
 
 class Person(models.Model):
-    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    public_id = models.UUIDField(_("genel kimlik"), default=uuid.uuid4, unique=True, editable=False)
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_("hesap"),
@@ -97,7 +97,7 @@ class Person(models.Model):
     longitude = models.DecimalField(_("boylam"), max_digits=9, decimal_places=6)
     tz_name = models.CharField(_("saat dilimi"), max_length=64)
     tz_override_minutes = models.SmallIntegerField(_("elle UTC farkı (dk)"), null=True, blank=True)
-    fold = models.PositiveSmallIntegerField(default=0)
+    fold = models.PositiveSmallIntegerField(_("yaz saati katmanı (fold)"), default=0)
 
     # Resolution of local time → UTC (computed once at entry, shown to the user).
     birth_utc = models.DateTimeField(_("doğum anı (UTC)"))
@@ -107,12 +107,12 @@ class Person(models.Model):
     )
     tzdb_version = models.CharField(_("tzdb sürümü"), max_length=16)
 
-    fingerprint = models.CharField(max_length=64, db_index=True, editable=False)
+    fingerprint = models.CharField(_("parmak izi"), max_length=64, db_index=True, editable=False)
     created_ip = models.GenericIPAddressField(_("oluşturan IP"), null=True, blank=True)
-    created_user_agent = models.CharField(max_length=512, blank=True)
+    created_user_agent = models.CharField(_("oluşturan tarayıcı"), max_length=512, blank=True)
     created_at = models.DateTimeField(_("oluşturulma"), default=timezone.now)
-    updated_at = models.DateTimeField(auto_now=True)
-    deleted_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(_("güncellenme"), auto_now=True)
+    deleted_at = models.DateTimeField(_("silinme"), null=True, blank=True)
 
     objects = OwnedQuerySet.as_manager()
 
@@ -156,7 +156,7 @@ class ChartStatus(models.TextChoices):
 
 
 class Chart(models.Model):
-    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    public_id = models.UUIDField(_("genel kimlik"), default=uuid.uuid4, unique=True, editable=False)
     module = models.CharField(_("modül"), max_length=40)
     kind = models.CharField(_("tür"), max_length=40)
     title = models.CharField(_("başlık"), max_length=200)
@@ -181,20 +181,20 @@ class Chart(models.Model):
     )
     people = models.ManyToManyField(Person, through="ChartMember", related_name="charts")
 
-    engine_version = models.CharField(max_length=20, blank=True)
-    input_hash = models.CharField(max_length=64, blank=True)
-    options = models.JSONField(default=dict, blank=True)
-    result = models.JSONField(default=dict, blank=True)
+    engine_version = models.CharField(_("motor sürümü"), max_length=20, blank=True)
+    input_hash = models.CharField(_("girdi özeti"), max_length=64, blank=True)
+    options = models.JSONField(_("seçenekler"), default=dict, blank=True)
+    result = models.JSONField(_("sonuç"), default=dict, blank=True)
     status = models.CharField(_("durum"), max_length=10, choices=ChartStatus.choices, default=ChartStatus.OK)
     error = models.TextField(blank=True)
 
-    created_ip = models.GenericIPAddressField(null=True, blank=True)
+    created_ip = models.GenericIPAddressField(_("oluşturan IP"), null=True, blank=True)
     created_at = models.DateTimeField(_("oluşturulma"), default=timezone.now)
-    updated_at = models.DateTimeField(auto_now=True)
-    computed_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(_("güncellenme"), auto_now=True)
+    computed_at = models.DateTimeField(_("hesaplanma"), null=True, blank=True)
     last_viewed_at = models.DateTimeField(_("son görüntülenme"), null=True, blank=True)
     view_count = models.PositiveIntegerField(_("görüntülenme"), default=0)
-    deleted_at = models.DateTimeField(null=True, blank=True)
+    deleted_at = models.DateTimeField(_("silinme"), null=True, blank=True)
 
     objects = OwnedQuerySet.as_manager()
 
@@ -238,13 +238,15 @@ class Role(models.TextChoices):
 
 
 class ChartMember(models.Model):
-    chart = models.ForeignKey(Chart, on_delete=models.CASCADE, related_name="members")
+    chart = models.ForeignKey(
+        Chart, verbose_name=_("harita"), on_delete=models.CASCADE, related_name="members"
+    )
     # RESTRICT: a person in a chart cannot be deleted on its own, but deleting the
     # account (which cascades to its charts first) removes both.
     person = models.ForeignKey(Person, on_delete=models.RESTRICT, related_name="memberships")
     role = models.CharField(_("rol"), max_length=10, choices=Role.choices, default=Role.SELF)
     label = models.CharField(_("etiket"), max_length=60, blank=True)
-    order = models.PositiveSmallIntegerField(default=0)
+    order = models.PositiveSmallIntegerField(_("sıra"), default=0)
 
     class Meta:
         verbose_name = _("harita üyesi")

@@ -30,6 +30,8 @@ class HumanDesignConfig(AppConfig):
                 hero_template="humandesign/hero.html",
                 hero_context=f"{prefix}.views.hero.hero_context",
                 sitemaps=f"{prefix}.sitemaps.sitemaps",
+                admin_dashboard=f"{prefix}.admin_hooks.dashboard_panels",
+                person_preview=f"{prefix}.admin_hooks.person_preview",
                 chart_kinds=(
                     ChartKind(
                         "personal",

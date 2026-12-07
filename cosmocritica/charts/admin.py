@@ -1,8 +1,13 @@
 from django.contrib import admin
+from django.db.models import Q
 from django.urls import reverse
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
+
+from cosmocritica.activity.admin import timeline
+from cosmocritica.activity.models import ActivityLog, EventType
+from cosmocritica.core.registry import registry
 
 from .models import Chart, ChartMember, Person
 
@@ -35,10 +40,13 @@ class PersonAdmin(ModelAdmin):
     inlines = [MembershipInline]
     readonly_fields = (
         "public_id", "birth_utc", "utc_offset_minutes", "local_time_status", "tzdb_version", "fingerprint",
-        "created_ip", "created_user_agent", "created_at", "updated_at", "activity_link",
+        "created_ip", "created_user_agent", "created_at", "updated_at", "activity_link", "module_preview",
+        "recent_activity",
     )  # fmt: skip
     fieldsets = (
         (None, {"fields": ("public_id", "name", "is_self", "gender", "owner", "visitor", "activity_link")}),
+        (_("Haritası"), {"fields": ("module_preview",)}),
+        (_("Son hareketler"), {"fields": ("recent_activity",)}),
         (_("Doğum"), {"fields": ("birth_date", "birth_time", "time_accuracy", "time_window_minutes")}),
         (_("Yer"), {"fields": ("city", "place_label", "country_code", "latitude", "longitude", "tz_name", "tz_override_minutes", "fold")}),
         (_("Çözümlenen an"), {"fields": ("birth_utc", "utc_offset_minutes", "local_time_status", "tzdb_version")}),
@@ -59,6 +67,28 @@ class PersonAdmin(ModelAdmin):
             return "—"
         url = reverse("admin:activity_activitylog_changelist") + f"?person__id__exact={obj.pk}"
         return format_html('<a href="{}">{}</a>', url, _("Aktiviteyi gör"))
+
+    @admin.display(description=_("modüller"))
+    def module_preview(self, obj):
+        if not obj.pk:
+            return "—"
+        parts = [m.person_previewer(obj) for m in registry.enabled() if m.person_previewer]
+        parts = [p for p in parts if p]
+        return format_html_join("", "{}", ((p,) for p in parts)) if parts else "—"
+
+    @admin.display(description=_("son hareketler"))
+    def recent_activity(self, obj):
+        """What this person's creator did around them (page views left out)."""
+        if not obj.pk:
+            return "—"
+        who = Q(person=obj) | Q(chart__members__person=obj)
+        if obj.visitor_id:
+            who |= Q(visitor_id=obj.visitor_id)
+        if obj.owner_id:
+            who |= Q(user_id=obj.owner_id)
+        logs = ActivityLog.objects.filter(pk__in=ActivityLog.objects.filter(who).values("pk"))
+        url = reverse("admin:activity_activitylog_changelist") + f"?person__id__exact={obj.pk}"
+        return timeline(logs.exclude(event=EventType.PAGE_VIEW), more_url=url)
 
 
 class MemberInline(TabularInline):

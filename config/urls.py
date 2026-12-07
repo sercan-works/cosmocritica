@@ -18,6 +18,7 @@ from cosmocritica.modules.humandesign.views import dev as hd_dev
 
 admin.site.site_header = "Cosmo Critica"
 admin.site.site_title = "Cosmo Critica Yönetim"
+admin.site.index_title = _("Genel bakış")
 # Admin sign-in goes through allauth, so two-factor authentication and rate limits apply.
 admin.site.login = secure_admin_login(admin.site.login)
 

@@ -1,0 +1,9 @@
+{% load hd %}
+<div class="cc-admin-preview">
+  <div class="cc-admin-bodygraph">{% bodygraph state prefix=prefix title=design.person.name %}</div>
+  <ul class="cc-admin-facts">
+    {% for label, url in facts %}<li>{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>{% endfor %}
+    {% if variables %}<li>{{ variables }}</li>{% endif %}
+    <li>motor {{ design.engine_version }}{% if not design.time_certain %} · saat belirsiz{% endif %}</li>
+  </ul>
+</div>

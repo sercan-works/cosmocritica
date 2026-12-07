@@ -1,0 +1,78 @@
+{% extends 'admin/base.html' %}
+{% load i18n unfold %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+  {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+{% with d=dashboard %}
+<div class="flex flex-col gap-6">
+  <p class="text-xs text-subtle">{% blocktranslate with at=d.generated_at %}Özet {{ at }} itibarıyla; beş dakikada bir yenilenir.{% endblocktranslate %}</p>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    {% for kpi in d.kpis %}
+      {% component "unfold/components/card.html" with href=kpi.href size="md" %}
+        {% component "unfold/components/text.html" %}{{ kpi.label }}{% endcomponent %}
+        {% component "unfold/components/title.html" with class="tabular-nums" %}{{ kpi.value }}{% endcomponent %}
+        <p class="text-xs text-subtle mt-2">{{ kpi.note }}</p>
+      {% endcomponent %}
+    {% endfor %}
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="lg:w-2/3 min-w-0">
+      {% trans "Son 14 günde oluşturulan haritalar" as t_daily %}
+      {% component "unfold/components/card.html" with title=t_daily %}
+        {% component "unfold/components/chart/bar.html" with data=d.daily_chart height=220 %}{% endcomponent %}
+      {% endcomponent %}
+    </div>
+    <div class="lg:w-1/3 min-w-0">
+      {% trans "Harita türleri (7 gün)" as t_kinds %}
+      {% component "unfold/components/card.html" with title=t_kinds %}
+        {% include "admin/dashboard/bars.html" with items=d.kinds %}
+      {% endcomponent %}
+    </div>
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="lg:w-2/3 min-w-0">
+      {% trans "Son eklenen kişiler" as t_people %}
+      {% trans "Tümü" as t_all %}
+      {% component "unfold/components/card.html" with title=t_people %}
+        {% component "unfold/components/table.html" with table=d.people card_included=1 striped=1 %}{% endcomponent %}
+      {% endcomponent %}
+    </div>
+    <div class="lg:w-1/3 min-w-0">
+      {% trans "En çok girilen doğum yerleri (30 gün)" as t_cities %}
+      {% component "unfold/components/card.html" with title=t_cities %}
+        {% include "admin/dashboard/bars.html" with items=d.cities %}
+      {% endcomponent %}
+    </div>
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="lg:w-2/3 min-w-0">
+      {% trans "Son hareketler" as t_feed %}
+      {% trans "Sayfa görüntülemeleri hariç" as t_feed_note %}
+      {% component "unfold/components/card.html" with title=t_feed description=t_feed_note %}
+        {% component "unfold/components/table.html" with table=d.feed card_included=1 striped=1 %}{% endcomponent %}
+      {% endcomponent %}
+    </div>
+    <div class="lg:w-1/3 min-w-0 flex flex-col gap-6">
+      {% for panel in d.panels %}
+        {% component "unfold/components/card.html" with title=panel.title %}
+          {% include "admin/dashboard/bars.html" with items=panel.items %}
+        {% endcomponent %}
+      {% endfor %}
+      {% trans "Bilgi bankasında en çok arananlar (7 gün)" as t_search %}
+      {% component "unfold/components/card.html" with title=t_search %}
+        {% include "admin/dashboard/bars.html" with items=d.searches %}
+      {% endcomponent %}
+    </div>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

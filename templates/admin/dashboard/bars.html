@@ -1,0 +1,10 @@
+{% load i18n unfold %}
+{% if items %}
+<div class="flex flex-col gap-4">
+  {% for item in items %}
+    {% component "unfold/components/progress.html" with title=item.label description=item.note|default:item.value value=item.percent %}{% endcomponent %}
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-sm text-subtle">{% translate "Henüz veri yok." %}</p>
+{% endif %}

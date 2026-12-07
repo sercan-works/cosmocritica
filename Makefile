@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 MANAGE := $(PY) manage.py
 
-.PHONY: help install services dev migrate test e2e lint format check seed assets
+.PHONY: help install services dev migrate test e2e lint format check seed assets prune image
 
 help:            ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -50,3 +50,11 @@ format:          ## Auto-format
 check:           ## Django system checks + missing migrations
 	$(MANAGE) check
 	$(MANAGE) makemigrations --check --dry-run
+
+prune:           ## Apply retention: purge deleted + unclaimed people/charts, then old activity (run daily)
+	$(MANAGE) purge_deleted
+	$(MANAGE) purge_unclaimed
+	$(MANAGE) prune_activity
+
+image:           ## Build the production Docker image
+	docker build -t cosmocritica .

@@ -44,6 +44,45 @@ Human Design bilgi bankasının yapısı (kapının merkezi, kanalın kapıları
 - Yalnızca **yayındaki** maddeler `sitemap.xml`'e girer. Taslak ve incelemedeki sayfalar `noindex` döner; incelemedekilerde "uzman incelemesinden geçiyor" notu görünür.
 - Arama: `/human-design/bilgi-bankasi/ara/?q=` (Türkçe harf ve büyük/küçük harf duyarsız, önek eşleşmeli). Sayılar doğrudan maddeye gider: `34`, `20-57`, `34.5`, `4/1`.
 
+## Yönetim paneli
+
+`/yonetim/` (Unfold). Personel hesapları için iki adımlı doğrulama zorunludur (`COSMO_REQUIRE_STAFF_MFA`).
+
+- **Genel bakış:** bugünkü ve son 7 günlük harita, kişi, ziyaretçi ve üye sayıları; 14 günlük harita grafiği; harita türleri; son kişiler (modül özetiyle); son hareketler; en çok girilen doğum yerleri; modüllerin dağılım panelleri (HD tip ve otorite); bilgi bankasında en çok arananlar. Beş dakikada bir yenilenir ve en fazla 15 sorgu kullanır.
+- **Kişi sayfası:** mini bodygraph ve özellikler (modülün `person_preview` kancası), kişiyi giren ziyaretçinin ya da üyenin son hareketleri.
+- **Ziyaretçi sayfası:** bütün yolculuk (sayfa görüntülemeleri dahil), girdiği kişiler, engelleme ve not.
+
+## Saklama süreleri
+
+Varsayılanlar KVKK aydınlatma metni taslağıyla aynıdır (hukukçu onayı bekliyor). Değerler `.env` içinden değiştirilebilir. Her gün çalıştırın: `make prune` (sıra önemlidir).
+
+| Komut | Ne siler | Varsayılan |
+|---|---|---|
+| `purge_deleted` | Silinmiş (çöp kutusundaki) kişi ve haritalar | 30 gün |
+| `purge_unclaimed` | Hesaba bağlanmamış kişi ve haritalar, ziyaretçi bu süredir gelmemişse | 365 gün |
+| `prune_activity` | Eski aktivite kayıtları, hiçbir şeye bağlı olmayan eski ziyaretçiler | 730 gün |
+
+Hepsinde `--dry-run` (yalnızca say) ve `--days N` seçenekleri vardır. Silinen kayıtlara işaret eden aktivite satırları kalır, ama ayrıntıları (isim, başlık) temizlenir.
+
+## Üretim imajı
+
+```bash
+make image                                                     # docker build -t cosmocritica .
+docker run --env-file .env.prod cosmocritica python manage.py migrate      # bilgi bankasını da doldurur
+docker run --env-file .env.prod cosmocritica python manage.py seed_themes
+docker run --env-file .env.prod cosmocritica python manage.py seed_legal
+docker run --env-file .env.prod cosmocritica python manage.py check --deploy
+docker run --env-file .env.prod -p 8000:8000 cosmocritica      # gunicorn, sağlık kontrolü /saglik/
+```
+
+İmaj çok aşamalı olarak kurulur:
+1. Node, CSS, JS ve fontları derler.
+2. NASA JPL `de440s.bsp` dosyası SHA-256 ile sabitlenmiş olarak indirilir.
+3. Python bağımlılıkları hash'li pin'lerle kurulur.
+4. Uygulama root olmayan bir kullanıcıyla çalışır.
+
+`.env.prod` içinde şunlar gerekir: `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`, `REDIS_URL`, `EMAIL_URL` (SMTP), `COSMO_SITE_DOMAIN` ve `TRUSTED_PROXY_COUNT` (önündeki ters vekil sunucu sayısı). Şehir veritabanı bir kez yüklenir: `python manage.py import_geonames`.
+
 ## Yeni modül eklemek
 
 Her modül `cosmocritica/modules/<ad>/` altında bir Django uygulamasıdır ve kendini `AppConfig.ready()` içinde kayıt defterine (registry) bildirir:
@@ -60,6 +99,8 @@ registry.register(
         chart_detail_view="cosmocritica.modules.astrology.views.chart_detail",  # /harita/<uuid>/ buraya düşer
         chart_refresh="cosmocritica.modules.astrology.services.refresh",  # motor sürümü değişince yeniden hesap
         sitemaps="cosmocritica.modules.astrology.sitemaps.sitemaps",  # /sitemap.xml'e katkı (isteğe bağlı)
+        admin_dashboard="cosmocritica.modules.astrology.admin_hooks.panels",  # yönetim özeti panelleri
+        person_preview="cosmocritica.modules.astrology.admin_hooks.preview",  # admin kişi sayfası
         chart_kinds=(ChartKind("natal", "Doğum haritası", "…", "astrology:create-natal"),),
     )
 )

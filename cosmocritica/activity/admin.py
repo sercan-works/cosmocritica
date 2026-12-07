@@ -1,10 +1,70 @@
+import json
+
 from django.contrib import admin
+from django.core.paginator import Paginator
+from django.db import connection
 from django.urls import reverse
-from django.utils.html import format_html
+from django.utils import timezone
+from django.utils.formats import date_format
+from django.utils.functional import cached_property
+from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 
-from .models import ActivityLog, Visitor
+from .models import ActivityLog, EventType, Visitor
+
+TIMELINE_SIZE = 40
+
+
+def _event_detail(log: ActivityLog) -> str:
+    if log.chart_id:
+        return log.chart.title
+    if log.person_id:
+        return log.person.name
+    if log.event == EventType.KB_SEARCH:
+        return f"“{log.metadata.get('q', '')}”"
+    return log.object_key or log.path
+
+
+def timeline(queryset, *, limit: int = TIMELINE_SIZE, more_url: str = ""):
+    """The latest events of a queryset as a compact list, newest first (for change pages)."""
+    logs = list(queryset.select_related("chart", "person").order_by("-pk")[:limit])
+    if not logs:
+        return "—"
+    items = format_html_join(
+        "",
+        "<li><time>{}</time> <strong>{}</strong> {}</li>",
+        (
+            (
+                date_format(timezone.localtime(log.created_at), "j M Y H:i"),
+                log.get_event_display(),
+                _event_detail(log),
+            )
+            for log in logs
+        ),
+    )
+    more = format_html('<li><a href="{}">{}</a></li>', more_url, _("Tümünü gör")) if more_url else ""
+    return format_html('<ol class="cc-admin-timeline">{}{}</ol>', items, more)
+
+
+class EstimatedCountPaginator(Paginator):
+    """Unfiltered lists of a large table use the planner's row estimate instead of COUNT(*)."""
+
+    EXACT_BELOW = 50_000
+
+    @cached_property
+    def count(self) -> int:
+        query = self.object_list.query
+        if not query.where and connection.vendor == "postgresql":
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT reltuples::bigint FROM pg_class WHERE oid = %s::regclass",
+                    [self.object_list.model._meta.db_table],
+                )
+                row = cursor.fetchone()
+            if row and row[0] >= self.EXACT_BELOW:
+                return int(row[0])
+        return super().count
 
 
 @admin.register(Visitor)
@@ -21,10 +81,11 @@ class VisitorAdmin(ModelAdmin):
     readonly_fields = (
         "id", "created_at", "last_seen_at", "first_ip", "last_ip", "user_agent", "device", "browser", "os",
         "referrer", "landing_path", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
-        "user", "page_views", "charts_created", "activity_link",
+        "user", "page_views", "charts_created", "activity_link", "people_link", "recent_activity",
     )  # fmt: skip
     fieldsets = (
-        (None, {"fields": ("id", "user", "is_blocked", "owner_notes", "activity_link")}),
+        (None, {"fields": ("id", "user", "is_blocked", "owner_notes", "activity_link", "people_link")}),
+        (_("Son hareketler"), {"fields": ("recent_activity",)}),
         (_("Görülme"), {"fields": ("created_at", "last_seen_at", "first_ip", "last_ip", "page_views", "charts_created")}),
         (_("Cihaz"), {"fields": ("user_agent", "device", "browser", "os")}),
         (_("Kaynak"), {"fields": ("referrer", "landing_path", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content")}),
@@ -41,6 +102,19 @@ class VisitorAdmin(ModelAdmin):
     def activity_link(self, obj):
         url = reverse("admin:activity_activitylog_changelist") + f"?visitor__id__exact={obj.pk}"
         return format_html('<a href="{}">{}</a>', url, _("Aktiviteyi gör"))
+
+    @admin.display(description=_("girdiği kişiler"))
+    def people_link(self, obj):
+        from cosmocritica.charts.models import Person
+
+        count = Person.objects.filter(visitor=obj).count()
+        url = reverse("admin:charts_person_changelist") + f"?visitor__id__exact={obj.pk}"
+        return format_html('<a href="{}">{}</a>', url, count)
+
+    @admin.display(description=_("son hareketler"))
+    def recent_activity(self, obj):
+        url = reverse("admin:activity_activitylog_changelist") + f"?visitor__id__exact={obj.pk}"
+        return timeline(ActivityLog.objects.filter(visitor_id=obj.pk), more_url=url)
 
 
 @admin.register(ActivityLog)
@@ -62,9 +136,19 @@ class ActivityLogAdmin(ModelAdmin):
     show_full_result_count = False
     list_select_related = ("user", "person", "chart")
     list_per_page = 100
+    paginator = EstimatedCountPaginator
 
     def get_readonly_fields(self, request, obj=None):
-        return [f.name for f in self.model._meta.fields]
+        return [*(f.name for f in self.model._meta.fields if f.name != "metadata"), "metadata_pretty"]
+
+    def get_exclude(self, request, obj=None):
+        return ("metadata",)
+
+    @admin.display(description=_("ayrıntılar"))
+    def metadata_pretty(self, obj):
+        if not obj.metadata:
+            return "—"
+        return format_html("<pre>{}</pre>", json.dumps(obj.metadata, ensure_ascii=False, indent=2))
 
     def has_add_permission(self, request):
         return False
