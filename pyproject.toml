@@ -1,0 +1,43 @@
+[project]
+name = "cosmocritica"
+version = "0.1.0"
+description = "Cosmo Critica — modular Human Design / astrology platform"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = ["**/migrations/*", "node_modules", "var", "static"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "RUF", "C4", "PIE", "PT"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012", "DJ001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cosmocritica", "config"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers --reuse-db -p no:cacheprovider"
+markers = [
+    "reference: compares engine output against the Swiss Ephemeris reference fixture",
+    "e2e: browser end-to-end tests (playwright)",
+    "slow: slow tests",
+]
+filterwarnings = ["ignore::DeprecationWarning:jplephem.*"]
+
+[tool.coverage.run]
+branch = true
+source = ["cosmocritica"]
+omit = ["*/migrations/*", "*/tests/*"]
+
+[tool.importlinter]
+root_packages = ["cosmocritica"]
+
+[[tool.importlinter.contracts]]
+name = "Pure calculation layers never import Django"
+type = "forbidden"
+source_modules = ["cosmocritica.astro", "cosmocritica.modules.humandesign.engine"]
+forbidden_modules = ["django"]
+allow_indirect_imports = true

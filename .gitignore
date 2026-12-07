@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-validation/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Env / secrets
+.env
+*.env.local
+
+# Generated
+var/
+static/dist/
+static/fonts/
+node_modules/
+media/
+*.mo
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+test-results/
+playwright-report/

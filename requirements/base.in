@@ -1,0 +1,19 @@
+# Runtime dependencies (pinned via pip-compile → base.txt)
+Django~=6.1.4
+django-environ
+psycopg[binary]
+redis
+whitenoise
+gunicorn
+django-allauth[mfa]
+django-unfold
+django-modeltranslation
+django-htmx
+skyfield
+numpy
+tzdata
+ua-parser[regex]
+markdown-it-py
+nh3
+PyYAML
+anyascii

@@ -1,0 +1,29 @@
+"""Root URL configuration.
+
+Public, translatable pages live inside ``i18n_patterns`` (Turkish has no prefix;
+English will be served under /en/ later). Machine endpoints (API, health,
+theme CSS) stay outside so their URLs never change with language.
+"""
+
+from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
+from django.contrib import admin
+from django.urls import include, path
+from django.utils.translation import gettext_lazy as _
+
+from cosmocritica.core import views as core_views
+
+admin.site.site_header = "Cosmo Critica"
+admin.site.site_title = "Cosmo Critica Yönetim"
+
+urlpatterns = [
+    path("saglik/", core_views.health, name="health"),
+    path(settings.ADMIN_URL_PREFIX, admin.site.urls),
+]
+
+urlpatterns += i18n_patterns(
+    path(_("hesap/"), include("allauth.urls")),
+    path(_("panel/"), include("cosmocritica.accounts.urls")),
+    path("", include("cosmocritica.core.urls")),
+    prefix_default_language=False,
+)

@@ -1,0 +1,2 @@
+# Dev-only validation venv (.venv-validation). AGPL — NEVER install into the app venv.
+pyswisseph
