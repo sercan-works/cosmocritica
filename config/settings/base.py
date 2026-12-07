@@ -47,6 +47,9 @@ INSTALLED_APPS = [
     "cosmocritica.core",
     "cosmocritica.accounts",
     "cosmocritica.geo",
+    "cosmocritica.activity",
+    "cosmocritica.charts",
+    "cosmocritica.legal",
 ]
 
 MIDDLEWARE = [
@@ -64,6 +67,8 @@ MIDDLEWARE = [
     "cosmocritica.core.middleware.AdminCSPReportOnlyMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
+    # Needs request.user and request.htmx; sets the visitor cookie and logs page views.
+    "cosmocritica.activity.middleware.VisitorMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -219,6 +224,20 @@ COSMO_SITE_NAME = "Cosmo Critica"
 TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
 COSMO_EPHEMERIS_DIR = VAR_DIR / "ephemeris"
 COSMO_GEONAMES_DIR = VAR_DIR / "geonames"
+
+# Access policy chain (cosmocritica.core.policy). Quotas/plans slot in here later.
+COSMO_ACCESS_POLICY = [
+    "cosmocritica.core.policy.BlockPolicy",
+    "cosmocritica.core.policy.RateLimitPolicy",
+    "cosmocritica.core.policy.QuotaPolicy",
+]
+# Abuse limits per action, applied per IP and per visitor/account. Staff are exempt.
+COSMO_RATE_LIMITS = {
+    "chart.create": ("20/h", "100/d"),
+    "kb.search": ("60/m",),
+    "account.export": ("5/h",),
+}
+COSMO_ANTIBOT_MIN_SECONDS = env.float("COSMO_ANTIBOT_MIN_SECONDS", default=2.0)
 
 # ---------------------------------------------------------------------------
 # Logging

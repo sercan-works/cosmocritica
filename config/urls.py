@@ -25,6 +25,8 @@ urlpatterns = [
 urlpatterns += i18n_patterns(
     path(_("hesap/"), include("allauth.urls")),
     path(_("panel/"), include("cosmocritica.accounts.urls")),
+    path(_("harita/"), include("cosmocritica.charts.urls")),
+    path("kvkk/", include("cosmocritica.legal.urls")),
     path("", include("cosmocritica.core.urls")),
     prefix_default_language=False,
 )

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ document.title }} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<article class="legal-document prose">
+  <header>
+    <h1>{{ document.title }}</h1>
+    <p class="legal-document__meta">
+      {% blocktranslate with version=document.version %}Sürüm {{ version }}{% endblocktranslate %}
+      {% if document.published_at %} · {% blocktranslate with date=document.published_at|date:"j F Y" %}Yürürlük tarihi: {{ date }}{% endblocktranslate %}{% endif %}
+    </p>
+    {% if document.is_draft %}
+    <p class="notice notice--warning" role="note">{% translate "Bu metin taslaktır ve hukuki inceleme sürecindedir." %}</p>
+    {% endif %}
+  </header>
+  {{ document.body_html|safe }}
+</article>
+{% endblock %}

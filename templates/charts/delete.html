@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Haritayı sil" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<section class="confirm">
+  <h1>{% translate "Haritayı sil" %}</h1>
+  <p>{% blocktranslate with title=chart.title %}“{{ title }}” haritası silinecek. Bu işlem geri alınamaz.{% endblocktranslate %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">{% translate "Evet, sil" %}</button>
+    <a href="{{ chart.get_absolute_url }}">{% translate "Vazgeç" %}</a>
+  </form>
+</section>
+{% endblock %}

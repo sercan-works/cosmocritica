@@ -1,0 +1,135 @@
+"""Module registry: how Human Design, astrology, dream school… plug into the platform.
+
+Each module registers one :class:`ModuleDescriptor` from its ``AppConfig.ready()``.
+Navigation, the "new chart" chooser, the user panel and the generic chart URLs
+(``/harita/<uuid>/``) are all driven from here, so adding a module never touches
+platform code. Callables are referenced by dotted path and imported lazily to
+keep ``ready()`` free of import cycles.
+
+Runtime switches (enabled, nav order…) live in :class:`core.ModuleSetting` and
+are editable from the admin; this registry holds what the code provides.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
+from functools import cached_property
+
+from django.urls import NoReverseMatch, reverse
+from django.utils.module_loading import import_string
+
+
+@dataclass(frozen=True)
+class ChartKind:
+    """One kind of chart a module can create (personal, composite, family penta…)."""
+
+    key: str
+    title: str
+    description: str
+    create_url_name: str
+    min_people: int = 1
+    max_people: int = 1
+    icon: str = ""
+    order: int = 0
+    module: str = ""  # filled in by the registry
+
+    @property
+    def id(self) -> str:
+        return f"{self.module}.{self.key}"
+
+    def create_url(self) -> str | None:
+        try:
+            return reverse(self.create_url_name)
+        except NoReverseMatch:
+            return None
+
+
+@dataclass(frozen=True)
+class ModuleDescriptor:
+    slug: str
+    name: str
+    description: str
+    index_url_name: str
+    chart_kinds: tuple[ChartKind, ...] = ()
+    icon: str = ""
+    order: int = 100
+    # Dotted path to ``view(request, chart) -> HttpResponse`` for this module's charts.
+    chart_detail_view: str = ""
+    # Dotted path to ``refresh(chart) -> bool``: recompute stale results, True if anything changed.
+    chart_refresh: str = ""
+    # Dotted path to ``export(person) -> dict``: module data included in the user's data export.
+    person_export: str = ""
+    extra: dict = field(default_factory=dict)
+
+    def index_url(self) -> str | None:
+        try:
+            return reverse(self.index_url_name)
+        except NoReverseMatch:
+            return None
+
+    def kind(self, key: str) -> ChartKind | None:
+        return next((k for k in self.chart_kinds if k.key == key), None)
+
+    def _resolve(self, dotted: str) -> Callable | None:
+        return import_string(dotted) if dotted else None
+
+    @cached_property
+    def detail_view(self) -> Callable | None:
+        return self._resolve(self.chart_detail_view)
+
+    @cached_property
+    def refresh(self) -> Callable | None:
+        return self._resolve(self.chart_refresh)
+
+    @cached_property
+    def exporter(self) -> Callable | None:
+        return self._resolve(self.person_export)
+
+
+class RegistryError(Exception):
+    pass
+
+
+class Registry:
+    def __init__(self) -> None:
+        self._modules: dict[str, ModuleDescriptor] = {}
+
+    def register(self, descriptor: ModuleDescriptor) -> ModuleDescriptor:
+        if descriptor.slug in self._modules:
+            raise RegistryError(f"Module {descriptor.slug!r} is already registered")
+        keys = [k.key for k in descriptor.chart_kinds]
+        if len(keys) != len(set(keys)):
+            raise RegistryError(f"Module {descriptor.slug!r} has duplicate chart kinds")
+        kinds = tuple(replace(k, module=descriptor.slug) for k in descriptor.chart_kinds)
+        stored = replace(descriptor, chart_kinds=kinds)
+        self._modules[descriptor.slug] = stored
+        return stored
+
+    def unregister(self, slug: str) -> None:
+        """For tests."""
+        self._modules.pop(slug, None)
+
+    def get(self, slug: str) -> ModuleDescriptor | None:
+        return self._modules.get(slug)
+
+    def kind(self, module: str, key: str) -> ChartKind | None:
+        descriptor = self.get(module)
+        return descriptor.kind(key) if descriptor else None
+
+    def all(self) -> list[ModuleDescriptor]:
+        return sorted(self._modules.values(), key=lambda m: (m.order, m.slug))
+
+    def enabled(self) -> list[ModuleDescriptor]:
+        """Registered modules switched on in the admin, in navigation order."""
+        from .modules import module_settings
+
+        settings_map = module_settings()
+        mods = [m for m in self._modules.values() if settings_map.get(m.slug, {}).get("enabled", True)]
+        return sorted(mods, key=lambda m: (settings_map.get(m.slug, {}).get("nav_order", m.order), m.slug))
+
+    def __contains__(self, slug: str) -> bool:
+        return slug in self._modules
+
+
+registry = Registry()

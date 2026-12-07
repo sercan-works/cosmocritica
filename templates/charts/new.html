@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Yeni harita" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="chart-chooser">
+  <h1>{% translate "Yeni harita oluştur" %}</h1>
+  {% for module in modules %}
+  <section class="chart-chooser__module" aria-labelledby="mod-{{ module.slug }}">
+    <h2 id="mod-{{ module.slug }}">{{ module.name }}</h2>
+    <ul class="chart-chooser__kinds">
+      {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
+      <li>
+        <a href="{{ url }}">
+          <strong>{{ kind.title }}</strong>
+          <span>{{ kind.description }}</span>
+        </a>
+      </li>
+      {% endif %}{% endwith %}{% endfor %}
+    </ul>
+  </section>
+  {% empty %}
+  <p>{% translate "Şu anda harita oluşturma kapalı." %}</p>
+  {% endfor %}
+</section>
+{% endblock %}
