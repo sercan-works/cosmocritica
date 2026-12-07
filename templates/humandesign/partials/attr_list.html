@@ -1,0 +1,8 @@
+<dl class="attr-list">
+  {% for attr in attrs %}
+  <div class="attr" data-attr="{{ attr.key }}">
+    <dt>{{ attr.label }}</dt>
+    <dd>{% if attr.url %}<a href="{{ attr.url }}">{{ attr.value }}</a>{% else %}{{ attr.value }}{% endif %}{% if attr.note %}<span class="attr-note">{{ attr.note }}</span>{% endif %}</dd>
+  </div>
+  {% endfor %}
+</dl>

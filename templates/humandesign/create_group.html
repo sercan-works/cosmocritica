@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ chart_kind.title }} · Human Design · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col gap-6 py-10">
+  <header class="flex max-w-3xl flex-col gap-2">
+    <p class="eyebrow">Human Design</p>
+    <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
+    <p class="text-muted">{{ chart_kind.description }}</p>
+  </header>
+  {% partialdef form inline %}
+  <form method="post" action="{{ chart_kind.create_url }}" class="flex flex-col gap-6" data-chart-form novalidate
+        data-members data-min="{{ formset.min_num }}" data-max="{{ formset.max_num }}">
+    {% csrf_token %}
+    {{ formset.management_form }}
+    {% if form.non_field_errors or formset.non_form_errors %}
+    <div class="notice notice--error" role="alert">{{ form.non_field_errors }}{{ formset.non_form_errors }}</div>
+    {% endif %}
+    <div class="grid gap-6 lg:grid-cols-2">
+      {% for member in formset %}
+      <fieldset class="card flex flex-col gap-4" data-member data-index="{{ forloop.counter0 }}"{% if forloop.counter > formset.min_num %} data-optional{% endif %}>
+        <legend class="sr-only">{% blocktranslate with n=forloop.counter %}{{ n }}. kişi{% endblocktranslate %}</legend>
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="flex items-center gap-2 text-xl">
+            <span class="swatch swatch-m{{ forloop.counter }}" aria-hidden="true"></span>
+            {% blocktranslate with n=forloop.counter %}{{ n }}. kişi{% endblocktranslate %}
+            {% if forloop.counter > formset.min_num %}<span class="text-sm font-normal text-muted">{% translate "(isteğe bağlı)" %}</span>{% endif %}
+          </h2>
+          {% if forloop.counter > formset.min_num %}<button type="button" class="btn btn-ghost !px-3 !py-1.5 text-xs" data-member-remove hidden>{% translate "Kaldır" %}</button>{% endif %}
+        </div>
+        {% if kind == "penta" %}{% include "humandesign/partials/field.html" with field=member.role %}{% endif %}
+        {% include "humandesign/partials/person_fields.html" with pf=member show_is_self=True %}
+      </fieldset>
+      {% endfor %}
+    </div>
+    {% if formset.max_num > formset.min_num %}
+    <button type="button" class="btn w-fit" data-member-add hidden>{% translate "+ Kişi ekle" %}</button>
+    {% endif %}
+    <div class="card flex flex-col gap-4">
+      <label class="choice items-start" for="{{ form.third_party_ack.id_for_label }}">
+        {{ form.third_party_ack }}
+        <span>{{ form.third_party_ack.label }}{% if third_party_document %} <a class="underline" href="{{ third_party_document.get_absolute_url }}" target="_blank" rel="noopener">{% translate "Beyan metnini okuyun" %}</a>{% endif %}</span>
+      </label>
+      {{ form.third_party_ack.errors }}
+      {% include "humandesign/partials/antibot.html" %}
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritayı hesapla" %}</button>
+        {% include "humandesign/partials/privacy_note.html" %}
+      </div>
+    </div>
+  </form>
+  {% endpartialdef %}
+</section>
+{% endblock %}

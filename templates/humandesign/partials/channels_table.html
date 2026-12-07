@@ -1,0 +1,19 @@
+{% load i18n %}
+<div class="overflow-x-auto">
+<table class="data-table">
+  <thead><tr><th scope="col">{% translate "Kanal" %}</th><th scope="col">{% translate "Merkezler" %}</th><th scope="col">{% translate "Tür" %}</th><th scope="col">{% translate "Devre" %}</th>{% if show_holder %}<th scope="col">{% translate "Taşıyan" %}</th>{% endif %}</tr></thead>
+  <tbody>
+    {% for ch in channels %}
+    <tr>
+      <td><a href="{{ ch.url }}">{{ ch.key }}</a></td>
+      <td>{% for c in ch.centers %}<a href="{{ c.url }}">{{ c.label }}</a>{% if not forloop.last %} – {% endif %}{% endfor %}</td>
+      <td>{{ ch.type }}</td>
+      <td><a href="{{ ch.circuit_url }}">{{ ch.circuit }}</a></td>
+      {% if show_holder %}<td>{{ ch.holder|default:"—" }}{% if ch.other_gates %} <span class="text-muted">({% translate "diğerinde" %} {{ ch.other_gates|join:", " }})</span>{% endif %}</td>{% endif %}
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-muted">{% translate "Tanımlı kanal yok." %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>

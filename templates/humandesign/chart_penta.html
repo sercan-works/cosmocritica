@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n hd %}
+{% block title %}{{ chart.title }} · {% translate "Aile pentası" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<article class="container-page flex flex-col gap-10 py-10">
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <p class="eyebrow">{% translate "Human Design · Aile pentası" %}</p>
+      <h1 class="text-3xl sm:text-5xl">{{ chart.title }}</h1>
+    </div>
+    {% include "humandesign/partials/chart_actions.html" %}
+  </header>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+    <figure class="card flex flex-col gap-4">
+      {% bodygraph bodygraph_state prefix="penta" title=chart.title %}
+      <figcaption class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+        {% for m in members %}<span class="flex items-center gap-2"><span class="swatch swatch-{{ m.token }}" aria-hidden="true"></span>{{ m.member.person.name }}</span>{% endfor %}
+      </figcaption>
+    </figure>
+    <div class="flex flex-col gap-6">
+      {% partialdef summary inline %}
+      <section class="card flex flex-col gap-4" data-chart-summary aria-label="{% translate 'Özet' %}">
+        {% if show_full_link %}<h2 class="text-2xl">{{ chart.title }}</h2>{% endif %}
+        <ul class="flex flex-col gap-2">
+          {% for m in members %}
+          <li class="flex flex-wrap items-center gap-2"><span class="swatch swatch-{{ m.token }}" aria-hidden="true"></span><strong>{{ m.member.person.name }}</strong> · {{ m.role }} · <a href="{{ m.type_url }}">{{ m.type }}</a></li>
+          {% endfor %}
+        </ul>
+        <dl class="attr-list">
+          <div class="attr"><dt>{% translate "Tanımlı penta kanalı" %}</dt><dd>{{ defined_channels }} / {{ total_channels }}</dd></div>
+          <div class="attr"><dt>{% translate "Üst penta (yön, ifade)" %}</dt><dd>{% if upper_complete %}{% translate "tamam" %}{% else %}{% translate "eksik" %}{% endif %}</dd></div>
+          <div class="attr"><dt>{% translate "Alt penta (enerji, emek)" %}</dt><dd>{% if lower_complete %}{% translate "tamam" %}{% else %}{% translate "eksik" %}{% endif %}</dd></div>
+          <div class="attr"><dt>{% translate "Boşluk (kimsenin taşımadığı kapılar)" %}</dt><dd>{% for g in gaps %}<a href="{{ g.url }}">{{ g.number }}</a>{% if not forloop.last %}, {% endif %}{% empty %}{% translate "yok" %}{% endfor %}</dd></div>
+        </dl>
+        {% if show_full_link %}<a class="btn btn-primary w-fit" href="{{ chart.get_absolute_url }}" data-full-chart>{% translate "Tam haritayı gör" %}</a>{% endif %}
+      </section>
+      {% endpartialdef %}
+    </div>
+  </div>
+  <section class="flex flex-col gap-4" aria-labelledby="penta-ch-h">
+    <h2 id="penta-ch-h" class="text-2xl">{% translate "Penta kanalları" %}</h2>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead><tr><th scope="col">{% translate "Kanal" %}</th><th scope="col">{% translate "Bölge" %}</th><th scope="col">{% translate "Kapılar ve taşıyanlar" %}</th><th scope="col">{% translate "Durum" %}</th></tr></thead>
+        <tbody>
+          {% for ch in channels %}
+          <tr>
+            <td><a href="{{ ch.url }}">{{ ch.key }}</a></td>
+            <td>{{ ch.zone }}</td>
+            <td>{% for g in ch.gates %}<a href="{{ g.url }}">{{ g.number }}</a>: {{ g.carriers|join:", "|default:"—" }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
+            <td>{% if ch.defined %}{% translate "tanımlı" %}{% if ch.held_by_one %} <span class="text-muted">({% blocktranslate with names=ch.held_by_one|join:", " %}tek başına: {{ names }}{% endblocktranslate %})</span>{% endif %}{% else %}<span class="text-warning">{% translate "boşluk" %}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="help">{% translate "Penta, 3–5 kişilik bir grupta G merkezi ile Boğaz ve Sakral arasındaki altı kanala bakar. Boşluklar grubun dışarıdan aradığı enerjiyi gösterir." %}</p>
+  </section>
+</article>
+{% endblock %}

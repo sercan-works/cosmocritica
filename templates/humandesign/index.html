@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}Human Design · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col gap-10 py-10">
+  <header class="flex max-w-3xl flex-col gap-3">
+    <p class="eyebrow">{% translate "Modül" %}</p>
+    <h1 class="text-3xl sm:text-5xl">Human Design</h1>
+    <p class="text-lg text-muted">{{ module.description }}</p>
+  </header>
+  <ul class="grid gap-4 md:grid-cols-3">
+    {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
+    <li>
+      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ url }}">
+        <strong class="font-display text-xl">{{ kind.title }}</strong>
+        <span class="text-sm text-muted">{{ kind.description }}</span>
+        <span class="mt-auto text-sm text-primary">{% translate "Oluştur →" %}</span>
+      </a>
+    </li>
+    {% endif %}{% endwith %}{% endfor %}
+  </ul>
+  <a class="card flex flex-col gap-2 transition-colors hover:border-primary sm:flex-row sm:items-center sm:justify-between" href="{% url 'humandesign:kb-index' %}">
+    <span><strong class="font-display text-xl">{% translate "Bilgi bankası" %}</strong><br><span class="text-sm text-muted">{% translate "Tipler, otoriteler, profiller, merkezler, kanallar, 64 kapı ve 192 enkarnasyon haçı." %}</span></span>
+    <span class="text-sm text-primary">{% translate "Keşfet →" %}</span>
+  </a>
+</section>
+{% endblock %}

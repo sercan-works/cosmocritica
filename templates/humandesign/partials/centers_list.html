@@ -1,0 +1,5 @@
+<ul class="grid gap-2 sm:grid-cols-3">
+  {% for c in centers %}
+  <li class="center-chip is-{{ c.state }}"><a href="{{ c.url }}">{{ c.label }}</a><span>{{ c.state_label }}</span></li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,42 @@
+{% load i18n %}
+<div class="grid gap-4 sm:grid-cols-2" data-person-block>
+  {% if pf.people %}
+  <div class="field sm:col-span-2">
+    <label class="field-label" for="{{ pf.saved.id_for_label }}">{{ pf.saved.label }}</label>
+    {{ pf.saved }}
+    <p class="help">{% translate "Daha önce girdiğiniz birini seçebilir ya da aşağıya yeni bilgiler yazabilirsiniz." %}</p>
+    {{ pf.saved.errors }}
+  </div>
+  {% else %}{{ pf.saved }}{% endif %}
+  <div class="contents" data-new-person>
+    {% include "humandesign/partials/field.html" with field=pf.name %}
+    {% include "humandesign/partials/field.html" with field=pf.birth_date %}
+    {% include "humandesign/partials/choices.html" with field=pf.time_accuracy span=True %}
+    {% include "humandesign/partials/field.html" with field=pf.birth_time show_when="exact approx" %}
+    {% include "humandesign/partials/field.html" with field=pf.time_window show_when="approx" %}
+    <div class="field relative sm:col-span-2{% if pf.place.errors %} has-error{% endif %}" data-city-field>
+      <label class="field-label" for="{{ pf.place.id_for_label }}">{{ pf.place.label }}</label>
+      {{ pf.place }}{{ pf.city_id }}
+      <ul class="city-results" role="listbox" hidden data-city-results aria-label="{% translate 'Şehir önerileri' %}"></ul>
+      <p class="help" id="{{ pf.place.auto_id }}_helptext">{{ pf.place.help_text }}</p>
+      {{ pf.place.errors }}
+    </div>
+    {% if pf.needs_fold %}
+    <div class="sm:col-span-2 flex flex-col gap-2" data-fold>
+      <p class="notice notice--warning" role="note">{% translate "Bu doğum saati, saatlerin geri alındığı gece iki kez yaşanmış. Hangisi olduğunu seçin; bilmiyorsanız ikisiyle ayrı ayrı harita oluşturup karşılaştırabilirsiniz." %}</p>
+      {% include "humandesign/partials/choices.html" with field=pf.fold %}
+    </div>
+    {% endif %}
+    <details class="sm:col-span-2 rounded-theme border border-border/70 px-4 py-3"{% if pf.utc_offset.errors or pf.utc_offset.value %} open{% endif %}>
+      <summary class="cursor-pointer text-sm font-medium">{% translate "Gelişmiş seçenekler" %}</summary>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {% include "humandesign/partials/field.html" with field=pf.utc_offset %}
+        {% include "humandesign/partials/field.html" with field=pf.gender %}
+      </div>
+    </details>
+    {% if show_is_self %}
+    <label class="choice sm:col-span-2 w-fit" for="{{ pf.is_self.id_for_label }}">{{ pf.is_self }}<span>{{ pf.is_self.label }}</span></label>
+    {% endif %}
+  </div>
+  {% if pf.non_field_errors %}<div class="sm:col-span-2 notice notice--error" role="alert">{{ pf.non_field_errors }}</div>{% endif %}
+</div>

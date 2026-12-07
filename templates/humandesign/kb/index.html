@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Human Design bilgi bankası" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col gap-8 py-10">
+  <header class="flex max-w-3xl flex-col gap-2">
+    <p class="eyebrow">Human Design</p>
+    <h1 class="text-3xl sm:text-4xl">{% translate "Bilgi bankası" %}</h1>
+    <p class="text-muted">{% translate "Haritanızdaki her terimin ne anlama geldiğini buradan okuyabilirsiniz. Harita sayfasındaki her özellik ilgili maddeye bağlanır." %}</p>
+  </header>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for s in sections %}
+    <li><a class="card flex h-full items-center justify-between gap-3 transition-colors hover:border-primary" href="{{ s.url }}"><strong>{{ s.spec.title }}</strong><span class="text-sm text-muted">{{ s.count }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

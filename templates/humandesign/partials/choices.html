@@ -1,0 +1,10 @@
+<fieldset class="field{% if span %} sm:col-span-2{% endif %}">
+  <legend class="field-label mb-1.5">{{ field.label }}</legend>
+  <div class="flex flex-wrap gap-2">
+    {% for radio in field %}
+    <label class="choice" for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+    {% endfor %}
+  </div>
+  {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+  {{ field.errors }}
+</fieldset>

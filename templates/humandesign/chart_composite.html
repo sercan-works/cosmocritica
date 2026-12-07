@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n hd %}
+{% block title %}{{ chart.title }} · {% translate "Aşk uyumu" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<article class="container-page flex flex-col gap-10 py-10">
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <p class="eyebrow">{% translate "Human Design · Aşk uyumu" %}</p>
+      <h1 class="text-3xl sm:text-5xl">{{ chart.title }}</h1>
+    </div>
+    {% include "humandesign/partials/chart_actions.html" %}
+  </header>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+    <figure class="card flex flex-col gap-4">
+      {% bodygraph bodygraph_state prefix="composite" title=chart.title %}
+      <figcaption class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+        {% for p in people %}<span class="flex items-center gap-2"><span class="swatch swatch-{{ p.token }}" aria-hidden="true"></span>{{ p.member.person.name }}</span>{% endfor %}
+      </figcaption>
+    </figure>
+    <div class="flex flex-col gap-6">
+      {% partialdef summary inline %}
+      <section class="card flex flex-col gap-4" data-chart-summary aria-label="{% translate 'Özet' %}">
+        {% if show_full_link %}<h2 class="text-2xl">{{ chart.title }}</h2>{% endif %}
+        <ul class="flex flex-col gap-2">
+          {% for p in people %}
+          <li class="flex flex-wrap items-center gap-2"><span class="swatch swatch-{{ p.token }}" aria-hidden="true"></span><strong>{{ p.member.person.name }}</strong> · <a href="{{ p.type_url }}">{{ p.type }}</a> · <a href="{{ p.profile_url }}">{{ p.profile }}</a></li>
+          {% endfor %}
+        </ul>
+        <dl class="attr-list">
+          <div class="attr"><dt>{% translate "Bağlantı teması" %}</dt><dd>{{ connection_theme }} <span class="attr-note">{% translate "birlikte tanımlı – açık kalan merkez sayısı" %}</span></dd></div>
+          <div class="attr"><dt>{% translate "Birlikte oluşan tip" %}</dt><dd><a href="{{ composite_type_url }}">{{ composite_type }}</a></dd></div>
+          {% for g in groups %}
+          <div class="attr" data-attr="{{ g.key }}"><dt><a href="{{ g.url }}">{{ g.label }}</a></dt><dd>{{ g.channels|length }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% if show_full_link %}<a class="btn btn-primary w-fit" href="{{ chart.get_absolute_url }}" data-full-chart>{% translate "Tam haritayı gör" %}</a>{% endif %}
+      </section>
+      {% endpartialdef %}
+    </div>
+  </div>
+  {% for g in groups %}
+  <section class="flex flex-col gap-3" aria-labelledby="conn-{{ g.key }}">
+    <h2 id="conn-{{ g.key }}" class="text-2xl"><a href="{{ g.url }}">{{ g.label }}</a> <span class="font-sans text-base text-muted">({{ g.channels|length }})</span></h2>
+    {% include "humandesign/partials/channels_table.html" with channels=g.channels show_holder=True %}
+  </section>
+  {% endfor %}
+  <section class="flex flex-col gap-4" aria-labelledby="centers-h">
+    <h2 id="centers-h" class="text-2xl">{% translate "Birlikteyken merkezler" %}</h2>
+    {% include "humandesign/partials/centers_list.html" %}
+  </section>
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl">{% translate "Kişilerin haritaları" %}</h2>
+    <p class="text-sm text-muted">{% translate "Her iki kişinin bireysel haritası için onları kişisel harita olarak da oluşturabilirsiniz; bilgileri kayıtlı kişilerden seçmeniz yeterli." %}</p>
+  </section>
+</article>
+{% endblock %}

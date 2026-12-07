@@ -1,0 +1,113 @@
+/* Human Design pages: forms, chart tables, KB lists. Colours come from theme tokens only. */
+@layer components {
+  .swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    flex: none;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--cc-text) 25%, transparent);
+    vertical-align: middle;
+  }
+  .swatch-p { background: var(--cc-hd-personality); }
+  .swatch-d { background: var(--cc-hd-design); }
+  .swatch-t { background: var(--cc-hd-transit); }
+  .swatch-m1 { background: var(--cc-hd-member-1); }
+  .swatch-m2 { background: var(--cc-hd-member-2); }
+  .swatch-m3 { background: var(--cc-hd-member-3); }
+  .swatch-m4 { background: var(--cc-hd-member-4); }
+  .swatch-m5 { background: var(--cc-hd-member-5); }
+
+  .choice {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-theme border border-border bg-bg-elevated px-3 py-2 text-sm transition-colors hover:border-primary;
+  }
+  .choice:has(input:checked) {
+    @apply border-primary bg-surface-2;
+  }
+  .choice input {
+    accent-color: var(--cc-primary);
+  }
+  .field.has-error input,
+  .field.has-error select {
+    @apply border-danger;
+  }
+  [data-show-when][hidden] {
+    display: none;
+  }
+
+  .city-results {
+    @apply absolute top-full right-0 left-0 z-30 mt-1 max-h-72 overflow-auto rounded-theme border border-border bg-bg-elevated py-1 shadow-xl;
+  }
+  .city-results li {
+    @apply cursor-pointer px-3.5 py-2 text-sm;
+  }
+  .city-results li[aria-selected="true"],
+  .city-results li:hover {
+    @apply bg-surface-2 text-primary;
+  }
+
+  .attr-list {
+    @apply grid gap-x-6 gap-y-3 sm:grid-cols-[max-content_1fr];
+  }
+  .attr-list .attr {
+    @apply contents;
+  }
+  .attr-list dt {
+    @apply text-sm text-muted;
+  }
+  .attr-list dd {
+    @apply -mt-2 font-medium sm:mt-0;
+  }
+  .attr-list a,
+  .data-table a,
+  .center-chip a {
+    @apply underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary;
+  }
+  .attr-note {
+    @apply ml-2 text-xs font-normal text-muted;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .data-table th,
+  .data-table td {
+    @apply border-b border-border/70 px-3 py-2 text-left align-top;
+  }
+  .data-table thead th {
+    @apply text-xs font-semibold tracking-wide text-muted uppercase;
+  }
+
+  .center-chip {
+    @apply flex items-center justify-between gap-3 rounded-theme border border-border px-3 py-2 text-sm;
+  }
+  .center-chip span {
+    @apply text-xs text-muted;
+  }
+  .center-chip.is-defined {
+    @apply border-primary/60 bg-surface-2;
+  }
+  .gate-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm transition-colors hover:border-primary;
+  }
+  .gate-chip.is-hanging {
+    @apply border-dashed;
+  }
+  .gate-chip .swatch {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+  .kb-item {
+    @apply flex h-full flex-col gap-0.5 rounded-theme border border-border/70 px-3.5 py-2.5 transition-colors hover:border-primary;
+  }
+  .share-bar {
+    @apply min-w-12 rounded-full bg-surface-2 px-2 py-0.5 text-right text-xs tabular-nums;
+  }
+}
+
+/* JS-toggled parts of the chart forms; !important beats layout utilities (contents/flex). */
+[data-new-person][hidden],
+[data-show-when][hidden],
+[data-member][hidden] {
+  display: none !important;
+}

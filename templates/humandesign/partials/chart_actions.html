@@ -1,0 +1,12 @@
+{% load i18n %}
+{% if is_own %}
+<div class="flex flex-wrap items-center gap-2" data-chart-actions>
+  <form method="post" action="{% url 'charts:share' chart.public_id %}">
+    {% csrf_token %}
+    <input type="hidden" name="visibility" value="{% if chart.visibility == 'link' %}private{% else %}link{% endif %}">
+    <button class="btn !py-2" type="submit">{% if chart.visibility == "link" %}{% translate "Paylaşımı kapat" %}{% else %}{% translate "Linkle paylaş" %}{% endif %}</button>
+  </form>
+  <a class="btn btn-ghost !py-2" href="{% url 'charts:delete' chart.public_id %}">{% translate "Sil" %}</a>
+</div>
+{% if chart.visibility == "link" %}<p class="help">{% translate "Bu sayfanın adresine sahip olan herkes haritayı görebilir." %}</p>{% endif %}
+{% endif %}

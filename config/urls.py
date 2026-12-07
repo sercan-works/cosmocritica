@@ -12,7 +12,7 @@ from django.urls import include, path
 from django.utils.translation import gettext_lazy as _
 
 from cosmocritica.core import views as core_views
-from cosmocritica.modules.humandesign import views as hd_views
+from cosmocritica.modules.humandesign.views import dev as hd_dev
 
 admin.site.site_header = "Cosmo Critica"
 admin.site.site_title = "Cosmo Critica Yönetim"
@@ -22,13 +22,14 @@ urlpatterns = [
     path(settings.ADMIN_URL_PREFIX, admin.site.urls),
     path("api/v1/geo/", include("cosmocritica.geo.urls")),
     path("tema/", include("cosmocritica.theming.urls")),
-    path("dev/bodygraph/", hd_views.dev_bodygraph, name="dev-bodygraph"),  # DEBUG only (404 otherwise)
+    path("dev/bodygraph/", hd_dev.dev_bodygraph, name="dev-bodygraph"),  # DEBUG only (404 otherwise)
 ]
 
 urlpatterns += i18n_patterns(
     path(_("hesap/"), include("allauth.urls")),
     path(_("panel/"), include("cosmocritica.accounts.urls")),
     path(_("harita/"), include("cosmocritica.charts.urls")),
+    path("human-design/", include("cosmocritica.modules.humandesign.urls")),
     path("kvkk/", include("cosmocritica.legal.urls")),
     path("", include("cosmocritica.core.urls")),
     prefix_default_language=False,

@@ -2,6 +2,7 @@
 @import "./generated/fonts.css";
 @import "./bodygraph.css";
 @import "./effects.css";
+@import "./hd.css";
 
 @source "../../templates";
 @source "../../cosmocritica";

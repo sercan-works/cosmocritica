@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load i18n hd %}
+{% block title %}{{ person.name }} · {% translate "Kişisel harita" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<article class="container-page flex flex-col gap-10 py-10">
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <p class="eyebrow">{% translate "Human Design · Kişisel harita" %}</p>
+      <h1 class="text-3xl sm:text-5xl">{{ person.name }}</h1>
+    </div>
+    {% include "humandesign/partials/chart_actions.html" %}
+  </header>
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+    <figure class="card flex flex-col gap-4">
+      {% bodygraph bodygraph_state prefix="chart" title=person.name %}
+      <figcaption class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+        <span class="flex items-center gap-2"><span class="swatch swatch-p" aria-hidden="true"></span>{% translate "Kişilik (bilinçli)" %}</span>
+        <span class="flex items-center gap-2"><span class="swatch swatch-d" aria-hidden="true"></span>{% translate "Tasarım (bilinçdışı)" %}</span>
+      </figcaption>
+    </figure>
+    <div class="flex flex-col gap-6">
+      {% partialdef summary inline %}
+      <section class="card flex flex-col gap-4" data-chart-summary aria-label="{% translate 'Özet' %}">
+        {% if show_full_link %}<h2 class="text-2xl">{{ person.name }}</h2>{% endif %}
+        {% include "humandesign/partials/attr_list.html" with attrs=headline %}
+        {% if not time_certain %}
+        <p class="notice notice--warning" role="note">{% translate "Doğum saati kesin olmadığı için bazı özellikler değişebilir. Olasılıkları haritanın altında görebilirsiniz." %}</p>
+        {% endif %}
+        {% if show_full_link %}<a class="btn btn-primary w-fit" href="{{ chart.get_absolute_url }}" data-full-chart>{% translate "Tam haritayı gör" %}</a>{% endif %}
+      </section>
+      {% endpartialdef %}
+      <section class="card flex flex-col gap-3" aria-labelledby="birth-h">
+        <h2 id="birth-h" class="text-lg">{% translate "Hesaplamanın dayandığı bilgiler" %}</h2>
+        {% include "humandesign/partials/attr_list.html" with attrs=birth_facts %}
+        <p class="help">{% blocktranslate with design=design_utc|date:"d.m.Y H:i" %}Tasarım anı (UTC): {{ design }} · Güneş'in 88° gerisi.{% endblocktranslate %}</p>
+      </section>
+    </div>
+  </div>
+
+  {% if uncertain %}
+  <section class="flex flex-col gap-4" aria-labelledby="uncertain-h">
+    <h2 id="uncertain-h" class="text-2xl">{% translate "Doğum saatine göre değişenler" %}</h2>
+    <p class="text-muted">{% blocktranslate with n=design.uncertainty.samples step=design.uncertainty.step_minutes %}Olası doğum aralığı {{ step }} dakikada bir hesaplandı ({{ n }} örnek). Oranlar, aralığın ne kadarında o sonucun çıktığını gösterir.{% endblocktranslate %}</p>
+    <div class="grid gap-4 md:grid-cols-2">
+      {% for row in uncertain %}
+      <div class="card flex flex-col gap-2">
+        <h3 class="text-lg">{{ row.label }}</h3>
+        <ul class="flex flex-col gap-1.5">
+          {% for opt in row.options %}
+          <li class="flex items-center justify-between gap-3"><a href="{{ opt.url }}">{{ opt.value }}</a><span class="share-bar" data-share="{{ opt.share_pct }}">%{{ opt.share_pct }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% if changing %}
+    <details class="card">
+      <summary class="cursor-pointer font-medium">{% translate "Gün içinde kapı ya da çizgi değiştiren aktivasyonlar" %}</summary>
+      <ul class="mt-3 flex flex-col gap-1 text-sm">
+        {% for c in changing %}<li>{{ c.side }} · {{ c.body }}: {{ c.sequence|join:" → " }}</li>{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section class="flex flex-col gap-4" aria-labelledby="variables-h">
+    <h2 id="variables-h" class="text-2xl">{% translate "Değişkenler" %} <span class="font-sans text-base text-muted">{{ variables_notation }}</span></h2>
+    <div class="card">{% include "humandesign/partials/attr_list.html" with attrs=variables %}</div>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="activations-h">
+    <h2 id="activations-h" class="text-2xl">{% translate "Aktivasyonlar" %}</h2>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Gezegen" %}</th>
+            <th scope="col"><span class="swatch swatch-p" aria-hidden="true"></span> {% translate "Kişilik" %}</th>
+            <th scope="col"><span class="swatch swatch-d" aria-hidden="true"></span> {% translate "Tasarım" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in activations %}
+          <tr>
+            <th scope="row"><a href="{{ row.url }}"><span aria-hidden="true">{{ row.symbol }}</span> {{ row.label }}</a></th>
+            <td><a href="{{ row.personality.url }}">{{ row.personality.gate_line }}</a> <span class="text-muted text-xs">{{ row.personality.detail }}</span>{% if row.personality.fixing %} <span title="{{ row.personality.fixing_label }}">{{ row.personality.fixing }}</span>{% endif %}</td>
+            <td><a href="{{ row.design.url }}">{{ row.design.gate_line }}</a> <span class="text-muted text-xs">{{ row.design.detail }}</span>{% if row.design.fixing %} <span title="{{ row.design.fixing_label }}">{{ row.design.fixing }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="help">{% translate "Kapı.çizgi, ardından renk·ton·taban." %}</p>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="centers-h">
+    <h2 id="centers-h" class="text-2xl">{% translate "Merkezler" %}</h2>
+    {% include "humandesign/partials/centers_list.html" %}
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="channels-h">
+    <h2 id="channels-h" class="text-2xl">{% translate "Tanımlı kanallar" %}</h2>
+    {% include "humandesign/partials/channels_table.html" %}
+    {% if bridge_gates %}
+    <p class="text-sm">{% url 'humandesign:kb-glossary' 'kopru-kapi' as bridge_url %}<a href="{{ bridge_url }}">{% translate "Köprü kapılar" %}</a>: {% for g in bridge_gates %}<a href="{{ g.url }}">{{ g.number }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    {% endif %}
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="gates-h">
+    <h2 id="gates-h" class="text-2xl">{% translate "Aktif kapılar" %}</h2>
+    <ul class="flex flex-wrap gap-2">
+      {% for g in gates %}
+      <li><a class="gate-chip{% if g.hanging %} is-hanging{% endif %}" href="{{ g.url }}">{{ g.number }}{% for s in g.sources %}<span class="swatch swatch-{{ s }}" aria-hidden="true"></span>{% endfor %}</a></li>
+      {% endfor %}
+    </ul>
+    {% url 'humandesign:kb-glossary' 'asili-kapi' as hanging_url %}
+    <p class="help">{% blocktranslate count n=hanging_count %}{{ n }} <a href="{{ hanging_url }}">asılı kapı</a> (kanalı tamamlanmamış) var; kesikli çerçeveyle gösterilir.{% plural %}{{ n }} <a href="{{ hanging_url }}">asılı kapı</a> (kanalı tamamlanmamış) var; kesikli çerçeveyle gösterilir.{% endblocktranslate %}</p>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="circuitry-h">
+    <h2 id="circuitry-h" class="text-2xl">{% translate "Devreler" %}</h2>
+    <div class="card">{% include "humandesign/partials/attr_list.html" with attrs=circuitry %}</div>
+    <p class="help">{% translate "Tanımlı kanalların devre gruplarına dağılımı." %}</p>
+  </section>
+</article>
+{% endblock %}

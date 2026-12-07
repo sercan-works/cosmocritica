@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ spec.title }} · {% translate "Human Design bilgi bankası" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col gap-8 py-10">
+  <header class="flex flex-col gap-2">
+    {% include "humandesign/kb/_nav.html" %}
+    <h1 class="text-3xl sm:text-4xl">{{ spec.title }} <span class="font-sans text-base text-muted">({{ count }})</span></h1>
+  </header>
+  {% for group in groups %}
+  <section class="flex flex-col gap-3">
+    {% if group.title %}<h2 class="text-xl">{% if group.url %}<a class="hover:text-primary" href="{{ group.url }}">{{ group.title }}</a>{% else %}{{ group.title }}{% endif %}</h2>{% endif %}
+    <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {% for entry in group.items %}
+      <li><a class="kb-item" href="{{ entry.get_absolute_url }}"><span>{{ entry.title }}</span>{% if entry.keynote %}<span class="text-xs text-muted">{{ entry.keynote }}</span>{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <nav class="flex flex-wrap gap-2 border-t border-border/60 pt-6 text-sm" aria-label="{% translate 'Diğer bölümler' %}">
+    {% for key, s, url in sections %}{% if key != section %}<a class="btn btn-ghost !px-3 !py-1.5" href="{{ url }}">{{ s.title }}</a>{% endif %}{% endfor %}
+  </nav>
+</section>
+{% endblock %}

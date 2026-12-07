@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "cosmocritica.charts",
     "cosmocritica.legal",
     "cosmocritica.theming",
+    "cosmocritica.kb",
     # Modules
     "cosmocritica.modules.humandesign",
 ]

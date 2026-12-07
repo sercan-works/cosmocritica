@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n kb %}
+{% block title %}{{ entry.title }} · {{ spec.title }} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}{% if is_draft %}<meta name="robots" content="noindex">{% elif entry.seo_description %}<meta name="description" content="{{ entry.seo_description }}">{% endif %}{% endblock %}
+{% block content %}
+<article class="container-page flex flex-col gap-8 py-10">
+  <header class="flex max-w-3xl flex-col gap-3">
+    {% include "humandesign/kb/_nav.html" %}
+    <h1 class="text-3xl sm:text-5xl">{{ entry.title }}</h1>
+    {% if entry.keynote %}<p class="text-lg text-muted">{{ entry.keynote }}</p>{% endif %}
+  </header>
+  {% if page.facts %}
+  <section class="card max-w-3xl">{% include "humandesign/partials/attr_list.html" with attrs=page.facts %}</section>
+  {% endif %}
+  {% if entry.summary %}<div class="prose-cc text-lg">{{ entry.summary|markdown }}</div>{% endif %}
+  {% if entry.body_md %}<div class="prose-cc">{{ entry.body_md|markdown }}</div>{% endif %}
+  {% if is_draft and not entry.has_text %}
+  <p class="notice max-w-3xl" role="note">{% translate "Bu maddenin açıklaması hazırlanıyor. Yapısal bilgiler yukarıda." %}</p>
+  {% endif %}
+  {% for block in page.blocks %}
+  <section id="{{ block.id }}" class="kb-block flex max-w-3xl flex-col gap-2 scroll-mt-24">
+    <h2 class="text-2xl">{{ block.title }}</h2>
+    {% if block.keynote %}<p class="text-muted">{{ block.keynote }}</p>{% endif %}
+    {% if block.note %}<p class="text-sm">{{ block.note }}</p>{% endif %}
+    {% if block.md %}<div class="prose-cc">{{ block.md|markdown }}</div>{% else %}<p class="text-sm text-muted">{% translate "Metin hazırlanıyor." %}</p>{% endif %}
+  </section>
+  {% endfor %}
+  {% for rel in page.related %}{% if rel.items %}
+  <section class="flex flex-col gap-3">
+    <h2 class="text-xl">{{ rel.title }}</h2>
+    <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {% for item in rel.items %}<li><a class="kb-item" href="{{ item.url }}"><span>{{ item.label }}</span>{% if item.note %}<span class="text-xs text-muted">{{ item.note }}</span>{% endif %}</a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}{% endfor %}
+</article>
+{% endblock %}

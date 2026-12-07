@@ -1,0 +1,7 @@
+{% load i18n %}
+<nav class="text-sm text-muted" aria-label="{% translate 'Konum' %}">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    <li><a class="hover:text-primary" href="{% url 'humandesign:kb-index' %}">{% translate "Bilgi bankası" %}</a></li>
+    {% if list_url %}<li aria-hidden="true">/</li><li><a class="hover:text-primary" href="{{ list_url }}">{{ spec.title }}</a></li>{% endif %}
+  </ol>
+</nav>

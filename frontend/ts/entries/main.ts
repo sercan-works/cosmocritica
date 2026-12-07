@@ -16,3 +16,8 @@ declare global {
   }
 }
 window.htmx = htmx;
+
+// Chart forms (Human Design create pages, later the hero): loaded only where present.
+if (document.querySelector("[data-chart-form]")) {
+  void import("../forms/index").then(({ initChartForms }) => initChartForms(document));
+}
