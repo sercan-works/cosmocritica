@@ -19,6 +19,7 @@ admin.site.site_title = "Cosmo Critica Yönetim"
 urlpatterns = [
     path("saglik/", core_views.health, name="health"),
     path(settings.ADMIN_URL_PREFIX, admin.site.urls),
+    path("api/v1/geo/", include("cosmocritica.geo.urls")),
 ]
 
 urlpatterns += i18n_patterns(

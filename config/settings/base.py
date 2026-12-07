@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     # Cosmo Critica platform
     "cosmocritica.core",
     "cosmocritica.accounts",
+    "cosmocritica.geo",
 ]
 
 MIDDLEWARE = [
