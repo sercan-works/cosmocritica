@@ -11,7 +11,7 @@ extend-exclude = ["**/migrations/*", "node_modules", "var", "static"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "RUF", "C4", "PIE", "PT"]
-ignore = ["RUF001", "RUF002", "RUF003", "RUF012", "DJ001"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "RUF012", "DJ001"]  # E501: the formatter owns line length
 
 [tool.ruff.lint.isort]
 known-first-party = ["cosmocritica", "config"]
