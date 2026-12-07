@@ -3,6 +3,7 @@
 @import "./bodygraph.css";
 @import "./effects.css";
 @import "./hd.css";
+@import "./panel.css";
 
 @source "../../templates";
 @source "../../cosmocritica";

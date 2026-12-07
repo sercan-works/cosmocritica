@@ -1,0 +1,23 @@
+{% extends "accounts/panel/base.html" %}
+{% load i18n %}
+{% block panel_title %}{% translate "Verilerim" %}{% endblock %}
+{% block panel %}
+<header class="flex flex-col gap-1">
+  <p class="eyebrow">{% translate "Hesap" %}</p>
+  <h1 class="text-3xl">{% translate "Verilerim" %}</h1>
+</header>
+<div class="card flex max-w-2xl flex-col gap-4">
+  <p>{% translate "Hesabınızla ilgili tuttuğumuz her şeyi tek bir JSON dosyası olarak indirebilirsiniz:" %}</p>
+  <ul class="list-disc pl-5 text-sm">
+    <li>{% translate "hesap bilgileriniz ve e-posta adresleriniz," %}</li>
+    <li>{% blocktranslate count n=people_total %}{{ n }} kişinin doğum bilgisi ve hesaplanan sonuçları,{% plural %}{{ n }} kişinin doğum bilgisi ve hesaplanan sonuçları,{% endblocktranslate %}</li>
+    <li>{% blocktranslate count n=chart_total %}{{ n }} harita,{% plural %}{{ n }} harita,{% endblocktranslate %}</li>
+    <li>{% translate "verdiğiniz onaylar, kullandığınız cihazlar ve hesabınızdaki işlemlerin kaydı." %}</li>
+  </ul>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-primary" type="submit">{% translate "Verilerimi indir (JSON)" %}</button>
+  </form>
+  <p class="help">{% translate "Verilerinizin nasıl işlendiğini KVKK Aydınlatma Metni'nde anlatıyoruz." %} <a class="underline underline-offset-4" href="{% url 'legal:document' 'aydinlatma-metni' %}">{% translate "Aydınlatma Metni" %}</a></p>
+</div>
+{% endblock %}

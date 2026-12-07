@@ -16,8 +16,6 @@ from cosmocritica.charts.models import Chart, LocalTimeStatus, Person, Role, Tim
 from cosmocritica.core.antibot import antibot_data
 from cosmocritica.core.registry import registry
 from cosmocritica.core.testing import BROWSER_UA
-from cosmocritica.geo.models import City, Country
-from cosmocritica.geo.normalize import tr_fold
 from cosmocritica.legal.models import ConsentRecord, DocumentKind
 from cosmocritica.modules.humandesign import services
 from cosmocritica.modules.humandesign.models import DesignRevision, PersonDesign
@@ -26,29 +24,6 @@ PERSONAL = reverse("humandesign:personal-create")
 COMPOSITE = reverse("humandesign:composite-create")
 PENTA = reverse("humandesign:penta-create")
 JSON = {"accept": "application/json"}
-
-
-@pytest.fixture
-def cities(db):
-    tr = Country.objects.create(code="TR", name="Turkey", name_tr="Türkiye")
-
-    def city(pk, name, lat, lon, population):
-        return City.objects.create(
-            geonameid=pk,
-            name=name,
-            display_name=f"{name}, Türkiye",
-            search_key=tr_fold(name),
-            country=tr,
-            latitude=lat,
-            longitude=lon,
-            timezone="Europe/Istanbul",
-            population=population,
-        )
-
-    return {
-        "izmir": city(311046, "İzmir", "38.412720", "27.138380", 2_500_000),
-        "istanbul": city(745044, "İstanbul", "41.013840", "28.949660", 15_000_000),
-    }
 
 
 def person_fields(city, prefix: str = "", **overrides) -> dict:

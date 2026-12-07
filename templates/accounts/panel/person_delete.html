@@ -1,0 +1,20 @@
+{% extends "accounts/panel/base.html" %}
+{% load i18n %}
+{% block panel_title %}{% translate "Kişiyi sil" %}{% endblock %}
+{% block panel %}
+<div class="card flex max-w-xl flex-col gap-4">
+  <h1 class="text-2xl">{% blocktranslate with name=person.name %}“{{ name }}” silinsin mi?{% endblocktranslate %}</h1>
+  {% if charts %}
+  <p>{% blocktranslate count n=charts|length %}Bu kişi {{ n }} haritada yer alıyor. Kişiyle birlikte bu harita da silinecek:{% plural %}Bu kişi {{ n }} haritada yer alıyor. Kişiyle birlikte bu haritalar da silinecek:{% endblocktranslate %}</p>
+  <ul class="list-disc pl-5">{% for chart in charts %}<li>{{ chart.title }} <span class="text-muted">· {{ chart.kind_title }}</span></li>{% endfor %}</ul>
+  {% else %}
+  <p>{% translate "Kişinin doğum bilgisi ve hesaplanan sonuçları silinecek." %}</p>
+  {% endif %}
+  <p class="help">{% translate "Silinenler hemen gizlenir ve kısa bir süre sonra kalıcı olarak temizlenir. Bu işlem geri alınamaz." %}</p>
+  <form method="post" class="flex flex-wrap gap-3">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">{% translate "Evet, sil" %}</button>
+    <a class="btn btn-ghost" href="{% url 'accounts:people' %}">{% translate "Vazgeç" %}</a>
+  </form>
+</div>
+{% endblock %}

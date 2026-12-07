@@ -1,0 +1,27 @@
+{% extends "accounts/panel/base.html" %}
+{% load i18n %}
+{% block panel_title %}{% translate "Hesabı sil" %}{% endblock %}
+{% block panel %}
+<header class="flex flex-col gap-1">
+  <p class="eyebrow">{% translate "Hesap" %}</p>
+  <h1 class="text-3xl">{% translate "Hesabı sil" %}</h1>
+</header>
+<div class="card flex max-w-2xl flex-col gap-4">
+  <p>{% blocktranslate with people=people_total charts=chart_total %}Hesabınız, {{ people }} kişi ve {{ charts }} harita kalıcı olarak silinecek.{% endblocktranslate %} {% translate "Bu işlem geri alınamaz." %}</p>
+  <p class="help">{% translate "Güvenlik ve yasal saklama yükümlülükleri nedeniyle işlem kayıtları (tarih, IP adresi) bir süre daha tutulur; ancak hesabınızla, adlarla ve e-posta adresinizle bağlantıları kaldırılır." %}</p>
+  <p class="text-sm"><a class="text-primary underline underline-offset-4" href="{% url 'accounts:data' %}">{% translate "Silmeden önce verilerinizi indirmek ister misiniz?" %}</a></p>
+  <form method="post" class="flex flex-col gap-4" novalidate>
+    {% csrf_token %}
+    {% if form.password %}{% include "partials/forms/field.html" with field=form.password %}{% endif %}
+    {% if form.email %}{% include "partials/forms/field.html" with field=form.email %}{% endif %}
+    <div class="field">
+      <label class="choice w-fit" for="{{ form.confirm.id_for_label }}">{{ form.confirm }}<span>{{ form.confirm.label }}</span></label>
+      {{ form.confirm.errors }}
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <button class="btn btn-danger" type="submit">{% translate "Hesabımı kalıcı olarak sil" %}</button>
+      <a class="btn btn-ghost" href="{% url 'accounts:panel' %}">{% translate "Vazgeç" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

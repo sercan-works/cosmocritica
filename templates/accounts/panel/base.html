@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% block panel_title %}{% translate "Panelim" %}{% endblock %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body %}
+{% include "partials/header.html" %}
+<main id="main" class="flex-1">
+  <div class="container-page panel-layout py-8 sm:py-10">
+    {% include "accounts/panel/_nav.html" %}
+    <div class="panel-main flex min-w-0 flex-col gap-6">
+      {% include "partials/messages.html" with messages_class="" %}
+      {% block panel %}{% endblock %}
+    </div>
+  </div>
+</main>
+{% include "partials/footer.html" %}
+{% endblock body %}

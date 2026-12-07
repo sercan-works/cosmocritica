@@ -1,0 +1,5 @@
+{% load allauth %}
+<details class="rounded-theme border border-border/70 px-4 py-3"{% if attrs.open %} open{% endif %}>
+  <summary class="cursor-pointer text-sm font-medium">{% slot summary %}{% endslot %}</summary>
+  <div class="mt-3 flex flex-col gap-3">{% slot body %}{% endslot %}</div>
+</details>

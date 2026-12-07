@@ -1,0 +1,36 @@
+{% extends "accounts/panel/base.html" %}
+{% load i18n %}
+{% block panel_title %}{% translate "Kişilerim" %}{% endblock %}
+{% block panel %}
+<header class="flex flex-col gap-1">
+  <p class="eyebrow">{% translate "Panelim" %}</p>
+  <h1 class="text-3xl">{% translate "Kişilerim" %}</h1>
+  <p class="text-muted">{% translate "Haritalarda kullandığınız kişiler. Doğum bilgisini düzelttiğinizde, kişinin yer aldığı bütün haritalar yeniden hesaplanır." %}</p>
+</header>
+{% if page.object_list %}
+<ul class="panel-list">
+  {% for person in page.object_list %}
+  <li class="panel-row">
+    <div class="flex min-w-0 flex-col gap-0.5">
+      <p class="panel-row__title">{{ person.name }}{% if person.is_self %} <span class="badge">{% translate "Ben" %}</span>{% endif %}</p>
+      <p class="text-xs text-muted">
+        {{ person.birth_date|date:"j E Y" }}{% if person.birth_time %} · {{ person.birth_time|time:"H:i" }}{% if person.time_accuracy == "approx" %} ({% translate "yaklaşık" %}){% endif %}{% else %} · {% translate "saat bilinmiyor" %}{% endif %} · {{ person.place_label }}
+      </p>
+      {% for module_name, summary in person.summaries %}<p class="text-sm">{{ summary }}</p>{% endfor %}
+    </div>
+    <div class="panel-row__actions">
+      <span class="text-xs text-muted">{% blocktranslate count n=person.chart_count %}{{ n }} harita{% plural %}{{ n }} harita{% endblocktranslate %}</span>
+      <a class="btn btn-ghost !px-3 !py-1.5" href="{% url 'accounts:person-edit' person.public_id %}">{% translate "Düzenle" %}</a>
+      <a class="btn btn-ghost !px-3 !py-1.5 text-danger" href="{% url 'accounts:person-delete' person.public_id %}">{% translate "Sil" %}</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% include "accounts/panel/_pager.html" %}
+{% else %}
+<div class="card flex flex-col items-start gap-3">
+  <p>{% translate "Henüz kimseyi eklemediniz. Bir harita oluşturduğunuzda kişi burada görünür." %}</p>
+  <a class="btn btn-primary" href="{% url 'charts:new' %}">{% translate "Harita oluştur" %}</a>
+</div>
+{% endif %}
+{% endblock %}

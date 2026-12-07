@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if page.has_other_pages %}
+<nav class="flex items-center gap-3 text-sm" aria-label="{% translate 'Sayfalar' %}">
+  {% if page.has_previous %}<a class="btn btn-ghost !py-1.5" href="?{% if selected %}tur={{ selected|urlencode }}&amp;{% endif %}sayfa={{ page.previous_page_number }}" rel="prev">← {% translate "Önceki" %}</a>{% endif %}
+  <span class="text-muted">{% blocktranslate with n=page.number total=page.paginator.num_pages %}Sayfa {{ n }} / {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="btn btn-ghost !py-1.5" href="?{% if selected %}tur={{ selected|urlencode }}&amp;{% endif %}sayfa={{ page.next_page_number }}" rel="next">{% translate "Sonraki" %} →</a>{% endif %}
+</nav>
+{% endif %}

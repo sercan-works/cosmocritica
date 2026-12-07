@@ -4,7 +4,8 @@
   :class:`DesignRevision` when a recomputation changes a headline attribute.
 * :func:`create_personal` / :func:`create_composite` / :func:`create_penta` — the
   three chart kinds; each runs the platform order (policy → people → compute → save).
-* :func:`refresh_chart` / :func:`export_person` — hooks the registry calls.
+* :func:`refresh_chart` / :func:`refresh_person` / :func:`person_summaries` /
+  :func:`export_person` — hooks the registry calls.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from cosmocritica.legal.models import ConsentSource, DocumentKind
 from cosmocritica.legal.services import record_consent
 
 from . import engine
+from . import labels as L
 from .engine.uncertainty import TRACKED, scan_window
 from .models import DesignRevision, PersonDesign
 from .models.design import TRACKED_ATTRIBUTES
@@ -251,6 +253,28 @@ def refresh_chart(chart: Chart) -> bool:
     chart.computed_at = timezone.now()
     chart.save(update_fields=["result", "input_hash", "engine_version", "computed_at", "updated_at"])
     return True
+
+
+def refresh_person(person: Person, reason: str = "edit") -> bool:
+    """Registry hook: recompute a person's design after their birth data was edited."""
+    with transaction.atomic():
+        _design, changed = ensure_design(person, reason=reason)
+    return changed
+
+
+def person_summaries(people: Sequence[Person]) -> dict[int, str]:
+    """Registry hook: "Jeneratör · 2/4 · Sakral" per person, from stored designs (one query)."""
+    rows = PersonDesign.objects.filter(person__in=list(people)).values_list(
+        "person_id", "hd_type", "profile", "authority"
+    )
+    return {
+        pk: " · ".join(
+            str(part)
+            for part in (L.label(L.TYPES, hd_type), profile, L.label(L.AUTHORITIES, authority))
+            if part
+        )
+        for pk, hd_type, profile, authority in rows
+    }
 
 
 def export_person(person: Person) -> dict:

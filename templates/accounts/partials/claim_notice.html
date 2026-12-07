@@ -1,0 +1,4 @@
+{% load i18n panel %}{% unclaimed_chart_count as unclaimed %}
+{% if unclaimed %}
+<p class="notice notice--success" role="note">{% blocktranslate count n=unclaimed %}Bu tarayıcıda oluşturduğunuz {{ n }} harita, giriş yaptığınızda ya da üye olduğunuzda hesabınıza taşınır.{% plural %}Bu tarayıcıda oluşturduğunuz {{ n }} harita, giriş yaptığınızda ya da üye olduğunuzda hesabınıza taşınır.{% endblocktranslate %}</p>
+{% endif %}

@@ -1,0 +1,6 @@
+{% extends "accounts/panel/base.html" %}
+{% comment %}allauth account pages (e-mail, password, two-factor) inside the user panel.{% endcomment %}
+{% block title %}{% block head_title %}{% endblock head_title %} · {{ SITE_NAME }}{% endblock %}
+{% block head %}{% block extra_head %}{% endblock extra_head %}{% endblock %}
+{% block scripts %}{% block extra_body %}{% endblock extra_body %}{% endblock %}
+{% block panel %}<div class="auth-manage flex max-w-2xl flex-col gap-5">{% block content %}{% endblock content %}</div>{% endblock %}

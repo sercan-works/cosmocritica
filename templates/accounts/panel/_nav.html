@@ -1,0 +1,22 @@
+{% load i18n panel %}
+<nav class="panel-nav" aria-label="{% translate 'Panel menüsü' %}">
+  <p class="panel-nav__who"><strong>{{ user.get_short_name }}</strong><span>{{ user.email }}</span></p>
+  <ul>
+    {% url 'accounts:panel' as u %}<li><a href="{{ u }}" {% nav_current u "overview" %}>{% translate "Genel bakış" %}</a></li>
+    {% url 'accounts:charts' as u %}<li><a href="{{ u }}" {% nav_current u "charts" %}>{% translate "Haritalarım" %}</a></li>
+    {% url 'accounts:people' as u %}<li><a href="{{ u }}" {% nav_current u "people" %}>{% translate "Kişilerim" %}</a></li>
+  </ul>
+  <p class="panel-nav__group">{% translate "Hesap" %}</p>
+  <ul>
+    {% url 'accounts:settings' as u %}<li><a href="{{ u }}" {% nav_current u "settings" %}>{% translate "Ayarlar" %}</a></li>
+    {% url 'account_email' as u %}<li><a href="{{ u }}" {% nav_current u %}>{% translate "E-posta adresleri" %}</a></li>
+    {% url 'account_change_password' as u %}<li><a href="{{ u }}" {% nav_current u %}>{% translate "Şifre" %}</a></li>
+    {% url 'mfa_index' as u %}<li><a href="{{ u }}" {% nav_current u %}>{% translate "İki adımlı doğrulama" %}</a></li>
+    {% url 'accounts:data' as u %}<li><a href="{{ u }}" {% nav_current u "data" %}>{% translate "Verilerim" %}</a></li>
+    {% url 'accounts:delete' as u %}<li><a href="{{ u }}" {% nav_current u "delete" %}>{% translate "Hesabı sil" %}</a></li>
+  </ul>
+  <form method="post" action="{% url 'account_logout' %}">
+    {% csrf_token %}
+    <button class="btn btn-ghost w-full justify-start !px-3" type="submit">{% translate "Çıkış yap" %}</button>
+  </form>
+</nav>

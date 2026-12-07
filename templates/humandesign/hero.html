@@ -14,11 +14,11 @@
           <input type="hidden" name="is_self" value="on">
           {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
           <div class="grid gap-4 sm:grid-cols-2" data-person-block>
-            {% include "humandesign/partials/field.html" with field=form.name %}
-            {% include "humandesign/partials/field.html" with field=form.birth_date %}
-            {% include "humandesign/partials/choices.html" with field=form.time_accuracy span=True %}
-            {% include "humandesign/partials/field.html" with field=form.birth_time show_when="exact approx" %}
-            {% include "humandesign/partials/field.html" with field=form.time_window show_when="approx" %}
+            {% include "partials/forms/field.html" with field=form.name %}
+            {% include "partials/forms/field.html" with field=form.birth_date %}
+            {% include "partials/forms/choices.html" with field=form.time_accuracy span=True %}
+            {% include "partials/forms/field.html" with field=form.birth_time show_when="exact approx" %}
+            {% include "partials/forms/field.html" with field=form.time_window show_when="approx" %}
             <div class="field relative sm:col-span-2{% if form.place.errors %} has-error{% endif %}" data-city-field>
               <label class="field-label" for="{{ form.place.id_for_label }}">{{ form.place.label }}</label>
               {{ form.place }}{{ form.city_id }}
@@ -28,10 +28,10 @@
             {% if form.needs_fold %}
             <div class="sm:col-span-2 flex flex-col gap-2" data-fold>
               <p class="notice notice--warning" role="note">{% translate "Bu doğum saati, saatlerin geri alındığı gece iki kez yaşanmış. Hangisi olduğunu seçin." %}</p>
-              {% include "humandesign/partials/choices.html" with field=form.fold %}
+              {% include "partials/forms/choices.html" with field=form.fold %}
             </div>
             {% endif %}
-            {% if form.utc_offset.errors %}<div class="sm:col-span-2">{% include "humandesign/partials/field.html" with field=form.utc_offset %}</div>{% endif %}
+            {% if form.utc_offset.errors %}<div class="sm:col-span-2">{% include "partials/forms/field.html" with field=form.utc_offset %}</div>{% endif %}
           </div>
           {% include "humandesign/partials/antibot.html" %}
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">

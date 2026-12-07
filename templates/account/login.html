@@ -1,0 +1,21 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n allauth account %}
+{% block head_title %}{% translate "Giriş yap" %}{% endblock head_title %}
+{% block content %}
+<header class="flex flex-col gap-1">
+  <p class="eyebrow">{{ SITE_NAME }}</p>
+  {% element h1 %}{% translate "Giriş yap" %}{% endelement %}
+</header>
+{% url 'account_login' as login_url %}
+{% element form form=form method="post" action=login_url tags="entrance,login" %}
+  {% slot body %}
+    {% csrf_token %}
+    {% element fields form=form unlabeled=True %}{% endelement %}
+    {{ redirect_field }}
+  {% endslot %}
+  {% slot actions %}
+    {% element button type="submit" tags="prominent,login" %}{% translate "Giriş yap" %}{% endelement %}
+  {% endslot %}
+{% endelement %}
+<p class="auth-text text-sm">{% translate "Hesabınız yok mu?" %} <a href="{{ signup_url }}">{% translate "Ücretsiz üye olun" %}</a></p>
+{% endblock content %}

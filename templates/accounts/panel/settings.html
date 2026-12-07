@@ -1,0 +1,27 @@
+{% extends "accounts/panel/base.html" %}
+{% load i18n %}
+{% block panel_title %}{% translate "Ayarlar" %}{% endblock %}
+{% block panel %}
+<header class="flex flex-col gap-1">
+  <p class="eyebrow">{% translate "Hesap" %}</p>
+  <h1 class="text-3xl">{% translate "Ayarlar" %}</h1>
+</header>
+<form method="post" class="card flex max-w-2xl flex-col gap-5" novalidate>
+  {% csrf_token %}
+  {% include "partials/forms/field.html" with field=form.display_name %}
+  <div class="field">
+    <label class="choice w-fit" for="{{ form.marketing_opt_in.id_for_label }}">{{ form.marketing_opt_in }}<span>{{ form.marketing_opt_in.label }}</span></label>
+    <p class="help">{{ form.marketing_opt_in.help_text }} <a class="underline underline-offset-4" href="{% url 'legal:document' 'acik-riza-ticari-ileti' %}">{% translate "Açık Rıza Metni" %}</a></p>
+    {{ form.marketing_opt_in.errors }}
+  </div>
+  <div><button class="btn btn-primary" type="submit">{% translate "Kaydet" %}</button></div>
+</form>
+<section class="card flex max-w-2xl flex-col gap-3" aria-labelledby="sec-h">
+  <h2 class="text-xl" id="sec-h">{% translate "Giriş ve güvenlik" %}</h2>
+  <ul class="flex flex-col gap-2 text-sm">
+    <li><a class="text-primary underline-offset-4 hover:underline" href="{% url 'account_email' %}">{% translate "E-posta adreslerini yönet" %}</a></li>
+    <li><a class="text-primary underline-offset-4 hover:underline" href="{% url 'account_change_password' %}">{% translate "Şifreyi değiştir" %}</a></li>
+    <li><a class="text-primary underline-offset-4 hover:underline" href="{% url 'mfa_index' %}">{% translate "İki adımlı doğrulama (doğrulama uygulaması)" %}</a></li>
+  </ul>
+</section>
+{% endblock %}

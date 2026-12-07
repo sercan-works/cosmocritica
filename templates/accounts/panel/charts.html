@@ -1,0 +1,23 @@
+{% extends "accounts/panel/base.html" %}
+{% load i18n %}
+{% block panel_title %}{% translate "Haritalarım" %}{% endblock %}
+{% block panel %}
+<header class="flex flex-wrap items-end justify-between gap-4">
+  <div class="flex flex-col gap-1">
+    <p class="eyebrow">{% translate "Panelim" %}</p>
+    <h1 class="text-3xl">{% translate "Haritalarım" %}</h1>
+  </div>
+  <a class="btn btn-primary" href="{% url 'charts:new' %}">{% translate "Yeni harita" %}</a>
+</header>
+{% if filters|length > 1 %}
+<nav class="flex flex-wrap gap-2" aria-label="{% translate 'Harita türü' %}">
+  <a class="choice{% if not selected %} is-selected{% endif %}" href="{% url 'accounts:charts' %}"{% if not selected %} aria-current="page"{% endif %}>{% translate "Tümü" %}</a>
+  {% for kind in filters %}
+  <a class="choice{% if selected == kind.id %} is-selected{% endif %}" href="?tur={{ kind.id|urlencode }}"{% if selected == kind.id %} aria-current="page"{% endif %}>{{ kind.title }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% include "accounts/panel/_chart_list.html" with charts=page.object_list %}
+{% include "accounts/panel/_pager.html" %}
+<p class="help">{% translate "Haritalar varsayılan olarak yalnızca size açıktır. “Linkle paylaş” derseniz linke sahip olan herkes haritayı görebilir; arama motorları göremez." %}</p>
+{% endblock %}

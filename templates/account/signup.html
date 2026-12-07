@@ -1,0 +1,23 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n allauth %}
+{% block head_title %}{% translate "Üye ol" %}{% endblock head_title %}
+{% block content %}
+<header class="flex flex-col gap-1">
+  <p class="eyebrow">{{ SITE_NAME }}</p>
+  {% element h1 %}{% translate "Üye ol" %}{% endelement %}
+  <p class="auth-text">{% translate "Üyelik ücretsiz. Haritalarınız ve kişileriniz hesabınızda saklanır; her cihazdan ulaşırsınız." %}</p>
+</header>
+{% url 'account_signup' as action_url %}
+{% element form form=form method="post" action=action_url tags="entrance,signup" %}
+  {% slot body %}
+    {% csrf_token %}
+    {% element fields form=form unlabeled=True %}{% endelement %}
+    {{ redirect_field }}
+    <p class="help">{% url 'legal:document' 'kullanim-kosullari' as terms_url %}{% url 'legal:document' 'aydinlatma-metni' as notice_url %}{% blocktranslate %}Üye olarak <a href="{{ terms_url }}">Kullanım Koşulları</a>'nı kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği <a href="{{ notice_url }}">KVKK Aydınlatma Metni</a>'nde anlatılır.{% endblocktranslate %}</p>
+  {% endslot %}
+  {% slot actions %}
+    {% element button tags="prominent,signup" type="submit" %}{% translate "Üye ol" %}{% endelement %}
+  {% endslot %}
+{% endelement %}
+<p class="auth-text text-sm">{% translate "Zaten üye misiniz?" %} <a href="{{ login_url }}">{% translate "Giriş yapın" %}</a></p>
+{% endblock content %}

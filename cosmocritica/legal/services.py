@@ -35,13 +35,18 @@ def record_consent(
     source: ConsentSource | str,
     person=None,
     metadata: dict | None = None,
+    user=None,
 ) -> ConsentRecord | None:
-    """Store which version of which text this browser/account accepted (or withdrew)."""
+    """Store which version of which text this browser/account accepted (or withdrew).
+
+    ``user`` overrides ``request.user`` (during signup, before the login happens).
+    """
     doc = current_document(str(kind))
     if doc is None:
         logger.warning("No current legal document of kind %s; consent not recorded", kind)
         return None
-    user = request.user if request.user.is_authenticated else None
+    if user is None and request.user.is_authenticated:
+        user = request.user
     visitor = ensure_visitor(request)
     record = ConsentRecord.objects.create(
         document=doc,
@@ -57,6 +62,7 @@ def record_consent(
     log_event(
         request,
         EventType.CONSENT_GIVEN if granted else EventType.CONSENT_WITHDRAWN,
+        user=user,
         person=person,
         object_type="legal",
         object_key=f"{doc.kind}:v{doc.version}",

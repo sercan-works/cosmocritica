@@ -17,11 +17,7 @@
   <a class="skip-link" href="#main">{% translate "İçeriğe geç" %}</a>
   {% block body %}
   {% include "partials/header.html" %}
-  {% if messages %}
-  <div class="container-page mt-4 flex flex-col gap-2" role="status">
-    {% for message in messages %}<p class="notice notice--{{ message.tags|default:'info' }}">{{ message }}</p>{% endfor %}
-  </div>
-  {% endif %}
+  {% include "partials/messages.html" %}
   <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
   {% include "partials/footer.html" %}
   {% endblock %}

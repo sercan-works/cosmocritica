@@ -5,6 +5,7 @@ English will be served under /en/ later). Machine endpoints (API, health,
 theme CSS) stay outside so their URLs never change with language.
 """
 
+from allauth.account.decorators import secure_admin_login
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
@@ -16,6 +17,8 @@ from cosmocritica.modules.humandesign.views import dev as hd_dev
 
 admin.site.site_header = "Cosmo Critica"
 admin.site.site_title = "Cosmo Critica Yönetim"
+# Admin sign-in goes through allauth, so two-factor authentication and rate limits apply.
+admin.site.login = secure_admin_login(admin.site.login)
 
 urlpatterns = [
     path("saglik/", core_views.health, name="health"),

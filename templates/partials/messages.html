@@ -1,0 +1,5 @@
+{% if messages %}
+<div class="{% if messages_class is None %}container-page mt-4{% else %}{{ messages_class }}{% endif %} flex flex-col gap-2" role="status">
+  {% for message in messages %}<p class="notice notice--{{ message.tags|default:'info' }}">{{ message }}</p>{% endfor %}
+</div>
+{% endif %}

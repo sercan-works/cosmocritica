@@ -1,0 +1,2 @@
+{% load allauth %}
+<p class="notice{% if attrs.level %} notice--{{ attrs.level }}{% endif %}" role="status">{% slot message %}{% endslot %}</p>

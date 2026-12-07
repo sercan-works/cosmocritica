@@ -70,6 +70,7 @@ MIDDLEWARE = [
     # Must sit *after* the CSP middleware so its process_response runs first.
     "cosmocritica.core.middleware.AdminCSPReportOnlyMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "cosmocritica.core.middleware.StaffMFAMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     # Needs request.user and request.htmx; sets the visitor cookie and logs page views.
     "cosmocritica.activity.middleware.VisitorMiddleware",
@@ -141,6 +142,10 @@ ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_EMAIL_VERIFICATION = "optional"
 ACCOUNT_LOGOUT_ON_PASSWORD_CHANGE = False
 ACCOUNT_SESSION_REMEMBER = True
+ACCOUNT_FORMS = {
+    "login": "cosmocritica.accounts.forms.LoginForm",
+    "signup": "cosmocritica.accounts.forms.SignupForm",
+}
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "accounts:panel"
 ACCOUNT_LOGOUT_REDIRECT_URL = "core:home"
@@ -226,6 +231,8 @@ SESSION_COOKIE_SAMESITE = "Lax"
 # Cosmo Critica platform settings
 # ---------------------------------------------------------------------------
 COSMO_SITE_NAME = "Cosmo Critica"
+# Public host name, used where no request is at hand (e-mails sent by allauth, sitemaps).
+COSMO_SITE_DOMAIN = env("COSMO_SITE_DOMAIN", default="localhost:8000")
 TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
 COSMO_EPHEMERIS_DIR = VAR_DIR / "ephemeris"
 COSMO_GEONAMES_DIR = VAR_DIR / "geonames"
@@ -241,6 +248,8 @@ COSMO_RATE_LIMITS = {
     "chart.create": ("20/h", "100/d"),
     "kb.search": ("60/m",),
     "account.export": ("5/h",),
+    "account.delete": ("10/h",),  # password attempts on the delete-account form
+    "person.edit": ("60/h",),  # every edit recomputes the person's results
 }
 COSMO_ANTIBOT_MIN_SECONDS = env.float("COSMO_ANTIBOT_MIN_SECONDS", default=2.0)
 

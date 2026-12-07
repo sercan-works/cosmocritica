@@ -22,7 +22,10 @@ def test_public_pages_enforce_csp_with_nonce(client):
 
 @pytest.mark.django_db
 def test_admin_csp_is_report_only(client):
-    response = client.get("/" + settings.ADMIN_URL_PREFIX + "login/")
+    from cosmocritica.accounts.models import User
+
+    client.force_login(User.objects.create_superuser("sahip@example.com", "x" * 12))
+    response = client.get("/" + settings.ADMIN_URL_PREFIX)
     assert response.status_code == 200
     assert "Content-Security-Policy" not in response.headers
     assert "Content-Security-Policy-Report-Only" in response.headers

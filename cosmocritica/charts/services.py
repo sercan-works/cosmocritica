@@ -135,6 +135,32 @@ def begin_chart(request, module: str, kind: str) -> Owner:
     return owner
 
 
+def birth_fields(data: BirthData, res: Resolution) -> dict:
+    """Person columns derived from validated birth data and its UTC resolution."""
+    return {
+        "name": data.name.strip(),
+        "is_self": data.is_self,
+        "gender": data.gender,
+        "birth_date": data.birth_date,
+        "birth_time": data.birth_time if data.time_known else None,
+        "time_accuracy": data.time_accuracy if data.time_known else TimeAccuracy.UNKNOWN,
+        "time_window_minutes": data.time_window_minutes,
+        "city_id": data.city_id,
+        "place_label": data.place_label,
+        "country_code": data.country_code,
+        "latitude": Decimal(str(data.latitude)).quantize(Decimal("0.000001")),
+        "longitude": Decimal(str(data.longitude)).quantize(Decimal("0.000001")),
+        "tz_name": data.tz_name,
+        "tz_override_minutes": data.tz_override_minutes,
+        "fold": res.fold,
+        "birth_utc": res.utc,
+        "utc_offset_minutes": res.offset_minutes,
+        "local_time_status": str(res.status),
+        "tzdb_version": res.tzdb_version,
+        "fingerprint": data.fingerprint(),
+    }
+
+
 def upsert_person(
     owner: Owner, data: BirthData, *, request=None, resolution: Resolution | None = None
 ) -> tuple[Person, bool]:
@@ -143,33 +169,106 @@ def upsert_person(
     existing = owner.scope(Person.objects.alive()).filter(fingerprint=fingerprint).first()
     if existing is not None:
         return existing, False
-    res = resolution or data.resolve()
     person = Person.objects.create(
         **owner.fields,
-        name=data.name.strip(),
-        is_self=data.is_self,
-        gender=data.gender,
-        birth_date=data.birth_date,
-        birth_time=data.birth_time if data.time_known else None,
-        time_accuracy=data.time_accuracy if data.time_known else TimeAccuracy.UNKNOWN,
-        time_window_minutes=data.time_window_minutes,
-        city_id=data.city_id,
-        place_label=data.place_label,
-        country_code=data.country_code,
-        latitude=Decimal(str(data.latitude)).quantize(Decimal("0.000001")),
-        longitude=Decimal(str(data.longitude)).quantize(Decimal("0.000001")),
-        tz_name=data.tz_name,
-        tz_override_minutes=data.tz_override_minutes,
-        fold=res.fold,
-        birth_utc=res.utc,
-        utc_offset_minutes=res.offset_minutes,
-        local_time_status=str(res.status),
-        tzdb_version=res.tzdb_version,
-        fingerprint=fingerprint,
+        **birth_fields(data, resolution or data.resolve()),
         created_ip=get_client_ip(request) if request is not None else None,
         created_user_agent=request.META.get("HTTP_USER_AGENT", "")[:512] if request is not None else "",
     )
     return person, True
+
+
+#: Inputs a person can change, as logged (values are never logged).
+EDITABLE_INPUTS = (
+    "name",
+    "is_self",
+    "gender",
+    "birth_date",
+    "birth_time",
+    "time_accuracy",
+    "time_window_minutes",
+    "place_label",
+    "tz_override_minutes",
+    "fold",
+)
+
+
+@dataclass(frozen=True)
+class PersonUpdate:
+    changed: tuple[str, ...]  # editable inputs that changed
+    moment_changed: bool  # the resolved birth instant (or place) moved: results were recomputed
+    modules_changed: tuple[str, ...]  # modules whose stored results changed
+
+    @property
+    def any(self) -> bool:
+        return bool(self.changed or self.moment_changed)
+
+
+def update_person(
+    request, person: Person, data: BirthData, resolution: Resolution | None = None
+) -> PersonUpdate:
+    """Apply edited birth data, let every module recompute, and refresh the person's charts."""
+    fields = birth_fields(data, resolution or data.resolve())
+    diff = {k for k, v in fields.items() if getattr(person, k) != v}
+    if not diff - {"tzdb_version"}:  # a newer tz database alone is not an edit
+        return PersonUpdate((), False, ())
+    moment_changed = bool(diff & {"birth_utc", "latitude", "longitude"})
+    old_name = person.name
+    with transaction.atomic():
+        for name, value in fields.items():
+            setattr(person, name, value)
+        person.save()
+        charts = list(Chart.objects.alive().filter(members__person=person).distinct())
+        if "name" in diff:
+            # A one-person chart is titled after its person; group titles were chosen at creation.
+            for chart in charts:
+                if chart.title == old_name and chart.members.count() == 1:
+                    chart.title = person.name[:200]
+                    chart.save(update_fields=["title", "updated_at"])
+        modules_changed = tuple(
+            d.slug
+            for d in registry.all()
+            if d.person_refresher is not None and d.person_refresher(person, "edit")
+        )
+    changed = tuple(k for k in EDITABLE_INPUTS if k in diff)
+    log_event(
+        request,
+        EventType.PERSON_UPDATED,
+        person=person,
+        object_type="person",
+        object_key=str(person.public_id),
+        metadata={
+            "fields": list(changed),
+            "moment_changed": moment_changed,
+            "modules": list(modules_changed),
+        },
+    )
+    for chart in charts:
+        ensure_fresh(request, chart)
+    return PersonUpdate(changed, moment_changed, modules_changed)
+
+
+def person_charts(person: Person):
+    return Chart.objects.alive().filter(members__person=person).distinct()
+
+
+def soft_delete_person(request, person: Person) -> int:
+    """Delete a person together with every chart they appear in. Returns the number of charts."""
+    charts = list(person_charts(person))
+    with transaction.atomic():
+        for chart in charts:
+            soft_delete_chart(request, chart)
+        person.deleted_at = timezone.now()
+        person.save(update_fields=["deleted_at", "updated_at"])
+        log_event(
+            request,
+            EventType.PERSON_DELETED,
+            person=person,
+            object_type="person",
+            object_key=str(person.public_id),
+            metadata={"charts": len(charts)},
+        )
+    return len(charts)
 
 
 @transaction.atomic

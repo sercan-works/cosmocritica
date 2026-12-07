@@ -13,7 +13,7 @@
     <form method="post" action="{% url 'humandesign:personal-create' %}" class="card flex flex-col gap-6" data-chart-form novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
-      {% include "humandesign/partials/person_fields.html" with pf=form show_is_self=True %}
+      {% include "partials/forms/birth_fields.html" with pf=form show_is_self=True %}
       {% include "humandesign/partials/antibot.html" %}
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritamı hesapla" %}</button>

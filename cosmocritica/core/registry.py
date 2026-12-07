@@ -60,6 +60,12 @@ class ModuleDescriptor:
     chart_refresh: str = ""
     # Dotted path to ``export(person) -> dict``: module data included in the user's data export.
     person_export: str = ""
+    # Dotted path to ``refresh(person, reason) -> bool``: recompute this module's results for a
+    # person whose birth data was edited; True if anything changed.
+    person_refresh: str = ""
+    # Dotted path to ``summaries(people) -> {person_pk: str}``: a one-line, module-specific
+    # description of each person for lists (e.g. "Jeneratör · 2/4"). One call per page.
+    person_summary: str = ""
     # Home-page hero this module can provide: a template to include and a dotted path to
     # ``context(request) -> dict``. The owner picks which module owns the hero (ModuleSetting).
     hero_template: str = ""
@@ -89,6 +95,14 @@ class ModuleDescriptor:
     @cached_property
     def exporter(self) -> Callable | None:
         return self._resolve(self.person_export)
+
+    @cached_property
+    def person_refresher(self) -> Callable | None:
+        return self._resolve(self.person_refresh)
+
+    @cached_property
+    def person_summarizer(self) -> Callable | None:
+        return self._resolve(self.person_summary)
 
     @cached_property
     def hero(self) -> Callable | None:

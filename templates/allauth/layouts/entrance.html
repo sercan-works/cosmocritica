@@ -1,0 +1,14 @@
+{% extends "allauth/layouts/base.html" %}
+{% block body %}
+{% include "partials/header.html" %}
+<main id="main" class="flex-1">
+  <section class="container-page py-10 sm:py-16">
+    <div class="card auth-card mx-auto flex max-w-md flex-col gap-5">
+      {% include "partials/messages.html" with messages_class="-mb-1" %}
+      {% include "accounts/partials/claim_notice.html" %}
+      {% block content %}{% endblock content %}
+    </div>
+  </section>
+</main>
+{% include "partials/footer.html" %}
+{% endblock body %}

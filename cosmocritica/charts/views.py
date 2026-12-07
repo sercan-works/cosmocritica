@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.http import Http404, JsonResponse
 from django.shortcuts import redirect, render
 from django.utils.cache import patch_cache_control
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -44,7 +45,7 @@ def delete(request, public_id):
         if wants_json(request):
             return JsonResponse({"ok": True})
         messages.success(request, _("“%(title)s” silindi.") % {"title": chart.title})
-        return redirect("accounts:panel")
+        return redirect("accounts:charts" if request.user.is_authenticated else "core:home")
     return render(request, "charts/delete.html", {"chart": chart})
 
 
@@ -57,4 +58,7 @@ def share(request, public_id):
     services.set_visibility(request, chart, visibility)
     if wants_json(request):
         return JsonResponse({"ok": True, "visibility": chart.visibility, "url": chart.get_absolute_url()})
+    next_url = request.POST.get("next", "")
+    if url_has_allowed_host_and_scheme(next_url, {request.get_host()}, require_https=request.is_secure()):
+        return redirect(next_url)
     return redirect(chart)

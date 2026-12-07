@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% comment %}
+  allauth pages (sign in, sign up, password, e-mail, two-factor) inside the site shell.
+  allauth's own blocks map onto ours: head_title → title, extra_head → head, extra_body → scripts.
+{% endcomment %}
+{% block title %}{% block head_title %}{% endblock head_title %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block head %}{% block extra_head %}{% endblock extra_head %}{% endblock %}
+{% block scripts %}{% block extra_body %}{% endblock extra_body %}{% endblock %}

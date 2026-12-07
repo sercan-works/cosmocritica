@@ -25,6 +25,8 @@ class HumanDesignConfig(AppConfig):
                 chart_detail_view=f"{prefix}.views.detail.chart_detail",
                 chart_refresh=f"{prefix}.services.refresh_chart",
                 person_export=f"{prefix}.services.export_person",
+                person_refresh=f"{prefix}.services.refresh_person",
+                person_summary=f"{prefix}.services.person_summaries",
                 hero_template="humandesign/hero.html",
                 hero_context=f"{prefix}.views.hero.hero_context",
                 chart_kinds=(

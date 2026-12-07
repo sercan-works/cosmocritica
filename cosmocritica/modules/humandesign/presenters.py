@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from django.utils.translation import gettext as _
 
 from cosmocritica.astro.bodies import HD_BODIES
+from cosmocritica.charts.forms import format_offset
 from cosmocritica.charts.models import Chart, ChartMember, LocalTimeStatus, TimeAccuracy
 
 from . import labels as L
@@ -16,7 +17,6 @@ from .engine.data.centers import CENTERS
 from .engine.data.channels import CHANNELS
 from .engine.data.penta import CHANNELS as PENTA_CHANNELS
 from .engine.graph import channels_by_key
-from .forms import format_offset
 from .kb_sections import gate_line_url, kb_url, variable_option_url
 from .models import PersonDesign
 

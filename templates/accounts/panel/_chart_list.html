@@ -1,0 +1,35 @@
+{% load i18n %}
+{% if charts %}
+<ul class="panel-list">
+  {% for chart in charts %}
+  <li class="panel-row">
+    <div class="flex min-w-0 flex-col gap-0.5">
+      <a class="panel-row__title" href="{{ chart.get_absolute_url }}">{{ chart.title }}</a>
+      <p class="text-xs text-muted">{{ chart.kind_title }}{% if chart.member_count > 1 %} · {% blocktranslate count n=chart.member_count %}{{ n }} kişi{% plural %}{{ n }} kişi{% endblocktranslate %}{% endif %} · <time datetime="{{ chart.created_at|date:'c' }}">{{ chart.created_at|date:"j E Y" }}</time></p>
+    </div>
+    <div class="panel-row__actions">
+      {% if chart.is_shared %}<span class="badge badge--ok" title="{% translate 'Linke sahip olan herkes görebilir' %}">{% translate "Paylaşılıyor" %}</span>{% endif %}
+      {% if not compact %}
+      <form method="post" action="{% url 'charts:share' chart.public_id %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if chart.is_shared %}
+        <input type="hidden" name="visibility" value="private">
+        <button class="btn btn-ghost !px-3 !py-1.5" type="submit">{% translate "Paylaşımı kapat" %}</button>
+        {% else %}
+        <input type="hidden" name="visibility" value="link">
+        <button class="btn btn-ghost !px-3 !py-1.5" type="submit">{% translate "Linkle paylaş" %}</button>
+        {% endif %}
+      </form>
+      <a class="btn btn-ghost !px-3 !py-1.5 text-danger" href="{% url 'charts:delete' chart.public_id %}">{% translate "Sil" %}</a>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="card flex flex-col items-start gap-3">
+  <p>{% translate "Henüz haritanız yok." %}</p>
+  <a class="btn btn-primary" href="{% url 'charts:new' %}">{% translate "İlk haritanı oluştur" %}</a>
+</div>
+{% endif %}

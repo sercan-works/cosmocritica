@@ -1,0 +1,13 @@
+{% with form=attrs.form %}
+{% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+{% for field in form.visible_fields %}
+  {% if field.widget_type == "checkbox" %}
+  <div class="field">
+    <label class="choice w-fit" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>
+    {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+    {{ field.errors }}
+  </div>
+  {% else %}{% include "partials/forms/field.html" %}{% endif %}
+{% endfor %}
+{% endwith %}

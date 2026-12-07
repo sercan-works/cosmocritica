@@ -28,8 +28,8 @@
           </h2>
           {% if forloop.counter > formset.min_num %}<button type="button" class="btn btn-ghost !px-3 !py-1.5 text-xs" data-member-remove hidden>{% translate "Kaldır" %}</button>{% endif %}
         </div>
-        {% if kind == "penta" %}{% include "humandesign/partials/field.html" with field=member.role %}{% endif %}
-        {% include "humandesign/partials/person_fields.html" with pf=member show_is_self=True %}
+        {% if kind == "penta" %}{% include "partials/forms/field.html" with field=member.role %}{% endif %}
+        {% include "partials/forms/birth_fields.html" with pf=member show_is_self=True %}
       </fieldset>
       {% endfor %}
     </div>

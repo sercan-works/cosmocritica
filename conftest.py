@@ -31,3 +31,29 @@ def fake_module():
     stored = registry.register(FAKE_MODULE)
     yield stored
     registry.unregister(FAKE_MODULE.slug)
+
+
+@pytest.fixture
+def cities(db):
+    from cosmocritica.geo.models import City, Country
+    from cosmocritica.geo.normalize import tr_fold
+
+    tr = Country.objects.create(code="TR", name="Turkey", name_tr="Türkiye")
+
+    def city(pk, name, lat, lon, population):
+        return City.objects.create(
+            geonameid=pk,
+            name=name,
+            display_name=f"{name}, Türkiye",
+            search_key=tr_fold(name),
+            country=tr,
+            latitude=lat,
+            longitude=lon,
+            timezone="Europe/Istanbul",
+            population=population,
+        )
+
+    return {
+        "izmir": city(311046, "İzmir", "38.412720", "27.138380", 2_500_000),
+        "istanbul": city(745044, "İstanbul", "41.013840", "28.949660", 15_000_000),
+    }

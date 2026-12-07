@@ -8,6 +8,8 @@ from django.utils import timezone
 from cosmocritica.activity.events import log_event
 from cosmocritica.activity.models import EventType
 from cosmocritica.charts.services import claim_for_user, rotate_identity
+from cosmocritica.legal.models import ConsentSource, DocumentKind
+from cosmocritica.legal.services import record_consent
 
 from .models import User
 
@@ -51,3 +53,5 @@ def on_signup(sender, request, user, **kwargs):
     if request is None:
         return
     log_event(request, EventType.SIGNUP, user=user)
+    # The sign-up page states that signing up accepts the terms; keep which version.
+    record_consent(request, DocumentKind.TERMS, source=ConsentSource.SIGNUP, user=user)

@@ -1,0 +1,81 @@
+/* User panel and account (allauth) pages. Colours come from theme tokens only. */
+@layer components {
+  .panel-layout {
+    /* minmax(0, …): the horizontally scrolling menu must not widen the page on phones */
+    @apply grid grid-cols-1 gap-6 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10;
+  }
+  .help ul {
+    @apply mt-1 list-disc pl-4;
+  }
+  .panel-nav {
+    @apply flex flex-col gap-1 self-start text-sm md:sticky md:top-6;
+  }
+  .panel-nav ul {
+    @apply flex gap-1 overflow-x-auto pb-1 md:flex-col md:overflow-visible md:pb-0;
+  }
+  .panel-nav a {
+    @apply block rounded-theme px-3 py-2 whitespace-nowrap transition-colors hover:bg-surface-2;
+  }
+  .panel-nav a[aria-current="page"] {
+    @apply bg-surface-2 font-semibold text-primary;
+  }
+  .panel-nav__who {
+    @apply mb-2 hidden flex-col px-3 md:flex;
+  }
+  .panel-nav__who span {
+    @apply truncate text-xs text-muted;
+  }
+  .panel-nav__group {
+    @apply mt-3 hidden px-3 text-xs font-semibold tracking-[0.15em] text-muted uppercase md:block;
+  }
+  .panel-nav form {
+    @apply md:mt-3;
+  }
+  .panel-list {
+    @apply flex flex-col divide-y divide-border/70 rounded-theme border border-border bg-surface/90;
+  }
+  .panel-row {
+    @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3;
+  }
+  .panel-row__title {
+    @apply font-semibold break-words hover:text-primary;
+  }
+  .panel-row__actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .stat {
+    @apply flex flex-col gap-1 !p-4 transition-colors hover:border-primary;
+  }
+  .stat dt {
+    @apply text-sm text-muted;
+  }
+  .stat dd {
+    @apply font-display text-3xl tabular-nums;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .badge--ok {
+    @apply border-success/60 text-success;
+  }
+  .badge--warn {
+    @apply border-warning/60;
+  }
+  .choice.is-selected {
+    @apply border-primary bg-surface-2;
+  }
+
+  /* allauth pages */
+  .auth-text {
+    @apply leading-relaxed text-muted;
+  }
+  .auth-card a:not(.btn),
+  .auth-manage a:not(.btn),
+  .auth-text a,
+  .field .help a {
+    @apply text-primary underline underline-offset-4;
+  }
+  .auth-img--qr {
+    @apply w-48 rounded-theme bg-white p-2;
+  }
+}
