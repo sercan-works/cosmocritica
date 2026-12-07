@@ -34,6 +34,7 @@ omit = ["*/migrations/*", "*/tests/*"]
 
 [tool.importlinter]
 root_packages = ["cosmocritica"]
+include_external_packages = true
 
 [[tool.importlinter.contracts]]
 name = "Pure calculation layers never import Django"
