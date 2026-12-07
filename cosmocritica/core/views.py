@@ -6,7 +6,16 @@ from django.views.decorators.http import require_GET
 
 
 def home(request):
-    return render(request, "core/home.html")
+    from .modules import hero_descriptor
+
+    context = {}
+    descriptor = hero_descriptor()
+    if descriptor is not None:
+        context = {
+            "hero_template": descriptor.hero_template,
+            **(descriptor.hero(request) if descriptor.hero else {}),
+        }
+    return render(request, "core/home.html", context)
 
 
 @never_cache

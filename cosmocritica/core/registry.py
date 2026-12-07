@@ -60,6 +60,10 @@ class ModuleDescriptor:
     chart_refresh: str = ""
     # Dotted path to ``export(person) -> dict``: module data included in the user's data export.
     person_export: str = ""
+    # Home-page hero this module can provide: a template to include and a dotted path to
+    # ``context(request) -> dict``. The owner picks which module owns the hero (ModuleSetting).
+    hero_template: str = ""
+    hero_context: str = ""
     extra: dict = field(default_factory=dict)
 
     def index_url(self) -> str | None:
@@ -85,6 +89,10 @@ class ModuleDescriptor:
     @cached_property
     def exporter(self) -> Callable | None:
         return self._resolve(self.person_export)
+
+    @cached_property
+    def hero(self) -> Callable | None:
+        return self._resolve(self.hero_context)
 
 
 class RegistryError(Exception):

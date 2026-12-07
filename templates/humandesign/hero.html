@@ -1,0 +1,75 @@
+{% load i18n hd %}
+{% url 'hd-api:transit' as transit_url %}
+<section class="hero" data-hero data-mode="transit" data-transit-url="{{ transit_url }}" aria-labelledby="hero-title">
+  <div class="container-page grid items-center gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16 lg:py-16">
+    <div class="flex flex-col gap-6">
+      <p class="eyebrow">Human Design</p>
+      <h1 id="hero-title" class="hero-title" data-hero-title>{% translate "Doğduğun an, gökyüzü yalnızca sana ait bir harita çizdi." %}</h1>
+      <p class="hero-lead" data-hero-lead>{% translate "Yandaki harita şu anki gökyüzü. Doğum bilgilerini yaz; birkaç saniye içinde seninkine dönüşsün: tipin, stratejin, otoriten ve profilin hemen burada." %}</p>
+      <div data-hero-panel>
+        {% partialdef hero_form inline %}
+        <form method="post" action="{% url 'humandesign:personal-create' %}" class="card hero-form flex flex-col gap-4" data-chart-form data-hero-form novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="_variant" value="hero">
+          <input type="hidden" name="is_self" value="on">
+          {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="grid gap-4 sm:grid-cols-2" data-person-block>
+            {% include "humandesign/partials/field.html" with field=form.name %}
+            {% include "humandesign/partials/field.html" with field=form.birth_date %}
+            {% include "humandesign/partials/choices.html" with field=form.time_accuracy span=True %}
+            {% include "humandesign/partials/field.html" with field=form.birth_time show_when="exact approx" %}
+            {% include "humandesign/partials/field.html" with field=form.time_window show_when="approx" %}
+            <div class="field relative sm:col-span-2{% if form.place.errors %} has-error{% endif %}" data-city-field>
+              <label class="field-label" for="{{ form.place.id_for_label }}">{{ form.place.label }}</label>
+              {{ form.place }}{{ form.city_id }}
+              <ul class="city-results" role="listbox" hidden data-city-results aria-label="{% translate 'Şehir önerileri' %}"></ul>
+              {{ form.place.errors }}
+            </div>
+            {% if form.needs_fold %}
+            <div class="sm:col-span-2 flex flex-col gap-2" data-fold>
+              <p class="notice notice--warning" role="note">{% translate "Bu doğum saati, saatlerin geri alındığı gece iki kez yaşanmış. Hangisi olduğunu seçin." %}</p>
+              {% include "humandesign/partials/choices.html" with field=form.fold %}
+            </div>
+            {% endif %}
+            {% if form.utc_offset.errors %}<div class="sm:col-span-2">{% include "humandesign/partials/field.html" with field=form.utc_offset %}</div>{% endif %}
+          </div>
+          {% include "humandesign/partials/antibot.html" %}
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Harita çiziliyor…' %}">{% translate "Haritamı çiz" %}</button>
+            <a class="text-sm text-muted underline underline-offset-4 hover:text-primary" href="{% url 'humandesign:personal-create' %}">{% translate "Tüm seçenekler" %}</a>
+          </div>
+          {% include "humandesign/partials/privacy_note.html" %}
+        </form>
+        {% endpartialdef %}
+      </div>
+      <div class="hero-result" data-hero-result hidden aria-live="polite" tabindex="-1"></div>
+      <p class="notice notice--denied" data-hero-error hidden role="alert" data-fallback="{% translate 'Harita şu anda oluşturulamadı. Lütfen biraz sonra tekrar deneyin.' %}"></p>
+      <button type="button" class="btn btn-ghost w-fit" data-hero-reset hidden>{% translate "← Başka bir harita çiz" %}</button>
+    </div>
+
+    <figure class="hero-figure" data-hero-figure>
+      {% translate "Şu anki gökyüzü" as sky_title %}
+      {% bodygraph transit.bodygraph prefix="hero" title=sky_title css_class="hero-bodygraph" %}
+      <figcaption class="hero-caption">
+        <div class="flex flex-col gap-3" data-hero-caption="transit">
+          <p class="flex flex-wrap items-center gap-2 text-sm text-muted">
+            <span class="swatch swatch-t" aria-hidden="true"></span>
+            {% translate "Şu anki gökyüzü" %} ·
+            <time data-hero-time datetime="{{ transit.at_utc }}">{{ transit_at|date:"j F Y, H:i" }} UTC</time>
+          </p>
+          {% url 'humandesign:kb-gate' 'GATE' as gate_url_template %}
+          <ul class="transit-chips" data-transit-chips data-gate-url="{{ gate_url_template }}#cizgi-LINE">
+            {% for row in transit_rows %}
+            <li><a href="{{ row.gate_url }}" title="{{ row.label }}" data-body-index="{{ forloop.counter0 }}"><span aria-hidden="true">{{ row.symbol }}</span><span class="sr-only">{{ row.label }}</span> <span data-gate-line>{{ row.gate_line }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted" data-hero-caption="personal" hidden>
+          <span class="flex items-center gap-2"><span class="swatch swatch-p" aria-hidden="true"></span>{% translate "Kişilik (bilinçli)" %}</span>
+          <span class="flex items-center gap-2"><span class="swatch swatch-d" aria-hidden="true"></span>{% translate "Tasarım (bilinçdışı)" %}</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+  {{ transit|json_script:"hero-transit" }}
+</section>

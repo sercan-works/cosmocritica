@@ -94,11 +94,20 @@ def _invalid(request, kind: str, context: dict, forms: list):
                 "code": "invalid",
                 "message": _("Lütfen işaretli alanları düzeltin."),
                 "errors": errors,
-                "html": {"form": render_to_string(f"{template}#form", context, request=request)},
+                "html": {
+                    "form": render_to_string(_form_partial(request, template), context, request=request)
+                },
             },
             status=422,
         )
     return render(request, template, context, status=422)
+
+
+def _form_partial(request, template: str) -> str:
+    """The hero posts ``_variant=hero`` so a 422 re-renders its compact form, not the full page form."""
+    if request.POST.get("_variant") == "hero":
+        return "humandesign/hero.html#hero_form"
+    return f"{template}#form"
 
 
 def _page_context(kind: str, **extra) -> dict:

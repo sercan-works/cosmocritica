@@ -1,2 +1,27 @@
 {% extends "base.html" %}
-{% block content %}<h1>{{ SITE_NAME }}</h1>{% endblock %}
+{% load i18n %}
+{% block title %}{{ SITE_NAME }} · {% translate "Human Design, astroloji ve daha fazlası" %}{% endblock %}
+{% block meta %}<meta name="description" content="{% translate 'Doğum bilgilerinle Human Design haritanı saniyeler içinde çıkar: tip, strateji, otorite, profil, aşk uyumu ve aile pentası.' %}">{% endblock %}
+{% block content %}
+{% if hero_template %}
+{% include hero_template %}
+{% else %}
+<section class="container-page py-16"><h1 class="text-4xl">{{ SITE_NAME }}</h1></section>
+{% endif %}
+{% for module in nav_modules %}{% if module.chart_kinds %}
+<section class="container-page flex flex-col gap-6 py-10" aria-labelledby="kinds-{{ module.slug }}">
+  <h2 id="kinds-{{ module.slug }}" class="text-2xl sm:text-3xl">{% blocktranslate with name=module.name %}{{ name }} ile neler yapabilirsin?{% endblocktranslate %}</h2>
+  <ul class="grid gap-4 md:grid-cols-3">
+    {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
+    <li>
+      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ url }}">
+        <strong class="font-display text-xl">{{ kind.title }}</strong>
+        <span class="text-sm text-muted">{{ kind.description }}</span>
+        <span class="mt-auto text-sm text-primary">{% translate "Başla →" %}</span>
+      </a>
+    </li>
+    {% endif %}{% endwith %}{% endfor %}
+  </ul>
+</section>
+{% endif %}{% endfor %}
+{% endblock %}

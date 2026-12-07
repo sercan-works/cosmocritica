@@ -45,6 +45,15 @@ def hero_module() -> str | None:
     )
 
 
+def hero_descriptor():
+    """The module whose hero the home page shows: the owner's pick, else the first that has one."""
+    from .registry import registry
+
+    candidates = [m for m in registry.enabled() if m.hero_template]
+    chosen = hero_module()
+    return next((m for m in candidates if m.slug == chosen), candidates[0] if candidates else None)
+
+
 def module_enabled(slug: str):
     """View decorator: 404 while the owner has the module switched off."""
 

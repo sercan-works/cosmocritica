@@ -21,6 +21,7 @@ urlpatterns = [
     path("saglik/", core_views.health, name="health"),
     path(settings.ADMIN_URL_PREFIX, admin.site.urls),
     path("api/v1/geo/", include("cosmocritica.geo.urls")),
+    path("api/v1/hd/", include("cosmocritica.modules.humandesign.api_urls")),
     path("tema/", include("cosmocritica.theming.urls")),
     path("dev/bodygraph/", hd_dev.dev_bodygraph, name="dev-bodygraph"),  # DEBUG only (404 otherwise)
 ]

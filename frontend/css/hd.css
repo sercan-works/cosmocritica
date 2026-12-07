@@ -111,3 +111,38 @@
 [data-member][hidden] {
   display: none !important;
 }
+
+/* Home-page hero */
+@layer components {
+  .hero-title {
+    font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+  }
+  .hero-lead {
+    @apply max-w-xl text-lg text-muted;
+  }
+  .hero-figure {
+    @apply relative mx-auto flex w-full flex-col gap-4;
+    /* The bodygraph is 420×760: keep the whole figure inside one screen height. */
+    max-width: min(26rem, calc((100dvh - 11rem) * 0.55));
+    min-width: min(16rem, 100%);
+  }
+  .hero-figure::before {
+    content: "";
+    position: absolute;
+    inset: 8% 4%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--cc-hd-glow) calc(var(--cc-glow-strength, 0.6) * 22%), transparent), transparent);
+    filter: blur(24px);
+  }
+  .transit-chips {
+    @apply flex flex-wrap gap-1.5 text-xs;
+  }
+  .transit-chips a {
+    @apply inline-flex items-center gap-1 rounded-full border border-border/70 px-2 py-0.5 tabular-nums transition-colors hover:border-primary hover:text-primary;
+  }
+  .hero-result:focus {
+    outline: none;
+  }
+}

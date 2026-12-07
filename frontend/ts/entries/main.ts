@@ -17,7 +17,10 @@ declare global {
 }
 window.htmx = htmx;
 
-// Chart forms (Human Design create pages, later the hero): loaded only where present.
-if (document.querySelector("[data-chart-form]")) {
+// Page behaviours are split into chunks and loaded only where their markup is present.
+const hero = document.querySelector<HTMLElement>("[data-hero]");
+if (hero) {
+  void import("../hero/index").then(({ initHero }) => initHero(hero));
+} else if (document.querySelector("[data-chart-form]")) {
   void import("../forms/index").then(({ initChartForms }) => initChartForms(document));
 }
