@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import threading
 from collections.abc import Iterable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -39,6 +39,9 @@ _KERNEL_TARGETS: dict[Body, str] = {
 
 # J2000.0 epoch as a TT Julian date.
 _J2000 = 2451545.0
+
+#: Start of the modern UTC system (leap seconds). Earlier civil time is treated as UT1.
+UTC_EPOCH = datetime(1972, 1, 1, tzinfo=UTC)
 
 
 def mean_node_longitude(jd_tt: float | np.ndarray) -> float | np.ndarray:
@@ -89,14 +92,34 @@ class SkyfieldProvider:
 
     # -- time --------------------------------------------------------------------
     def to_tt(self, when: datetime) -> float:
+        """Civil instant → TT Julian date.
+
+        From 1972 civil time is UTC (atomic seconds + leap seconds). Before 1972 there
+        was no UTC: civil clocks followed mean solar time (≈ UT1), so the instant is
+        read as UT1 and converted with ΔT. Treating it as UTC would freeze TT−UT at the
+        1972 value and shift historical births by up to ~45 s.
+        """
         if when.tzinfo is None:
             raise ValueError("Naive datetimes are not accepted; pass an aware UTC datetime.")
         self._ensure_loaded()
-        return float(self._ts.from_datetime(when.astimezone(UTC)).tt)
+        when = when.astimezone(UTC)
+        if when < UTC_EPOCH:
+            seconds = when.second + when.microsecond / 1e6
+            return float(self._ts.ut1(when.year, when.month, when.day, when.hour, when.minute, seconds).tt)
+        return float(self._ts.from_datetime(when).tt)
 
     def to_utc(self, jd_tt: float) -> datetime:
+        """Inverse of :meth:`to_tt` (UT1 before 1972, UTC afterwards)."""
         self._ensure_loaded()
-        return self._ts.tt_jd(float(jd_tt)).utc_datetime()
+        t = self._ts.tt_jd(float(jd_tt))
+        utc = t.utc_datetime()
+        if utc >= UTC_EPOCH:
+            return utc
+        year, month, day, hour, minute, second = t.ut1_calendar()
+        whole = int(second)
+        micro = round((second - whole) * 1e6)
+        base = datetime(int(year), int(month), int(day), int(hour), int(minute), tzinfo=UTC)
+        return base + timedelta(seconds=whole, microseconds=micro)
 
     def check_range(self, jd_tt: float | np.ndarray) -> None:
         start, end = self.valid_range_tt

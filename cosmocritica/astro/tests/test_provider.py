@@ -76,3 +76,12 @@ def test_vectorised_solver(provider):
     guesses = base + (targets - provider.sun_longitude(base)) % 360 / 0.9856
     jds = solve_longitude(provider.sun_longitude, targets, guesses)
     assert np.allclose(wrap180(provider.sun_longitude(jds) - targets), 0.0, atol=1e-7)
+
+
+def test_pre_1972_civil_time_is_read_as_ut1(provider):
+    # 1900: ΔT ≈ −2.7 s. Reading the clock as UTC would add the 1972 offset (42.184 s).
+    jd = provider.to_tt(datetime(1900, 1, 1, tzinfo=UTC))
+    ut_jd = 2415020.5
+    delta_t = (jd - ut_jd) * 86400
+    assert -4.0 < delta_t < -1.5
+    assert abs((provider.to_utc(jd) - datetime(1900, 1, 1, tzinfo=UTC)).total_seconds()) < 1e-3

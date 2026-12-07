@@ -1,0 +1,591 @@
+# Regression snapshots of engine output (one per type/authority/definition combination).
+# verified: false = produced by this engine, not yet cross-checked against an external calculator.
+# To verify one: enter birth_utc into two public calculators (UTC time, any location), compare,
+# then set verified: true. A failing snapshot after an engine change must be explained in the
+# ENGINE_VERSION changelog before the snapshot is updated.
+charts:
+- verified: false
+  birth_utc: '1960-08-06T14:01:00+00:00'
+  expected:
+    type: generator
+    authority: emotional
+    profile: 1/4
+    definition: quadruple_split
+    split_kind: null
+    cross: R-7
+    variables: PLL DLR
+    channels:
+    - 4-63
+    - 6-59
+    - 10-20
+    - 28-38
+    p_sun: '7.1'
+    d_sun: '2.4'
+- verified: false
+  birth_utc: '2014-03-17T12:46:00+00:00'
+  expected:
+    type: generator
+    authority: emotional
+    profile: 5/1
+    definition: single
+    split_kind: null
+    cross: L-36
+    variables: PLL DRL
+    channels:
+    - 3-60
+    - 27-50
+    - 28-38
+    - 39-55
+    p_sun: '36.5'
+    d_sun: '10.1'
+- verified: false
+  birth_utc: '1981-04-26T16:48:00+00:00'
+  expected:
+    type: generator
+    authority: emotional
+    profile: 5/1
+    definition: split
+    split_kind: wide
+    cross: L-27
+    variables: PRL DRL
+    channels:
+    - 3-60
+    - 19-49
+    - 24-61
+    - 30-41
+    p_sun: '27.5'
+    d_sun: '19.1'
+- verified: false
+  birth_utc: '2010-04-23T15:55:00+00:00'
+  expected:
+    type: generator
+    authority: emotional
+    profile: 2/4
+    definition: triple_split
+    split_kind: null
+    cross: R-27
+    variables: PRL DRR
+    channels:
+    - 18-58
+    - 24-61
+    - 28-38
+    - 29-46
+    - 30-41
+    - 39-55
+    p_sun: '27.2'
+    d_sun: '41.4'
+- verified: false
+  birth_utc: '1959-04-01T01:56:00+00:00'
+  expected:
+    type: generator
+    authority: sacral
+    profile: 2/4
+    definition: single
+    split_kind: null
+    cross: R-21
+    variables: PLR DRL
+    channels:
+    - 10-34
+    - 10-57
+    - 28-38
+    - 34-57
+    p_sun: '21.2'
+    d_sun: '38.4'
+- verified: false
+  birth_utc: '2012-02-24T01:15:00+00:00'
+  expected:
+    type: generator
+    authority: sacral
+    profile: 6/2
+    definition: split
+    split_kind: simple
+    cross: L-55
+    variables: PLL DRR
+    channels:
+    - 3-60
+    - 25-51
+    - 27-50
+    p_sun: '55.6'
+    d_sun: '9.2'
+- verified: false
+  birth_utc: '2004-09-29T05:15:00+00:00'
+  expected:
+    type: generator
+    authority: sacral
+    profile: 3/5
+    definition: triple_split
+    split_kind: null
+    cross: R-18
+    variables: PLL DRR
+    channels:
+    - 17-62
+    - 18-58
+    - 26-44
+    - 29-46
+    p_sun: '18.3'
+    d_sun: '52.5'
+- verified: false
+  birth_utc: '2020-12-11T15:06:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: emotional
+    profile: 4/6
+    definition: quadruple_split
+    split_kind: null
+    cross: R-26
+    variables: PLR DLL
+    channels:
+    - 3-60
+    - 12-22
+    - 24-61
+    - 26-44
+    p_sun: '26.4'
+    d_sun: '47.6'
+- verified: false
+  birth_utc: '1967-05-24T15:51:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: emotional
+    profile: 3/5
+    definition: single
+    split_kind: null
+    cross: R-20
+    variables: PLR DRR
+    channels:
+    - 6-59
+    - 17-62
+    - 20-34
+    p_sun: '20.3'
+    d_sun: '55.5'
+- verified: false
+  birth_utc: '1986-08-29T08:07:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: emotional
+    profile: 6/3
+    definition: split
+    split_kind: simple
+    cross: L-59
+    variables: PRL DLR
+    channels:
+    - 9-52
+    - 10-34
+    - 12-22
+    - 28-38
+    p_sun: '59.6'
+    d_sun: '16.3'
+- verified: false
+  birth_utc: '1947-05-26T22:41:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: emotional
+    profile: 6/2
+    definition: triple_split
+    split_kind: null
+    cross: L-20
+    variables: PLL DRL
+    channels:
+    - 16-48
+    - 20-34
+    - 24-61
+    - 37-40
+    p_sun: '20.6'
+    d_sun: '37.2'
+- verified: false
+  birth_utc: '1945-08-20T07:25:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: sacral
+    profile: 3/5
+    definition: quadruple_split
+    split_kind: null
+    cross: R-29
+    variables: PLR DLR
+    channels:
+    - 18-58
+    - 21-45
+    - 29-46
+    - 47-64
+    p_sun: '29.3'
+    d_sun: '8.5'
+- verified: false
+  birth_utc: '1956-12-28T09:30:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: sacral
+    profile: 3/6
+    definition: single
+    split_kind: null
+    cross: R-58
+    variables: PRL DRL
+    channels:
+    - 9-52
+    - 18-58
+    - 20-34
+    - 29-46
+    p_sun: '58.3'
+    d_sun: '18.6'
+- verified: false
+  birth_utc: '1947-08-09T14:46:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: sacral
+    profile: 4/6
+    definition: split
+    split_kind: simple
+    cross: R-7
+    variables: PRR DLR
+    channels:
+    - 1-8
+    - 2-14
+    - 7-31
+    - 13-33
+    - 18-58
+    - 20-34
+    p_sun: '7.4'
+    d_sun: '2.6'
+- verified: false
+  birth_utc: '2011-06-26T21:09:00+00:00'
+  expected:
+    type: manifesting_generator
+    authority: sacral
+    profile: 2/4
+    definition: triple_split
+    split_kind: null
+    cross: R-52
+    variables: PRL DRL
+    channels:
+    - 18-58
+    - 21-45
+    - 24-61
+    - 42-53
+    p_sun: '52.2'
+    d_sun: '17.4'
+- verified: false
+  birth_utc: '2012-01-04T11:15:00+00:00'
+  expected:
+    type: manifestor
+    authority: ego_manifested
+    profile: 5/1
+    definition: single
+    split_kind: null
+    cross: L-38
+    variables: PRL DLL
+    channels:
+    - 13-33
+    - 25-51
+    p_sun: '38.5'
+    d_sun: '57.1'
+- verified: false
+  birth_utc: '1950-04-21T19:51:00+00:00'
+  expected:
+    type: manifestor
+    authority: ego_manifested
+    profile: 6/2
+    definition: split
+    split_kind: simple
+    cross: L-3
+    variables: PLL DLL
+    channels:
+    - 7-31
+    - 21-45
+    - 47-64
+    p_sun: '3.6'
+    d_sun: '41.2'
+- verified: false
+  birth_utc: '2008-05-16T21:52:00+00:00'
+  expected:
+    type: manifestor
+    authority: emotional
+    profile: 3/5
+    definition: single
+    split_kind: null
+    cross: R-8
+    variables: PLR DRR
+    channels:
+    - 12-22
+    - 19-49
+    p_sun: '8.3'
+    d_sun: '30.5'
+- verified: false
+  birth_utc: '1946-02-28T07:27:00+00:00'
+  expected:
+    type: manifestor
+    authority: emotional
+    profile: 4/6
+    definition: split
+    split_kind: simple
+    cross: R-37
+    variables: PRL DLR
+    channels:
+    - 10-57
+    - 35-36
+    - 37-40
+    p_sun: '37.4'
+    d_sun: '9.6'
+- verified: false
+  birth_utc: '2007-05-27T13:53:00+00:00'
+  expected:
+    type: manifestor
+    authority: emotional
+    profile: 1/3
+    definition: triple_split
+    split_kind: null
+    cross: R-16
+    variables: PLL DRR
+    channels:
+    - 4-63
+    - 10-57
+    - 12-22
+    - 37-40
+    - 39-55
+    p_sun: '16.1'
+    d_sun: '37.3'
+- verified: false
+  birth_utc: '1976-12-13T18:30:00+00:00'
+  expected:
+    type: manifestor
+    authority: splenic
+    profile: 6/2
+    definition: single
+    split_kind: null
+    cross: L-26
+    variables: PLL DLR
+    channels:
+    - 20-57
+    - 26-44
+    - 28-38
+    p_sun: '26.6'
+    d_sun: '6.2'
+- verified: false
+  birth_utc: '1946-04-30T00:42:00+00:00'
+  expected:
+    type: manifestor
+    authority: splenic
+    profile: 2/4
+    definition: split
+    split_kind: wide
+    cross: R-24
+    variables: PLR DLR
+    channels:
+    - 10-20
+    - 10-57
+    - 20-57
+    - 21-45
+    - 24-61
+    - 26-44
+    p_sun: '24.2'
+    d_sun: '19.4'
+- verified: false
+  birth_utc: '1959-09-12T13:18:00+00:00'
+  expected:
+    type: manifestor
+    authority: splenic
+    profile: 3/5
+    definition: triple_split
+    split_kind: null
+    cross: R-47
+    variables: PRL DRR
+    channels:
+    - 7-31
+    - 18-58
+    - 21-45
+    - 47-64
+    p_sun: '47.3'
+    d_sun: '45.5'
+- verified: false
+  birth_utc: '1950-10-12T04:18:00+00:00'
+  expected:
+    type: projector
+    authority: ego_projected
+    profile: 4/6
+    definition: single
+    split_kind: null
+    cross: R-57
+    variables: PLR DRR
+    channels:
+    - 25-51
+    p_sun: '57.4'
+    d_sun: '53.6'
+- verified: false
+  birth_utc: '1966-08-21T01:40:00+00:00'
+  expected:
+    type: projector
+    authority: ego_projected
+    profile: 4/6
+    definition: split
+    split_kind: simple
+    cross: R-29
+    variables: PRL DLL
+    channels:
+    - 23-43
+    - 25-51
+    - 47-64
+    p_sun: '29.4'
+    d_sun: '8.6'
+- verified: false
+  birth_utc: '1993-04-30T13:38:00+00:00'
+  expected:
+    type: projector
+    authority: emotional
+    profile: 3/5
+    definition: quadruple_split
+    split_kind: null
+    cross: R-24
+    variables: PRR DLR
+    channels:
+    - 13-33
+    - 19-49
+    - 24-61
+    - 26-44
+    p_sun: '24.3'
+    d_sun: '19.5'
+- verified: false
+  birth_utc: '1998-03-17T17:01:00+00:00'
+  expected:
+    type: projector
+    authority: emotional
+    profile: 5/1
+    definition: single
+    split_kind: null
+    cross: L-36
+    variables: PLL DLL
+    channels:
+    - 19-49
+    - 37-40
+    p_sun: '36.5'
+    d_sun: '10.1'
+- verified: false
+  birth_utc: '1950-12-19T10:21:00+00:00'
+  expected:
+    type: projector
+    authority: emotional
+    profile: 5/1
+    definition: split
+    split_kind: wide
+    cross: L-11
+    variables: PRR DLR
+    channels:
+    - 30-41
+    - 47-64
+    p_sun: '11.5'
+    d_sun: '46.1'
+- verified: false
+  birth_utc: '1990-05-18T02:36:00+00:00'
+  expected:
+    type: projector
+    authority: emotional
+    profile: 3/5
+    definition: triple_split
+    split_kind: null
+    cross: R-8
+    variables: PLR DLL
+    channels:
+    - 1-8
+    - 13-33
+    - 24-61
+    - 39-55
+    p_sun: '8.3'
+    d_sun: '30.5'
+- verified: false
+  birth_utc: '1993-05-10T05:38:00+00:00'
+  expected:
+    type: projector
+    authority: mental
+    profile: 1/3
+    definition: single
+    split_kind: null
+    cross: R-23
+    variables: PLR DLR
+    channels:
+    - 23-43
+    - 24-61
+    p_sun: '23.1'
+    d_sun: '49.3'
+- verified: false
+  birth_utc: '2005-04-26T19:10:00+00:00'
+  expected:
+    type: projector
+    authority: self_projected
+    profile: 5/2
+    definition: single
+    split_kind: null
+    cross: L-27
+    variables: PRR DLR
+    channels:
+    - 13-33
+    p_sun: '27.5'
+    d_sun: '19.2'
+- verified: false
+  birth_utc: '1995-05-01T08:29:00+00:00'
+  expected:
+    type: projector
+    authority: self_projected
+    profile: 4/6
+    definition: split
+    split_kind: simple
+    cross: R-24
+    variables: PLL DLR
+    channels:
+    - 13-33
+    - 24-61
+    p_sun: '24.4'
+    d_sun: '19.6'
+- verified: false
+  birth_utc: '1949-03-29T18:36:00+00:00'
+  expected:
+    type: projector
+    authority: splenic
+    profile: 6/2
+    definition: single
+    split_kind: null
+    cross: L-17
+    variables: PLL DRR
+    channels:
+    - 28-38
+    p_sun: '17.6'
+    d_sun: '38.2'
+- verified: false
+  birth_utc: '2023-01-20T17:53:00+00:00'
+  expected:
+    type: projector
+    authority: splenic
+    profile: 5/1
+    definition: split
+    split_kind: wide
+    cross: L-60
+    variables: PRL DRR
+    channels:
+    - 24-61
+    - 28-38
+    p_sun: '60.5'
+    d_sun: '28.1'
+- verified: false
+  birth_utc: '2010-03-23T20:55:00+00:00'
+  expected:
+    type: projector
+    authority: splenic
+    profile: 6/2
+    definition: triple_split
+    split_kind: null
+    cross: L-25
+    variables: PLL DRR
+    channels:
+    - 4-63
+    - 18-58
+    - 25-51
+    p_sun: '25.6'
+    d_sun: '58.2'
+- verified: false
+  birth_utc: '1976-04-24T02:42:00+00:00'
+  expected:
+    type: reflector
+    authority: lunar
+    profile: 3/5
+    definition: none
+    split_kind: null
+    cross: R-27
+    variables: PLR DRR
+    channels: []
+    p_sun: '27.3'
+    d_sun: '41.5'
