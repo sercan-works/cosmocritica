@@ -19,7 +19,7 @@ known-first-party = ["cosmocritica", "config"]
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
-addopts = "-ra --strict-markers --reuse-db -p no:cacheprovider"
+addopts = "-ra --strict-markers --reuse-db -p no:cacheprovider -m \"not e2e\""
 markers = [
     "reference: compares engine output against the Swiss Ephemeris reference fixture",
     "e2e: browser end-to-end tests (playwright)",
@@ -39,6 +39,12 @@ include_external_packages = true
 [[tool.importlinter.contracts]]
 name = "Pure calculation layers never import Django"
 type = "forbidden"
-source_modules = ["cosmocritica.astro", "cosmocritica.modules.humandesign.engine"]
+source_modules = [
+    "cosmocritica.astro",
+    "cosmocritica.modules.humandesign.engine",
+    "cosmocritica.modules.humandesign.bodygraph",
+    "cosmocritica.theming.tokens",
+    "cosmocritica.theming.contrast",
+]
 forbidden_modules = ["django"]
 allow_indirect_imports = true

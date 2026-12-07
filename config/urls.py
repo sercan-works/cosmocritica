@@ -12,6 +12,7 @@ from django.urls import include, path
 from django.utils.translation import gettext_lazy as _
 
 from cosmocritica.core import views as core_views
+from cosmocritica.modules.humandesign import views as hd_views
 
 admin.site.site_header = "Cosmo Critica"
 admin.site.site_title = "Cosmo Critica Yönetim"
@@ -20,6 +21,8 @@ urlpatterns = [
     path("saglik/", core_views.health, name="health"),
     path(settings.ADMIN_URL_PREFIX, admin.site.urls),
     path("api/v1/geo/", include("cosmocritica.geo.urls")),
+    path("tema/", include("cosmocritica.theming.urls")),
+    path("dev/bodygraph/", hd_views.dev_bodygraph, name="dev-bodygraph"),  # DEBUG only (404 otherwise)
 ]
 
 urlpatterns += i18n_patterns(

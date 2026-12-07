@@ -27,3 +27,6 @@ media/
 .vscode/
 test-results/
 playwright-report/
+
+# Generated frontend sources
+frontend/css/generated/

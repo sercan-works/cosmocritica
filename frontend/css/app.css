@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "./generated/fonts.css";
+@import "./bodygraph.css";
+@import "./effects.css";
+
+@source "../../templates";
+@source "../../cosmocritica";
+@source "../ts";
+
+/*
+ * Every colour / font / radius utility resolves to a theme token (--cc-*), served
+ * per active theme from /tema/<slug>.<version>.css. `inline` keeps the var()
+ * references in the generated utilities, so scoped overrides (admin live preview)
+ * work without rebuilding.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-bg: var(--cc-bg);
+  --color-bg-elevated: var(--cc-bg-elevated);
+  --color-surface: var(--cc-surface);
+  --color-surface-2: var(--cc-surface-2);
+  --color-border: var(--cc-border);
+  --color-text: var(--cc-text);
+  --color-muted: var(--cc-text-muted);
+  --color-primary: var(--cc-primary);
+  --color-on-primary: var(--cc-on-primary);
+  --color-accent: var(--cc-accent);
+  --color-focus: var(--cc-focus);
+  --color-success: var(--cc-success);
+  --color-warning: var(--cc-warning);
+  --color-danger: var(--cc-danger);
+  --color-personality: var(--cc-hd-personality);
+  --color-design: var(--cc-hd-design);
+  --color-transit: var(--cc-hd-transit);
+  --color-member-1: var(--cc-hd-member-1);
+  --color-member-2: var(--cc-hd-member-2);
+  --color-member-3: var(--cc-hd-member-3);
+  --color-member-4: var(--cc-hd-member-4);
+  --color-member-5: var(--cc-hd-member-5);
+  --font-display: var(--cc-font-display);
+  --font-sans: var(--cc-font-body);
+  --radius-theme: var(--cc-radius);
+}
+
+@layer base {
+  html {
+    background: var(--cc-bg);
+    color: var(--cc-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--cc-font-display);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--cc-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--cc-primary) 35%, transparent);
+  }
+  a {
+    color: inherit;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .skip-link {
+    @apply absolute -top-20 left-4 z-50 rounded-theme bg-primary px-4 py-2 text-on-primary focus:top-4;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-theme border border-border px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply border-transparent bg-primary text-on-primary hover:bg-primary/85;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent hover:bg-surface-2;
+  }
+  .btn-danger {
+    @apply border-danger text-danger hover:bg-danger hover:text-bg;
+  }
+  .card {
+    @apply rounded-theme border border-border bg-surface/90 p-5 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.5)] backdrop-blur-sm sm:p-6;
+  }
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+  .field-label {
+    @apply text-sm font-medium text-text;
+  }
+  .input,
+  .field input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+  .field select,
+  .field textarea {
+    @apply w-full rounded-theme border border-border bg-bg-elevated px-3.5 py-2.5 text-text placeholder:text-muted/70 focus:border-focus focus:outline-none;
+  }
+  .help {
+    @apply text-xs text-muted;
+  }
+  .errorlist {
+    @apply text-sm text-danger;
+  }
+  .notice {
+    @apply rounded-theme border border-border bg-surface-2 px-4 py-3 text-sm;
+  }
+  .notice--warning {
+    @apply border-warning/60 text-text;
+  }
+  .notice--success {
+    @apply border-success/60;
+  }
+  .notice--error,
+  .notice--denied {
+    @apply border-danger/60;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.2em] text-primary uppercase;
+  }
+  /* Honeypot: off-screen but focusable-free, so naive bots still fill it. */
+  .cc-hp {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .prose-cc {
+    @apply max-w-3xl leading-relaxed;
+  }
+  .prose-cc h2 {
+    @apply mt-10 mb-3 text-2xl;
+  }
+  .prose-cc h3 {
+    @apply mt-6 mb-2 text-xl;
+  }
+  .prose-cc p,
+  .prose-cc ul,
+  .prose-cc ol,
+  .prose-cc table {
+    @apply my-4;
+  }
+  .prose-cc ul {
+    @apply list-disc pl-6;
+  }
+  .prose-cc ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-cc a {
+    @apply text-primary underline underline-offset-4;
+  }
+  .prose-cc table {
+    @apply w-full border-collapse text-sm;
+  }
+  .prose-cc th,
+  .prose-cc td {
+    @apply border border-border px-3 py-2 text-left align-top;
+  }
+  .prose-cc th {
+    @apply bg-surface-2;
+  }
+  .prose-cc code {
+    @apply rounded bg-surface-2 px-1 py-0.5 text-[0.9em];
+  }
+}

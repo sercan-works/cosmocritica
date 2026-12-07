@@ -3,13 +3,13 @@
 {% block title %}{% translate "Haritayı sil" %} · {{ SITE_NAME }}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block content %}
-<section class="confirm">
+<section class="container-page py-10"><div class="card mx-auto flex max-w-lg flex-col gap-4">
   <h1>{% translate "Haritayı sil" %}</h1>
   <p>{% blocktranslate with title=chart.title %}“{{ title }}” haritası silinecek. Bu işlem geri alınamaz.{% endblocktranslate %}</p>
   <form method="post">
     {% csrf_token %}
-    <button type="submit">{% translate "Evet, sil" %}</button>
-    <a href="{{ chart.get_absolute_url }}">{% translate "Vazgeç" %}</a>
+    <div class="flex gap-3"><button class="btn btn-danger" type="submit">{% translate "Evet, sil" %}</button>
+    <a class="btn btn-ghost" href="{{ chart.get_absolute_url }}">{% translate "Vazgeç" %}</a></div>
   </form>
-</section>
+</div></section>
 {% endblock %}

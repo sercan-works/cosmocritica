@@ -42,6 +42,13 @@ City data © GeoNames (https://www.geonames.org/), licensed under CC BY 4.0.
 
 ## Fonts
 Self-hosted fonts are distributed under the SIL Open Font License 1.1 via @fontsource.
+Families: Cinzel, Cormorant Garamond, EB Garamond, Fraunces, Inter, Manrope, Outfit (latin + latin-ext subsets, variable weight).
 
 ## GSAP
 GSAP © GreenSock / Webflow — free "Standard" license (https://gsap.com/standard-license).
+
+## htmx
+htmx © Big Sky Software — Zero-Clause BSD license (0BSD).
+
+## Build tools (not shipped)
+Tailwind CSS (MIT), esbuild (MIT) and TypeScript (Apache-2.0) are used only to build the static assets.

@@ -1,0 +1,108 @@
+/* Bodygraph — every colour comes from theme tokens (--cc-hd-*). */
+
+.bodygraph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  --bg-ch-w: 7px;
+}
+
+/* Channels: a bed, then colour layers. a = first source (solid), b = second (centre stripe). */
+.bg-half path {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+.bg-half__base {
+  stroke: var(--cc-hd-channel);
+  stroke-width: var(--bg-ch-w);
+}
+.bg-half__a,
+.bg-half__b {
+  stroke: transparent;
+  stroke-width: var(--bg-ch-w);
+}
+.bg-half__b {
+  stroke-width: calc(var(--bg-ch-w) * 0.42);
+}
+
+.bg-half.c1-d .bg-half__a { stroke: var(--cc-hd-design); }
+.bg-half.c1-p .bg-half__a { stroke: var(--cc-hd-personality); }
+.bg-half.c1-t .bg-half__a { stroke: var(--cc-hd-transit); }
+.bg-half.c1-m1 .bg-half__a { stroke: var(--cc-hd-member-1); }
+.bg-half.c1-m2 .bg-half__a { stroke: var(--cc-hd-member-2); }
+.bg-half.c1-m3 .bg-half__a { stroke: var(--cc-hd-member-3); }
+.bg-half.c1-m4 .bg-half__a { stroke: var(--cc-hd-member-4); }
+.bg-half.c1-m5 .bg-half__a { stroke: var(--cc-hd-member-5); }
+.bg-half.c2-p .bg-half__b { stroke: var(--cc-hd-personality); }
+.bg-half.c2-t .bg-half__b { stroke: var(--cc-hd-transit); }
+.bg-half.c2-m2 .bg-half__b { stroke: var(--cc-hd-member-2); }
+.bg-half.c2-m3 .bg-half__b { stroke: var(--cc-hd-member-3); }
+.bg-half.c2-m4 .bg-half__b { stroke: var(--cc-hd-member-4); }
+.bg-half.c2-m5 .bg-half__b { stroke: var(--cc-hd-member-5); }
+
+.bg-channel.is-defined .bg-half__a {
+  filter: drop-shadow(0 0 calc(5px * var(--cc-glow-strength, 0.6)) var(--cc-hd-glow));
+}
+
+/* Centres */
+.bg-center {
+  stroke: var(--cc-hd-center-stroke);
+  stroke-width: 1.5;
+  fill: var(--cc-hd-center-undefined);
+  transition: fill 0.35s ease, opacity 0.35s ease;
+}
+.bg-center.is-open {
+  stroke-dasharray: 4 3;
+}
+.bg-center.is-defined {
+  stroke: color-mix(in srgb, var(--cc-hd-center-stroke) 40%, transparent);
+  filter: drop-shadow(0 0 calc(8px * var(--cc-glow-strength, 0.6)) color-mix(in srgb, var(--cc-hd-glow) 55%, transparent));
+}
+.bg-center.is-defined[data-center="head"] { fill: var(--cc-hd-center-head); }
+.bg-center.is-defined[data-center="ajna"] { fill: var(--cc-hd-center-ajna); }
+.bg-center.is-defined[data-center="throat"] { fill: var(--cc-hd-center-throat); }
+.bg-center.is-defined[data-center="g"] { fill: var(--cc-hd-center-g); }
+.bg-center.is-defined[data-center="heart"] { fill: var(--cc-hd-center-heart); }
+.bg-center.is-defined[data-center="spleen"] { fill: var(--cc-hd-center-spleen); }
+.bg-center.is-defined[data-center="solar_plexus"] { fill: var(--cc-hd-center-solar_plexus); }
+.bg-center.is-defined[data-center="sacral"] { fill: var(--cc-hd-center-sacral); }
+.bg-center.is-defined[data-center="root"] { fill: var(--cc-hd-center-root); }
+
+/* Gate badges */
+.bg-gate circle {
+  fill: var(--cc-hd-gate);
+  stroke: transparent;
+  stroke-width: 2.2;
+}
+.bg-gate text {
+  fill: var(--cc-hd-gate-text);
+  font: 600 8px/1 var(--cc-font-body, system-ui), system-ui, sans-serif;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.bg-gate.is-active text { fill: var(--cc-hd-gate-text-active); }
+.bg-gate.c1-d circle { fill: var(--cc-hd-design); }
+.bg-gate.c1-p circle { fill: var(--cc-hd-personality); }
+.bg-gate.c1-t circle { fill: var(--cc-hd-transit); }
+.bg-gate.c1-m1 circle { fill: var(--cc-hd-member-1); }
+.bg-gate.c1-m2 circle { fill: var(--cc-hd-member-2); }
+.bg-gate.c1-m3 circle { fill: var(--cc-hd-member-3); }
+.bg-gate.c1-m4 circle { fill: var(--cc-hd-member-4); }
+.bg-gate.c1-m5 circle { fill: var(--cc-hd-member-5); }
+.bg-gate.c2-p circle { stroke: var(--cc-hd-personality); }
+.bg-gate.c2-t circle { stroke: var(--cc-hd-transit); }
+.bg-gate.c2-m2 circle { stroke: var(--cc-hd-member-2); }
+.bg-gate.c2-m3 circle { stroke: var(--cc-hd-member-3); }
+.bg-gate.c2-m4 circle { stroke: var(--cc-hd-member-4); }
+.bg-gate.c2-m5 circle { stroke: var(--cc-hd-member-5); }
+
+/* Interaction hooks (detail pages highlight a gate/channel on hover of its row). */
+.bodygraph [data-gate].is-highlight circle { stroke: var(--cc-focus); stroke-width: 3; }
+.bodygraph .bg-channel.is-highlight .bg-half__base { stroke: color-mix(in srgb, var(--cc-focus) 50%, var(--cc-hd-channel)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-center { transition: none; }
+}

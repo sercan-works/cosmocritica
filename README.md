@@ -36,12 +36,17 @@ Her modül `cosmocritica/modules/<ad>/` altında bir Django uygulamasıdır ve k
 ```python
 from cosmocritica.core.registry import ChartKind, ModuleDescriptor, registry
 
-registry.register(ModuleDescriptor(
-    slug="astrology", name="Astroloji", description="…", index_url_name="astrology:index",
-    chart_detail_view="cosmocritica.modules.astrology.views.chart_detail",   # /harita/<uuid>/ buraya düşer
-    chart_refresh="cosmocritica.modules.astrology.services.refresh",       # motor sürümü değişince yeniden hesap
-    chart_kinds=(ChartKind("natal", "Doğum haritası", "…", "astrology:create-natal"),),
-))
+registry.register(
+    ModuleDescriptor(
+        slug="astrology",
+        name="Astroloji",
+        description="…",
+        index_url_name="astrology:index",
+        chart_detail_view="cosmocritica.modules.astrology.views.chart_detail",  # /harita/<uuid>/ buraya düşer
+        chart_refresh="cosmocritica.modules.astrology.services.refresh",  # motor sürümü değişince yeniden hesap
+        chart_kinds=(ChartKind("natal", "Doğum haritası", "…", "astrology:create-natal"),),
+    )
+)
 ```
 
 Menü, "Yeni harita" seçici ve panel bu kayıttan beslenir. Modül yönetim panelindeki **Modül ayarları** ekranından açılıp kapatılabilir. Harita oluşturan servisler `charts.services.begin_chart → upsert_person → save_chart` sırasını izler. Erişim politikası (engelleme, hız sınırı, ileride kota) `begin_chart` içinde uygulanır.

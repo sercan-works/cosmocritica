@@ -50,6 +50,9 @@ INSTALLED_APPS = [
     "cosmocritica.activity",
     "cosmocritica.charts",
     "cosmocritica.legal",
+    "cosmocritica.theming",
+    # Modules
+    "cosmocritica.modules.humandesign",
 ]
 
 MIDDLEWARE = [
@@ -90,6 +93,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "cosmocritica.core.context_processors.site",
+                "cosmocritica.theming.context_processors.theme",
             ],
         },
     },

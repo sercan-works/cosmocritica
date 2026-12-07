@@ -1,0 +1,10 @@
+{% load static i18n %}
+{% if original %}
+<div class="mt-8">
+  <h2 class="mb-3 font-semibold text-font-important-light dark:text-font-important-dark">{% translate "Canlı önizleme" %}</h2>
+  <p class="mb-3 text-sm">{% translate "Renk ve font seçimlerini değiştirdikçe önizleme güncellenir; kaydetmeden siteye yansımaz." %}</p>
+  {{ font_stacks|json_script:"cc-font-stacks" }}
+  <iframe id="cc-theme-preview" src="{% url 'theming:preview' original.slug %}" title="{% translate 'Tema önizleme' %}" width="100%" height="900" loading="lazy" class="rounded-default border border-base-200 dark:border-base-700"></iframe>
+</div>
+<script type="module" src="{% static 'dist/js/admin-theme.js' %}"></script>
+{% endif %}

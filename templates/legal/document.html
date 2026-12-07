@@ -2,10 +2,11 @@
 {% load i18n %}
 {% block title %}{{ document.title }} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<article class="legal-document prose">
-  <header>
-    <h1>{{ document.title }}</h1>
-    <p class="legal-document__meta">
+<article class="container-page py-10 sm:py-14">
+  <header class="prose-cc mb-8 flex flex-col gap-3">
+    <p class="eyebrow">{% translate "KVKK ve hukuki metinler" %}</p>
+    <h1 class="text-3xl sm:text-4xl">{{ document.title }}</h1>
+    <p class="text-sm text-muted">
       {% blocktranslate with version=document.version %}Sürüm {{ version }}{% endblocktranslate %}
       {% if document.published_at %} · {% blocktranslate with date=document.published_at|date:"j F Y" %}Yürürlük tarihi: {{ date }}{% endblocktranslate %}{% endif %}
     </p>
@@ -13,6 +14,6 @@
     <p class="notice notice--warning" role="note">{% translate "Bu metin taslaktır ve hukuki inceleme sürecindedir." %}</p>
     {% endif %}
   </header>
-  {{ document.body_html|safe }}
+  <div class="prose-cc">{{ document.body_html|safe }}</div>
 </article>
 {% endblock %}

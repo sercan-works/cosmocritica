@@ -1,16 +1,29 @@
 {% load static i18n %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
-<html lang="{{ LANGUAGE_CODE }}">
+<html lang="{{ LANGUAGE_CODE }}" class="scheme-{{ theme.color_scheme }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="color-scheme" content="{{ theme.color_scheme }}">
   {% block meta %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'dist/app.css' %}">
+  <link rel="stylesheet" href="{% firstof theme_css_url theme.css_url %}">
+  <script type="module" src="{% static 'dist/js/main.js' %}" nonce="{{ csp_nonce }}"></script>
   {% block head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{{ theme.body_class }} font-sans text-text {% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">{% translate "İçeriğe geç" %}</a>
   {% block body %}
-  <main id="main">{% block content %}{% endblock %}</main>
+  {% include "partials/header.html" %}
+  {% if messages %}
+  <div class="container-page mt-4 flex flex-col gap-2" role="status">
+    {% for message in messages %}<p class="notice notice--{{ message.tags|default:'info' }}">{{ message }}</p>{% endfor %}
+  </div>
+  {% endif %}
+  <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
   {% endblock %}
   {% block scripts %}{% endblock %}
 </body>

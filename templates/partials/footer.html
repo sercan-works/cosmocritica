@@ -1,0 +1,12 @@
+{% load i18n %}
+<footer class="mt-16 border-t border-border/60 py-8 text-sm text-muted">
+  <div class="container-page flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {% now "Y" %} {{ SITE_NAME }}</p>
+    <ul class="flex flex-wrap gap-x-5 gap-y-1">
+      <li><a class="hover:text-primary" href="{% url 'legal:document' 'aydinlatma-metni' %}">{% translate "KVKK Aydınlatma Metni" %}</a></li>
+      <li><a class="hover:text-primary" href="{% url 'legal:document' 'gizlilik' %}">{% translate "Gizlilik" %}</a></li>
+      <li><a class="hover:text-primary" href="{% url 'legal:document' 'cerez-politikasi' %}">{% translate "Çerezler" %}</a></li>
+      <li><a class="hover:text-primary" href="{% url 'legal:document' 'kullanim-kosullari' %}">{% translate "Kullanım Koşulları" %}</a></li>
+    </ul>
+  </div>
+</footer>

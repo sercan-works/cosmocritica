@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 MANAGE := $(PY) manage.py
 
-.PHONY: help install services dev migrate test lint format check seed assets
+.PHONY: help install services dev migrate test e2e lint format check seed assets
 
 help:            ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -34,10 +34,14 @@ dev: services migrate  ## Run the dev server (assets watcher runs via `npm run d
 test:            ## Run the test suite (excluding browser e2e)
 	.venv/bin/pytest -m "not e2e"
 
+e2e:             ## Browser end-to-end tests (needs `npm run build` + `playwright install chromium-headless-shell`)
+	.venv/bin/pytest -m e2e tests_e2e
+
 lint:            ## Lint + import contracts + types
 	.venv/bin/ruff check .
 	.venv/bin/ruff format --check .
 	.venv/bin/lint-imports
+	npx tsc --noEmit
 
 format:          ## Auto-format
 	.venv/bin/ruff check --fix .

@@ -1,0 +1,19 @@
+{% load i18n %}
+<header class="border-b border-border/60 bg-bg/70 backdrop-blur">
+  <nav class="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-4" aria-label="{% translate 'Ana menü' %}">
+    <a href="{% url 'core:home' %}" class="font-display text-xl tracking-wide text-primary" lang="it" translate="no">{{ SITE_NAME }}</a>
+    <ul class="flex flex-1 flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+      {% for module in nav_modules %}{% with url=module.index_url %}{% if url %}
+      <li><a class="hover:text-primary" href="{{ url }}">{{ module.name }}</a></li>
+      {% endif %}{% endwith %}{% endfor %}
+    </ul>
+    <div class="flex items-center gap-2 text-sm">
+      <a class="btn btn-primary !py-2" href="{% url 'charts:new' %}">{% translate "Yeni harita" %}</a>
+      {% if user.is_authenticated %}
+        <a class="btn btn-ghost !py-2" href="{% url 'accounts:panel' %}">{% translate "Panelim" %}</a>
+      {% else %}
+        <a class="btn btn-ghost !py-2" href="{% url 'account_login' %}">{% translate "Giriş" %}</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>

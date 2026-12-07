@@ -2,17 +2,17 @@
 {% load i18n %}
 {% block title %}{% translate "Yeni harita" %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="chart-chooser">
-  <h1>{% translate "Yeni harita oluştur" %}</h1>
+<section class="container-page flex flex-col gap-8 py-10">
+  <h1 class="text-3xl sm:text-4xl">{% translate "Yeni harita oluştur" %}</h1>
   {% for module in modules %}
   <section class="chart-chooser__module" aria-labelledby="mod-{{ module.slug }}">
-    <h2 id="mod-{{ module.slug }}">{{ module.name }}</h2>
-    <ul class="chart-chooser__kinds">
+    <h2 class="text-2xl" id="mod-{{ module.slug }}">{{ module.name }}</h2>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
       <li>
-        <a href="{{ url }}">
+        <a class="card flex h-full flex-col gap-2 transition-colors hover:border-primary" href="{{ url }}">
           <strong>{{ kind.title }}</strong>
-          <span>{{ kind.description }}</span>
+          <span class="text-sm text-muted">{{ kind.description }}</span>
         </a>
       </li>
       {% endif %}{% endwith %}{% endfor %}

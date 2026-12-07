@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n static hd %}
+{% block title %}{% translate "Tema önizleme" %} · {{ preview_theme.name }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block head %}<script type="module" src="{% static 'dist/js/theme-preview.js' %}" nonce="{{ csp_nonce }}"></script>{% endblock %}
+{% block content %}
+<div class="container-page grid gap-8 py-10 lg:grid-cols-[1fr_360px]">
+  <section class="flex flex-col gap-6">
+    <p class="eyebrow">{% translate "Önizleme" %}</p>
+    <h1 class="text-4xl">{% translate "Kozmik planın, tek bakışta" %}</h1>
+    <p class="max-w-prose text-muted">{% translate "Bu sayfa, seçtiğiniz renklerin sitede ve bodygraph üzerinde nasıl görüneceğini gösterir. Soldaki renk seçicileri değiştirdikçe anında güncellenir." %}</p>
+    <div class="flex flex-wrap gap-3">
+      <button class="btn btn-primary" type="button">{% translate "Haritamı oluştur" %}</button>
+      <button class="btn" type="button">{% translate "İkincil buton" %}</button>
+      <button class="btn btn-ghost" type="button">{% translate "Hayalet buton" %}</button>
+    </div>
+    <div class="card flex flex-col gap-4">
+      <div class="field">
+        <label class="field-label" for="pv-name">{% translate "Ad" %}</label>
+        <input id="pv-name" type="text" placeholder="{% translate 'Ayşe' %}">
+        <p class="help">{% translate "Takma ad da kullanabilirsiniz." %}</p>
+      </div>
+      <p class="notice notice--success">{% translate "Başarı bildirimi" %}</p>
+      <p class="notice notice--warning">{% translate "Uyarı bildirimi" %}</p>
+      <p class="notice notice--error">{% translate "Hata bildirimi" %}</p>
+      <p class="text-sm"><span class="text-personality">■ {% translate "Kişilik" %}</span> · <span class="text-design">■ {% translate "Tasarım" %}</span> · <span class="text-transit">■ {% translate "Transit" %}</span></p>
+      <p class="font-display text-2xl">İĞÜŞÖÇ ığüşöç â î û — 0123456789</p>
+    </div>
+  </section>
+  <aside class="card">{% bodygraph demo_state prefix="preview" title=_("Örnek bodygraph") %}</aside>
+</div>
+{% endblock %}

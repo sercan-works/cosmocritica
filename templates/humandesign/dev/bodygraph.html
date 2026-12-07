@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static hd %}
+{% block title %}Bodygraph · dev{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="container-page grid gap-8 py-10 md:grid-cols-[minmax(0,420px)_1fr]">
+  <div class="card">{% bodygraph states.personal prefix="dev" title="Dev bodygraph" %}</div>
+  <div class="flex flex-col gap-4">
+    <h1 class="text-3xl">Bodygraph playground</h1>
+    <p class="text-muted">Durum: <strong data-current>personal</strong></p>
+    <div class="flex flex-wrap gap-2">
+      {% for key in states %}<button class="btn" type="button" data-state-key="{{ key }}">{{ key }}</button>{% endfor %}
+      <button class="btn" type="button" data-state-key="empty">empty</button>
+    </div>
+    <label class="flex items-center gap-2 text-sm"><input id="animate" type="checkbox" checked> GSAP geçişi</label>
+    <p class="text-sm text-muted">Tema: {{ theme.slug }} v{{ theme.version }}</p>
+  </div>
+</div>
+{{ states|json_script:"bodygraph-states" }}
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'dist/js/bodygraph-dev.js' %}" nonce="{{ csp_nonce }}"></script>{% endblock %}
