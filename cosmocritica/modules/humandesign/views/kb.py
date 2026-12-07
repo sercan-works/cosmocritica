@@ -9,19 +9,21 @@ from __future__ import annotations
 from collections import defaultdict
 
 from django.http import Http404
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from cosmocritica.activity.events import log_event
 from cosmocritica.activity.models import EventType
+from cosmocritica.core.policy import PolicyDenied, denied_response, enforce
 from cosmocritica.kb.models import KBStatus
 
 from .. import labels as L
 from .. import models as m
 from ..engine.data.types import ALLOWED_AUTHORITIES, PROFILES
 from ..engine.data.wheel import WHEEL, WHEEL_INDEX
+from ..kb_search import MAX_QUERY, jump_url, search
 from ..kb_sections import SECTIONS, kb_url
 from ..presenters import Attr
 
@@ -63,7 +65,7 @@ def _center(obj: m.Center) -> dict:
             else []
         ),
         "related": [
-            {"title": _("Kapılar"), "items": [_link(g, f"{g.number} · {g.title}") for g in gates]},
+            {"title": _("Kapılar"), "items": [_link(g) for g in gates]},
             {"title": _("Kanallar"), "items": [_link(c) for c in channels.distinct().order_by("order")]},
         ],
     }
@@ -81,7 +83,11 @@ def _gate(obj: m.Gate) -> dict:
     facts = [
         Attr(_("Merkez"), obj.center.title, obj.center.get_absolute_url()),
         Attr(_("Çeyrek"), obj.quarter.title, obj.quarter.get_absolute_url()),
-        Attr(_("Karşıt kapı"), str(opposite), kb_url("gate", opposite)),
+        Attr(
+            _("Karşıt kapı"),
+            m.Gate.objects.filter(number=opposite).values_list("title", flat=True).first() or str(opposite),
+            kb_url("gate", opposite),
+        ),
     ]
     if obj.iching_name:
         facts.append(Attr(_("I Ching"), obj.iching_name))
@@ -117,7 +123,7 @@ def _channel(obj: m.Channel) -> dict:
             Attr(_("Devre"), obj.circuit.title, obj.circuit.get_absolute_url()),
         ],
         "related": [
-            {"title": _("Kapılar"), "items": [_link(a, f"{a.number} · {a.title}"), _link(b, f"{b.number} · {b.title}")]},
+            {"title": _("Kapılar"), "items": [_link(a), _link(b)]},
             {"title": _("Merkezler"), "items": [_link(a.center), _link(b.center)]},
         ],
     }  # fmt: skip
@@ -205,7 +211,7 @@ def _circuit(obj: m.Circuit) -> dict:
 
 def _quarter(obj: m.Quarter) -> dict:
     gates = obj.gates.order_by("wheel_index")
-    return {"related": [{"title": _("Kapılar (çark sırasıyla)"), "items": [_link(g, f"{g.number} · {g.title}") for g in gates]}]}  # fmt: skip
+    return {"related": [{"title": _("Kapılar (çark sırasıyla)"), "items": [_link(g) for g in gates]}]}  # fmt: skip
 
 
 def _cross(obj: m.IncarnationCross) -> dict:
@@ -219,7 +225,7 @@ def _cross(obj: m.IncarnationCross) -> dict:
         ],
         "related": [
             {"title": _("Kapılar"),
-             "items": [_link(gates[n], f"{role}: {n} · {gates[n].title}") for role, n in zip(roles, obj.gates, strict=True)]}
+             "items": [_link(gates[n], f"{role}: {gates[n].title}") for role, n in zip(roles, obj.gates, strict=True)]}
         ],
     }  # fmt: skip
 
@@ -343,9 +349,36 @@ def kb_entry(request, section: str, slug: str):
             "entry": obj,
             "page": page,
             "is_draft": obj.status != KBStatus.PUBLISHED,
+            "in_review": obj.status == KBStatus.REVIEW,
             "list_url": reverse(f"humandesign:kb-{section}-list"),
         },
     )
     if obj.status != KBStatus.PUBLISHED:
         response["X-Robots-Tag"] = "noindex"
+    return response
+
+
+def kb_search(request):
+    """``?q=``: numbers jump to their entry, words search every section's texts."""
+    q = " ".join(request.GET.get("q", "").split())[:MAX_QUERY]
+    if not q:
+        return render(request, "humandesign/kb/search.html", {"q": "", "hits": [], "searched": False})
+    try:
+        enforce(request, "kb.search")
+    except PolicyDenied as denied:
+        return denied_response(request, denied.decision)
+    url = jump_url(q)
+    hits = [] if url else search(q)
+    log_event(
+        request,
+        EventType.KB_SEARCH,
+        object_type="humandesign.kb",
+        metadata={"q": q, "results": 1 if url else len(hits), "jump": bool(url)},
+        meaningful=False,
+    )
+    request.activity_logged = True
+    if url:
+        return redirect(url)
+    response = render(request, "humandesign/kb/search.html", {"q": q, "hits": hits, "searched": True})
+    response["X-Robots-Tag"] = "noindex"
     return response

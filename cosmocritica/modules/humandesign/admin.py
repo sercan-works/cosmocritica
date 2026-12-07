@@ -5,11 +5,15 @@ delete are disabled. Plain ``TranslationAdmin`` (no tabbed variant): the tabbed 
 pulls jQuery UI from a CDN, which the CSP and KVKK posture rule out.
 """
 
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from modeltranslation.admin import TranslationAdmin, TranslationTabularInline
 from unfold.admin import ModelAdmin, TabularInline
+
+from cosmocritica.kb.models import KBStatus
 
 from . import models as m
 
@@ -57,7 +61,41 @@ class DesignRevisionAdmin(ModelAdmin):
         return False
 
 
-class KBAdmin(ModelAdmin, TranslationAdmin):
+class KBStatusActions:
+    """Bulk status changes. Publishing skips rows that have no text yet (only a title)."""
+
+    actions = ("publish", "mark_review", "mark_draft")
+
+    def _set_status(self, request, queryset, status: str) -> int:
+        return queryset.exclude(status=status).update(status=status, updated_at=timezone.now())
+
+    @admin.action(description=_("Seçilenleri yayımla"))
+    def publish(self, request, queryset):
+        ready = [obj.pk for obj in queryset if obj.has_text]
+        done = self._set_status(request, queryset.filter(pk__in=ready), KBStatus.PUBLISHED)
+        self.message_user(request, ngettext("%d kayıt yayımlandı.", "%d kayıt yayımlandı.", done) % done)
+        if skipped := len(queryset) - len(ready):
+            self.message_user(
+                request,
+                ngettext("Metni olmayan %d kayıt atlandı.", "Metni olmayan %d kayıt atlandı.", skipped)
+                % skipped,
+                messages.WARNING,
+            )
+
+    @admin.action(description=_("Seçilenleri incelemeye al"))
+    def mark_review(self, request, queryset):
+        done = self._set_status(request, queryset, KBStatus.REVIEW)
+        self.message_user(request, ngettext("%d kayıt incelemede.", "%d kayıt incelemede.", done) % done)
+
+    @admin.action(description=_("Seçilenleri taslağa çevir"))
+    def mark_draft(self, request, queryset):
+        done = self._set_status(request, queryset, KBStatus.DRAFT)
+        self.message_user(
+            request, ngettext("%d kayıt taslağa çevrildi.", "%d kayıt taslağa çevrildi.", done) % done
+        )
+
+
+class KBAdmin(KBStatusActions, ModelAdmin, TranslationAdmin):
     list_display = ("title", "key", "status", "has_text_flag", "updated_at")
     list_filter = ("status",)
     search_fields = ("title", "key", "keynote")
@@ -128,7 +166,7 @@ class IncarnationCrossAdmin(KBAdmin):
 
 
 @admin.register(m.GateLine)
-class GateLineAdmin(ModelAdmin, TranslationAdmin):
+class GateLineAdmin(KBStatusActions, ModelAdmin, TranslationAdmin):
     list_display = ("__str__", "gate", "line", "status")
     list_filter = ("status", "line")
     search_fields = ("title", "gate__number")

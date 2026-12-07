@@ -1,0 +1,52 @@
+# Sözlük — özgün Türkçe metin.
+section: glossary
+status: review
+entries:
+  personality:
+    keynote: Bilinçli taraf
+    summary: Doğum anındaki gezegen konumlarından hesaplanan aktivasyonlar. Haritada genellikle siyah ile gösterilir; kişinin kendini tanıdığı yanıdır.
+    body_md: Kişilik aktivasyonları kişinin "ben buyum" diye fark ettiği özellikleri taşır. Bodygraph'ın sağ sütununda listelenir.
+  design:
+    keynote: Bilinçdışı, bedensel taraf
+    summary: Doğumdan yaklaşık 88 gün (Güneş'in 88 derecelik yayı) önceki gezegen konumlarından hesaplanan aktivasyonlar. Haritada genellikle kırmızı ile gösterilir.
+    body_md: Tasarım aktivasyonları bedenin ve genetik mirasın taşıdığı, kişinin çoğu zaman başkaları aracılığıyla fark ettiği özelliklerdir. Bodygraph'ın sol sütununda listelenir.
+  transit:
+    keynote: Gökyüzünün şu anki etkisi
+    summary: Gezegenlerin şu andaki konumlarının oluşturduğu aktivasyonlar. Herkesi geçici olarak etkileyen ortak "hava durumu"dur.
+    body_md: Transitler kişinin açık merkezlerini ve asılı kapılarını geçici olarak tamamlayabilir. Ana sayfadaki canlı bodygraph, transit aktivasyonlarını gösterir.
+  hanging_gate:
+    keynote: Karşılığını bekleyen kapı
+    summary: Aktif olduğu hâlde kanalının diğer ucu tanımlı olmayan kapı. Diğer ucu taşıyan kişilere ve transitlere doğal bir çekim duyar.
+    body_md: Asılı kapılar kişinin başkalarıyla en kolay bağ kurduğu yerlerdir. Bir ilişkide karşı tarafın asılı kapınızı tamamlaması, ikinizin bir kanalı birlikte tanımlaması anlamına gelir.
+  bridge_gate:
+    keynote: Bölünmüş tanımı birleştiren kapı
+    summary: Bölünmüş bir tanımda ayrı parçaları tek başına birleştirebilecek kapı.
+    body_md: Köprü kapıyı taşıyan biriyle ya da bir transitle karşılaşıldığında, kişinin ayrı parçaları geçici olarak birleşir ve bütünlük hissi artar.
+  composite:
+    keynote: İki ya da daha fazla kişinin birleşik haritası
+    summary: Kişilerin aktivasyonları üst üste konularak oluşturulan harita. İlişkideki bağlantı türlerini gösterir.
+    body_md: Kompozit harita ne kimin iyi ne de kimin kötü olduğunu söyler; ilişkinin hangi enerjiler üzerinden çalıştığını görünür kılar. Aşk uyumu ve aile pentası bu yaklaşımla hesaplanır.
+  electromagnetic:
+    keynote: Çekim ve kıvılcım
+    summary: Bir kanalın bir kapısının bir kişide, diğer kapısının öbür kişide olduğu bağlantı.
+    body_md: Elektromanyetik bağlar güçlü bir çekim yaratır; ama aynı zamanda sürtüşmeye de açıktır. İki kişi birlikteyken ikisinde de olmayan bir enerji ortaya çıkar.
+  companionship:
+    keynote: Paylaşılan tanım
+    summary: Aynı kanalı iki kişinin de tam olarak tanımlı taşıdığı bağlantı.
+    body_md: Arkadaşlık bağlarında iki kişi aynı enerjiyi tanır ve onu kolayca paylaşır. Tanıdıklık ve rahatlık getirir.
+  dominance:
+    keynote: Biri taşır, diğeri alır
+    summary: Bir kanalın tamamen bir kişide, diğer kişide ise hiç olmadığı bağlantı.
+    body_md: Baskınlık bağında kanalı taşıyan kişi o alanda ilişkiye yön verir. Diğer kişi için bu, yeni bir enerjiyi tanıma fırsatıdır.
+  compromise:
+    keynote: Kısmi örtüşme
+    summary: Bir kişide tam kanalın, diğerinde ise bu kanalın yalnızca bir kapısının olduğu bağlantı.
+    body_md: Uzlaşma bağlarında tam kanalı taşıyan kişinin enerjisi baskın gelir; diğer kişi kendi kapısının sesini duyurmakta zorlanabilir. Bu bağların farkında olmak sürtüşmeyi azaltır.
+  not_self:
+    keynote: Kendine ait olmayanı yaşamak
+    summary: Kişinin açık ve tanımsız merkezlerinde başkalarından aldığı enerjiyle karar vermesi hâli.
+    body_md: Benlik-dışı, bir hastalık değil bir şartlanmadır. Her tipin bir benlik-dışı teması vardır (öfke, hüsran, burukluk, hayal kırıklığı). Bu temalar fark edildiğinde, strateji ve otoriteye dönmek için bir işaret olur.
+  fixing:
+    keynote: Bir çizginin güçlenmesi ya da zorlanması
+    summary: Bazı gezegenlerin belirli kapı çizgilerinde o çizgiyi pekiştirdiği (yücelme) ya da zorladığı (düşüş) durum.
+    body_md: Yücelme ve düşüş işaretleri bir aktivasyonun nasıl yaşandığına ince bir renk katar. Haritada ▲ yücelmeyi, ▼ düşüşü, ✱ ikisinin birlikte olduğunu gösterir.

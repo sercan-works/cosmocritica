@@ -1,0 +1,84 @@
+# Tipler — özgün Türkçe metin.
+section: type
+status: review
+entries:
+  manifestor:
+    keynote: Başlatan, harekete geçiren
+    summary: Manifestör bir şeyi kendi başına başlatabilen tiptir. Bir motoru doğrudan Boğaz'a bağlıdır ama Sakral'ı tanımsızdır; gücünü başkalarını bilgilendirerek barışçıl biçimde kullanır.
+    aura: Kapalı ve iten
+    body_md: |
+      Manifestörler nüfusun küçük bir bölümünü oluşturur. Bodygraph'ta bir motor merkez (Kalp, Solar Pleksus ya da Kök) Boğaz'a bağlıdır ve Sakral tanımsızdır. Bu düzen, başkasından onay ya da yanıt beklemeden eyleme geçebilme kapasitesi verir.
+
+      Manifestörün aurası kapalıdır; çevresindekiler onu tam okuyamaz ve kimi zaman beklenmedik hareketlerinden ürkebilir. Bu yüzden direnç ve öfke, Manifestörün sık karşılaştığı deneyimlerdir. Çözüm, eyleme geçmeden önce etkilenecek kişileri bilgilendirmektir.
+
+      Manifestörün enerjisi patlamalar hâlinde gelir. Sürekli çalışmak için değil, bir şeyi başlatıp devretmek için tasarlanmıştır; dinlenmek bu döngünün doğal parçasıdır.
+    strategy_md: |
+      **Bilgilendirmek.** Manifestör karar verdikten sonra, eyleme geçmeden önce etkilenecek insanlara ne yapacağını söyler. Bu izin istemek değildir; yolu temizlemektir. Bilgilendirmek çevredeki direnci azaltır ve Manifestörün önündeki kapıları açar.
+    signature_md: |
+      **Huzur.** Manifestör özgürce başlatabildiğinde ve direnç azaldığında içinde derin bir huzur hisseder. Huzur, doğru yolda olduğunun işaretidir.
+    not_self_md: |
+      **Öfke.** Sürekli engellendiğini, kontrol edildiğini ya da direnişle karşılaştığını hissettiğinde Manifestör öfkelenir. Öfke, bilgilendirmeyi atladığının ya da gücünü kısıtlayan bir ortamda olduğunun sinyalidir.
+  generator:
+    keynote: Yaşam gücü, ustalaşan emek
+    summary: Jeneratör tanımlı bir Sakral'ın tükenmeyen enerjisini taşır. Hayata yanıt vererek çalıştığında hem kendini doyurur hem de çevresini besler.
+    aura: Açık ve sarmalayan
+    body_md: |
+      Jeneratörler en kalabalık tiptir ve dünyanın yaşam gücünü taşırlar. Sakral tanımlıdır; ama Sakral'dan Boğaz'a giden bir motor bağlantısı yoktur. Bu, Jeneratörün doğru işi bulduğunda saatlerce, yıllarca sürdürebileceği bir enerji demektir.
+
+      Jeneratörün zihni hangi işi seçeceğini bilemez; bunu bedeni bilir. Hayat ona sorular, fırsatlar ve olaylar sunar; Sakral bunlara içten gelen bir "evet" ya da "hayır" ile karşılık verir. Ustalık, doğru işe defalarca "evet" demenin ve sabırla katman katman ilerlemenin sonucudur.
+
+      Jeneratörlerde gelişim düz bir çizgi değildir; düzlüklerin ardından ani sıçramalar gelir. Düzlükte hüsran normaldir ve çoğu zaman bir sonraki sıçramanın habercisidir.
+    strategy_md: |
+      **Yanıt vermek.** Jeneratör bir şeyi zihniyle başlatmak yerine hayatın ona getirdiğine yanıt verir. Kendisine sorulan kapalı uçlu sorular ("Bunu ister misin?") Sakral sesini duymayı kolaylaştırır. Yanıt, bedenin o andaki gerçek isteğidir.
+    signature_md: |
+      **Tatmin.** Doğru işe enerjisini verdiğinde Jeneratör gün sonunda derin bir tatmin hisseder: enerjisi tükenmiş ama kendini tamamlanmış hisseden bir yorgunluk.
+    not_self_md: |
+      **Hüsran.** Yanıt vermeden başlattığı işlere sıkıştığında ya da Sakral "hayır" derken "evet" dediğinde Jeneratör hüsrana düşer. Hüsran, enerjinin yanlış yere aktığını gösterir.
+  manifesting_generator:
+    keynote: Hızlı, çok yönlü yaşam gücü
+    summary: Manifeste Eden Jeneratör, Jeneratörün yaşam gücünü Manifestörün eyleme geçme hızıyla birleştirir. Yanıt verir, bilgilendirir ve gereksiz adımları atlayarak hızla ilerler.
+    aura: Açık ve sarmalayan
+    body_md: |
+      Manifeste Eden Jeneratörlerde Sakral tanımlıdır ve bir motor merkez Boğaz'a bağlıdır. Bu yüzden hem sürdürülebilir bir enerjileri hem de onu hızla eyleme dökme kapasiteleri vardır.
+
+      Bu tip birçok işi aynı anda yürütebilir ve yolun bazı adımlarını atlayarak sonuca ulaşabilir. Atlanan adımlara sonradan geri dönmek gerekebilir; bu bir hata değil, öğrenme biçimidir.
+
+      Manifeste Eden Jeneratör de Jeneratör gibi yanıt vererek başlar. Yanıtın ardından etkilenecek kişileri bilgilendirmek, Manifestörden ödünç alınmış bilgece bir adımdır.
+    strategy_md: |
+      **Yanıt vermek, sonra bilgilendirmek.** Önce Sakral'ın neye "evet" dediğini dinlemek, ardından harekete geçmeden önce çevreyi bilgilendirmek gerekir. Bu sıralama hızın kazaya dönüşmesini önler.
+    signature_md: |
+      **Tatmin (ve huzur).** Doğru işlerle meşgul olduğunda bu tip hem tatmin hem de içsel bir dinginlik hisseder.
+    not_self_md: |
+      **Hüsran ve öfke.** Yanıt vermeden atıldığı işlerde hüsran, engellendiğinde ya da bilgilendirmediği için dirençle karşılaştığında öfke ortaya çıkar.
+  projector:
+    keynote: Rehber, başkalarını gören
+    summary: Projektör, başkalarının enerjisini derinlemesine görme ve yönlendirme yeteneğine sahiptir. Sakral'ı tanımsızdır ve doğru davetle tanındığında gerçek başarıya ulaşır.
+    aura: Odaklı ve içine alan
+    body_md: |
+      Projektörlerde Sakral tanımsızdır ve hiçbir motor Boğaz'a bağlı değildir. Sürekli çalışmak için tasarlanmamışlardır; onların gücü görmek, anlamak ve yönlendirmektir.
+
+      Projektörün aurası bir başkasına odaklanır ve onun özünü kavrar. Bu, insanları ve sistemleri yönetmede eşsiz bir yetenek verir. Ancak istenmeyen tavsiye, ne kadar doğru olursa olsun genellikle dirençle karşılanır.
+
+      Projektörler için dinlenmek, kendi enerjilerini tanımak ve ilgilendikleri sistemleri derinlemesine öğrenmek önemlidir. Bir şeyde ustalaştıklarında tanınmaları ve davet edilmeleri kolaylaşır.
+    strategy_md: |
+      **Davet beklemek.** Projektör büyük hayat kararlarına (iş, ilişki, taşınma) bir davetle girer. Davet, Projektörün tanındığının ve rehberliğinin istendiğinin işaretidir. Günlük küçük işler için davet beklemek gerekmez.
+    signature_md: |
+      **Başarı.** Projektör doğru insanlar tarafından görüldüğünde ve rehberliği kabul edildiğinde başarıyı yaşar. Başarı burada hem dış hem iç bir tanınma duygusudur.
+    not_self_md: |
+      **Burukluk.** Davet edilmeden kendini zorladığında, görülmediğinde ya da yanlış insanlara enerjisini verdiğinde Projektör burukluk hisseder. Burukluk, beklemenin ya da dinlenmenin zamanı geldiğini söyler.
+  reflector:
+    keynote: Ayna, topluluğun ölçüsü
+    summary: Reflektörün hiçbir merkezi tanımlı değildir. Çevresini aynalar ve örnekler; bir topluluğun sağlığını yansıtan nadir bir tiptir.
+    aura: Dirençli ve örnekleyen
+    body_md: |
+      Reflektörler nüfusun çok küçük bir kısmıdır. Bütün merkezleri açık ya da tanımsızdır; bu yüzden sabit bir iç ritim yerine Ay'ın döngüsüyle ve çevreleriyle değişirler.
+
+      Reflektörün aurası çevresindekileri örnekler ama onlara karışmaz. Her gün farklı insanlarla farklı biri gibi hissedebilir. Bu değişkenlik bir eksiklik değil, Reflektörün bilgeliğinin kaynağıdır: kimin ne taşıdığını ve topluluğun nasıl olduğunu yansıtır.
+
+      Reflektör için en önemli karar, doğru ortamda yaşamaktır. Doğru yerde ve doğru insanlarla olduğunda hayat onu sürekli şaşırtır.
+    strategy_md: |
+      **Bir ay döngüsü beklemek.** Reflektör önemli kararlar için yaklaşık 28 günlük bir Ay döngüsü boyunca bekler. Bu sürede konuyu güvendiği insanlarla konuşur ve kararın farklı günlerde nasıl hissettirdiğini gözlemler.
+    signature_md: |
+      **Sürpriz.** Doğru ortamda yaşayan Reflektör hayatın ona getirdiklerine hayret eder; şaşırabilmek, hayatın onu canlı tuttuğunun işaretidir.
+    not_self_md: |
+      **Hayal kırıklığı.** Uygun olmayan bir ortamda ya da acele kararlarla yaşadığında Reflektör derin bir hayal kırıklığı hisseder.

@@ -1,0 +1,139 @@
+# Merkezler — Cosmo Critica için özgün Türkçe metin. Yapısal bilgiler (kapılar, grup) motordan gelir.
+section: center
+status: review
+entries:
+  head:
+    keynote: İlham, sorular ve zihinsel baskı
+    summary: Baş, cevaplanmayı bekleyen soruların doğduğu yerdir. Bir motor değil, bir baskı merkezidir; düşünmeye iten itkiyi üretir.
+    biology: Epifiz (pineal) bezi
+    not_self_question: Bana ait olmayan soruları cevaplamak için mi kafa yoruyorum?
+    body_md: |
+      Bodygraph'ın en üstündeki Baş merkezi, zihnin yakıtını üretir: merak, şüphe, kafa karışıklığı ve ilham. Buradaki baskı "bunu anlamam gerek" duygusu olarak yaşanır ve aşağıdaki Ajna'ya, yani düşünmeye aktarılır.
+
+      Baş bir **baskı merkezidir**, karar vermek için kullanılmaz. Sorular değerlidir ama her soru kişinin kendi hayatına ait değildir. Sağlıklı Baş, hangi soruların peşinden gitmeye değdiğini ayırt eder.
+    defined_md: |
+      Tanımlı Baş'ı olan kişi kendine özgü, sabit bir düşünme konusu taşır. Aklını kurcalayan sorular hayat boyu benzer temalar etrafında döner. Başkalarına ilham verebilir; ancak ilhamın her zaman hemen eyleme dönüşmesi gerekmez.
+    undefined_md: |
+      Tanımsız Baş, çevredeki insanların sorularını ve zihinsel baskısını büyüterek alır. Kişi kendini başkalarının dertleri için düşünürken bulabilir. Burada bilgelik, hangi soruların gerçekten önemli olduğunu ayırt edebilmekten gelir.
+    open_md: |
+      Tamamen açık Baş'ta hiçbir aktif kapı yoktur. Kişi çok farklı ilhamlara açıktır ve onları bir aynalama yüzeyi gibi yansıtır. Tuzak, her ilginç soruyu "çözmem gereken" bir şey sanmaktır.
+  ajna:
+    keynote: Kavramsallaştırma ve zihinsel farkındalık
+    summary: Ajna, Baş'tan gelen baskıyı fikirlere, kavramlara ve görüşlere dönüştürür. Zihnin işlem yaptığı, karşılaştırdığı ve anlamlandırdığı merkezdir.
+    biology: Hipofiz (ön ve arka lob) ve beyindeki işleme alanları
+    not_self_question: Bir şeyden eminmişim gibi görünmeye mi çalışıyorum?
+    body_md: |
+      Ajna üç farkındalık merkezinden biridir. Burada farkındalık, düşüncelerin sınıflandırılması, karşılaştırılması ve dile dökülmeye hazırlanması olarak yaşanır. Mantıksal, soyut ve bireysel bilmenin üç farklı yolu bu merkezde buluşur.
+
+      Ajna'nın görevi araştırmak ve başkalarına bakış açısı sunmaktır. Hayatın kendisine dair kararlar için güvenilir bir otorite değildir. Zihin kendi hayatını yönetmeye çalıştığında, sonsuz bir "acaba" döngüsüne girer.
+    defined_md: |
+      Tanımlı Ajna, sabit ve tutarlı bir düşünme biçimi verir. Kişi meseleleri hep benzer bir yöntemle ele alır; bu ona güven verir ama esneklik gerektiren yerlerde katılık yaratabilir. Görüşleri değerlidir, yeter ki başkalarına dayatılmasın.
+    undefined_md: |
+      Tanımsız Ajna birçok farklı bakış açısını anlayabilir ve aralarında gidip gelebilir. Bu bir zayıflık değil, açık fikirliliktir. Sıkıntı, "kesin bir fikrim olmalı" baskısıyla kendine ait olmayan görüşlere sarılmaktan doğar.
+    open_md: |
+      Açık Ajna'da düşünce biçimi tamamen çevreye göre şekillenir. Kişi farklı zihinleri çok iyi tanır; ama bir fikre sahip olmak zorunda olmadığını fark ettiğinde rahatlar.
+  throat:
+    keynote: İfade, iletişim ve eyleme geçiş
+    summary: Boğaz, bodygraph'taki enerjinin dışa açıldığı kapıdır. Konuşma, ifade ve eylem burada gerçekleşir; diğer merkezler buraya ulaşmak ister.
+    biology: Tiroit ve paratiroit bezleri
+    not_self_question: Fark edilmek için mi konuşuyorum ya da harekete geçiyorum?
+    body_md: |
+      Boğaz, bütün merkezlerin bağlandığı ortak çıkış noktasıdır. Bir merkez Boğaz'a ulaştığında, onun enerjisi söze ya da eyleme dönüşebilir. Boğaz'daki on bir kapının her biri farklı bir ses taşır: "düşünüyorum", "biliyorum", "yaparım", "hissediyorum" gibi.
+
+      Boğaz kendi başına bir motor değildir. Eyleme geçebilmesi için bir motor merkezle (Sakral, Kalp, Solar Pleksus ya da Kök) bağlantısı gerekir. Böyle bir bağlantı tipin belirlenmesinde de belirleyicidir.
+    defined_md: |
+      Tanımlı Boğaz, belirli ve tutarlı bir ifade biçimi verir. Kişinin sesi tanınabilir bir tını taşır. Sözlerin karşılık bulması için doğru zamanı beklemek, özellikle motoru Boğaz'a bağlı olmayanlar için önemlidir.
+    undefined_md: |
+      Tanımsız Boğaz, ortama göre çok farklı biçimlerde konuşabilir. Kişi bazen sessiz, bazen beklenmedik derecede konuşkan olur. Kendiliğinden gelen söz genellikle en doğrusudur; dikkat çekmek için zorlanan söz ise yorucudur.
+    open_md: |
+      Açık Boğaz'da ifade tamamen ortamdan beslenir. Kişi farklı ses tonlarını ve konuşma tarzlarını taklit etmekte ustalaşabilir. Doğru davet geldiğinde söyledikleri güçlü bir etki bırakır.
+  g:
+    keynote: Kimlik, yön ve sevgi
+    summary: G merkezi kim olduğumuzu ve hayatta nereye gittiğimizi taşır. Kimlik duygusu, yön ve sevginin farklı biçimleri bu merkezde buluşur.
+    biology: Karaciğer ve kan
+    not_self_question: Hâlâ kim olduğumu ya da sevgiyi dışarıda mı arıyorum?
+    body_md: |
+      Bodygraph'ın ortasındaki G merkezi, kişinin "pusulası" gibi çalışır. Buradaki sekiz kapı yön, davranış, rol ve sevgi temalarını taşır. Doğru yerde doğru insanlarla olmak bu merkezin konusudur.
+
+      G merkezi bir motor değildir; kimlik duygusunu doğrudan Boğaz'a ifade olarak taşıyabilir. G ile Boğaz arasında bir kanal varsa kişi "ben buyum" diyerek kendini ortaya koyabilir.
+    defined_md: |
+      Tanımlı G, sabit bir kimlik ve yön duygusu verir. Kişi nereye ait olduğunu içten içe bilir; çevresi değişse de özü aynı kalır. Bu tutarlılık başkalarına da yol gösterebilir.
+    undefined_md: |
+      Tanımsız G'de kimlik ve yön, çevreye ve ilişkilere göre değişir. Bu, kişinin farklı insanlarla farklı yönlere açılabildiği anlamına gelir. Burada en önemli soru "Bu yer ve bu insanlar bana iyi geliyor mu?" sorusudur.
+    open_md: |
+      Açık G'de kişi kimliğini sabit bir şey olarak değil, akan bir deneyim olarak yaşar. Doğru yer belirleyicidir: doğru ortamda doğru insanlar da gelir.
+  heart:
+    keynote: İrade, değer ve verilen söz
+    summary: Kalp (Ego) merkezi irade gücünü, öz değeri ve maddi dünyayla ilişkiyi taşır. Söz vermek, kazanmak ve dinlenmek bu merkezin döngüsüdür.
+    biology: Kalp, mide, safra kesesi ve timüs
+    not_self_question: Kendimi kanıtlamaya mı çalışıyorum?
+    body_md: |
+      Kalp merkezi dört motordan biridir ve en küçük merkezdir. İrade burada üretilir: bir şeyi isteyip onun için çaba göstermek, söz vermek ve sözünü tutmak. Bu enerji sürekli değildir; çalışma ve dinlenme arasında gidip gelir.
+
+      Kalp, kabileye ve maddi düzene bağlıdır: emek ve karşılığı, sahiplik, güven. Sağlıklı Kalp, gerçekten tutabileceği sözleri verir ve kazandıktan sonra dinlenmeyi bilir.
+    defined_md: |
+      Tanımlı Kalp tutarlı bir iradeye erişim verir. Kişi verdiği sözü tutabilir; ancak bunun için dinlenmeye ve karşılık almaya ihtiyaç duyar. Zorlanırsa beden bedelini öder.
+    undefined_md: |
+      Tanımsız Kalp'te irade gücü tutarsızdır ve kanıtlanması gereken bir şey değildir. Kişi sık sık kendini değersiz hissedip bunu telafi etmek için fazla söz verebilir. Kendini kanıtlamayı bırakmak buradaki en büyük rahatlamadır.
+    open_md: |
+      Açık Kalp, değerin çabayla kanıtlanması gerektiği inancını bütünüyle bırakabildiğinde bilgeliğe dönüşür. Başkalarının iradesini ve kibrini çok iyi okur.
+  spleen:
+    keynote: Sezgi, sağlık ve anlık farkındalık
+    summary: Dalak, bedenin hayatta kalmasıyla ilgili anlık farkındalıktır. Sezgi, sağlık içgüdüsü ve korkular burada yaşanır; sesi bir kez ve sessizce konuşur.
+    biology: Lenf sistemi, dalak ve bağışıklık sistemi
+    not_self_question: Bana iyi gelmeyen bir şeye ya da birine tutunuyor muyum?
+    body_md: |
+      Dalak, üç farkındalık merkezinin en eskisidir. Şimdide çalışır: neyin güvenli, neyin sağlıklı olduğunu o anda bilir. Bu bilgi tekrar etmez; duyulmazsa kaybolur.
+
+      Dalaktaki kapılar farklı korkular da taşır: geleceğe, başarısızlığa, sorumluluğa, ölüme dair. Sağlıklı Dalak bu korkuları tanır ama onları yönetici yapmaz. Bağışıklık ve iyi olma hâli bu merkezin alanıdır.
+    defined_md: |
+      Tanımlı Dalak, sürekli bir iyi olma duygusu ve güvenilir bir içgüdü verir. Kişi kendini çoğunlukla iyi hisseder; bu yüzden hastalık belirtilerini geç fark edebilir. Sezgisinin ilk fısıltısına kulak vermek ona kendini korumayı öğretir.
+    undefined_md: |
+      Tanımsız Dalak başkalarının iyi olma hâlini ve korkularını hisseder. Kişi kendini güvende hissettiren insanlara ya da alışkanlıklara bağlanabilir. Bilgelik, bedene neyin gerçekten iyi geldiğini ayırt etmektir.
+    open_md: |
+      Açık Dalak'ta kişi sağlığa ve korkuya karşı son derece duyarlıdır. Başkalarının bedenine dair çok şey sezer. Rahatsız edici ama tanıdık olana tutunmamak burada özgürleştiricidir.
+  solar_plexus:
+    keynote: Duygusal dalga, his ve tutku
+    summary: Solar Pleksus duygusal farkındalığın ve dalganın merkezidir. Hem bir motor hem de bir farkındalık merkezidir; netlik zamanla gelir.
+    biology: Böbrekler, pankreas, akciğerler, prostat ve sinir sistemi
+    not_self_question: Çatışmadan ya da hakikatten kaçıyor muyum?
+    body_md: |
+      Solar Pleksus duyguları bir dalga hâlinde üretir: umut ve hayal kırıklığı, istek ve doyum, heyecan ve sakinlik. Bu dalga kişinin kendi kimyasıdır ve dışarıdaki olaylardan bağımsız olarak hareket eder.
+
+      Burada farkındalık anlık değil, zamanla oluşur. Dalganın bir tepesinde ya da çukurunda verilen karar, sakinleşince başka görünebilir. Bu yüzden Solar Pleksus'u tanımlı olanlar için "şu anda" gerçek yoktur; netlik bekleyerek gelir.
+    defined_md: |
+      Tanımlı Solar Pleksus kişiye kendi duygusal dalgasını verir ve bu dalga çevreyi de etkiler. Böyle biri karar için acele etmemeli, dalganın birkaç kez inip çıkmasını beklemelidir. Duygu bastırılmadığında güçlü bir yaratıcılık ve derinlik kaynağıdır.
+    undefined_md: |
+      Tanımsız Solar Pleksus başkalarının duygularını alır ve büyütür. Kişi "bu öfke ya da hüzün benim mi?" sorusunu sormayı öğrendiğinde rahatlar. Çatışmadan kaçmak için hakikati söylemekten vazgeçmek, burada sık görülen bir tuzaktır.
+    open_md: |
+      Açık Solar Pleksus'ta duygusal ortam tamamen dışarıdan gelir. Kişi çevrenin duygusal iklimini çok iyi okur. Duyguların içinden geçip gitmesine izin vermek onu yormaz; onlara tutunmak yorar.
+  sacral:
+    keynote: Yaşam gücü, emek ve yanıt
+    summary: Sakral, bodygraph'ın en güçlü motorudur. Çalışma gücü, üretkenlik, cinsellik ve yaşamın sürekliliği bu merkezden beslenir; bu güç yanıt vererek doğru akar.
+    biology: Yumurtalıklar ve testisler
+    not_self_question: Ne zaman yeterli olduğunu bilmeden mi çalışıyorum?
+    body_md: |
+      Sakral, yaşamın kendisini sürdüren enerjidir. Tanımlı olduğunda kişi sürdürülebilir bir çalışma gücüne sahiptir; Jeneratörlerin ve Manifeste Eden Jeneratörlerin tanımlayıcı özelliği budur.
+
+      Sakral sesler ve bedensel tepkilerle konuşur: içten gelen bir "ıhı" ya da "ıh-ıh". Bu yanıt, zihnin "yapmalıyım" dediği şeylerle değil, bedenin gerçekten istediği şeylerle hizalanmayı sağlar.
+    defined_md: |
+      Tanımlı Sakral, doğru işe yanıt verdiğinde tükenmeyen bir enerji verir. Gün sonunda bu enerjiyi bitirip yorgun uyumak sağlıklıdır. Yanlış işlere "evet" demek ise hayal kırıklığı getirir.
+    undefined_md: |
+      Tanımsız Sakral, başkalarının yaşam gücünü alır ve büyütür. Kişi Jeneratörlerin yanında olduğundan çok daha fazla çalışabilir, ama bu enerji ona ait değildir. "Ne zaman yeterli?" sorusu burada sağlığın anahtarıdır.
+    open_md: |
+      Açık Sakral'da kişi iş gücünü tamamen çevreden ödünç alır. Dinlenmeye, yorulmadan önce yatmaya ve kendi ritmine saygı göstermeye ihtiyaç duyar.
+  root:
+    keynote: Baskı, itki ve stres
+    summary: Kök, harekete geçmek için gereken adrenalin baskısını üretir. Hem bir motor hem de bir baskı merkezidir; doğru kullanıldığında yakıt, kontrolsüz olduğunda acele ve strestir.
+    biology: Böbrek üstü (adrenal) bezleri
+    not_self_question: Baskıdan kurtulmak için işleri aceleyle mi bitirmeye çalışıyorum?
+    body_md: |
+      Kök, bodygraph'ın tabanındadır ve hayatın ileri doğru itilmesini sağlar. Buradaki baskı başlatma, bitirme, arayış ve hayatta kalma itkisi olarak hissedilir. Bu baskı yukarıdaki Dalak, Sakral ve Solar Pleksus merkezlerine yakıt verir.
+
+      Stres kendi başına kötü değildir; doğru miktarda olduğunda üretkenliğin kaynağıdır. Sorun, baskıdan kurtulmak için yanlış zamanda harekete geçmektir.
+    defined_md: |
+      Tanımlı Kök, sabit ve tanıdık bir baskı ritmi verir. Kişi kendi temposunu bilir ve başkalarının aceleciliğinden daha az etkilenir. Baskının açılıp kapandığı dönemlere uyum sağlamak onu verimli kılar.
+    undefined_md: |
+      Tanımsız Kök çevredeki stresi büyütür. Kişi her şeyi hemen bitirip baskıdan kurtulmak ister ve bu onu sürekli koşturur. Acelenin kendine ait olmadığını fark etmek, sakinliği geri getirir.
+    open_md: |
+      Açık Kök'te kişi baskıyı tamamen dışarıdan alır. Stresi taşımak zorunda olmadığını öğrendiğinde, başkalarının baskısını sakin bir yerden gözlemleyebilir.

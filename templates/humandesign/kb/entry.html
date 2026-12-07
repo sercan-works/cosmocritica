@@ -16,6 +16,8 @@
   {% if entry.body_md %}<div class="prose-cc">{{ entry.body_md|markdown }}</div>{% endif %}
   {% if is_draft and not entry.has_text %}
   <p class="notice max-w-3xl" role="note">{% translate "Bu maddenin açıklaması hazırlanıyor. Yapısal bilgiler yukarıda." %}</p>
+  {% elif in_review %}
+  <p class="notice max-w-3xl" role="note">{% translate "Bu metin uzman incelemesinden geçiyor; yayımlanana kadar değişebilir." %}</p>
   {% endif %}
   {% for block in page.blocks %}
   <section id="{{ block.id }}" class="kb-block flex max-w-3xl flex-col gap-2 scroll-mt-24">

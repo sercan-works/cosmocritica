@@ -1,0 +1,24 @@
+# Çeyrekler — özgün Türkçe metin.
+section: quarter
+status: review
+entries:
+  initiation:
+    keynote: Zihin yoluyla amaç
+    summary: İnisiyasyon çeyreği, hayatın amacını zihinsel kavrayış ve anlam arayışıyla bulur.
+    body_md: |
+      Çarkın bu bölümündeki kapılarda Kişilik Güneşi olanlar, hayatın anlamını kavramaya ve bunu başkalarına aktarmaya yönelir. Bilmek, öğrenmek ve öğretmek bu çeyreğin ana temalarıdır.
+  civilization:
+    keynote: Biçim yoluyla amaç
+    summary: Medeniyet çeyreği, amacını bir şeyi inşa etmek ve düzen kurmakta bulur.
+    body_md: |
+      Bu çeyrekte amaç somut biçimlerle ortaya çıkar: ev, aile, kurum, yapı. Dünyayı yaşanabilir kılan düzenleri kurmak burada anlam verir.
+  duality:
+    keynote: Bağ yoluyla amaç
+    summary: Dualite çeyreği, amacını ilişkilerde ve iki kişi arasındaki bağda bulur.
+    body_md: |
+      Bu çeyrekte yaşam, ötekiyle kurulan ilişki üzerinden anlam kazanır. Eşleşme, yakınlık ve birlikte üretim temel temalardır.
+  mutation:
+    keynote: Dönüşüm yoluyla amaç
+    summary: Mutasyon çeyreği, amacını değişimi başlatmakta ve eskiyi dönüştürmekte bulur.
+    body_md: |
+      Bu çeyrekteki kapılar yenilenmenin enerjisini taşır. Bir döngüyü bitirip yenisini başlatmak, bilinmeyene adım atmak burada anlam verir.

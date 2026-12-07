@@ -6,6 +6,7 @@
   <header class="flex flex-col gap-2">
     {% include "humandesign/kb/_nav.html" %}
     <h1 class="text-3xl sm:text-4xl">{{ spec.title }} <span class="font-sans text-base text-muted">({{ count }})</span></h1>
+    {% include "humandesign/kb/_search_form.html" %}
   </header>
   {% for group in groups %}
   <section class="flex flex-col gap-3">

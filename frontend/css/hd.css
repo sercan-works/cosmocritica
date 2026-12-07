@@ -100,6 +100,12 @@
   .kb-item {
     @apply flex h-full flex-col gap-0.5 rounded-theme border border-border/70 px-3.5 py-2.5 transition-colors hover:border-primary;
   }
+  .kb-search {
+    @apply flex w-full max-w-xl gap-2;
+  }
+  .kb-search .input {
+    @apply min-w-0 flex-1;
+  }
   .share-bar {
     @apply min-w-12 rounded-full bg-surface-2 px-2 py-0.5 text-right text-xs tabular-nums;
   }

@@ -1,0 +1,54 @@
+# Devreler ve devre grupları — özgün Türkçe metin.
+section: circuit
+status: review
+entries:
+  individual:
+    keynote: Farklılık ve mutasyon
+    summary: Bireysel devre grubu, yeniliği ve değişimi taşır. Buradaki enerji "ben farklıyım" der ve bu farkı başkalarına ilham olarak aktarır.
+    body_md: |
+      Bireysel devrelerin enerjisi melankoli ve ilham arasında gidip gelir. Mutasyon önceden planlanamaz; doğru zamanda kendiliğinden gelir. Bireysel kanalları olan kişiler kendilerini anlatmakta zorlanabilir, çünkü yaşadıkları yenidir.
+  collective:
+    keynote: Paylaşmak ve toplumun geleceği
+    summary: Kolektif devre grubu, deneyimleri ve kalıpları toplumla paylaşmaya yöneliktir. Mantık ve soyutlama bu grubun iki yoludur.
+    body_md: |
+      Kolektif devreler kişisel değil, toplumsal bir amaca hizmet eder: insanlığın öğrendiklerini ileriye taşımak. Mantık devresi geleceği kalıplarla güvenceye almaya, soyut devre ise geçmiş deneyimleri anlamlandırmaya çalışır.
+  tribal:
+    keynote: Destek, aile ve kaynak
+    summary: Kabile devre grubu, bakım, dayanışma ve maddi güvenlikle ilgilidir. Burada temel soru "birbirimize nasıl destek oluruz?" sorusudur.
+    body_md: |
+      Kabile devreleri anlaşmalar, dokunma ve sadakat üzerinden çalışır. Aileyi beslemek, kaynakları paylaşmak ve topluluğun hayatta kalmasını sağlamak bu enerjinin işidir. Kabile için "ne verirsen onu alırsın" ilkesi önemlidir.
+  integration:
+    keynote: Kendini güçlendirme ve hayatta kalma
+    summary: Bütünleşme devresi 10, 20, 34 ve 57. kapıları birbirine bağlar. Bireyin kendi hayatta kalmasına ve kendi yoluna odaklanır.
+    body_md: |
+      Bütünleşme kanalları (10-20, 10-34, 10-57, 20-34, 20-57, 34-57) kendine dönük bir güç taşır. Bu enerji başkalarını kurtarmak için değil, kişinin kendi davranışına sadık kalarak var olması içindir. Başkalarına örnek olur ama onları değiştirmeye çalışmaz.
+  knowing:
+    keynote: Bireysel bilme
+    summary: Bireysel grubun ana devresi. Anlık iç görüler, ilham ve mutasyon bu devrede doğar.
+    body_md: |
+      Bilme devresinde bilgi açıklanamayan bir "biliyorum" duygusuyla gelir. Kişi bunu başkalarına anlatmak için doğru zamanı ve doğru sözleri beklemek zorunda kalabilir.
+  centering:
+    keynote: Merkezlenme ve güçlendirme
+    summary: Bireysel gruba ait küçük devre. Kişinin kendi merkezinde durmasını ve başkalarını da kendi merkezlerine davet etmesini sağlar.
+    body_md: |
+      Merkezlenme devresi (10-34, 25-51) bireyin kendine güvenini ve inisiyatifini taşır. Bu enerji başkalarını kendi özlerine dönmeye teşvik eder.
+  understanding:
+    keynote: Mantıksal anlama
+    summary: Kolektif grubun mantık devresi. Kalıpları tanır, sınar ve geleceği daha güvenli kılmak için düzeltir.
+    body_md: |
+      Anlama devresinde süreç şüpheyle başlar, formüle dönüşür, ayrıntılarla sınanır ve sonunda paylaşılabilir bir beceriye dönüşür. Bu devre tekrarı ve pratiği sever.
+  sensing:
+    keynote: Soyut algılama ve deneyim
+    summary: Kolektif grubun soyut devresi. Deneyimleri yaşar, hatırlar ve hikâyeleştirir.
+    body_md: |
+      Algılama devresinde öğrenme yaşanmış deneyimden gelir. Kafa karışıklığı, yeni deneyim arzusu ve geriye bakarak anlam bulma bu devrenin döngüsüdür.
+  ego:
+    keynote: Kabilenin ekonomisi
+    summary: Kabile grubunun ana devresi. Emek, anlaşma, sahiplik ve kaynak dağıtımıyla ilgilidir.
+    body_md: |
+      Ego devresi kabilenin maddi düzenini kurar: kim ne üretir, kim neyi paylaşır, hangi söz tutulur. Dokunma ve fiziksel destek bu devrenin dili sayılır.
+  defense:
+    keynote: Koruma ve üreme
+    summary: Kabile grubuna ait küçük devre. Yakınlığı, üremeyi ve sevilenleri korumayı taşır.
+    body_md: |
+      Savunma devresi (6-59, 27-50) yakın ilişkilerde bakım ve korumayı sağlar. Kim yakın, kim uzak sorusunun yanıtı bu devrede şekillenir.

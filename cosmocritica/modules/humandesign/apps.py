@@ -29,6 +29,7 @@ class HumanDesignConfig(AppConfig):
                 person_summary=f"{prefix}.services.person_summaries",
                 hero_template="humandesign/hero.html",
                 hero_context=f"{prefix}.views.hero.hero_context",
+                sitemaps=f"{prefix}.sitemaps.sitemaps",
                 chart_kinds=(
                     ChartKind(
                         "personal",

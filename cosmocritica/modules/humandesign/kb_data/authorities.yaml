@@ -1,0 +1,66 @@
+# Otoriteler — özgün Türkçe metin.
+section: authority
+status: review
+entries:
+  emotional:
+    keynote: Netlik zamanla gelir
+    summary: Solar Pleksus'u tanımlı olan herkesin otoritesidir. Doğru karar, duygusal dalganın birkaç kez inip çıkmasından sonra oluşan sakin netlikte bulunur.
+    body_md: |
+      Duygusal otoritede karar anında değil, zaman içinde verilir. Solar Pleksus'un dalgası umut ve endişe, istek ve isteksizlik arasında gidip gelir. Dalganın tepesinde "kesinlikle evet", çukurunda "asla" gibi görünen şey, dalga sakinleşince daha dengeli bir biçim alır.
+
+      Pratik yol, önemli kararları "üzerine uyuyayım" diyerek ertelemektir. Aynı soru farklı günlerde, farklı ruh hâllerinde tartılır. Hiçbir an yüzde yüz kesinlik vermez; ama çoğu zaman yeterli bir netlik oluşur.
+
+      Bu otoriteye sahip kişiler çevrelerine de sabırlı olmayı öğretir. Acele karar vermeleri için baskı gördüklerinde "Şimdi bilmiyorum, sonra söyleyeceğim" demek onların doğal hakkıdır.
+  sacral:
+    keynote: Bedenin anlık yanıtı
+    summary: Sakral tanımlı, Solar Pleksus'u tanımsız olanların otoritesidir. Karar, bir soruya bedenden gelen anlık "evet" ya da "hayır" sesidir.
+    body_md: |
+      Sakral otorite şimdide çalışır. Kişiye kapalı uçlu bir soru sorulduğunda beden hemen tepki verir: içten gelen bir ses, bir yönelme ya da geri çekilme. Bu yanıt düşünceden önce gelir ve çoğu zaman zihnin beklediğinden farklıdır.
+
+      Sakral sesi duymanın en kolay yolu, başkalarının evet/hayır soruları sormasıdır. "Ne yapmak istiyorsun?" gibi açık uçlu sorular zihni devreye sokar; "Bunu bu akşam yapmak ister misin?" gibi sorular ise Sakral'ı.
+
+      Bu otoritede kişi neyin enerjisini gerçekten istediğini öğrenir. Sakral'ın "hayır" dediği bir işe zihnin "evet"i ile girmek, zamanla hüsran yaratır.
+  splenic:
+    keynote: İlk fısıltıya güvenmek
+    summary: Dalak tanımlı, Solar Pleksus'u ve Sakral'ı tanımsız olanların otoritesidir. Doğru karar o anda gelen sessiz bir sezgi, bir koku, bir iç uyarıdır.
+    body_md: |
+      Dalak otoritesi hayatta kalmaya yöneliktir ve sadece bir kez konuşur. Sezgi genellikle sessizdir: bir yere girerken hissedilen hafif tedirginlik ya da bir teklif karşısında içten gelen "bu iyi" duygusu.
+
+      Bu sezgi tekrar etmez. Duyulmadığında ya da zihin onu tartışmaya başladığında kaybolur. Bu yüzden Dalak otoritesinde kişi ilk izlenimine güvenmeyi öğrenir.
+
+      Dalak şimdide yaşar; geleceği planlamaz. Bir şeyin "şu anda" doğru olup olmadığını söyler. Bir saat sonra durum değiştiyse, yeni bir sezgi gelir.
+  ego_manifested:
+    keynote: Gerçekten istediğimi söylemek
+    summary: Kalp merkezinin doğrudan Boğaz'a bağlı olduğu Manifestörlerin otoritesidir. Doğru karar kişinin ağzından "ben bunu istiyorum" diye çıkan sözdedir.
+    body_md: |
+      Ego otoritesinde karar irade ve arzu üzerinden gelir. Kişi kendini konuşurken dinlediğinde, gerçekten neyi istediğini ve neye söz verebileceğini duyar.
+
+      Bu otorite bencillik değildir; Kalp'in sağlığı, istediği şeyin peşinden gitmesine ve gerektiğinde dinlenmesine bağlıdır. Başkalarını memnun etmek için verilen söz, Kalp'i zorlar.
+  ego_projected:
+    keynote: Kalpten gelen söz, doğru davette
+    summary: Kalp merkezi G merkezine bağlı, Boğaz'a motor bağlantısı olmayan Projektörlerin otoritesidir. Karar, davet edildiğinde kişinin kendi isteğini dile getirmesiyle netleşir.
+    body_md: |
+      Bu otoritede kişi kararlarını kendi istek ve değerleri üzerinden verir. Ama bunu ancak doğru bir davetle, söz alanı açıldığında sağlıklı biçimde yapabilir.
+
+      Güvendiği biriyle konuşurken "Benim için ne var?" sorusunun cevabını kendi sesinden duymak, bu otoritenin pratik yoludur.
+  self_projected:
+    keynote: Kendi sesini duymak
+    summary: G merkezi doğrudan Boğaz'a bağlı olan ve başka iç otoritesi olmayan Projektörlerin otoritesidir. Karar, kişinin konuşurken kendi kimliğini ve yönünü duymasıyla gelir.
+    body_md: |
+      Öz-projekte otoritede netlik konuşarak gelir. Kişi güvendiği birine danışırken aslında onun tavsiyesini değil, kendi ağzından çıkan sözleri dinler. "Bu benim yönüm mü?" sorusunun cevabı sesin tonunda ve sözlerin içeriğinde saklıdır.
+
+      Bu otorite kimlikle ilgilidir: bir kararın kişiyi kendisi olmaya yaklaştırıp yaklaştırmadığı.
+  mental:
+    keynote: Ortam ve sesli düşünmek (dış otorite)
+    summary: Tanımlı merkezleri yalnızca Baş, Ajna ve/veya Boğaz'da olan Projektörlerin otoritesidir. İçsel bir otorite yoktur; doğru ortamda doğru insanlarla konuşmak netlik getirir.
+    body_md: |
+      Mental Projektörlerde karar bedenin içinden değil, dışarıdan gelir. Kişi farklı güvendiği insanlarla konuşarak kendi düşüncesini duyar; ama tavsiyelerini değil, konuşurken kendi söylediklerini dinler.
+
+      Bu otoritede ortam belirleyicidir. Kişinin kendini iyi hissettiği yerler ve insanlar doğru kararların zeminidir. Zihin burada karar verici değil, kararın etrafında dolaşıp onu görünür kılan bir yardımcıdır.
+  lunar:
+    keynote: Ay döngüsü boyunca beklemek
+    summary: Reflektörlerin otoritesidir. Önemli kararlar yaklaşık bir Ay döngüsü boyunca, farklı günlerde ve farklı insanlarla tartılarak verilir.
+    body_md: |
+      Ay otoritesinde netlik zamana yayılır. Ay yaklaşık 28 günde bütün kapılardan geçer ve Reflektörün açık bodygraph'ını her gün başka biçimde tanımlar. Bir karar bu döngü boyunca farklı açılardan tartıldığında tutarlı bir yön ortaya çıkar.
+
+      Bu süreçte güvenilen insanlarla konuşmak önemlidir. Amaç onların fikrini almak değil, kararın farklı günlerde nasıl hissettirdiğini duymaktır.

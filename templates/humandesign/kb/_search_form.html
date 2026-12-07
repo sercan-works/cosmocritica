@@ -1,0 +1,7 @@
+{% load i18n %}
+<form class="kb-search" role="search" method="get" action="{% url 'humandesign:kb-search' %}">
+  <label class="sr-only" for="kb-q{{ suffix }}">{% translate "Bilgi bankasında ara" %}</label>
+  <input id="kb-q{{ suffix }}" class="input" type="search" name="q" value="{{ q|default:'' }}" maxlength="100"
+         placeholder="{% translate 'Ara: sakral, güç, 34, 20-57, 4/1…' %}" autocomplete="off" enterkeyhint="search">
+  <button class="btn btn-primary" type="submit">{% translate "Ara" %}</button>
+</form>

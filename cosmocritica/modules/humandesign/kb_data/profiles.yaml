@@ -1,0 +1,88 @@
+# Profiller — özgün Türkçe metin. Profil = Kişilik Güneşi çizgisi / Tasarım Güneşi çizgisi.
+section: profile
+status: review
+entries:
+  "1/3":
+    keynote: Araştırmacı / Deneyci
+    summary: Sağlam bir temel bulmak için derinlemesine araştıran ve bunu deneyerek, hata yaparak sınayan profil.
+    body_md: |
+      1/3 profilinde bilinçli taraf (1. çizgi) güvenlik için bilgi toplar; bilinçdışı taraf (3. çizgi) ise denemeyi ve yanılmayı yaşar. Kişi önce temeli anlamak ister, sonra onu gerçek hayatta sınar.
+
+      Hatalar bu profil için başarısızlık değil, keşiftir. "Bu işe yaramadı" demek, neyin işe yaradığını bulmanın yoludur.
+  "1/4":
+    keynote: Araştırmacı / Fırsatçı
+    summary: Sağlam bilgiyi yakın çevresiyle paylaşarak etki yaratan profil. Temel bilgi ve ilişki ağı bu profilin iki ayağıdır.
+    body_md: |
+      1/4 profili bir sabit yörünge profilidir: kişi kendi çizgisinde ilerler. Bilinçli taraf temeli araştırır, bilinçdışı taraf bu bilgiyi tanıdığı insanlara aktarır.
+
+      Fırsatlar yabancılardan çok dostluk ağından gelir. Sağlam bir temel üzerine kurulu bilgi, güvenilir ilişkiler aracılığıyla yayıldığında etkisi büyür.
+  "2/4":
+    keynote: Münzevi / Fırsatçı
+    summary: Kendi başına doğal yeteneklerle meşgulken çevresinden çağrılan profil. Yalnızlık ve ilişki ağı arasında gidip gelir.
+    body_md: |
+      2/4 profilinde kişi bilinçli olarak kendi alanında, kimse bakmıyormuş gibi meşgul olmak ister (2. çizgi). Ama bilinçdışı tarafı onu yakın çevresine bağlar (4. çizgi). Yetenekleri çoğu zaman kendisinden önce başkaları tarafından fark edilir.
+
+      Doğru çağrı genellikle tanıdık birinden gelir. Bu profil için hem kendi kabuğuna çekilme zamanı hem de bağ kurma zamanı vazgeçilmezdir.
+  "2/5":
+    keynote: Münzevi / Sapkın
+    summary: Kendi hâlinde yaşarken başkalarının pratik çözümler için umut bağladığı profil.
+    body_md: |
+      2/5 profilinde kişi doğal yeteneklerini sessizce yaşar ama başkaları ona sıklıkla kurtarıcı gözüyle bakar (5. çizgi). Bu yansıtma hem fırsat hem de risk taşır: çözüm işe yararsa itibar, yaramazsa hayal kırıklığı gelir.
+
+      Bu profil için çağrıları seçici kabul etmek ve geri çekilip dinlenmek, itibarını korumanın yoludur.
+  "3/5":
+    keynote: Deneyci / Sapkın
+    summary: Deneme yanılmayla öğrenen ve bulduğu pratik çözümleri başkalarına sunan profil.
+    body_md: |
+      3/5 profilinde hayat bir laboratuvardır. Kişi neyin işe yaramadığını yaşayarak bulur ve bu deneyim başkaları için pratik bir çözüme dönüşür.
+
+      İşler planlandığı gibi gitmediğinde kendini suçlamak yerine "bu da öğrendiğim bir şey" demek bu profilin dayanıklılığını artırır.
+  "3/6":
+    keynote: Deneyci / Rol model
+    summary: Hayatın ilk yarısında deneyerek öğrenen, zamanla bu deneyimden doğan bilgelikle örnek olan profil.
+    body_md: |
+      6. çizgi hayatı üç evrede yaşar: deneme yanılmayla geçen gençlik, geri çekilip gözlemlenen orta dönem ve örnek olunan olgunluk. 3/6 profilinde bilinçli taraf da deneyimseldir; bu yüzden ilk yıllar yoğun deneyimlerle doludur.
+
+      Zamanla kişi bu deneyimleri sindirir ve başkalarına ne işe yarayıp ne yaramadığını gösteren bir rol modeline dönüşür.
+  "4/6":
+    keynote: Fırsatçı / Rol model
+    summary: İlişki ağı içinde yaşayan ve zamanla örnek alınan bir figüre dönüşen profil.
+    body_md: |
+      4/6 profili sağ açılı haçlarla biten son profildir. Bilinçli taraf dostluk ağına ve onun içindeki etkiye odaklanır; bilinçdışı taraf ise hayatı uzaktan gözlemleyip olgunlaşarak bir rol modeline dönüşür.
+
+      Bu profilde doğru insanlarla kurulan ilişkiler hem fırsat hem de güven kaynağıdır.
+  "4/1":
+    keynote: Fırsatçı / Araştırmacı
+    summary: Sabit bir kaderi olan, tek ve benzersiz bir profil. İlişkileri ve sağlam temeli üzerinden kendi yolunda ilerler.
+    body_md: |
+      4/1 profili yan yana haçların tek profilidir. Kişi kendine özgü bir rotada ilerler ve başkalarına uymak için kolay kolay yön değiştirmez.
+
+      Sağlam bir temel (1. çizgi) ve güvenilir bir ilişki ağı (4. çizgi) bu profilin dayanaklarıdır. Esnemek yerine kendi temeline sadık kalmak ona güç verir.
+  "5/1":
+    keynote: Sapkın / Araştırmacı
+    summary: Başkalarının sorunlarına sağlam bilgiye dayalı pratik çözümler sunan profil.
+    body_md: |
+      5/1 profilinde kişi başkalarının yansıtmalarıyla yaşar: insanlar onda bir çözüm görür. Bu çözümün işe yaraması için sağlam bir araştırma temeli (1. çizgi) gerekir.
+
+      Bu profil hazırlıklı olduğunda güçlüdür. Yansıtmaları yönetmek ve evrensel çözümleri doğru zamanda sunmak itibarını korur.
+  "5/2":
+    keynote: Sapkın / Münzevi
+    summary: Doğal bir yetenekle başkalarına çözüm sunan ama kendi alanına çekilmeye de ihtiyaç duyan profil.
+    body_md: |
+      5/2 profilinde başkalarının beklentileri (5. çizgi) ile kendi başına kalma isteği (2. çizgi) arasında bir gerilim vardır. Kişi doğru çağrıyı beklediğinde yetenekleri en verimli biçimde ortaya çıkar.
+
+      Yalnız zaman bu profil için lüks değil, ihtiyaçtır. Yeteneğin sessizce olgunlaştığı yer orasıdır.
+  "6/2":
+    keynote: Rol model / Münzevi
+    summary: Hayat deneyimiyle olgunlaşan, doğal yeteneğiyle örnek olan profil.
+    body_md: |
+      6/2 profilinde kişi hayatın üç evresini bilinçli olarak yaşar. Çağrıldığında ortaya çıkan doğal yetenekleri (2. çizgi), zamanla kazanılmış bir bakış açısıyla birleşir.
+
+      Bu profil başkalarına nasıl yaşanacağını sözlerden çok yaşayarak gösterir.
+  "6/3":
+    keynote: Rol model / Deneyci
+    summary: Deneyimle olgunlaşan ve deneme yanılmayı hayat boyu sürdüren profil.
+    body_md: |
+      6/3 profilinde bilinçdışı taraf hayat boyu denemeye devam eder; bilinçli taraf ise bu deneyimlerden bir bakış açısı ve bilgelik damıtır.
+
+      Hayatın hiçbir döneminde "her şeyi çözdüm" duygusu kalıcı olmayabilir; bu profilin bilgeliği, kusurlu deneyimlerin de değerli olduğunu görmesinden gelir.

@@ -7,7 +7,10 @@ from .views import create, detail, kb
 
 app_name = "humandesign"
 
-kb_patterns = [path("", kb.kb_index, name="kb-index")]
+kb_patterns = [
+    path("", kb.kb_index, name="kb-index"),
+    path(_("ara/"), kb.kb_search, name="kb-search"),
+]
 for key, spec in SECTIONS.items():
     kb_patterns += [
         path(format_lazy("{}/", spec.path), kb.kb_list, {"section": key}, name=f"kb-{key}-list"),

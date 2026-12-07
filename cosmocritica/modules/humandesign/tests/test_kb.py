@@ -108,14 +108,16 @@ def test_unknown_slug_is_404(client):
 
 
 def test_draft_pages_are_noindex_published_are_not(client):
-    url = kb_url("center", "sacral")
+    url = kb_url("cross", "R-1")
     draft = client.get(url)
     assert draft["X-Robots-Tag"] == "noindex"
     assert "hazırlanıyor" in draft.content.decode()
-    m.Center.objects.filter(key="sacral").update(status=KBStatus.PUBLISHED, body_md="Yaşam gücü.")
+    m.IncarnationCross.objects.filter(key="R-1").update(status=KBStatus.PUBLISHED, body_md_tr="Bilmece.")
     published = client.get(url)
     assert "X-Robots-Tag" not in published
-    assert "Yaşam gücü." in published.content.decode()
+    html = published.content.decode()
+    assert "Bilmece." in html
+    assert "uzman incelemesinden" not in html
 
 
 def test_kb_markdown_is_sanitised(client):

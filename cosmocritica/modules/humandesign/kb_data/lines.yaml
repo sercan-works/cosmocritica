@@ -1,0 +1,34 @@
+# Çizgi arketipleri — özgün Türkçe metin.
+section: line
+status: review
+entries:
+  "1":
+    keynote: Araştırmacı — temel ve güvenlik
+    summary: Birinci çizgi bir şeyin temelini anlamak ister. Güvenlik, sağlam bilgiyle gelir.
+    body_md: |
+      Birinci çizgi heksagramın tabanıdır. Bu enerji yüzeyde kalmaz, bir konunun nasıl işlediğini kökünden anlamak ister. Yeterince bilmediğinde kendini güvensiz hisseder; öğrendikçe sağlamlaşır.
+  "2":
+    keynote: Münzevi — doğal yetenek ve çağrı
+    summary: İkinci çizgi yeteneklerini kendi hâlinde, farkında olmadan yaşar ve doğru zamanda çağrılır.
+    body_md: |
+      İkinci çizgi kendi alanında yalnız kalmak ister. Yetenekleri öğrenilmiş değil, doğaldır; bu yüzden kişi onları çoğu zaman tanımaz. Başkaları onu fark edip çağırdığında bu yetenekler ortaya çıkar.
+  "3":
+    keynote: Deneyci — deneme yanılma
+    summary: Üçüncü çizgi neyin işe yaradığını yaşayarak bulur; hatalar keşfin yoludur.
+    body_md: |
+      Üçüncü çizgi madde dünyasıyla çarpışarak öğrenir. Bağlar kurar, bozar, yeniden kurar. Bu süreç kaotik görünebilir ama sonunda neyin dayanıklı olduğuna dair gerçek bir bilgi bırakır.
+  "4":
+    keynote: Fırsatçı — ilişki ve etki
+    summary: Dördüncü çizgi dostluk ağıyla yaşar; fırsatlar ve etki tanıdık insanlardan gelir.
+    body_md: |
+      Dördüncü çizgi heksagramın üst üçlüsünün temelidir ve insanlara yönelir. Bildiğini yakın çevresine aktarır. Güvenilir ilişkiler bu çizginin hem kaynağı hem de dayanağıdır.
+  "5":
+    keynote: Sapkın — yansıtma ve evrensel çözüm
+    summary: Beşinci çizgi başkalarının beklentilerini taşır; ondan pratik çözümler umulur.
+    body_md: |
+      Beşinci çizgi yabancılar üzerinde güçlü bir etki bırakır. İnsanlar ona kendi beklentilerini yansıtır. Çözüm işe yaradığında saygınlık, yaramadığında itibar kaybı gelir; bu yüzden hazırlıklı olmak ve geri çekilmeyi bilmek önemlidir.
+  "6":
+    keynote: Rol model — üç evreli hayat
+    summary: Altıncı çizgi hayatı deneyim, gözlem ve örnek olma evreleriyle yaşar.
+    body_md: |
+      Altıncı çizgi hayatın ilk döneminde üçüncü çizgi gibi deneyerek yaşar, ardından bir süre geri çekilip gözlemler. Olgunlukla birlikte yaşadıklarının özünü taşıyan ve başkalarına örnek olan bir figüre dönüşür.

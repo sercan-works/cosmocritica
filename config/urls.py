@@ -12,6 +12,7 @@ from django.contrib import admin
 from django.urls import include, path
 from django.utils.translation import gettext_lazy as _
 
+from cosmocritica.core import sitemaps as core_sitemaps
 from cosmocritica.core import views as core_views
 from cosmocritica.modules.humandesign.views import dev as hd_dev
 
@@ -22,6 +23,8 @@ admin.site.login = secure_admin_login(admin.site.login)
 
 urlpatterns = [
     path("saglik/", core_views.health, name="health"),
+    path("robots.txt", core_sitemaps.robots_txt, name="robots"),
+    path("sitemap.xml", core_sitemaps.sitemap, name="sitemap"),
     path(settings.ADMIN_URL_PREFIX, admin.site.urls),
     path("api/v1/geo/", include("cosmocritica.geo.urls")),
     path("api/v1/hd/", include("cosmocritica.modules.humandesign.api_urls")),

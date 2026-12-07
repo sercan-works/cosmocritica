@@ -1,0 +1,325 @@
+# Kapılar — özgün Türkçe metin. Kapı adları sistemin yerleşik adlarının Türkçe karşılıklarıdır;
+# I Ching adları geleneksel heksagram adlarıdır. Çizgi metinleri sonraki partide yazılacak.
+section: gate
+status: review
+entries:
+  1:
+    title: 1. Kapı · Kendini İfade
+    iching_name: Yaratıcı
+    keynote: Özgün yaratıcılık
+    summary: G merkezinde kişinin kendine özgü yaratıcı yönünü taşır. Kendisi olarak var olmak, başkalarına doğal bir örnek oluşturur.
+  2:
+    title: 2. Kapı · Benliğin Yönü
+    iching_name: Alıcı
+    keynote: Yönü bilen alıcılık
+    summary: G merkezinde yön duygusunun alıcı tarafıdır. Kaynakların nereye akması gerektiğini sezer.
+  3:
+    title: 3. Kapı · Düzenleme
+    iching_name: Başlangıçtaki Zorluk
+    keynote: Kaostan düzen kurmak
+    summary: Sakral'da yeniliğin ilk karmaşasını taşır. Değişimi zamanla düzenli bir biçime sokan enerji.
+  4:
+    title: 4. Kapı · Formülleştirme
+    iching_name: Gençlik Budalalığı
+    keynote: Cevap üretmek
+    summary: Ajna'da sorulara mantıklı cevaplar üretir. Cevap bir formüldür; doğruluğu zamanla sınanır.
+  5:
+    title: 5. Kapı · Sabit Ritimler
+    iching_name: Bekleyiş
+    keynote: Doğal ritimde beklemek
+    summary: Sakral'da alışkanlıkların ve günlük ritimlerin gücünü taşır. Kendi ritmine sadık kalmak güven verir.
+  6:
+    title: 6. Kapı · Sürtünme
+    iching_name: Çatışma
+    keynote: Yakınlığın kapısını açıp kapamak
+    summary: Solar Pleksus'ta kime yakınlaşılacağını belirleyen duygusal süzgeçtir. Sürtünme, doğru bağı seçmenin yoludur.
+  7:
+    title: 7. Kapı · Benliğin Rolü
+    iching_name: Ordu
+    keynote: Yön gösteren liderlik
+    summary: G merkezinde topluluğa yön gösterme rolünü taşır; çoğu zaman perde arkasından etki eder.
+  8:
+    title: 8. Kapı · Katkı
+    iching_name: Birlik
+    keynote: Özgün katkıyı ortaya koymak
+    summary: Boğaz'da kişinin kendine özgü olanı topluluğa sunmasını sağlar.
+  9:
+    title: 9. Kapı · Odak
+    iching_name: Küçüğün Evcilleştirici Gücü
+    keynote: Ayrıntıya yoğunlaşma
+    summary: Sakral'da dikkati tek bir ayrıntıya toplama enerjisidir. Küçük adımlar büyük işleri tamamlar.
+  10:
+    title: 10. Kapı · Benliğin Davranışı
+    iching_name: Adım Atmak
+    keynote: Kendini sevmek
+    summary: G merkezinde kişinin kendine özgü davranışını ve kendini kabulünü taşır.
+  11:
+    title: 11. Kapı · Fikirler
+    iching_name: Barış
+    keynote: Fikir hazinesi
+    summary: Ajna'da sayısız fikri ve imgeyi taşır. Fikirler eylem için değil, paylaşmak ve ilham vermek içindir.
+  12:
+    title: 12. Kapı · Temkin
+    iching_name: Durgunluk
+    keynote: Doğru anda konuşmak
+    summary: Boğaz'da duygusal ifadeyi taşır. Ruh hâli uygun olduğunda söylenen söz dönüştürücü olur.
+  13:
+    title: 13. Kapı · Dinleyen
+    iching_name: İnsanlarla Dostluk
+    keynote: Sırları saklayan kulak
+    summary: G merkezinde başkalarının deneyimlerini dinleyip saklayan kapıdır.
+  14:
+    title: 14. Kapı · Güç Becerileri
+    iching_name: Büyük Ölçüde Sahiplik
+    keynote: Kaynak üretmek
+    summary: Sakral'da maddi kaynak ve bolluk üretme gücünü taşır.
+  15:
+    title: 15. Kapı · Uç Noktalar
+    iching_name: Alçakgönüllülük
+    keynote: Ritimlerin çeşitliliğini kucaklamak
+    summary: G merkezinde insanlığın farklı ritimlerine duyulan sevgiyi taşır; kendi ritmi de değişkendir.
+  16:
+    title: 16. Kapı · Beceriler
+    iching_name: Coşku
+    keynote: Tekrarla ustalaşmak
+    summary: Boğaz'da coşkuyla çalışılan becerileri taşır. Ustalık, tutkulu tekrarla gelir.
+  17:
+    title: 17. Kapı · Görüşler
+    iching_name: İzlemek
+    keynote: Mantıksal görüş
+    summary: Ajna'da geleceğe dair görüşler oluşturur. Görüş, ayrıntıyla desteklendiğinde değer kazanır.
+  18:
+    title: 18. Kapı · Düzeltme
+    iching_name: Bozulanı Düzeltmek
+    keynote: Kusuru görmek
+    summary: Dalak'ta neyin bozulduğunu sezip düzeltme ihtiyacını taşır.
+  19:
+    title: 19. Kapı · İsteme
+    iching_name: Yaklaşma
+    keynote: İhtiyaçlara duyarlılık
+    summary: Kök'te temel ihtiyaçlara (yiyecek, barınak, yakınlık) karşı hassasiyeti taşır.
+  20:
+    title: 20. Kapı · Şimdi
+    iching_name: Seyir
+    keynote: Şu anın farkındalığı
+    summary: Boğaz'da yalnızca şimdide olanı ifade eder. Varoluşun kendisi bir eylemdir.
+  21:
+    title: 21. Kapı · Avcı
+    iching_name: Isırarak Geçmek
+    keynote: Kontrol iradesi
+    summary: Kalp'te kaynakları, işleri ve çevreyi kontrol etme isteğini taşır.
+  22:
+    title: 22. Kapı · Açıklık
+    iching_name: Zarafet
+    keynote: Duygusal zarafet
+    summary: Solar Pleksus'ta dinlemeye ve sosyal zarafete açıklığı taşır; ruh hâline bağlıdır.
+  23:
+    title: 23. Kapı · Özümseme
+    iching_name: Dağılma
+    keynote: Basitleştirerek anlatmak
+    summary: Boğaz'da içgörüyü sadeleştirip ifade eder. Gereksiz olanı ayıklar.
+  24:
+    title: 24. Kapı · Rasyonelleştirme
+    iching_name: Dönüş
+    keynote: Düşünceye geri dönmek
+    summary: Ajna'da aynı düşünceye tekrar tekrar dönerek onu anlamlı kılmaya çalışır.
+  25:
+    title: 25. Kapı · Benliğin Ruhu
+    iching_name: Masumiyet
+    keynote: Koşulsuz sevgi
+    summary: G merkezinde bütün canlılara yönelen evrensel ve masum sevgiyi taşır.
+  26:
+    title: 26. Kapı · Egoist
+    iching_name: Büyüğün Evcilleştirici Gücü
+    keynote: İkna sanatı
+    summary: Kalp'te bir şeyi en iyi biçimde sunma ve satma iradesini taşır.
+  27:
+    title: 27. Kapı · Özen
+    iching_name: Beslenme
+    keynote: Besleyen bakım
+    summary: Sakral'da başkalarına bakma ve onları besleme enerjisini taşır.
+  28:
+    title: 28. Kapı · Oyuncu
+    iching_name: Büyüğün Fazlalığı
+    keynote: Anlamlı mücadele
+    summary: Dalak'ta hayatın anlamını arama ve uğruna risk alma sezgisini taşır.
+  29:
+    title: 29. Kapı · Azim
+    iching_name: Uçurum
+    keynote: '"Evet"e bağlılık'
+    summary: Sakral'da bir deneyime girildiğinde sonuna kadar sürdürme gücünü taşır.
+  30:
+    title: 30. Kapı · Duyguları Tanıma
+    iching_name: Yapışan Ateş
+    keynote: Arzunun ateşi
+    summary: Solar Pleksus'ta yeni deneyimler için yanan arzuyu ve kaderi kabullenmeyi taşır.
+  31:
+    title: 31. Kapı · Etki
+    iching_name: Etki
+    keynote: Seçilmiş liderin sesi
+    summary: Boğaz'da topluluk tarafından seçilen liderin "önderlik ederim" sesini taşır.
+  32:
+    title: 32. Kapı · Süreklilik
+    iching_name: Süreklilik
+    keynote: Neyin kalıcı olduğunu sezmek
+    summary: Dalak'ta başarısızlık korkusuyla birlikte neyin değer taşıdığını sezer.
+  33:
+    title: 33. Kapı · Mahremiyet
+    iching_name: Geri Çekilme
+    keynote: Hatırlamak için geri çekilmek
+    summary: Boğaz'da deneyimleri saklayan ve doğru zamanda anlatan hafızayı taşır.
+  34:
+    title: 34. Kapı · Güç
+    iching_name: Büyüğün Gücü
+    keynote: Saf yaşam gücü
+    summary: Sakral'ın en güçlü kapısıdır; kendine yönelik, meşgul ve bağımsız bir enerji taşır.
+  35:
+    title: 35. Kapı · Değişim
+    iching_name: İlerleme
+    keynote: Yeni deneyim açlığı
+    summary: Boğaz'da her şeyi deneyimlemiş olma isteğini ve ilerleme arzusunu taşır.
+  36:
+    title: 36. Kapı · Kriz
+    iching_name: Işığın Kararması
+    keynote: Deneyimsizlikten doğan kriz
+    summary: Solar Pleksus'ta yeni deneyimin getirdiği duygusal krizleri ve olgunlaşmayı taşır.
+  37:
+    title: 37. Kapı · Dostluk
+    iching_name: Aile
+    keynote: Aileyi bir arada tutmak
+    summary: Solar Pleksus'ta sıcaklık, anlaşma ve aile bağını taşır.
+  38:
+    title: 38. Kapı · Savaşçı
+    iching_name: Karşıtlık
+    keynote: Anlam için direnmek
+    summary: Kök'te uğruna mücadele edilecek bir anlam arayışının baskısını taşır.
+  39:
+    title: 39. Kapı · Kışkırtma
+    iching_name: Engel
+    keynote: Ruhu uyandırmak
+    summary: Kök'te başkalarının ruhunu kışkırtarak uyandıran baskıyı taşır.
+  40:
+    title: 40. Kapı · Yalnızlık
+    iching_name: Kurtuluş
+    keynote: Çalış, sonra dinlen
+    summary: Kalp'te topluluğa emek verme ve ardından yalnız dinlenme ihtiyacını taşır.
+  41:
+    title: 41. Kapı · Daralma
+    iching_name: Azalma
+    keynote: Hayalin başlangıcı
+    summary: Kök'te yeni bir deneyim döngüsünü başlatan hayal baskısını taşır.
+  42:
+    title: 42. Kapı · Büyüme
+    iching_name: Artma
+    keynote: Döngüyü tamamlamak
+    summary: Sakral'da başlananı sonuna kadar büyütüp bitirme enerjisini taşır.
+  43:
+    title: 43. Kapı · İçgörü
+    iching_name: Atılım
+    keynote: Ani iç bilme
+    summary: Ajna'da kendine özgü, açıklanması zaman alan içgörüleri taşır.
+  44:
+    title: 44. Kapı · Uyanıklık
+    iching_name: Karşılaşma
+    keynote: Örüntüleri hatırlamak
+    summary: Dalak'ta geçmişin örüntülerini sezer; doğru insanı doğru yere yerleştirir.
+  45:
+    title: 45. Kapı · Toplayıcı
+    iching_name: Bir Araya Gelme
+    keynote: Kaynakları paylaştıran ses
+    summary: Boğaz'da "benim var" diyen ve kaynakları topluluğa dağıtan sesi taşır.
+  46:
+    title: 46. Kapı · Benliğin Kararlılığı
+    iching_name: Yükseliş
+    keynote: Bedenin sevgisi
+    summary: G merkezinde bedene duyulan sevgiyi ve doğru zamanda doğru yerde olmayı taşır.
+  47:
+    title: 47. Kapı · Kavrayış
+    iching_name: Sıkıntı
+    keynote: Karmaşadan anlam çıkarmak
+    summary: Ajna'da geçmiş deneyimlerin karmaşasını anlamlı bir bütüne dönüştürmeye çalışır.
+  48:
+    title: 48. Kapı · Derinlik
+    iching_name: Kuyu
+    keynote: Çözüm derinliği
+    summary: Dalak'ta derin bir bilgi kaynağını ve yetersizlik korkusunu taşır.
+  49:
+    title: 49. Kapı · İlkeler
+    iching_name: Devrim
+    keynote: İlkelere göre kabul ya da ret
+    summary: Solar Pleksus'ta kimin topluluğa ait olduğunu belirleyen ilkeleri taşır.
+  50:
+    title: 50. Kapı · Değerler
+    iching_name: Kazan
+    keynote: Topluluğun değerlerini korumak
+    summary: Dalak'ta sorumluluk ve koruyucu değerleri taşır.
+  51:
+    title: 51. Kapı · Şok
+    iching_name: Uyandıran (Gök Gürültüsü)
+    keynote: Sarsarak uyandırmak
+    summary: Kalp'te rekabet ve şok yoluyla başkalarını uyandıran cesareti taşır.
+  52:
+    title: 52. Kapı · Dinginlik
+    iching_name: Hareketsiz Tutan (Dağ)
+    keynote: Hareketsiz odak
+    summary: Kök'te durup bir şeye uzun süre yoğunlaşma baskısını taşır.
+  53:
+    title: 53. Kapı · Başlangıçlar
+    iching_name: Gelişme
+    keynote: Yeni döngü başlatmak
+    summary: Kök'te yeni bir deneyim döngüsünü başlatma baskısını taşır.
+  54:
+    title: 54. Kapı · Hırs
+    iching_name: Gelin Kız
+    keynote: Yükselme isteği
+    summary: Kök'te maddi ve ruhsal yükselişe yönelik hırs baskısını taşır.
+  55:
+    title: 55. Kapı · Ruh
+    iching_name: Bolluk
+    keynote: Ruh hâli ve bolluk
+    summary: Solar Pleksus'ta duygusal ruh hâllerini ve içsel bolluk duygusunu taşır.
+  56:
+    title: 56. Kapı · Uyarım
+    iching_name: Gezgin
+    keynote: Hikâye anlatıcısı
+    summary: Boğaz'da fikirleri ve deneyimleri uyarıcı hikâyelere dönüştürür.
+  57:
+    title: 57. Kapı · Sezgisel Berraklık
+    iching_name: Nazik (Rüzgâr)
+    keynote: Şimdinin sezgisi
+    summary: Dalak'ta en keskin sezgiyi taşır; tehlikeyi ve doğruyu anında duyar.
+  58:
+    title: 58. Kapı · Canlılık
+    iching_name: Neşeli (Göl)
+    keynote: Hayatın sevinci
+    summary: Kök'te hayatı daha iyi kılma isteğini ve yaşama sevincini taşır.
+  59:
+    title: 59. Kapı · Cinsellik
+    iching_name: Dağılma
+    keynote: Engelleri kaldıran yakınlık
+    summary: Sakral'da yakınlık kurmak için duvarları yıkan üreme enerjisini taşır.
+  60:
+    title: 60. Kapı · Kabul
+    iching_name: Sınırlama
+    keynote: Sınırların içinde yenilik
+    summary: Kök'te sınırlamaları kabul ederek mutasyona alan açan baskıyı taşır.
+  61:
+    title: 61. Kapı · Gizem
+    iching_name: İç Gerçek
+    keynote: Bilinmeyeni bilme baskısı
+    summary: Baş'ta açıklanamayanı anlama ve iç hakikati bulma baskısını taşır.
+  62:
+    title: 62. Kapı · Ayrıntılar
+    iching_name: Küçüğün Fazlalığı
+    keynote: Ayrıntıyla ifade
+    summary: Boğaz'da görüşleri ayrıntılar ve isimlerle somutlaştırır.
+  63:
+    title: 63. Kapı · Şüphe
+    iching_name: Tamamlanmadan Sonra
+    keynote: Mantıksal şüphe
+    summary: Baş'ta kalıpların güvenilirliğini sorgulayan baskıyı taşır.
+  64:
+    title: 64. Kapı · Kafa Karışıklığı
+    iching_name: Tamamlanmadan Önce
+    keynote: İmgelerin karmaşası
+    summary: Baş'ta geçmiş deneyimlerden gelen imgelerin karmaşasını ve anlam arayışını taşır.

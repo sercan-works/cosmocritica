@@ -70,6 +70,8 @@ class ModuleDescriptor:
     # ``context(request) -> dict``. The owner picks which module owns the hero (ModuleSetting).
     hero_template: str = ""
     hero_context: str = ""
+    # Dotted path to ``sitemaps() -> {name: Sitemap}``: the module's public pages for /sitemap.xml.
+    sitemaps: str = ""
     extra: dict = field(default_factory=dict)
 
     def index_url(self) -> str | None:
@@ -107,6 +109,10 @@ class ModuleDescriptor:
     @cached_property
     def hero(self) -> Callable | None:
         return self._resolve(self.hero_context)
+
+    @cached_property
+    def sitemap_factory(self) -> Callable | None:
+        return self._resolve(self.sitemaps)
 
 
 class RegistryError(Exception):

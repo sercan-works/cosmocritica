@@ -1,0 +1,31 @@
+# Tanım türleri — özgün Türkçe metin.
+section: definition
+status: review
+entries:
+  none:
+    keynote: Bütünüyle açık bir tasarım
+    summary: Hiçbir kanalı tanımlı olmayan tasarım. Yalnızca Reflektörlerde görülür.
+    body_md: |
+      Tanımsız bir bodygraph'ta sabit bir iç bağlantı yoktur. Kişi her gün çevresinin ve transitlerin tanımladığı biçimde yaşar. Bu bir eksiklik değil; Reflektörün bütün ortamı örnekleyebilmesinin temelidir.
+  single:
+    keynote: Tek parça bir bütünlük
+    summary: Tanımlı merkezlerin hepsi birbirine bağlıdır. Kişi kendi içinde bütün ve bağımsız hisseder.
+    body_md: |
+      Tekli tanımda bütün tanımlı merkezler tek bir devre oluşturur. Kişi bilgiyi kendi içinde işler ve tamamlanmış hissetmek için başkasına ihtiyaç duymaz. Bu, kendi hızında ilerleyebilme özgürlüğü verir; başkalarının da kendi hızları olduğunu kabul etmek ise bu tanımın bilgeliğidir.
+  split:
+    keynote: İki parça, köprü arayışı
+    summary: Tanımlı merkezler birbirine bağlanmayan iki gruptan oluşur. Kişi iki parçayı birleştiren köprüyü dışarıda, başkalarında ya da transitlerde bulur.
+    body_md: |
+      Bölünmüş tanımda kişi kendini zaman zaman "bir şey eksik" gibi hissedebilir. Bu eksiklik, iki tanımlı alanı birleştiren kapının ya da kanalın başka biri tarafından tamamlanmasıyla giderilir. Bu yüzden bölünmüş tanımlı kişiler ilişkilerde doğal olarak bütünlenmeye yönelir.
+
+      Bölünme basit (tek bir kapıyla kapanabilen) ya da geniş (birden fazla kapı gerektiren) olabilir. Köprü kapıları bodygraph'ta ayrıca gösterilir.
+  triple_split:
+    keynote: Üç parça, farklı ortamlar
+    summary: Tanımlı merkezler üç ayrı gruptan oluşur. Kişi farklı insanlarla farklı parçalarını birleştirir.
+    body_md: |
+      Üçlü bölünmede bilginin bütünleşmesi zaman ve çeşitlilik ister. Kişi tek bir ilişkide tamamlanmaz; farklı ortamlar ve insanlar arasında dolaşarak bütünlüğe ulaşır. Kalabalık ve hareketli yerler, örneğin şehir hayatı, bu tanım için besleyicidir.
+  quadruple_split:
+    keynote: Dört parça, sabırlı bütünleşme
+    summary: Tanımlı merkezler dört ayrı gruptan oluşur. Nadir görülür; bütünleşme yavaş ve kendine özgüdür.
+    body_md: |
+      Dörtlü bölünme çok nadirdir. Kişinin parçaları birbirinden bağımsız çalışır ve hepsinin birleşmesi zaman alır. Acele etmeden, kendi ritmine güvenerek ilerlemek bu tanım için temel önemdedir.

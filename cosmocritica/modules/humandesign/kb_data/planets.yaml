@@ -1,0 +1,56 @@
+# Gezegenler (aktivasyon kaynakları) — özgün Türkçe metin.
+section: planet
+status: review
+entries:
+  sun:
+    keynote: Öz ve yaşam gücü
+    summary: Güneş, aktivasyonların en ağırıdır. Kişiliğin ve tasarımın ana temasını, kişinin ışığını taşır.
+    body_md: Güneş, haritadaki etkinin büyük kısmını tek başına taşır. Kişilik Güneşi bilinçli olarak yaşanan ana temayı, Tasarım Güneşi ise bedenin taşıdığı temayı gösterir. Profil ve enkarnasyon haçı Güneş ile Dünya aktivasyonlarından türetilir.
+  earth:
+    keynote: Denge ve zemin
+    summary: Dünya her zaman Güneş'in karşısındadır. Güneş'in ışığını yere indiren denge ve köklenme noktasıdır.
+    body_md: Dünya aktivasyonu, Güneş temasının hangi zeminde sağlıklı biçimde yaşanabileceğini gösterir. Güneş ile birlikte haçın dört kapısından ikisini oluşturur.
+  north_node:
+    keynote: Gelecek yön ve ortam
+    summary: Kuzey Ay Düğümü hayatın ikinci yarısının yönünü ve kişinin doğru ortamını işaret eder.
+    body_md: Ay düğümleri birer gök cismi değil, Ay'ın yörüngesinin ekliptikle kesiştiği noktalardır. Kuzey Düğüm kişinin zamanla yöneldiği ortamı ve çevresini temsil eder.
+  south_node:
+    keynote: Geçmiş yön ve ortam
+    summary: Güney Ay Düğümü hayatın ilk yarısında yaşanan ortamı gösterir.
+    body_md: Güney Düğüm her zaman Kuzey Düğüm'ün tam karşısındadır. Kişinin hayatın başında içinde bulunduğu ve tanıdık gelen ortam temasını taşır.
+  moon:
+    keynote: İtici güç
+    summary: Ay, kişiyi harekete geçiren itici gücü gösterir.
+    body_md: Ay aktivasyonu kişinin neyle motive olduğunu ve hangi enerjinin onu ileri ittiğini anlatır. Reflektörler için Ay ayrıca karar sürecinin zamanlayıcısıdır.
+  mercury:
+    keynote: İletişim ve düşünce
+    summary: Merkür, kişinin neyi iletmek ve paylaşmak için burada olduğunu gösterir.
+    body_md: Merkür aktivasyonu konuşma, yazma ve düşünceleri aktarma biçimiyle ilgilidir.
+  venus:
+    keynote: Değerler ve ahlak
+    summary: Venüs, kişinin değer yargılarını ve neyi doğru bulduğunu gösterir.
+    body_md: Venüs aktivasyonu toplumsal değerler, estetik ve ilişkilerde neyin kabul edilebilir olduğu duygusuyla ilgilidir.
+  mars:
+    keynote: Olgunlaşma ve öfke enerjisi
+    summary: Mars, kişinin olgunlaşmamış enerjisini ve zamanla olgunlaşma sürecini gösterir.
+    body_md: Mars aktivasyonu genç yaşta dürtüsel olarak yaşanan, zamanla dengelenen bir enerjiyi taşır.
+  jupiter:
+    keynote: Yasa ve koruma
+    summary: Jüpiter, kişinin hangi ilkelere göre yaşadığında korunduğunu gösterir.
+    body_md: Jüpiter aktivasyonu kişinin kendi "yasası"dır; ona sadık kalındığında genişleme ve bolluk gelir.
+  saturn:
+    keynote: Disiplin ve sınır
+    summary: Satürn, kişinin yasasına uymadığında karşılaştığı sınırlamaları gösterir.
+    body_md: Satürn aktivasyonu sorumluluk, disiplin ve sonuçlarla ilgilidir. Jüpiter ile birlikte okunduğunda ödül ve bedel dengesini anlatır.
+  uranus:
+    keynote: Sıra dışılık
+    summary: Uranüs, kişinin hangi alanda alışılmadık ve özgün olduğunu gösterir.
+    body_md: Uranüs aktivasyonu beklenmedik olanı, farklılığı ve kişinin yenilikçi yanını taşır.
+  neptune:
+    keynote: Örtü ve sezgi
+    summary: Neptün, kişinin hayatında belirsiz kalan, örtülü ya da sezgisel olan alanı gösterir.
+    body_md: Neptün aktivasyonu net görülemeyen ama derinden hissedilen bir temayı taşır.
+  pluto:
+    keynote: Dönüşüm ve hakikat
+    summary: Plüton, kişinin hayatında derin dönüşüm ve hakikat temasını gösterir.
+    body_md: Plüton aktivasyonu yavaş ama köklü bir değişimi anlatır; kişinin yüzleşmesi gereken hakikati taşır.

@@ -29,6 +29,21 @@ make dev            # http://localhost:8000  ·  admin: /yonetim/
 
 Lisans notları için `THIRD_PARTY_NOTICES.md` dosyasına bakın.
 
+## Bilgi bankası metinleri
+
+Human Design bilgi bankasının yapısı (kapının merkezi, kanalın kapıları, haçlar…) motor verisinden gelir. Metinler `cosmocritica/modules/humandesign/kb_data/*.yaml` dosyalarındadır. Her dosya bir bölümdür ve kayıtları anahtarla adlandırır.
+
+```bash
+.venv/bin/python manage.py validate_kb_data            # YAML denetimi + kapsam tablosu (--strict: eksik metin de hata)
+.venv/bin/python manage.py seed_hd_kb                  # yapı + metin; ikinci çalıştırmada "değişiklik yok"
+.venv/bin/python manage.py seed_hd_kb --force          # admin'de değiştirilmiş metinlerin de üzerine yaz
+```
+
+- Seed bir kaydın metnini yazınca özetini (`source_hash`) saklar. Bir editör metni admin'de değiştirirse sonraki seed o kaydı atlar ve listeler.
+- Durum (taslak / incelemede / yayında) bir kayda yalnızca ilk metniyle birlikte verilir; sonra editörlerindir. Admin listelerinde toplu "yayımla / incelemeye al / taslağa çevir" eylemleri var. Metni olmayan kayıt yayımlanmaz.
+- Yalnızca **yayındaki** maddeler `sitemap.xml`'e girer. Taslak ve incelemedeki sayfalar `noindex` döner; incelemedekilerde "uzman incelemesinden geçiyor" notu görünür.
+- Arama: `/human-design/bilgi-bankasi/ara/?q=` (Türkçe harf ve büyük/küçük harf duyarsız, önek eşleşmeli). Sayılar doğrudan maddeye gider: `34`, `20-57`, `34.5`, `4/1`.
+
 ## Yeni modül eklemek
 
 Her modül `cosmocritica/modules/<ad>/` altında bir Django uygulamasıdır ve kendini `AppConfig.ready()` içinde kayıt defterine (registry) bildirir:
@@ -44,6 +59,7 @@ registry.register(
         index_url_name="astrology:index",
         chart_detail_view="cosmocritica.modules.astrology.views.chart_detail",  # /harita/<uuid>/ buraya düşer
         chart_refresh="cosmocritica.modules.astrology.services.refresh",  # motor sürümü değişince yeniden hesap
+        sitemaps="cosmocritica.modules.astrology.sitemaps.sitemaps",  # /sitemap.xml'e katkı (isteğe bağlı)
         chart_kinds=(ChartKind("natal", "Doğum haritası", "…", "astrology:create-natal"),),
     )
 )

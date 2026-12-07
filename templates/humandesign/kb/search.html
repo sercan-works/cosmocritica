@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if q %}“{{ q }}” · {% endif %}{% translate "Bilgi bankasında ara" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col gap-8 py-10">
+  <header class="flex max-w-3xl flex-col gap-3">
+    {% include "humandesign/kb/_nav.html" %}
+    <h1 class="text-3xl sm:text-4xl">{% translate "Bilgi bankasında ara" %}</h1>
+    {% include "humandesign/kb/_search_form.html" %}
+    <p class="text-sm text-muted">{% translate "Sayı yazarsanız doğrudan ilgili maddeye gidersiniz: kapı (34), kanal (20-57), kapı çizgisi (34.5) ya da profil (4/1)." %}</p>
+  </header>
+  {% if searched %}
+  <section class="flex max-w-3xl flex-col gap-3" aria-live="polite">
+    {% if hits %}
+    <h2 class="text-xl">{% blocktranslate count n=hits|length %}{{ n }} sonuç{% plural %}{{ n }} sonuç{% endblocktranslate %}</h2>
+    <ol class="flex flex-col gap-2">
+      {% for hit in hits %}
+      <li><a class="kb-item" href="{{ hit.url }}"><span>{{ hit.title }} <span class="badge">{{ hit.section_title }}</span></span>{% if hit.keynote %}<span class="text-xs text-muted">{{ hit.keynote }}</span>{% endif %}</a></li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="notice" role="status">{% blocktranslate %}“{{ q }}” için bir sonuç bulunamadı. Daha kısa ya da farklı bir kelime deneyin.{% endblocktranslate %}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

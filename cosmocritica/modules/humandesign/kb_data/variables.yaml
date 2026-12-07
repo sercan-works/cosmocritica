@@ -1,0 +1,150 @@
+# Değişkenler — özgün Türkçe metin. Seçenekler (renk/ton) motorun anahtarlarıyla eşleşir.
+section: variable
+status: review
+entries:
+  determination:
+    keynote: Bedenin nasıl beslendiği
+    summary: Belirlenim, Tasarım Güneşi'nin renginden okunur ve bedenin hangi koşullarda en iyi beslendiğini anlatır.
+    body_md: |
+      Belirlenim (beslenme) bedenle ilgilidir: ne yediğimizden çok, nasıl ve hangi koşullarda yediğimiz. Bu değişken sol üstteki oktan okunur; okun yönü bedenin aktif (sola) ya da alıcı (sağa) biçimde mi çalıştığını gösterir.
+
+      Belirlenim bir diyet reçetesi değildir; bedenin dikkatini ve sindirimini destekleyen koşulları anlamak için bir başlangıç noktasıdır. Uygulama yavaş ve deneysel olmalıdır.
+    options:
+      appetite:
+        keynote: Düzen ya da serbestlik içinde, iştahın ritmi
+        summary: Ya sırayla, tek tek yemek; ya da istediği anda, karışık yemek. İştahın ritmi belirleyicidir.
+      taste:
+        keynote: Tadın açık ya da seçici olduğu beslenme
+        summary: Tadı seçerek ya da tamamen açık bir damakla beslenmek; seçicilik burada bir bilgeliktir.
+      thirst:
+        keynote: Sıcak ya da soğuk, içecek ve sıcaklık
+        summary: Yiyecek ve içeceğin sıcaklığı ile susuzluğun dengesi beslenmeyi belirler.
+      touch:
+        keynote: Sakin ya da hareketli bir ortamda yemek
+        summary: Yemek sırasında ortamın sakinliği ya da hareketliliği sindirimi etkiler.
+      sound:
+        keynote: Yüksek ya da alçak sesli ortam
+        summary: Yemek sırasında ortamdaki sesin düzeyi, bedenin besini alma biçimini etkiler.
+      light:
+        keynote: Gündüz ya da gece, ışık koşulları
+        summary: Beslenmenin günün aydınlık ya da karanlık saatlerine göre düzenlenmesi.
+  environment:
+    keynote: Doğru fiziksel ortam
+    summary: Ortam, Tasarım Düğümü'nün renginden okunur ve kişinin kendini en sağlıklı hissettiği fiziksel çevreyi anlatır.
+    body_md: |
+      Ortam değişkeni sol alttaki oktan okunur. Kişinin hangi tür mekânlarda daha berrak düşündüğünü ve doğru insanlarla karşılaştığını gösterir. Bir ev seçerken, çalışma alanı kurarken ya da tatil planlarken yol gösterici olabilir.
+    options:
+      caves:
+        keynote: Korunaklı, arkası kapalı alanlar
+        summary: Sırtının korunduğu, seçici ve sakin mekânlar.
+      markets:
+        keynote: Alışverişin ve insan akışının olduğu yerler
+        summary: Hareketli, iç içe ya da bağımsız alışveriş ortamları.
+      kitchens:
+        keynote: Üretimin ve dönüşümün olduğu yerler
+        summary: Bir şeyin hazırlandığı, ıslak ya da kuru üretim alanları.
+      mountains:
+        keynote: Yüksek, geniş bakış açısı olan yerler
+        summary: Aktif ya da pasif biçimde yukarıdan bakılan ortamlar.
+      valleys:
+        keynote: Geçişlerin ve dar alanların olduğu yerler
+        summary: Hem kalabalıktan uzak hem de yollar arasında kalan ortamlar.
+      shores:
+        keynote: İki dünyanın birleştiği yerler
+        summary: Kıyı, eşik ve sınırların buluştuğu, gün doğumu ya da batımı gibi geçiş anları.
+  motivation:
+    keynote: Bilinçli itici güç
+    summary: Motivasyon, Kişilik Güneşi'nin renginden okunur ve kişiyi gerçekte neyin harekete geçirdiğini anlatır.
+    body_md: |
+      Motivasyon sağ üstteki oktan okunur. Kişinin bilgiyi hangi niyetle aldığını ve paylaştığını gösterir. Doğru motivasyonla hareket etmek, zihnin yanlış nedenlerle karar vermesini önler.
+    options:
+      fear:
+        keynote: Korku — dikkat ve tetikte olma
+        summary: Bilinmeyene karşı tetikte olmak; sağlıklı biçimde yaşandığında bir uyarı sistemi.
+      hope:
+        keynote: Umut — olabileceğe yönelme
+        summary: Gelecekte daha iyi bir şeyin mümkün olduğuna duyulan inanç.
+      desire:
+        keynote: Arzu — istemek ve peşinden gitmek
+        summary: Yeni olanı deneyimleme ve elde etme isteği.
+      need:
+        keynote: İhtiyaç — eksik olanı tamamlamak
+        summary: Neyin gerekli olduğunu görmek ve onu sağlamak.
+      guilt:
+        keynote: Suçluluk — doğru olanı yapma duygusu
+        summary: Sorumluluk ve vicdanla hareket etmek.
+      innocence:
+        keynote: Masumiyet — beklentisiz merak
+        summary: Önyargısız, saf bir ilgiyle yaklaşmak.
+  perspective:
+    keynote: Bilinçli bakış açısı
+    summary: Perspektif, Kişilik Düğümü'nün renginden okunur ve kişinin dünyaya hangi açıdan baktığını anlatır.
+    body_md: |
+      Perspektif sağ alttaki oktan okunur. Kişinin dikkatini neye odakladığını ve bir durumu hangi açıdan değerlendirdiğini gösterir.
+    options:
+      survival:
+        keynote: Hayatta kalma — neyin gerçekten önemli olduğu
+        summary: Temel ve pratik olana odaklanan bakış.
+      possibility:
+        keynote: Olasılık — neyin mümkün olduğu
+        summary: Seçeneklerin genişliğini gören bakış.
+      power:
+        keynote: Güç — kimin neyi yönettiği
+        summary: Güç ilişkilerini ve etkiyi gören bakış.
+      wanting:
+        keynote: İsteme — neyin arzulandığı
+        summary: İnsanların ve kendisinin neyi istediğini gören bakış.
+      probability:
+        keynote: İhtimal — neyin olası olduğu
+        summary: Olasılıkları tartan, hesaplı bakış.
+      personal:
+        keynote: Kişisel — bunun bana ne anlattığı
+        summary: Her şeyi kişisel deneyim üzerinden değerlendiren bakış.
+  cognition:
+    keynote: Algının hangi duyu üzerinden çalıştığı
+    summary: Biliş, Tasarım tarafının tonundan okunur ve bedenin dünyayı hangi duyu kanalıyla algıladığını anlatır.
+    body_md: |
+      Biliş değişkeni algıyı ince ayar düzeyinde tarif eder. Bu katman uzman okuma gerektirir; buradaki açıklamalar başlangıç niteliğindedir.
+    options:
+      smell:
+        keynote: Koku — sezgisel ayırt etme
+        summary: Doğru olanın "kokusunu almak".
+      taste:
+        keynote: Tat — seçicilik
+        summary: Uygun olanı tadarak ayırt etmek.
+      outer_vision:
+        keynote: Dış görü — gözlem
+        summary: Görüneni dikkatle izlemek.
+      inner_vision:
+        keynote: İç görü — imgeleme
+        summary: İçte canlanan imgeler üzerinden kavramak.
+      feeling:
+        keynote: Hissetme — duygusal algı
+        summary: Ortamın havasını hissederek anlamak.
+      touch:
+        keynote: Dokunma — temas
+        summary: Fiziksel temas ve yakınlıkla algılamak.
+  sense:
+    keynote: Kişilik tarafının algı tonu
+    summary: His, Kişilik tarafının tonundan okunur ve zihnin bilgiyi hangi tutumla aldığını anlatır.
+    body_md: |
+      His değişkeni bilinçli algının tonudur. Bu katman uzman okuma gerektirir; buradaki açıklamalar başlangıç niteliğindedir.
+    options:
+      security:
+        keynote: Güvenlik
+        summary: Bilgiyi güvenilir bir zemin arayarak almak.
+      uncertainty:
+        keynote: Belirsizlik
+        summary: Bilgiyi soru işaretleriyle, açık uçlu almak.
+      action:
+        keynote: Eylem
+        summary: Bilgiyi uygulamaya dönüştürerek almak.
+      meditation:
+        keynote: Meditasyon
+        summary: Bilgiyi içe dönerek, sindirerek almak.
+      judgment:
+        keynote: Yargı
+        summary: Bilgiyi değerlendirerek, karşılaştırarak almak.
+      acceptance:
+        keynote: Kabul
+        summary: Bilgiyi olduğu gibi kabul ederek almak.

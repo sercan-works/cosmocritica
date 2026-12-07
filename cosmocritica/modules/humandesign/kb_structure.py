@@ -8,6 +8,7 @@ written in the admin or seeded from YAML are left alone.
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
@@ -53,6 +54,8 @@ VARIABLE_VALUES: dict[str, dict[int, str]] = {
     "cognition": COGNITION,
     "sense": SENSE,
 }
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -346,5 +349,10 @@ def on_post_migrate(sender, app_config=None, using="default", **kwargs) -> None:
         return
     from django.utils import translation
 
+    from .kb_content import seed_content
+
     with translation.override(settings.LANGUAGE_CODE):
         sync_structure()
+    report = seed_content()
+    for problem in report.errors + [f"atlandı (editör değiştirmiş): {c}" for c in report.conflicts]:
+        logger.warning("KB metni: %s", problem)

@@ -7,6 +7,7 @@
     <p class="eyebrow">Human Design</p>
     <h1 class="text-3xl sm:text-4xl">{% translate "Bilgi bankası" %}</h1>
     <p class="text-muted">{% translate "Haritanızdaki her terimin ne anlama geldiğini buradan okuyabilirsiniz. Harita sayfasındaki her özellik ilgili maddeye bağlanır." %}</p>
+    {% include "humandesign/kb/_search_form.html" %}
   </header>
   <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {% for s in sections %}
