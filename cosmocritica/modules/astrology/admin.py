@@ -12,7 +12,8 @@ from unfold.admin import ModelAdmin
 
 from cosmocritica.kb.admin import KBStatusActions
 
-from .models import AstroText, PersonNatal
+from . import kb_keys as K
+from .models import NODE_LIST_FIELDS, AstroText, PersonNatal
 
 
 @admin.register(PersonNatal)
@@ -42,11 +43,18 @@ class PersonNatalAdmin(ModelAdmin):
 @admin.register(AstroText)
 class AstroTextAdmin(KBStatusActions, ModelAdmin, TranslationAdmin):
     list_display = ("title", "keynote", "status", "has_text_flag", "updated_at")
-    list_filter = ("status", "kind", "body", "sign", "house")
+    list_filter = ("status", "kind", "body", "other", "tone", "sign", "house")
     search_fields = ("title", "key", "keynote", "summary")
-    readonly_fields = ("key", "kind", "body", "sign", "house")
+    readonly_fields = ("key", "kind", "body", "other", "tone", "sign", "house")
     fields = ("key", "title", "keynote", "summary", "body_md", "status")
     list_per_page = 100
+
+    def get_fields(self, request, obj=None):
+        fields = super().get_fields(request, obj)
+        if obj is not None and K.has_lists(obj.key):
+            # Node axes and the money texts also list what to lean into and what to loosen.
+            return (*fields[:-1], *NODE_LIST_FIELDS, fields[-1])
+        return fields
 
     def has_add_permission(self, request):
         return False

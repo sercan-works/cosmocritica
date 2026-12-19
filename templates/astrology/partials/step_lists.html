@@ -1,0 +1,19 @@
+{% load i18n %}
+{% comment %}Two lists side by side: what to loosen (release) and what to lean into (toward).
+Give release, toward, release_title, toward_title; release_symbol and toward_symbol are optional glyphs.{% endcomment %}
+{% if release or toward %}
+<div class="grid gap-3 md:grid-cols-2">
+  {% if release %}
+  <div class="step-list step-list--release" data-list="release">
+    <h4 class="step-list__title">{% if release_symbol %}<span class="astro-glyph" aria-hidden="true">{{ release_symbol }}</span> {% endif %}{{ release_title }}</h4>
+    <ul class="step-list__items">{% for item in release %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if toward %}
+  <div class="step-list step-list--toward" data-list="toward">
+    <h4 class="step-list__title">{% if toward_symbol %}<span class="astro-glyph" aria-hidden="true">{{ toward_symbol }}</span> {% endif %}{{ toward_title }}</h4>
+    <ul class="step-list__items">{% for item in toward %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</div>
+{% endif %}

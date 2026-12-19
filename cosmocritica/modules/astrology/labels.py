@@ -110,6 +110,12 @@ TONES: dict[str, Term] = {
     "hard": Term(_("Gergin")),
     "blend": Term(_("Kavuşum")),
 }
+#: How a pair's tone reads in titles: "Güneş – Ay · uyumlu açı".
+PAIR_TONES: dict[str, Term] = {
+    "blend": Term(_("kavuşum")),
+    "soft": Term(_("uyumlu açı")),
+    "hard": Term(_("gergin açı")),
+}
 HEMISPHERES: dict[str, Term] = {
     "above": Term(_("Ufkun üstü")),
     "below": Term(_("Ufkun altı")),

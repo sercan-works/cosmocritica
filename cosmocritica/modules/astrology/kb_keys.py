@@ -1,10 +1,20 @@
 """Keys of the reading texts (``AstroText.key``) and which combinations exist.
 
 ``sign:aries``, ``body:sun``, ``house:5``, ``element:fire``, ``modality:fixed``,
-``in_sign:sun:aries`` (a body in a sign) and ``in_house:sun:5`` (a body in a house).
+``in_sign:sun:aries`` (a body in a sign), ``in_house:sun:5`` (a body in a house),
+``aspect:trine`` (an aspect type) and ``pair:sun:moon:soft`` (two points in aspect,
+read by tone: blend for the conjunction, soft for trine and sextile, hard for square
+and opposition).
+
+Money and abundance: ``money:sign:taurus`` (the sign on the 2nd house cusp: how you
+earn), ``money:ruler:10`` (the house the 2nd house's ruler sits in: where the money
+comes from), ``money:jupiter:5`` (Jupiter's house: where abundance opens) and
+``money:planet:saturn`` (a planet in the 2nd house).
 """
 
 from __future__ import annotations
+
+from itertools import combinations
 
 from .engine.data.signs import ELEMENTS, MODALITIES, PLANETS, SIGNS
 
@@ -18,6 +28,23 @@ BODY_KEYS: tuple[str, ...] = (*PLANET_KEYS, "north_node", "south_node", "chiron"
 IN_SIGN_KEYS: tuple[str, ...] = (*PLANET_KEYS, *POINT_KEYS, "asc", "mc")
 #: Read in each house: the planets and the points (the angles define the houses).
 IN_HOUSE_KEYS: tuple[str, ...] = (*PLANET_KEYS, *POINT_KEYS)
+
+MAJOR_ASPECT_KEYS: tuple[str, ...] = ("conjunction", "opposition", "trine", "square", "sextile")
+TONE_KEYS: tuple[str, ...] = ("blend", "soft", "hard")
+ANGLE_KEYS: tuple[str, ...] = ("asc", "mc")
+#: These pairs stay in aspect for years and everyone born then shares them: the reading skips them.
+GENERATIONAL_PAIRS = frozenset({("uranus", "neptune"), ("uranus", "pluto"), ("neptune", "pluto")})
+#: Seen from the Earth, Mercury stays within 28° of the Sun and Venus within 47° (and the two
+#: within about 76° of each other), so these pairs only ever meet in some tones.
+POSSIBLE_TONES: dict[tuple[str, str], tuple[str, ...]] = {
+    ("sun", "mercury"): ("blend",),
+    ("sun", "venus"): ("blend",),
+    ("mercury", "venus"): ("blend", "soft"),
+}
+#: Order inside a pair key: the planets as listed, then the angles.
+PAIR_ORDER: tuple[str, ...] = (*PLANET_KEYS, *ANGLE_KEYS)
+#: Texts that also list steps to lean into (``toward``) and habits to loosen (``release``).
+LIST_PREFIXES: tuple[str, ...] = ("in_sign:north_node:", "in_house:north_node:", "money:sign:")
 
 
 def sign_key(sign: str) -> str:
@@ -48,6 +75,56 @@ def in_house_key(body: str, house: int) -> str:
     return f"in_house:{body}:{house}"
 
 
+def aspect_key(aspect: str) -> str:
+    return f"aspect:{aspect}"
+
+
+def pair_key(a: str, b: str, tone: str) -> str:
+    return f"pair:{a}:{b}:{tone}"
+
+
+def ordered(a: str, b: str) -> tuple[str, str] | None:
+    """The pair in key order, or None when either side has no pair texts (nodes, Chiron…)."""
+    if a not in PAIR_ORDER or b not in PAIR_ORDER:
+        return None
+    return (a, b) if PAIR_ORDER.index(a) < PAIR_ORDER.index(b) else (b, a)
+
+
+def pair_tones(a: str, b: str) -> tuple[str, ...]:
+    """Tones read for an ordered pair: planets with each other, planets on an angle (conjunction)."""
+    if b in ANGLE_KEYS:
+        return ("blend",) if a in PLANET_KEYS else ()
+    if (a, b) in GENERATIONAL_PAIRS:
+        return ()
+    return POSSIBLE_TONES.get((a, b), TONE_KEYS)
+
+
+def pairs() -> list[tuple[str, str]]:
+    """Every pair with texts: planet with planet, then planet with Ascendant and MC."""
+    planet_pairs = [p for p in combinations(PLANET_KEYS, 2) if pair_tones(*p)]
+    return planet_pairs + [(p, angle) for angle in ANGLE_KEYS for p in PLANET_KEYS]
+
+
+def money_sign_key(sign: str) -> str:
+    return f"money:sign:{sign}"
+
+
+def money_ruler_key(house: int) -> str:
+    return f"money:ruler:{house}"
+
+
+def money_jupiter_key(house: int) -> str:
+    return f"money:jupiter:{house}"
+
+
+def money_planet_key(body: str) -> str:
+    return f"money:planet:{body}"
+
+
+def has_lists(key: str) -> bool:
+    return key.startswith(LIST_PREFIXES)
+
+
 def all_keys() -> list[str]:
     """Every key, in the order the admin lists them."""
     keys = [sign_key(s) for s in SIGNS]
@@ -57,4 +134,10 @@ def all_keys() -> list[str]:
     keys += [modality_key(m) for m in MODALITIES]
     keys += [in_sign_key(b, s) for b in IN_SIGN_KEYS for s in SIGNS]
     keys += [in_house_key(b, h) for b in IN_HOUSE_KEYS for h in HOUSES]
+    keys += [aspect_key(a) for a in MAJOR_ASPECT_KEYS]
+    keys += [pair_key(a, b, t) for a, b in pairs() for t in pair_tones(a, b)]
+    keys += [money_sign_key(s) for s in SIGNS]
+    keys += [money_ruler_key(h) for h in HOUSES]
+    keys += [money_jupiter_key(h) for h in HOUSES]
+    keys += [money_planet_key(p) for p in PLANET_KEYS]
     return keys

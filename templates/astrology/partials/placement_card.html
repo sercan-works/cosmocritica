@@ -1,32 +1,39 @@
 {% load i18n %}
-{% comment %}card from reading.Reader.card / angle_card: one planet or point, its sign and house in plain words.{% endcomment %}
-<article class="placement" id="p-{{ card.key }}" data-placement="{{ card.key }}">
-  <header class="placement__head">
+{% comment %}card from reading.Reader.card / angle_card: one planet or point. Closed it shows where it sits and
+the one-line reading; open, the sign and house texts. Summary holds no headings or links (it is a button).{% endcomment %}
+<details class="reading-card" id="p-{{ card.key }}" data-placement="{{ card.key }}" data-card>
+  <summary class="reading-card__summary">
     <span class="placement__glyph astro-glyph" aria-hidden="true">{{ card.symbol }}</span>
-    <div class="flex min-w-0 flex-col gap-0.5">
-      <h3 class="placement__title">{{ card.label }}</h3>
-      <p class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ card.sign_symbol }}</span> {{ card.sign }}{% if card.house %} · {% blocktranslate with n=card.house %}{{ n }}. ev{% endblocktranslate %}{% endif %}</p>
-      {% if card.theme %}<p class="placement__theme">{{ card.theme }}</p>{% endif %}
+    <span class="flex min-w-0 flex-1 flex-col gap-1">
+      <span class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <span class="placement__title">{{ card.label }}</span>
+        <span class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ card.sign_symbol }}</span> {{ card.sign }}{% if card.house %} · {% blocktranslate with n=card.house %}{{ n }}. ev{% endblocktranslate %}{% endif %}</span>
+        {% if card.uncertain %}<span class="badge badge--warning">{% translate "saate bağlı" %}</span>{% endif %}
+      </span>
+      {% if card.sign_text.keynote %}<span class="placement__keynote">{{ card.sign_text.keynote }}</span>{% endif %}
+      {% if card.theme %}<span class="placement__theme">{{ card.theme }}</span>{% endif %}
+    </span>
+    <span class="reading-card__chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="reading-card__body">
+    {% if card.sign_text.summary %}
+    <div class="placement__part" data-part="sign">
+      <h4 class="placement__sub">{% blocktranslate with sign=card.sign %}{{ sign }} burcunda{% endblocktranslate %}</h4>
+      <p>{{ card.sign_text.summary }}</p>
     </div>
-  </header>
-  {% if card.sign_text %}
-  <div class="placement__part" data-part="sign">
-    <h4 class="placement__sub">{% blocktranslate with sign=card.sign %}{{ sign }} burcunda{% endblocktranslate %}</h4>
-    {% if card.sign_text.keynote %}<p class="placement__keynote">{{ card.sign_text.keynote }}</p>{% endif %}
-    {% if card.sign_text.summary %}<p>{{ card.sign_text.summary }}</p>{% endif %}
+    {% endif %}
+    {% if card.house_text %}
+    <div class="placement__part" data-part="house">
+      <h4 class="placement__sub">{% blocktranslate with n=card.house %}{{ n }}. evde{% endblocktranslate %}{% if card.house_area %} · {{ card.house_area }}{% endif %}</h4>
+      {% if card.house_text.keynote %}<p class="placement__keynote">{{ card.house_text.keynote }}</p>{% endif %}
+      {% if card.house_text.summary %}<p>{{ card.house_text.summary }}</p>{% endif %}
+    </div>
+    {% endif %}
+    {% if card.badges or card.uncertain %}
+    <ul class="placement__notes">
+      {% for badge in card.badges %}<li class="badge">{{ badge }}</li>{% endfor %}
+      {% for note in card.uncertain %}<li class="badge badge--warning">{{ note }}</li>{% endfor %}
+    </ul>
+    {% endif %}
   </div>
-  {% endif %}
-  {% if card.house_text %}
-  <div class="placement__part" data-part="house">
-    <h4 class="placement__sub">{% blocktranslate with n=card.house %}{{ n }}. evde{% endblocktranslate %}{% if card.house_area %} · {{ card.house_area }}{% endif %}</h4>
-    {% if card.house_text.keynote %}<p class="placement__keynote">{{ card.house_text.keynote }}</p>{% endif %}
-    {% if card.house_text.summary %}<p>{{ card.house_text.summary }}</p>{% endif %}
-  </div>
-  {% endif %}
-  {% if card.badges or card.uncertain %}
-  <ul class="placement__notes">
-    {% for badge in card.badges %}<li class="badge">{{ badge }}</li>{% endfor %}
-    {% for note in card.uncertain %}<li class="badge badge--warning">{{ note }}</li>{% endfor %}
-  </ul>
-  {% endif %}
-</article>
+</details>

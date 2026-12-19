@@ -24,3 +24,7 @@ if (hero) {
 } else if (document.querySelector("[data-chart-form]")) {
   void import("../forms/index").then(({ initChartForms }) => initChartForms(document));
 }
+const reading = document.querySelector<HTMLElement>("[data-reading]");
+if (reading) {
+  void import("../reading/index").then(({ initReading }) => initReading(reading));
+}

@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 
 from cosmocritica.kb.models import KBText
 
-from .labels import HOUSE_SYSTEMS, SIGNS, TEXT_BODIES
+from .labels import HOUSE_SYSTEMS, SIGNS, TEXT_BODIES, TONES
 
 
 def _choices(vocabulary: dict) -> list[tuple[str, str]]:
@@ -70,6 +70,13 @@ class TextKind(models.TextChoices):
     IN_HOUSE = "in_house", _("Evde")
     ELEMENT = "element", _("Element")
     MODALITY = "modality", _("Nitelik")
+    ASPECT = "aspect", _("Açı türü")
+    PAIR = "pair", _("İki gezegen arasındaki açı")
+    MONEY = "money", _("Para ve bolluk")
+
+
+#: Bullet lists the lunar-node and money texts fill (one item per line; see ``kb_keys.has_lists``).
+NODE_LIST_FIELDS = ("toward", "release")
 
 
 class AstroText(KBText):
@@ -87,7 +94,24 @@ class AstroText(KBText):
     )
     sign = models.CharField(_("burç"), max_length=12, choices=_choices(SIGNS), blank=True, editable=False)
     house = models.PositiveSmallIntegerField(_("ev"), null=True, blank=True, editable=False)
+    other = models.CharField(
+        _("ikinci gezegen / nokta"), max_length=12, choices=_choices(TEXT_BODIES), blank=True, editable=False
+    )
+    tone = models.CharField(_("açı tonu"), max_length=5, choices=_choices(TONES), blank=True, editable=False)
     order = models.PositiveIntegerField(_("sıra"), default=0, editable=False)
+    #: Lunar-node and money texts: steps to lean into and habits to loosen.
+    toward = models.TextField(
+        _("yönelmeniz gerekenler"),
+        blank=True,
+        help_text=_("Ay düğümü ve para metinleri: sizi büyüten adımlar. Her satır bir madde."),
+    )
+    release = models.TextField(
+        _("bırakmanız gerekenler"),
+        blank=True,
+        help_text=_(
+            "Ay düğümü ve para metinleri: tanıdık ama sizi tutan alışkanlıklar. Her satır bir madde."
+        ),
+    )
 
     class Meta:
         ordering = ["order", "key"]

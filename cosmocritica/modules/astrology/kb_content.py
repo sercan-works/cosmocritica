@@ -1,7 +1,7 @@
 """Original Turkish reading texts (``kb_data/*.yaml``) → ``AstroText`` rows, without overwriting editors.
 
-``basics.yaml`` holds the signs, bodies, houses, elements and modalities; every other
-file holds one body's texts in the signs and in the houses::
+``basics.yaml`` holds the signs, bodies, houses, elements and modalities; a file with
+``body:`` holds that body's texts in the signs and in the houses::
 
     body: sun
     status: review          # given to each entry on its first seed (default: review)
@@ -9,6 +9,36 @@ file holds one body's texts in the signs and in the houses::
       aries: {keynote: …, summary: …}
     houses:
       1: {keynote: …, summary: …}
+
+The North Node's texts also list what to move toward and what to loosen (the South
+Node's side of the axis); a list is stored one item per line::
+
+    signs:
+      taurus:
+        keynote: …
+        summary: …
+        toward: [Kendi emeğinizle güvence kurmak, …]
+        release: [Hayatı sürekli kriz içinde yaşamak, …]
+
+Aspect texts may sit in any file without ``body:``: ``aspects`` (by type) and
+``pairs`` (two points, then the tone)::
+
+    aspects:
+      trine: {keynote: …, summary: …}
+    pairs:
+      sun-moon:
+        blend: {keynote: …, summary: …}
+        soft: {…}
+        hard: {…}
+
+Money texts sit under ``money`` in a file without ``body:``; the 2nd house signs also
+carry ``toward`` and ``release`` lists::
+
+    money:
+      signs: {taurus: {keynote: …, summary: …, toward: […], release: […]}}
+      rulers: {10: {…}}      # where the 2nd house's ruler sits
+      jupiter: {5: {…}}      # Jupiter's house
+      planets: {saturn: {…}} # a planet in the 2nd house
 
 Ownership works as in the Human Design KB (see ``cosmocritica.kb.seeding``): once an
 editor changes a row in the admin, the seed skips it and reports a conflict unless
@@ -40,9 +70,19 @@ BASIC_GROUPS = {
     "houses": K.house_key,
     "elements": K.element_key,
     "modalities": K.modality_key,
+    "aspects": K.aspect_key,
+}
+#: Group name under ``money:`` → key builder.
+MONEY_GROUPS = {
+    "signs": K.money_sign_key,
+    "rulers": K.money_ruler_key,
+    "jupiter": K.money_jupiter_key,
+    "planets": K.money_planet_key,
 }
 #: What the reading shows of every row.
 REQUIRED = ("keynote", "summary")
+#: Fields written as YAML lists, stored one item per line.
+LIST_FIELDS = ("toward", "release")
 
 
 @dataclass
@@ -64,8 +104,34 @@ class ContentReport:
 # --- loading -----------------------------------------------------------------------------
 
 
+def _joined(values: dict) -> dict:
+    """Lists of strings become one item per line; anything else is left for ``validate``."""
+    out = dict(values)
+    for name in LIST_FIELDS:
+        items = out.get(name)
+        if isinstance(items, list) and all(isinstance(item, str) for item in items):
+            out[name] = "\n".join(item.strip() for item in items)
+    return out
+
+
 def _entries(raw: dict, group: str, build, status: str) -> dict[str, dict]:
-    return {build(k): {"status": status, **(v or {})} for k, v in (raw.get(group) or {}).items()}
+    return {build(k): {"status": status, **_joined(v or {})} for k, v in (raw.get(group) or {}).items()}
+
+
+def _pair_entries(raw: dict, status: str) -> dict[str, dict]:
+    entries = {}
+    for pair, tones in (raw.get("pairs") or {}).items():
+        a, _sep, b = str(pair).partition("-")
+        for tone, values in (tones or {}).items():
+            entries[K.pair_key(a, b, tone)] = {"status": status, **_joined(values or {})}
+    return entries
+
+
+def _money_entries(raw: dict, status: str) -> dict[str, dict]:
+    money = raw.get("money") or {}
+    return {
+        key: v for g, build in MONEY_GROUPS.items() for key, v in _entries(money, g, build, status).items()
+    }
 
 
 def load_data(data_dir: Path = DATA_DIR) -> tuple[dict[str, dict], list[str]]:
@@ -78,6 +144,8 @@ def load_data(data_dir: Path = DATA_DIR) -> tuple[dict[str, dict], list[str]]:
         body = raw.get("body")
         if body is None:
             groups = {g: _entries(raw, g, build, status) for g, build in BASIC_GROUPS.items()}
+            groups["pairs"] = _pair_entries(raw, status)
+            groups["money"] = _money_entries(raw, status)
         else:
             groups = {
                 "signs": _entries(raw, "signs", lambda s, b=body: K.in_sign_key(b, s), status),
@@ -98,7 +166,7 @@ def validate(key: str, values: dict, known: set[str], fields: tuple[str, ...]) -
     if values.get("status") not in KBStatus.values:
         errors.append(f"{key}: geçersiz durum “{values.get('status')}”")
     errors += [
-        f"{key}: “{name}” metin olmalı"
+        f"{key}: “{name}” metin listesi olmalı" if name in LIST_FIELDS else f"{key}: “{name}” metin olmalı"
         for name in fields
         if name in values and not isinstance(values[name], str)
     ]

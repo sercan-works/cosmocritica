@@ -1,78 +1,344 @@
 # Kuzey Ay Düğümü burçlarda ve evlerde. Güney Düğüm her zaman karşı burçta ve karşı evdedir;
 # metinler bu ekseni birlikte anlatır. Cosmo Critica için özgün Türkçe metin.
+# toward: Kuzey Düğüm'ün yönü, sizi büyüten adımlar.
+# release: Güney Düğüm'ün tarafı, tanıdık ama fazla yaslanınca sizi tutan alışkanlıklar.
 body: north_node
 status: review
 signs:
   aries:
     keynote: Kendi ayakları üzerinde durmak
     summary: Başkalarına uyum sağlamak ve onay beklemek size tanıdık gelir. Büyümeniz, kendi isteklerinizi tanıyıp cesaretle harekete geçtiğinizde başlar.
+    toward:
+      - Ne istediğinizi kendinize açıkça sormak
+      - İlk adımı onay beklemeden atmak
+      - Gerektiğinde “hayır” diyebilmek
+      - Tek başınıza zaman geçirip kendinizi tanımak
+      - Cesaret isteyen işlere gönüllü olmak
+    release:
+      - Her kararda başkalarının onayını beklemek
+      - Çatışma çıkmasın diye kendi isteğinizden vazgeçmek
+      - Kendinizi yalnızca ilişkileriniz üzerinden tanımlamak
+      - Herkesi memnun etmeye çalışmak
+      - Seçenekleri tartarken harekete geçmeyi ertelemek
   taurus:
     keynote: Sadeliğe ve huzura yönelmek
     summary: Kriz, yoğunluk ve başkalarının kaynakları size tanıdık alanlardır. Kendi değerlerinizi kurmak ve hayatın basit keyiflerinde huzur bulmak büyüme yolunuzdur.
+    toward:
+      - Kendi emeğinizle maddi ve duygusal güvence kurmak
+      - Neye değer verdiğinizi netleştirmek
+      - Bedeninize, doğaya ve basit keyiflere zaman ayırmak
+      - Sabırla, adım adım ilerlemek
+      - Sakinliği sıkıcılık değil şifa olarak görmek
+    release:
+      - Hayatı sürekli kriz ve yoğunluk içinde yaşamak
+      - Kontrolü kaybetme korkusuyla insanları sınamak
+      - Başkalarının kaynaklarına ve onayına bağlı kalmak
+      - Eski kırgınlıkları defalarca yeniden yaşamak
+      - Her şeyin altında gizli bir anlam aramak
   gemini:
     keynote: Merakla dinlemek
     summary: Büyük doğrular ve kesin inançlar size kolay gelir. Gelişiminiz, soru sormayı, dinlemeyi ve farklı bakış açılarını merakla keşfetmeyi öğrendiğinizde hızlanır.
+    toward:
+      - Soru sormak ve cevabı gerçekten merak etmek
+      - Farklı görüşleri yargılamadan dinlemek
+      - Kardeşlerinizle, komşularınızla, yakın çevrenizle bağ kurmak
+      - Okumaya, yazmaya ve kısa kurslarla öğrenmeye devam etmek
+      - Gündelik ayrıntılardaki zenginliği fark etmek
+    release:
+      - Doğrunun yalnızca sizde olduğuna inanmak
+      - Dinlemeden öğüt vermek
+      - Ayrıntıları önemsiz görüp büyük resimde kaybolmak
+      - Mutluluğu hep başka bir yerde, başka bir hayatta aramak
+      - Fikirlerinizi tartışmaya kapatmak
   cancer:
     keynote: Duygulara ve yuvaya açılmak
     summary: Başarı, kontrol ve sorumluluk size tanıdık bir alan. Büyümeniz, duygularınızı kabul edip sevdiklerinizle sıcak bir yuva kurduğunuzda gelir.
+    toward:
+      - Duygularınızı tanıyıp sevdiklerinizle paylaşmak
+      - Yardım istemeyi ve özen görmeyi kabul etmek
+      - Evinizi gerçekten dinlendiğiniz bir yuvaya dönüştürmek
+      - Ailenizle ve köklerinizle bağınızı güçlendirmek
+      - Kendinize bir çocuğa gösterdiğiniz şefkatle yaklaşmak
+    release:
+      - Değerinizi yalnızca başarı ve unvanla ölçmek
+      - Duygularınızı güçsüzlük sayıp bastırmak
+      - Her şeyi tek başınıza kontrol etmeye çalışmak
+      - İşi ailenin ve dinlenmenin önüne koymak
+      - Sevgiyi hak etmek için hep daha çok çalışmak
   leo:
     keynote: Kalbinden yaşamak
     summary: Grubun içinde kaybolmak ve geri planda kalmak size rahat gelir. Gelişiminiz, kendi yaratıcılığınızı ortaya koyup görünür olmaya cesaret ettiğinizde başlar.
+    toward:
+      - Yaratıcılığınızı ortaya koyup görünür olmak
+      - Kalbinizden geleni korkmadan ifade etmek
+      - Oyuna, neşeye ve keyfe yer açmak
+      - Bir projenin ya da grubun önüne geçip sorumluluk almak
+      - Sevginizi açıkça ve cömertçe göstermek
+    release:
+      - Grubun içinde kaybolup geri planda kalmak
+      - Duygularınızı mantıkla soğutup mesafeli durmak
+      - “Herkes için” derken kendi isteklerinizi görmezden gelmek
+      - Farklı olmayı bir kalkan gibi kullanmak
+      - Takdir görmekten utanmak
   virgo:
     keynote: Hayali düzene dökmek
     summary: Hayallere, sezgilere ve kaçışa yönelmek size tanıdıktır. Büyümeniz, günlük bir düzen kurup somut ve faydalı işler ürettiğinizde gerçekleşir.
+    toward:
+      - Günlük bir düzen ve sağlıklı alışkanlıklar kurmak
+      - Hayallerinizi somut, küçük adımlara bölmek
+      - Yardım ederken sınırlarınızı korumak
+      - Bedeninize ve sağlığınıza özen göstermek
+      - İşinizde ustalaşıp faydalı olmanın tadını çıkarmak
+    release:
+      - Zorlukta hayallere ya da kaçışa sığınmak
+      - Sınır koymadan herkesin yükünü taşımak
+      - Kendinizi kurban gibi hissetmek
+      - Belirsizlikte sürüklenip kararı akışa bırakmak
+      - Planı ve düzeni ruhsuz bulmak
   libra:
     keynote: Birlikte büyümek
     summary: Tek başına hareket etmek ve kendi yolunuzu çizmek size kolay gelir. Gelişiminiz, işbirliği yapmayı ve karşınızdakini gerçekten görmeyi öğrendiğinizde başlar.
+    toward:
+      - İşbirliği yapmak ve birlikte karar almak
+      - Karşınızdakinin gözünden bakabilmek
+      - Nezaketi ve uzlaşmayı bir güç olarak görmek
+      - İlişkilerinize emek ve zaman ayırmak
+      - Hayatınıza denge ve güzellik katmak
+    release:
+      - Her şeyi tek başınıza yapmakta ısrar etmek
+      - Önce davranıp sonra düşünmek
+      - İlişkileri bir yarış gibi görmek
+      - Sabırsızlıkla karşınızdakinin sözünü kesmek
+      - Kendi ihtiyacınızı her zaman öne koymak
   scorpio:
     keynote: Değişime teslim olmak
     summary: Güvenliğe, konfora ve alışkanlıklara tutunmak size tanıdıktır. Büyümeniz, derin bağlara açılıp değişime izin verdiğinizde gerçekleşir.
+    toward:
+      - Değişime ve bitişlere izin vermek
+      - Kaynaklarınızı, duygularınızı ve hayatınızı biriyle paylaşmak
+      - Korkularınızla ve gölge yanınızla yüzleşmek
+      - Güvene dayalı derin bağlar kurmak
+      - Krizleri yeniden doğuş fırsatı olarak görmek
+    release:
+      - Konfor alanınızdan çıkmamak için değişime direnmek
+      - Güvenliği yalnızca maddi şeylerde aramak
+      - Eşyaya, alışkanlığa ve insanlara sıkıca tutunmak
+      - Eski düzeni inatla korumak
+      - Derin duygulardan rahatsız olup yüzeyde kalmak
   sagittarius:
     keynote: Anlamın peşinden gitmek
     summary: Bilgi toplamak ve her şeyi konuşmak size kolay gelir. Gelişiminiz, kendi inancınızı bulup büyük resme güvendiğinizde başlar.
+    toward:
+      - Kendi inancınızı ve hayat felsefenizi bulmak
+      - Sezgilerinize ve iç pusulanıza güvenmek
+      - Seyahat etmek ve farklı kültürleri tanımak
+      - Bir konuda derinleşip bildiğinizi paylaşmak
+      - Büyük resme bakıp uzun vadeli bir anlam kurmak
+    release:
+      - Bitmek bilmeyen bilgi toplama ve araştırma
+      - Her şeyi konuşup hiçbir şeye karar vermemek
+      - Başkalarının fikrine göre yön değiştirmek
+      - Ayrıntılara boğulup anlamı kaçırmak
+      - Dedikodu ve yüzeysel sohbetlerle oyalanmak
   capricorn:
     keynote: Sorumluluk alıp yön çizmek
     summary: Ailenin ve tanıdık duyguların güvenliği size rahat gelir. Büyümeniz, kendi hedeflerinizi koyup dünyada sorumluluk aldığınızda gerçekleşir.
+    toward:
+      - Kendi hedeflerinizi koyup plan yapmak
+      - İşte ve toplumda sorumluluk almak
+      - Duygularınızı dinleyip onlara yön vermek
+      - Disiplini kendinize verdiğiniz bir söz olarak görmek
+      - Kendi otoritenizi ve sözünüzün ağırlığını kabul etmek
+    release:
+      - Ailenin ya da geçmişin güvenli alanında saklanmak
+      - Ruh halinize göre karar vermek
+      - Başkalarına bakarken kendinizi unutmak
+      - Kırılma korkusuyla risk almaktan kaçınmak
+      - Geçmişe duyulan özlemle bugünü ertelemek
   aquarius:
     keynote: Topluluk için var olmak
     summary: Kişisel ışığınız ve takdir görmek size tanıdık bir alan. Gelişiminiz, yeteneklerinizi ortak bir amaç için kullandığınızda derinleşir.
+    toward:
+      - Yeteneklerinizi ortak bir amaç için kullanmak
+      - Arkadaşlıklara ve topluluklara emek vermek
+      - Herkesin katkısını görüp değer vermek
+      - Yeniliğe, geleceğe ve özgün fikirlere açılmak
+      - Kendinizi bir bütünün parçası olarak hissetmek
+    release:
+      - Her şeyin sizin etrafınızda dönmesini beklemek
+      - Takdir görmediğinizde kırılmak
+      - Kişisel gururu ortak amacın önüne koymak
+      - Hep sahnenin ortasında kalma ihtiyacı
+      - Dramayı ilgi çekmenin yolu olarak kullanmak
   pisces:
     keynote: Akışa güvenmek
     summary: Kontrol, analiz ve kusursuzluk çabası size tanıdıktır. Büyümeniz, sezgilerinize güvenip hayata ve şefkate teslim olduğunuzda başlar.
+    toward:
+      - Sezgilerinize ve hayatın akışına güvenmek
+      - Kusurları şefkatle kabul etmek
+      - Sanat, müzik ya da meditasyonla ruhunuzu beslemek
+      - Yalnız kalıp dinlenmeye izin vermek
+      - Kendinizi daha büyük bir bütünün parçası olarak görmek
+    release:
+      - Her şey kusursuz olsun diye kendinizi yıpratmak
+      - Sürekli analiz edip eleştirmek
+      - Kontrol edemediğiniz şeyler için kaygılanmak
+      - Değerinizi ne kadar çalıştığınızla ölçmek
+      - Kendinize ve başkalarına karşı aşırı katı olmak
 houses:
   1:
     keynote: Kendini öne koymak
     summary: Başkalarının ihtiyaçlarına göre şekillenmek size tanıdık gelir. Büyümeniz, kendi kimliğinizi ve bağımsızlığınızı ortaya koyduğunuzda başlar.
+    toward:
+      - Kendi başınıza karar vermek
+      - Görünüşünüzle, tarzınızla ve bedeninizle barışmak
+      - Kendi projelerinizi başlatmak
+      - Bağımsızlığınızı bir güç olarak yaşamak
+    release:
+      - Kimliğinizi ilişkileriniz üzerinden tanımlamak
+      - Her kararı önce partnerinize danışmak
+      - Başkalarının ihtiyaçlarını hep kendinizinkinin önüne koymak
+      - Yalnız kalmaktan korkmak
   2:
     keynote: Kendi değerini kurmak
     summary: Başkalarının kaynakları ve yoğun bağlar size tanıdık bir alan. Gelişiminiz, kendi emeğinizle güvence oluşturup öz değerinizi tanıdığınızda hızlanır.
+    toward:
+      - Kendi gelirinizi ve birikiminizi oluşturmak
+      - Yeteneklerinizin değerini bilmek
+      - Neye değer verdiğinizi netleştirmek
+      - Huzuru ve sadeliği seçmek
+    release:
+      - Başkalarının parasına ya da kaynağına bağlı kalmak
+      - İlişkilerde güç mücadelesine girmek
+      - Kendinizi ancak krizlerin içinde canlı hissetmek
+      - Başkalarının sırlarını ve yüklerini taşımak
   3:
     keynote: Yakındakini keşfetmek
     summary: Büyük fikirler ve uzak ufuklar size kolay gelir. Büyümeniz, yakın çevrenizle iletişim kurup günlük öğrenmeye açıldığınızda gelir.
+    toward:
+      - Yakın çevrenizle düzenli iletişim kurmak
+      - Kardeşlerinizle ve komşularınızla bağ kurmak
+      - Kısa yolculuklara ve yeni deneyimlere açık olmak
+      - Yazarak, konuşarak ve sorarak öğrenmek
+    release:
+      - Her konuda kesin hükümler vermek
+      - Gözünüzü hep uzaktaki bir hedefe ya da başka bir yere dikmek
+      - Ders vermeyi dinlemenin önüne koymak
+      - Gündelik işleri önemsiz görmek
   4:
     keynote: Köklerine dönmek
     summary: Kariyer ve toplumsal başarı size tanıdık bir alan. Gelişiminiz, iç dünyanıza, ailenize ve yuvanıza zaman ayırdığınızda derinleşir.
+    toward:
+      - Evinize ve ailenize zaman ayırmak
+      - Duygusal köklerinizi ve geçmişinizi anlamak
+      - Kendinize güvenli bir iç alan kurmak
+      - Başarıyı iç huzurunuzla da ölçmek
+    release:
+      - Kariyeri ve itibarı her şeyin önüne koymak
+      - Hep güçlü ve kontrolde görünmeye çalışmak
+      - Başarıyı değerinizin tek ölçüsü saymak
+      - Özel hayatınızı sürekli ertelemek
   5:
     keynote: Kalbini ortaya koymak
     summary: Grupların içinde olmak ve ortak hedeflerin peşinden gitmek size rahat gelir. Büyümeniz, kişisel yaratıcılığınızı ve sevme cesaretinizi ortaya koyduğunuzda başlar.
+    toward:
+      - Yaratıcı bir uğraşa kalbinizi koymak
+      - Aşka ve romantizme cesaretle açılmak
+      - Çocuklarla, oyunla ve neşeyle bağ kurmak
+      - Kendinizi ifade edip takdiri kabul etmek
+    release:
+      - Grubun beklentilerine göre yaşamak
+      - Kişisel isteklerinizi “ortak iyilik” adına ertelemek
+      - Duygusal mesafeyi güvenli sanmak
+      - Arkadaş çevresinin içinde kaybolmak
   6:
     keynote: Gündelik hayatta faydalı olmak
     summary: İçe çekilmek ve hayallere dalmak size tanıdıktır. Gelişiminiz, düzenli bir rutin kurup somut biçimde faydalı olduğunuzda gerçekleşir.
+    toward:
+      - Düzenli bir günlük rutin kurmak
+      - Beslenmenize, uykunuza ve hareketinize özen göstermek
+      - Somut ve faydalı işler üretmek
+      - Yardımı sınırlarınızı koruyarak vermek
+    release:
+      - Zorluk anında içe çekilip ortadan kaybolmak
+      - Gerçekten hayallere kaçmak
+      - Düzensizliği özgürlük sanmak
+      - Kendinizi feda edip sonra tükenmek
   7:
     keynote: Ortaklığı öğrenmek
     summary: Kendi başınıza karar vermek size doğal gelir. Büyümeniz, ilişkilerde paylaşmayı ve karşınızdakini dinlemeyi öğrendiğinizde başlar.
+    toward:
+      - Ortaklıklara ve evliliğe emek vermek
+      - Karşınızdakini gerçekten dinlemek
+      - Uzlaşmayı ve birlikte karar almayı öğrenmek
+      - İlişkileri kendinizi tanıdığınız bir ayna olarak görmek
+    release:
+      - Her şeyi tek başınıza halletmeye çalışmak
+      - Kendi ihtiyaçlarınızı hep ilk sıraya koymak
+      - Başkalarına sormadan karar vermek
+      - Bağımsızlığı ilişkilerde bir kalkan gibi kullanmak
   8:
     keynote: Paylaşmaya ve dönüşmeye açılmak
     summary: Kendi kaynaklarınıza ve konforunuza tutunmak size tanıdıktır. Gelişiminiz, derin bağlara açılıp paylaşmaya cesaret ettiğinizde gelir.
+    toward:
+      - Kaynaklarınızı ve hayatınızı biriyle paylaşmak
+      - Güvene dayalı derin bir yakınlık kurmak
+      - Krizleri dönüşüm fırsatı olarak görmek
+      - İç dünyanızı ve psikolojinizi keşfetmek
+    release:
+      - Konfora ve sahip olduklarınıza sıkıca tutunmak
+      - Değişimden kaçmak için aynı yerde kalmak
+      - Güvenliği yalnızca parada aramak
+      - “Benim” ve “senin” ayrımında ısrar etmek
   9:
     keynote: Ufkunu genişletmek
     summary: Bilgi toplamak ve gündelik ayrıntılar size kolay gelir. Büyümeniz, anlam aradığınızda, yolculuğa çıktığınızda ve kendi felsefenizi kurduğunuzda gerçekleşir.
+    toward:
+      - Kendi inancınızı ve felsefenizi kurmak
+      - Uzak yolculuklara ve farklı kültürlere açılmak
+      - Yükseköğrenim ya da derin bir uzmanlık edinmek
+      - Öğrendiklerinizi öğretmek ve paylaşmak
+    release:
+      - Sürekli bilgi toplayıp bir sonuca varmamak
+      - Herkesin fikrine göre yön değiştirmek
+      - Gündelik koşturmaca içinde kaybolmak
+      - Konuşmayı derinleşmenin yerine koymak
   10:
     keynote: Dünyada yerini almak
     summary: Ailenin ve evin güvenli alanı size tanıdık gelir. Gelişiminiz, kendi hedeflerinizi koyup toplumda sorumluluk aldığınızda başlar.
+    toward:
+      - Kendi kariyer hedeflerinizi koymak
+      - Toplumda sorumluluk alıp görünür olmak
+      - Kendi otoritenizi kabul etmek
+      - Uzun vadeli bir yol çizmek
+    release:
+      - Evin ve ailenin güvenli alanında saklanmak
+      - Yönünüzü ailenin beklentilerine göre seçmek
+      - Görünür olmaktan çekinmek
+      - Geçmişe takılı kalmak
   11:
     keynote: Ortak hayallere katılmak
     summary: Kişisel ifadeniz ve takdir görmek size tanıdıktır. Büyümeniz, topluluklarla birlikte çalışıp ortak bir gelecek için emek verdiğinizde gelir.
+    toward:
+      - Topluluklara ve gönüllü işlere katılmak
+      - Arkadaşlıklarınızı beslemek
+      - Ortak hayaller ve gelecek için çalışmak
+      - Yeteneklerinizi bir ekipte paylaşmak
+    release:
+      - Hep takdir ve alkış beklemek
+      - Kişisel dramayı ön plana çıkarmak
+      - Yalnızca kendi projenize odaklanmak
+      - Sahneyi paylaşmaktan kaçınmak
   12:
     keynote: İç dünyaya güvenmek
     summary: Sürekli çalışmak, düzenlemek ve kontrol etmek size tanıdıktır. Gelişiminiz, durup içinize dönmeyi ve sezgilerinize güvenmeyi öğrendiğinizde başlar.
+    toward:
+      - Yalnız kalıp dinlenmeye zaman ayırmak
+      - Meditasyon, sanat ya da maneviyatla bağ kurmak
+      - Sezgilerinize ve rüyalarınıza kulak vermek
+      - Kontrolü bırakıp hayata güvenmek
+    release:
+      - Durmayı bilmeden sürekli çalışmak
+      - Her ayrıntıyı kontrol etmeye çalışmak
+      - Kendinizi ve başkalarını sürekli eleştirmek
+      - Değerinizi verimliliğinizle ölçmek

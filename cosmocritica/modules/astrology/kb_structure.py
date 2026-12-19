@@ -1,7 +1,7 @@
 """Keep the reading texts' rows in step with ``kb_keys``: one ``AstroText`` per key.
 
 Runs after every ``migrate`` (and from ``seed_astro_kb``). Creates missing rows with
-generated Turkish titles ("Güneş · Koç burcunda") and keeps the structural columns
+generated Turkish titles ("Güneş · Koç burcunda", "Güneş – Ay · uyumlu açı") and keeps the structural columns
 right. It never touches texts: titles and bodies written in the admin or seeded
 from YAML are left alone.
 """
@@ -21,7 +21,7 @@ from . import kb_keys as K
 from . import labels as L
 from .models import AstroText, TextKind
 
-STRUCTURAL = ("kind", "body", "sign", "house", "order")
+STRUCTURAL = ("kind", "body", "sign", "house", "other", "tone", "order")
 
 logger = logging.getLogger(__name__)
 
@@ -48,10 +48,34 @@ def in_house_title(body: str, house: int) -> str:
     return _("%(body)s · %(house)s. evde") % {"body": L.label(L.TEXT_BODIES, body), "house": house}
 
 
+def pair_title(a: str, b: str, tone: str) -> str:
+    return _("%(a)s – %(b)s · %(tone)s") % {
+        "a": L.label(L.TEXT_BODIES, a),
+        "b": L.label(L.TEXT_BODIES, b),
+        "tone": L.label(L.PAIR_TONES, tone),
+    }
+
+
+def money_row(part: str, value: str) -> tuple[dict, str]:
+    """Structural fields and title of a ``money:<part>:<value>`` key."""
+    if part == "sign":
+        sign = L.label(L.SIGNS, value)
+        return {"sign": value}, _("Para · 2. ev %(sign)s burcunda") % {"sign": sign}
+    if part == "ruler":
+        return {"house": int(value)}, _("Para · 2. evin yöneticisi %(n)s. evde") % {"n": value}
+    if part == "jupiter":
+        title = _("Para · %(body)s %(n)s. evde") % {"body": L.label(L.TEXT_BODIES, "jupiter"), "n": value}
+        return {"body": "jupiter", "house": int(value)}, title
+    if part == "planet":
+        title = _("Para · %(body)s 2. evde") % {"body": L.label(L.TEXT_BODIES, value)}
+        return {"body": value, "house": 2}, title
+    raise ValueError(part)  # pragma: no cover - kb_keys builds every key
+
+
 def row_for(key: str) -> tuple[dict, str]:
     """``(structural fields, title)`` for one key of :func:`kb_keys.all_keys`."""
     kind, *parts = key.split(":")
-    fields = {"kind": kind, "body": "", "sign": "", "house": None}
+    fields = {"kind": kind, "body": "", "sign": "", "house": None, "other": "", "tone": ""}
     if kind == TextKind.SIGN:
         fields["sign"] = parts[0]
         title = L.label(L.SIGNS, parts[0])
@@ -71,6 +95,14 @@ def row_for(key: str) -> tuple[dict, str]:
     elif kind == TextKind.IN_HOUSE:
         fields["body"], fields["house"] = parts[0], int(parts[1])
         title = in_house_title(parts[0], int(parts[1]))
+    elif kind == TextKind.ASPECT:
+        title = L.label(L.ASPECTS, parts[0])
+    elif kind == TextKind.PAIR:
+        fields["body"], fields["other"], fields["tone"] = parts
+        title = pair_title(*parts)
+    elif kind == TextKind.MONEY:
+        extra, title = money_row(*parts)
+        fields.update(extra)
     else:  # pragma: no cover - kb_keys builds every key
         raise ValueError(key)
     return fields, title

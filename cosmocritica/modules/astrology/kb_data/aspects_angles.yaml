@@ -1,0 +1,84 @@
+# Gezegenlerin Yükselen ve Tepe noktası (MC) ile kavuşumu: gezegen ufukta ya da göğün tepesinde.
+# Cosmo Critica için özgün Türkçe metin.
+status: review
+pairs:
+  sun-asc:
+    blend:
+      keynote: Işığı ilk bakışta fark edilen
+      summary: Kişiliğiniz ve canlılığınız ilk izlenimde hemen hissedilir. Kendinizi ifade etmek ve öne çıkmak size doğal gelir.
+  moon-asc:
+    blend:
+      keynote: Duyguları yüzünde
+      summary: Duygularınız ve ruh haliniz dışarıdan kolayca okunur. Sıcak, duyarlı ve koruyucu bir izlenim bırakırsınız.
+  mercury-asc:
+    blend:
+      keynote: Zekâsıyla öne çıkan
+      summary: Konuşkanlığınız, merakınız ve hızlı zihniniz ilk fark edilen özelliğinizdir. Çevreniz sizi canlı ve hareketli biri olarak tanır.
+  venus-asc:
+    blend:
+      keynote: Doğal bir çekicilik
+      summary: Zarafetiniz, sıcaklığınız ve uyumlu tavrınız ilk izlenimde öne çıkar. İnsanlar size kolayca ısınır.
+  mars-asc:
+    blend:
+      keynote: Enerjik ve atılgan bir duruş
+      summary: Cesur, doğrudan ve enerjik bir izlenim bırakırsınız. Harekete geçmek size doğal gelir; sabırsızlığa dikkat edin.
+  jupiter-asc:
+    blend:
+      keynote: Geniş ve iyimser bir hava
+      summary: Neşeli, cömert ve güven veren bir izlenim bırakırsınız. Hayata açık tavrınız size fırsatlar getirir.
+  saturn-asc:
+    blend:
+      keynote: Ciddi ve güvenilir bir izlenim
+      summary: Ağırbaşlı, olgun ve temkinli görünürsünüz. Zamanla kendinden emin ve otorite sahibi bir duruş kazanırsınız.
+  uranus-asc:
+    blend:
+      keynote: Sıra dışı ve özgün bir görünüm
+      summary: Farklı, bağımsız ve beklenmedik bir izlenim bırakırsınız. Kalıplara uymamak kişiliğinizin bir parçasıdır.
+  neptune-asc:
+    blend:
+      keynote: Gizemli ve rüya gibi
+      summary: Yumuşak, hassas ve biraz gizemli bir izlenim bırakırsınız. İnsanlar size kendi hayallerini yansıtabilir; kim olduğunuzu netleştirmek önemlidir.
+  pluto-asc:
+    blend:
+      keynote: Yoğun ve etkileyici bir varlık
+      summary: Güçlü, derin ve etkileyici bir izlenim bırakırsınız. İnsanlar ya hemen yakınlaşır ya da mesafeli durur; varlığınız kolay unutulmaz.
+  sun-mc:
+    blend:
+      keynote: Hedefleriyle parlayan
+      summary: Kariyer ve toplumdaki yeriniz kimliğinizin merkezindedir. Adınızla tanınma ve liderlik etme potansiyeliniz yüksektir.
+  moon-mc:
+    blend:
+      keynote: Duygularını işine taşıyan
+      summary: Toplum içinde duyarlı ve koruyucu bir imajınız vardır. İnsanlarla ilgilenen ve bakım veren mesleklerde öne çıkabilirsiniz.
+  mercury-mc:
+    blend:
+      keynote: Sözüyle tanınan
+      summary: Kariyerinizde iletişim, yazı, eğitim ya da ticaret öne çıkar. Fikirlerinizle toplum içinde iz bırakırsınız.
+  venus-mc:
+    blend:
+      keynote: Zarafetle yükselen
+      summary: Sanat, güzellik, diplomasi ya da insan ilişkileri alanında tanınma potansiyeliniz vardır. Toplum içinde sevilen bir imajınız olur.
+  mars-mc:
+    blend:
+      keynote: Hırsla ilerleyen
+      summary: Kariyerinizde girişken, rekabetçi ve cesursunuz. Liderlik etmek ve kendi yolunuzu açmak size uygundur.
+  jupiter-mc:
+    blend:
+      keynote: Kariyerde şanslı
+      summary: Mesleki hayatınızda fırsatlar ve tanınma kolay gelir. İtibarınız ve etkiniz zamanla genişler.
+  saturn-mc:
+    blend:
+      keynote: Zirveye sabırla
+      summary: Kariyerinizde büyük sorumluluklar ve yüksek hedefler vardır. Başarı zaman alır ama kalıcı olur.
+  uranus-mc:
+    blend:
+      keynote: Alışılmadık bir yol
+      summary: Kariyerinizde ani değişimler ya da sıra dışı bir meslek söz konusu olabilir. Yenilik getirdiğiniz ve bağımsız çalıştığınız işlerde parlarsınız.
+  neptune-mc:
+    blend:
+      keynote: İlham veren bir hedef
+      summary: Sanat, şifa ya da yardım alanında bir kariyer size anlam verir. Mesleki hedeflerinizi netleştirmek önemlidir.
+  pluto-mc:
+    blend:
+      keynote: Güçlü bir toplumsal etki
+      summary: Kariyerinizde derin bir etki ve dönüştürücü bir güç taşırsınız. Zaman içinde mesleğinizde köklü değişimler yaşayabilirsiniz.

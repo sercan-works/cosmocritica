@@ -84,7 +84,18 @@ def test_natal_post_redirects_to_chart_page(client, cities):
     assert html.count('class="wh-body"') == 14
     assert html.count("data-placement=") == 14  # 10 planets, Chiron, Lilith, ASC, MC
     assert "data-nodes" in html
-    assert html.count('class="house-card"') == 12
+    # Node sign and house axes, then the money card.
+    assert html.count('data-list="release"') == html.count('data-list="toward"') == 3
+    assert "data-money" in html
+    assert "Bolluğu büyüten adımlar" in html
+    assert "Bırakmanız gerekenler" in html
+    assert html.count('class="reading-card house-card"') == 12
+    assert "data-aspect-card=" in html  # aspects read in plain words
+    # Every interpretation card opens on click: 14 placements, the nodes, money, 12 houses, the aspects.
+    assert html.count("data-card") == 28 + html.count("data-aspect-card=")  # … and the money card
+    assert html.count("<details ") == html.count("data-card") + html.count("data-more")
+    assert "Daha hafif açılar · " in html  # the wider aspects fold away
+    assert "data-expand-all" in html
     assert "İkizler" in html  # Sun in Gemini
     assert "15.06.1985 · 14:30 · İzmir" in html
     assert "data-aspects" not in html  # the tables live on the technical view
@@ -125,6 +136,7 @@ def test_unknown_birth_time_has_no_houses_and_scans_signs_only(client, cities):
     assert all(key.startswith("sign:") for key in natal.uncertainty["attributes"])
     html = client.get(response["Location"]).content.decode()
     assert "data-house-list" not in html
+    assert "data-money" not in html  # money is read from the houses
     assert 'id="yukselen"' not in html
     assert 'class="wh-cusp"' not in html
     assert "saat bilinmiyor" in html

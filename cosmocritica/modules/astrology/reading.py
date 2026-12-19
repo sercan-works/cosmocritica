@@ -3,8 +3,10 @@
 The chart page's default view. Degrees, cusps, orbs and settings stay on the
 technical view (``presenters.natal_context``); here every planet and point is a card
 saying what it stands for, what its sign says about you and where (in which house)
-it shows. A missing combination text falls back to the sign's or the house's own
-text, so the page reads sensibly while texts are still being written.
+it shows, and every major aspect between planets (or a planet on the Ascendant or
+MC) is read by its tone. A missing combination text falls back to the sign's, the
+house's or the aspect type's own text, so the page reads sensibly while texts are
+still being written.
 """
 
 from __future__ import annotations
@@ -19,9 +21,10 @@ from cosmocritica.kb.models import KBStatus
 
 from . import kb_keys as K
 from . import labels as L
-from .engine.data.signs import SIGNS
+from .engine.data.aspects import TONE
+from .engine.data.signs import MODERN_RULER, SIGNS
 from .models import AstroText, PersonNatal
-from .presenters import balance_rows, body_titles
+from .presenters import TONE_CLASS, balance_rows, body_titles
 
 #: Planet groups, in reading order, with the line each group opens with.
 PLANET_GROUPS = (
@@ -54,6 +57,10 @@ DIGNITY_BADGES = {
 }
 #: Bodies whose retrograde motion means something to a reader (the nodes always move back).
 RETRO_BADGE = frozenset({*K.PLANET_KEYS, "chiron"}) - {"sun", "moon"}
+#: Aspect strength in plain words, by orb (degrees from exact); wider ones read "Belirgin".
+STRENGTHS = ((1.0, gettext_lazy("Çok güçlü")), (3.0, gettext_lazy("Güçlü")))
+#: Aspects shown up front: the strong ones, and never fewer than this; the rest fold away.
+MIN_SHOWN_ASPECTS = 4
 #: The three things people ask first, with the question each answers.
 BIG_THREE = (
     ("sun", gettext_lazy("Güneş burcunuz"), gettext_lazy("Özünüz")),
@@ -69,6 +76,14 @@ class Text:
     keynote: str
     summary: str
     in_review: bool = False
+    #: Lunar-node texts: steps toward the North Node, habits of the South Node to loosen.
+    toward: tuple[str, ...] = ()
+    release: tuple[str, ...] = ()
+
+
+def items(text: str) -> tuple[str, ...]:
+    """One list item per non-empty line; a leading dash or bullet an editor typed is dropped."""
+    return tuple(stripped for line in text.splitlines() if (stripped := line.strip().lstrip("-•*").strip()))
 
 
 # --- loading ------------------------------------------------------------------------------
@@ -88,7 +103,41 @@ def needed_keys(result: dict) -> set[str]:
     for key, angle in (result["angles"] or {}).items():
         if key in K.IN_SIGN_KEYS:
             keys.add(K.in_sign_key(key, angle["sign"]))
+    for aspect in result["aspects"]:
+        if found := readable_pair(aspect):
+            keys |= {K.pair_key(*found), K.aspect_key(aspect["aspect"])}
+    if money_points := _money_points(result):
+        sign, ruler, planets = money_points
+        bodies = result["bodies"]
+        keys |= {K.money_sign_key(sign), K.money_ruler_key(bodies[ruler]["house"])}
+        keys |= {K.money_jupiter_key(bodies["jupiter"]["house"])}
+        keys |= {K.money_planet_key(p) for p in planets}
     return keys
+
+
+def _money_points(result: dict) -> tuple[str, str, list[str]] | None:
+    """``(2nd house sign, its modern ruler, planets in the 2nd)``; None without a birth time."""
+    houses = result["houses"]
+    if not houses:
+        return None
+    sign = houses["cusps"][1]["sign"]
+    planets = [p for p in K.PLANET_KEYS if result["bodies"][p]["house"] == 2]
+    return sign, str(MODERN_RULER[sign]), planets
+
+
+def readable_pair(aspect: dict) -> tuple[str, str, str] | None:
+    """``(a, b, tone)`` when the reading has a text for this aspect, else None.
+
+    Major aspects between planets (generational pairs left out) and planets conjunct
+    the Ascendant or MC; the rest stays on the technical view.
+    """
+    if not aspect["major"]:
+        return None
+    pair = K.ordered(aspect["a"], aspect["b"])
+    if pair is None:
+        return None
+    tone = TONE[aspect["aspect"]]
+    return (*pair, tone) if tone in K.pair_tones(*pair) else None
 
 
 def load_texts(keys: set[str]) -> dict[str, Text]:
@@ -96,10 +145,16 @@ def load_texts(keys: set[str]) -> dict[str, Text]:
     rows = (
         AstroText.objects.filter(key__in=keys)
         .exclude(status=KBStatus.DRAFT)
-        .only("key", "keynote", "summary", "status")
+        .only("key", "keynote", "summary", "status", "toward", "release")
     )
     return {
-        row.key: Text(row.keynote, row.summary, row.status == KBStatus.REVIEW)
+        row.key: Text(
+            row.keynote,
+            row.summary,
+            row.status == KBStatus.REVIEW,
+            items(row.toward),
+            items(row.release),
+        )
         for row in rows
         if row.keynote or row.summary
     }
@@ -206,6 +261,51 @@ class Reader:
         }
 
 
+def strength(orb: float) -> str:
+    for limit, label in STRENGTHS:
+        if orb < limit:
+            return str(label)
+    return _("Belirgin")
+
+
+def _point(key: str) -> dict:
+    term = L.BODIES.get(key) or L.ANGLES[key]
+    return {"key": key, "symbol": term.symbol, "label": L.name_of(key)}
+
+
+def aspect_cards(reader: Reader) -> list[dict]:
+    """The readable aspects, tightest first."""
+    cards = []
+    for aspect in sorted(reader.result["aspects"], key=lambda a: a["orb"]):
+        found = readable_pair(aspect)
+        if found is None:
+            continue
+        a, b, tone = found
+        kind = aspect["aspect"]
+        cards.append(
+            {
+                "key": f"{a}-{b}",
+                "orb": aspect["orb"],
+                "a": _point(a),
+                "b": _point(b),
+                "aspect": L.label(L.ASPECTS, kind),
+                "symbol": L.ASPECTS[kind].symbol,
+                "tone": TONE_CLASS.get(kind, ""),
+                "strength": strength(aspect["orb"]),
+                "text": reader.text(K.pair_key(a, b, tone)),
+                "aspect_text": reader.text(K.aspect_key(kind)),
+            }
+        )
+    return cards
+
+
+def split_aspects(cards: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Strong aspects first (at least a few), the wider ones behind "daha hafif açılar"."""
+    strong = sum(card["orb"] < STRENGTHS[-1][0] for card in cards)
+    shown = max(strong, MIN_SHOWN_ASPECTS)
+    return cards[:shown], cards[shown:]
+
+
 def big_three(reader: Reader) -> list[dict]:
     bodies, angles = reader.result["bodies"], reader.result["angles"]
     out = []
@@ -257,6 +357,7 @@ def nodes(reader: Reader) -> dict | None:
     def side(key: str, point: dict) -> dict:
         return {
             "key": key,
+            "end": key.removesuffix("_node"),
             "symbol": L.BODIES[key].symbol,
             "label": L.name_of(key),
             "theme": reader.theme(key),
@@ -265,12 +366,82 @@ def nodes(reader: Reader) -> dict | None:
             "house": point["house"],
         }
 
+    north_side, south_side = side("north_node", north), side("south_node", south)
+    sign_text = reader.text(K.in_sign_key("north_node", north["sign"]))
+    house_text = reader.text(K.in_house_key("north_node", north["house"])) if north["house"] else None
+    # Each axis, sign then house, reads south → north: what to loosen, then where to grow.
+    axes = []
+    if sign_text:
+        axes.append(
+            {
+                "kind": "sign",
+                "label": _("Burç ekseni"),
+                "route": f"{south_side['sign']} → {north_side['sign']}",
+                "areas": "",
+                "keynote": "",  # already on the card's closed line
+                "text": sign_text,
+            }
+        )
+    if house_text:
+        axes.append(
+            {
+                "kind": "house",
+                "label": _("Ev ekseni"),
+                "route": _("%(south)s. ev → %(north)s. ev")
+                % {"south": south["house"], "north": north["house"]},
+                "areas": " → ".join(
+                    a for a in (reader.house_area(south["house"]), reader.house_area(north["house"])) if a
+                ),
+                "keynote": house_text.keynote,
+                "text": house_text,
+            }
+        )
     return {
-        "north": side("north_node", north),
-        "south": side("south_node", south),
-        "sign_text": reader.text(K.in_sign_key("north_node", north["sign"])),
-        "house_text": reader.text(K.in_house_key("north_node", north["house"])) if north["house"] else None,
+        "north": north_side,
+        "south": south_side,
+        "ends": (south_side, north_side),
+        "sign_text": sign_text,
+        "house_text": house_text,
+        "axes": axes,
         "uncertain": reader.uncertain("north_node"),
+    }
+
+
+def money(reader: Reader) -> dict | None:
+    """Money and abundance: how you earn (the 2nd house's sign), where the money comes from
+    (the house its ruler sits in), where abundance opens (Jupiter's house) and the planets
+    in the 2nd house."""
+    points = _money_points(reader.result)
+    if points is None:
+        return None
+    sign, ruler, planets = points
+    bodies = reader.result["bodies"]
+    ruler_house, jupiter_house = bodies[ruler]["house"], bodies["jupiter"]["house"]
+    # The 2nd house's sign moves with the Ascendant; the houses with the birth time.
+    watched = {"asc_sign", f"house:{ruler}", "house:jupiter", *(f"house:{p}" for p in planets)}
+    return {
+        "sign": L.label(L.SIGNS, sign),
+        "sign_symbol": L.SIGNS[sign].symbol,
+        "sign_text": reader.text(K.money_sign_key(sign)),
+        "ruler": {
+            "key": ruler,
+            "label": L.name_of(ruler),
+            "symbol": L.BODIES[ruler].symbol,
+            "house": ruler_house,
+            "text": reader.text(K.money_ruler_key(ruler_house)),
+        },
+        "jupiter": {
+            "label": L.name_of("jupiter"),
+            "symbol": L.BODIES["jupiter"].symbol,
+            "house": jupiter_house,
+            "text": reader.text(K.money_jupiter_key(jupiter_house)),
+        },
+        "planets": [
+            {"key": p, "label": L.name_of(p), "symbol": L.BODIES[p].symbol, "text": text}
+            for p in planets
+            if (text := reader.text(K.money_planet_key(p)))
+        ],
+        "uncertain": bool(watched & set(reader.changing)),
     }
 
 
@@ -327,12 +498,14 @@ def balance(reader: Reader) -> dict:
     }
 
 
-def sections(time_known: bool) -> list[dict]:
+def sections(time_known: bool, has_aspects: bool = True) -> list[dict]:
     items = [
         ("ozet", _("Özet")),
         ("gezegenler", _("Gezegenler")),
+        ("acilar", _("Açılar")) if has_aspects else None,
         ("yukselen", _("Yükselen ve MC")) if time_known else None,
         ("dugumler", _("Ay düğümleri")),
+        ("para", _("Para ve bolluk")) if time_known else None,
         ("kiron-lilith", _("Kiron ve Lilith")),
         ("evler", _("Evler")) if time_known else None,
         ("denge", _("Denge")),
@@ -356,6 +529,8 @@ def reading_context(member: ChartMember, natal: PersonNatal) -> dict:
     texts = load_texts(needed_keys(result))
     reader = Reader(result, texts, _changing(natal.uncertainty))
     time_known = natal.time_known
+    aspects = aspect_cards(reader)
+    aspect_main, aspect_more = split_aspects(aspects)
     groups = [
         {"title": title, "note": note, "cards": [reader.card(k) for k in keys if k in result["bodies"]]}
         for title, note, keys in PLANET_GROUPS
@@ -367,12 +542,16 @@ def reading_context(member: ChartMember, natal: PersonNatal) -> dict:
         "birth_line": birth_line(member.person),
         "time_known": time_known,
         "time_certain": natal.time_certain,
-        "sections": sections(time_known),
+        "sections": sections(time_known, bool(aspects)),
         "big_three": big_three(reader),
         "ruler": chart_ruler(reader),
         "planet_groups": groups,
+        "aspect_cards": aspects,
+        "aspect_main": aspect_main,
+        "aspect_more": aspect_more,
         "angle_cards": [reader.angle_card(k) for k in ("asc", "mc")] if result["angles"] else [],
         "nodes": nodes(reader),
+        "money": money(reader),
         "point_cards": [reader.card(k) for k in ("chiron", "lilith") if k in result["bodies"]],
         "houses": house_cards(reader),
         "balance": balance(reader),

@@ -1,0 +1,251 @@
+# Merkür'den Satürn'e gezegenlerin birbiriyle açıları. Uranüs, Neptün ve Plüton'un kendi aralarındaki
+# açılar kuşak teması olduğu için okunmaz. Cosmo Critica için özgün Türkçe metin.
+status: review
+pairs:
+  mercury-venus:
+    blend:
+      keynote: Tatlı dilli ve zarif bir zihin
+      summary: Düşüncelerinizi nazik, estetik ve ikna edici biçimde ifade edersiniz. Sanat, yazı ve diplomasi size doğal gelir.
+    soft:
+      keynote: Uyumlu iletişim
+      summary: İnsanlarla kolayca anlaşır, sözlerinizle ortamı yumuşatırsınız. Güzel söz söyleme yeteneğiniz ilişkilerinize de yansır.
+  mercury-mars:
+    blend:
+      keynote: Keskin ve hızlı bir zihin
+      summary: Hızlı düşünür, doğrudan konuşursunuz; tartışmaktan çekinmezsiniz. Sözlerinizin gücünü fark ettikçe onları daha bilinçli kullanırsınız.
+    soft:
+      keynote: Kararlı ve etkili sözler
+      summary: Fikirlerinizi cesaretle ve netlikle savunursunuz. Zihinsel enerjiniz yüksektir; sorunlara hızlı çözümler bulursunuz.
+    hard:
+      keynote: Tartışmaya yatkın bir zihin
+      summary: Sözleriniz zaman zaman sert ya da aceleci olabilir. Dinlemeye zaman ayırdıkça keskin zekânız ikna gücüne dönüşür.
+  mercury-jupiter:
+    blend:
+      keynote: Geniş ve iyimser düşünce
+      summary: Büyük resmi görür, fikirlerinizi coşkuyla paylaşırsınız. Öğretmek ve öğrenmek size doğal gelir; ayrıntıları atlamamaya dikkat edin.
+    soft:
+      keynote: Bilgiyle büyüyen bir zihin
+      summary: Öğrenmeye açık ve meraklısınız; bilgiyi anlamla birleştirirsiniz. Yazı, eğitim ve yayıncılık size uygun alanlardır.
+    hard:
+      keynote: Fazla iyimser düşünce
+      summary: Çok fazla konuyla ilgilenmek ya da ayrıntıları gözden kaçırmak eğiliminiz olabilir. Odaklandıkça fikirleriniz büyük bir etkiye dönüşür.
+  mercury-saturn:
+    blend:
+      keynote: Derin ve disiplinli düşünce
+      summary: Ciddi, dikkatli ve planlı düşünürsünüz; söylediğinizi tartarak söylersiniz. Kendi fikirlerinize güvenmeyi öğrendikçe zihinsel otoriteniz artar.
+    soft:
+      keynote: Planlı ve güvenilir bir zihin
+      summary: Düşüncelerinizi düzenli ve gerçekçi biçimde yapılandırırsınız. Uzun soluklu zihinsel işlerde ve ayrıntılı projelerde başarılısınız.
+    hard:
+      keynote: Kendinden şüphe eden bir zihin
+      summary: Fikirlerinizin yeterince iyi olmadığını düşünebilir ya da kendinizi ifade etmekte zorlanabilirsiniz. Sabırla çalıştıkça derin bir uzmanlık kazanırsınız.
+  mercury-uranus:
+    blend:
+      keynote: Parlak ve sıra dışı zekâ
+      summary: Ani içgörüler yaşar, alışılmadık fikirler üretirsiniz. Zihniniz hızlıdır; fikirlerinizi başkalarının anlayacağı dile çevirmek önemlidir.
+    soft:
+      keynote: Yenilikçi düşünce
+      summary: Yeni fikirleri kolayca kavrar, teknolojiye ve farklı bakış açılarına açık durursunuz. Özgün çözümler bulmakta yeteneklisiniz.
+    hard:
+      keynote: Huzursuz ve aykırı bir zihin
+      summary: Düşünceleriniz hızlı ama dağınık olabilir; aykırı fikirleriniz tartışma yaratabilir. Odaklandığınızda parlak fikirler ortaya koyarsınız.
+  mercury-neptune:
+    blend:
+      keynote: Şiirsel ve sezgisel bir zihin
+      summary: Düşünceleriniz imgelerle ve sezgilerle doludur. Yaratıcı yazıda ve sanatta yeteneklisiniz; önemli ayrıntıları not almak netlik sağlar.
+    soft:
+      keynote: Hayal gücüyle düşünen
+      summary: Sezgilerinizi kelimelere dökmekte başarılısınız. Hikâye anlatmak, müzik ve sanat size doğal gelir.
+    hard:
+      keynote: Dağınık ya da bulanık düşünce
+      summary: Yanlış anlaşılmalar ya da kafa karışıklığı yaşayabilirsiniz. Gerçekleri kontrol etmek ve açık iletişim kurmak bu açının dengesidir.
+  mercury-pluto:
+    blend:
+      keynote: Derinlere inen bir zihin
+      summary: Yüzeydeki bilgiyle yetinmez, gerçeğin peşine düşersiniz. Sözleriniz etkili ve ikna edicidir; bu gücü sorumlulukla kullanmak önemlidir.
+    soft:
+      keynote: Araştırmacı ve etkili bir zihin
+      summary: Gizli olanı ortaya çıkarma ve derin analiz yapma yeteneğiniz vardır. Psikoloji ve araştırma size uygun alanlardır.
+    hard:
+      keynote: Zihinsel güç mücadelesi
+      summary: Fikirlerinizi sert biçimde savunabilir ya da takıntılı düşüncelere kapılabilirsiniz. Esnemeyi öğrendikçe derin zekânız dönüştürücü bir güce dönüşür.
+  venus-mars:
+    blend:
+      keynote: Tutku ve çekim bir arada
+      summary: Sevgi ile arzu sizde iç içedir; güçlü bir çekiciliğiniz vardır. İlişkilerde tutkulu ve canlısınız.
+    soft:
+      keynote: Uyumlu bir tutku
+      summary: Sevme ve isteme biçiminiz birbirini destekler; ilişkilerde doğal bir denge kurarsınız. Yaratıcı ve sosyal enerjiniz güçlüdür.
+    hard:
+      keynote: Sevgi ile arzu arasında gerilim
+      summary: İlişkilerde istekleriniz ile uyum ihtiyacınız çatışabilir; tutku ve sürtüşme bir arada olabilir. Bu gerilim bilinçli yaşandığında ilişkilerinize canlılık katar.
+  venus-jupiter:
+    blend:
+      keynote: Cömert ve sevgi dolu
+      summary: Sevgide cömert, sıcak ve iyimsersiniz; hayattan keyif almayı bilirsiniz. Aşırılıklara ve harcamalara dikkat etmek dengeyi korur.
+    soft:
+      keynote: Sevgide ve bollukta şans
+      summary: İlişkiler ve sosyal çevre size fırsatlar getirir. Doğal bir çekiciliğiniz ve zarafetiniz vardır.
+    hard:
+      keynote: Fazlasını isteyen gönül
+      summary: İlişkilerde ve keyiflerde ölçüyü kaçırma eğiliminiz olabilir. Gerçekçi beklentiler cömertliğinizi gerçek bir mutluluğa dönüştürür.
+  venus-saturn:
+    blend:
+      keynote: Ciddi ve sadık bir sevgi
+      summary: Sevgide temkinli ve seçicisiniz; bağlandığınızda sadık ve kalıcısınız. Kendinizi sevilmeye değer görmek bu açının en önemli dersidir.
+    soft:
+      keynote: Kalıcı ve güvenilir bağlar
+      summary: İlişkilerde istikrar ve bağlılık ararsınız; sevginiz zamanla derinleşir. Sanatta ve maddi konularda sabırlı bir yeteneğiniz vardır.
+    hard:
+      keynote: Sevgide çekingenlik
+      summary: Reddedilme korkusu ya da ilişkilerde soğukluk hissi yaşayabilirsiniz. Kendinizi açtıkça sevginiz sağlam ve olgun bir bağa dönüşür.
+  venus-uranus:
+    blend:
+      keynote: Özgür ve sıra dışı bir sevgi
+      summary: Sevgide heyecan, özgürlük ve farklılık ararsınız. Alışılmadık ilişkiler size çekici gelir; bağlılık ile özgürlüğü dengelemek önemlidir.
+    soft:
+      keynote: Özgün bir çekicilik
+      summary: Farklı ve ilginç insanları çeker, ilişkilerde arkadaşlığa önem verirsiniz. Sanatta özgün bir zevkiniz vardır.
+    hard:
+      keynote: Ani başlayan, ani biten bağlar
+      summary: İlişkilerde beklenmedik değişimler ve kararsızlık yaşayabilirsiniz. Özgürlüğe yer açan bir sevgi istikrarı da beraberinde getirir.
+  venus-neptune:
+    blend:
+      keynote: Romantik ve idealist bir sevgi
+      summary: Sevgide ruhsal bir bağ ve masalsı bir aşk ararsınız. Şefkatiniz büyüktür; karşınızdakini olduğu gibi görmek sizi hayal kırıklığından korur.
+    soft:
+      keynote: İlhamlı bir sevgi ve sanat
+      summary: Sanatsal yeteneğiniz ve şefkatiniz güçlüdür. Sevgiyi koşulsuz ve sezgisel biçimde verirsiniz.
+    hard:
+      keynote: Aşkta yanılsama
+      summary: İlişkilerde idealize etme ya da hayal kırıklığı yaşama eğiliminiz olabilir. Gerçekçi bir bakış romantizminizi korurken sizi de korur.
+  venus-pluto:
+    blend:
+      keynote: Yoğun ve tutkulu bir sevgi
+      summary: Sevgide derinlik ve tam bir bağ ararsınız; çekiciliğiniz güçlüdür. Kıskançlık ve kontrol yerine güveni seçmek ilişkilerinizi dönüştürür.
+    soft:
+      keynote: Derin ve dönüştürücü bağlar
+      summary: İlişkileriniz sizi derinden dönüştürür. Sevgide sadakatiniz ve tutkunuz güçlüdür.
+    hard:
+      keynote: Aşkta güç dengesi
+      summary: İlişkilerde güç mücadeleleri, kıskançlık ya da yoğun krizler yaşayabilirsiniz. Bu deneyimler size sevginin özgürleştirici gücünü öğretir.
+  mars-jupiter:
+    blend:
+      keynote: Coşkulu ve cesur eylem
+      summary: Enerjiniz yüksek ve iyimserdir; büyük hedeflere cesaretle yönelirsiniz. Gücünüzü abartmamak ve sınırları gözetmek önemlidir.
+    soft:
+      keynote: Şanslı girişimler
+      summary: Harekete geçtiğinizde fırsatlar kendiliğinden gelir. Spor, macera ve girişimcilik size uygun alanlardır.
+    hard:
+      keynote: Aşırıya kaçan enerji
+      summary: Fazla risk alma ya da sabırsızlık eğiliminiz olabilir. Enerjinizi planla birleştirdiğinizde büyük işler başarırsınız.
+  mars-saturn:
+    blend:
+      keynote: Disiplinli güç
+      summary: Enerjinizi kontrollü ve stratejik biçimde kullanırsınız; dayanıklılığınız büyüktür. Bastırılmış öfkeyi sağlıklı yollarla ifade etmek önemlidir.
+    soft:
+      keynote: Sabırlı ve kararlı eylem
+      summary: Uzun soluklu hedeflere disiplinle çalışırsınız. Zorluklar karşısında kolay kolay pes etmezsiniz.
+    hard:
+      keynote: Fren ile gaz arasında
+      summary: Harekete geçmek istediğinizde engellerle ya da iç frenlerle karşılaşabilirsiniz. Sabırla çalıştıkça bu gerilim sarsılmaz bir dayanıklılığa dönüşür.
+  mars-uranus:
+    blend:
+      keynote: Ani ve cesur hamleler
+      summary: Enerjiniz ani patlamalar hâlinde gelir; risk almaktan çekinmezsiniz. Yenilikçi ve bağımsızsınız; aceleci kararlara dikkat edin.
+    soft:
+      keynote: Yenilikçi bir enerji
+      summary: Yeni yöntemleri hızla uygular, değişime öncülük edersiniz. Bağımsız çalıştığınızda en verimli hâlinize ulaşırsınız.
+    hard:
+      keynote: Sabırsız ve isyankâr bir güç
+      summary: Kısıtlamalara tahammül etmekte zorlanabilir, ani tepkiler verebilirsiniz. Bu enerjiyi bilinçli kanallara yönlendirmek kazaları ve çatışmaları azaltır.
+  mars-neptune:
+    blend:
+      keynote: İdeal için harekete geçen
+      summary: Enerjiniz bir ideale, sanata ya da yardıma yöneldiğinde güçlenir. Hedeflerinizi netleştirmek enerjinizin dağılmasını önler.
+    soft:
+      keynote: İlhamla hareket eden
+      summary: Sezgileriniz eylemlerinize yön verir; sanat, dans ve yardım alanlarında yeteneklisiniz. Başkaları için harekete geçmek size güç verir.
+    hard:
+      keynote: Yönünü arayan enerji
+      summary: Motivasyon kaybı ya da enerjinin nereye gittiğini bilememe hissi yaşayabilirsiniz. Net hedefler ve dürüst seçimler gücünüzü toplar.
+  mars-pluto:
+    blend:
+      keynote: Sarsılmaz bir güç
+      summary: Büyük bir iradeye ve dayanıklılığa sahipsiniz; hedefinize kilitlendiğinizde durdurulamazsınız. Bu gücü kontrol için değil dönüşüm için kullanmak sizi yüceltir.
+    soft:
+      keynote: Derin bir dayanıklılık
+      summary: Zorlukların üstesinden gelme ve kendinizi yenileme gücünüz büyüktür. Kriz anlarında soğukkanlı ve etkilisiniz.
+    hard:
+      keynote: Yoğun güç mücadeleleri
+      summary: Öfke, rekabet ve kontrol temalarıyla sınanabilirsiniz. Bu yoğunluğu bilinçli yönettiğinizde olağanüstü bir dönüştürme gücüne ulaşırsınız.
+  jupiter-saturn:
+    blend:
+      keynote: Hayal ile gerçeğin buluşması
+      summary: Büyüme isteğiniz ile sorumluluk duygunuz bir aradadır; hayallerinizi somut planlarla gerçekleştirirsiniz. Bu açı yaklaşık yirmi yılda bir oluşur ve dönemin ruhunu da taşır.
+    soft:
+      keynote: Dengeli büyüme
+      summary: İyimserlik ile gerçekçiliği dengelemeyi bilirsiniz. Uzun vadeli hedeflerde sabırlı ve başarılısınız.
+    hard:
+      keynote: Genişleme ile sınır arasında
+      summary: Fırsatları değerlendirmek ile temkinli olmak arasında gidip gelebilirsiniz. Zamanlamayı öğrendikçe hem cesur hem sağlam adımlar atarsınız.
+  jupiter-uranus:
+    blend:
+      keynote: Beklenmedik fırsatlar
+      summary: Hayatınıza ani şanslar ve özgürleştirici değişimler girebilir. Yenilikçi fikirlere açıksınız; özgürlük sizin için büyümenin yoludur.
+    soft:
+      keynote: Yenilikle gelen şans
+      summary: Farklı ve yeni olanı denemek size fırsatlar getirir. İleri görüşlü ve özgür bir bakışınız vardır.
+    hard:
+      keynote: Huzursuz bir arayış
+      summary: Sürekli yeni bir şey arama ve yerinde duramama eğiliminiz olabilir. Değişimi bilinçli seçtiğinizde büyük atılımlar yaparsınız.
+  jupiter-neptune:
+    blend:
+      keynote: Sınırsız idealler
+      summary: Ruhsal arayış, şefkat ve hayal gücü hayatınızda büyük yer tutar. İnancınız güçlüdür; gerçeklikle bağınızı korumak önemlidir.
+    soft:
+      keynote: İlham ve inanç
+      summary: Sezgileriniz ve inancınız size yol gösterir. Sanat, maneviyat ve yardım alanlarında ilham verirsiniz.
+    hard:
+      keynote: Fazla iyimser hayaller
+      summary: Gerçekçi olmayan beklentiler ya da yanılsamalar yaşayabilirsiniz. Hayallerinizi somut adımlarla desteklediğinizde ilham gerçeğe dönüşür.
+  jupiter-pluto:
+    blend:
+      keynote: Büyük bir dönüştürme gücü
+      summary: Güç, başarı ve derin dönüşüm için büyük bir potansiyel taşırsınız. Bu gücü başkalarının da yararına kullandığınızda etkiniz kalıcı olur.
+    soft:
+      keynote: Derinlikten gelen başarı
+      summary: Kaynakları yönetme ve büyük projeleri dönüştürme yeteneğiniz vardır. Kriz anlarında fırsatları görürsünüz.
+    hard:
+      keynote: Güç ve hırs sınavı
+      summary: Daha fazla güç ya da kontrol isteğiyle sınanabilirsiniz. Hırsınızı etik değerlerle dengeledikçe büyük işler başarırsınız.
+  saturn-uranus:
+    blend:
+      keynote: Gelenek ile yeniliğin buluşması
+      summary: Eskiyi ve yeniyi birleştirme yeteneğiniz vardır; değişimi yapılandırarak gerçekleştirirsiniz. Bu açı aynı dönemde doğanlarla paylaşılır; onu kişisel kılan, evlerdeki konumudur.
+    soft:
+      keynote: Sağlam temelli yenilik
+      summary: Yenilikçi fikirleri pratik ve kalıcı yapılara dönüştürmekte başarılısınız. Hem disiplinli hem özgün olabilirsiniz.
+    hard:
+      keynote: Güvenlik ile özgürlük arasında
+      summary: Düzen ihtiyacınız ile değişim isteğiniz çatışabilir. Bu gerilimi dengeledikçe hem istikrarlı hem özgür bir yaşam kurarsınız.
+  saturn-neptune:
+    blend:
+      keynote: Hayalleri gerçeğe dönüştürmek
+      summary: İdeallerinizi somut ve kalıcı hâle getirme çabası taşırsınız. Bu açı aynı dönemde doğanlarla paylaşılır; onu kişisel kılan, evlerdeki konumudur.
+    soft:
+      keynote: Disiplinli ilham
+      summary: Hayal gücünüzü yapıyla birleştirir, sanatsal ya da ruhsal çalışmalarda sabırla derinleşirsiniz. İdeallerinizi gerçekçi adımlarla desteklersiniz.
+    hard:
+      keynote: Gerçek ile hayal arasında
+      summary: Belirsizlik, kaygı ya da hayal kırıklıkları yaşayabilirsiniz. Gerçekçi sınırlar ile sezgileriniz arasında köprü kurdukça olgunlaşırsınız.
+  saturn-pluto:
+    blend:
+      keynote: Sarsılmaz bir kararlılık
+      summary: Zorluklara karşı büyük bir dayanıklılığınız vardır; yapıları kökten dönüştürebilirsiniz. Bu açı aynı dönemde doğanlarla paylaşılır; onu kişisel kılan, evlerdeki konumudur.
+    soft:
+      keynote: Derin ve kalıcı güç
+      summary: Uzun vadeli hedeflerde sabır ve derinlikle çalışırsınız. Kriz dönemlerinde sağlam ve güvenilir bir duruş sergilersiniz.
+    hard:
+      keynote: Ağır sınavlarla güçlenen
+      summary: Kontrol, kayıp ya da dış baskılarla sınanabilirsiniz. Bu deneyimler sizi sarsılmaz ve olgun bir güce dönüştürür.

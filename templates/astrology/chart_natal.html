@@ -14,9 +14,12 @@
   </header>
   <div class="flex flex-col gap-4">
     {% include "astrology/partials/natal_tabs.html" with active="natal" %}
-    <nav class="reading-nav" aria-label="{% translate 'Bu sayfada' %}">
-      {% for s in sections %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
-    </nav>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <nav class="reading-nav" aria-label="{% translate 'Bu sayfada' %}">
+        {% for s in sections %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
+      </nav>
+      <button type="button" class="btn btn-ghost !px-3 !py-1.5" data-expand-all aria-pressed="false" data-open-label="{% translate 'Tüm yorumları aç' %}" data-close-label="{% translate 'Tüm yorumları kapat' %}" hidden>{% translate "Tüm yorumları aç" %}</button>
+    </div>
   </div>
 
   <section id="ozet" class="reading-section grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start" aria-labelledby="ozet-h">
@@ -77,7 +80,7 @@
   <section id="gezegenler" class="reading-section flex flex-col gap-8" aria-labelledby="gezegenler-h">
     <div class="flex max-w-3xl flex-col gap-2">
       <h2 id="gezegenler-h" class="text-2xl sm:text-3xl">{% translate "Gezegenleriniz" %}</h2>
-      <p class="text-muted">{% if time_known %}{% translate "Her gezegen kişiliğinizin bir yönüdür. Bulunduğu burç bu yönün nasıl işlediğini, evi hayatın hangi alanında öne çıktığını anlatır." %}{% else %}{% translate "Her gezegen kişiliğinizin bir yönüdür; bulunduğu burç bu yönün nasıl işlediğini anlatır." %}{% endif %}</p>
+      <p class="text-muted">{% if time_known %}{% translate "Her gezegen kişiliğinizin bir yönüdür. Bulunduğu burç bu yönün nasıl işlediğini, evi hayatın hangi alanında öne çıktığını anlatır. Ayrıntı için kartlara dokunun." %}{% else %}{% translate "Her gezegen kişiliğinizin bir yönüdür; bulunduğu burç bu yönün nasıl işlediğini anlatır. Ayrıntı için kartlara dokunun." %}{% endif %}</p>
     </div>
     {% for group in planet_groups %}
     <div class="flex flex-col gap-4" data-planet-group="{{ forloop.counter }}">
@@ -85,12 +88,40 @@
         <h3 class="text-xl">{{ group.title }}</h3>
         <p class="text-sm text-muted">{{ group.note }}</p>
       </div>
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="grid items-start gap-4 md:grid-cols-2">
         {% for card in group.cards %}{% include "astrology/partials/placement_card.html" %}{% endfor %}
       </div>
     </div>
     {% endfor %}
   </section>
+
+  {% if aspect_cards %}
+  <section id="acilar" class="reading-section flex flex-col gap-4" aria-labelledby="acilar-h">
+    <div class="flex max-w-3xl flex-col gap-2">
+      <h2 id="acilar-h" class="text-2xl sm:text-3xl">{% translate "Açılar: gezegenleriniz nasıl konuşuyor" %}</h2>
+      <p class="text-muted">{% translate "Açılar, kişiliğinizin farklı yanlarının birbiriyle nasıl çalıştığını anlatır. Uyumlu açılar kolay akan yetenekleri, gergin açılar sizi büyüten sürtüşmeleri, kavuşumlar iki yanın iç içe geçtiği yerleri gösterir. Önce en güçlüleri görürsünüz." %}</p>
+      <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+        <span class="flex items-center gap-2"><span class="tone-mark tone-mark--soft" aria-hidden="true"></span>{% translate "Uyumlu (üçgen, altmışlık)" %}</span>
+        <span class="flex items-center gap-2"><span class="tone-mark tone-mark--hard" aria-hidden="true"></span>{% translate "Gergin (kare, karşıtlık)" %}</span>
+        <span class="flex items-center gap-2"><span class="tone-mark" aria-hidden="true"></span>{% translate "Kavuşum" %}</span>
+      </p>
+    </div>
+    <div class="grid items-start gap-3 md:grid-cols-2" data-aspect-list>
+      {% for card in aspect_main %}{% include "astrology/partials/aspect_card.html" %}{% endfor %}
+    </div>
+    {% if aspect_more %}
+    <details class="reading-more" data-more>
+      <summary class="reading-more__summary">
+        <span>{% blocktranslate count n=aspect_more|length %}Daha hafif açılar · {{ n }}{% plural %}Daha hafif açılar · {{ n }}{% endblocktranslate %}</span>
+        <span class="reading-card__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="grid items-start gap-3 pt-3 md:grid-cols-2">
+        {% for card in aspect_more %}{% include "astrology/partials/aspect_card.html" %}{% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
 
   {% if angle_cards %}
   <section id="yukselen" class="reading-section flex flex-col gap-4" aria-labelledby="yukselen-h">
@@ -98,7 +129,7 @@
       <h2 id="yukselen-h" class="text-2xl sm:text-3xl">{% translate "Yükselen ve Tepe noktası" %}</h2>
       <p class="text-muted">{% translate "Yükselen, dünyaya nasıl göründüğünüzü ve yeni bir şeye nasıl başladığınızı; Tepe noktası (MC), toplumda ve işte nereye yöneldiğinizi gösterir." %}</p>
     </div>
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid items-start gap-4 md:grid-cols-2">
       {% for card in angle_cards %}{% include "astrology/partials/placement_card.html" %}{% endfor %}
     </div>
   </section>
@@ -109,49 +140,115 @@
     <div class="flex max-w-3xl flex-col gap-2">
       <h2 id="dugumler-h" class="text-2xl sm:text-3xl">{% translate "Ay düğümleri: yaşam yönünüz" %}</h2>
       <p class="text-muted">{% translate "Güney Düğüm size tanıdık ve kolay gelen alanı, Kuzey Düğüm büyümek için yöneldiğiniz yönü gösterir. İkisi her zaman karşı karşıyadır: biri konfor alanınız, öteki gelişim yolunuz." %}</p>
+      <p class="text-sm text-muted">{% translate "Güney Düğüm’ün alışkanlıklarını tümüyle silmeniz gerekmez; onlar birikiminizdir. Ama onlara fazla yaslandığınızda yerinizde sayarsınız. “Bırakmak”, bu yaslanmayı gevşetmek demektir." %}</p>
     </div>
-    <div class="card flex flex-col gap-6" data-nodes>
-      <div class="node-axis">
-        {% with side=nodes.south %}
-        <div class="node-axis__end" data-node="south">
-          <span class="placement__glyph astro-glyph" aria-hidden="true">{{ side.symbol }}</span>
-          <div class="flex flex-col gap-0.5">
-            <p class="trio__label">{{ side.label }}</p>
-            <p class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ side.sign_symbol }}</span> {{ side.sign }}{% if side.house %} · {% blocktranslate with n=side.house %}{{ n }}. ev{% endblocktranslate %}{% endif %}</p>
-            {% if side.theme %}<p class="placement__theme">{{ side.theme }}</p>{% endif %}
+    <details class="reading-card" id="p-north_node" data-nodes data-card>
+      <summary class="reading-card__summary">
+        <span class="node-axis flex-1">
+          {% for side in nodes.ends %}
+          <span class="node-axis__end" data-node="{{ side.end }}">
+            <span class="placement__glyph astro-glyph" aria-hidden="true">{{ side.symbol }}</span>
+            <span class="flex flex-col gap-0.5">
+              <span class="trio__label">{{ side.label }}</span>
+              <span class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ side.sign_symbol }}</span> {{ side.sign }}{% if side.house %} · {% blocktranslate with n=side.house %}{{ n }}. ev{% endblocktranslate %}{% endif %}</span>
+              {% if side.theme %}<span class="placement__theme">{{ side.theme }}</span>{% endif %}
+            </span>
+          </span>
+          {% if forloop.first %}<span class="node-axis__arrow" aria-hidden="true">→</span>{% endif %}
+          {% endfor %}
+          {% if nodes.sign_text.keynote %}<span class="placement__keynote sm:col-span-3">{{ nodes.sign_text.keynote }}</span>{% endif %}
+        </span>
+        <span class="reading-card__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="reading-card__body">
+        {% for axis in nodes.axes %}
+        <div class="reading-part" data-part="{{ axis.kind }}">
+          <div class="flex flex-col gap-1.5">
+            <h3 class="placement__sub">{{ axis.label }} · {{ axis.route }}</h3>
+            {% if axis.areas %}<p class="text-sm text-muted">{{ axis.areas }}</p>{% endif %}
+            {% if axis.keynote %}<p class="placement__keynote">{{ axis.keynote }}</p>{% endif %}
+            {% if axis.text.summary %}<p class="leading-relaxed">{{ axis.text.summary }}</p>{% endif %}
           </div>
+          {% translate "Bırakmanız gerekenler" as release_title %}{% translate "Yönelmeniz gerekenler" as toward_title %}
+          {% include "astrology/partials/step_lists.html" with release=axis.text.release toward=axis.text.toward release_symbol=nodes.south.symbol toward_symbol=nodes.north.symbol %}
         </div>
-        {% endwith %}
-        <span class="node-axis__arrow" aria-hidden="true">→</span>
-        {% with side=nodes.north %}
-        <div class="node-axis__end" data-node="north">
-          <span class="placement__glyph astro-glyph" aria-hidden="true">{{ side.symbol }}</span>
-          <div class="flex flex-col gap-0.5">
-            <p class="trio__label">{{ side.label }}</p>
-            <p class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ side.sign_symbol }}</span> {{ side.sign }}{% if side.house %} · {% blocktranslate with n=side.house %}{{ n }}. ev{% endblocktranslate %}{% endif %}</p>
-            {% if side.theme %}<p class="placement__theme">{{ side.theme }}</p>{% endif %}
-          </div>
-        </div>
-        {% endwith %}
+        {% endfor %}
+        {% if nodes.uncertain %}<ul class="placement__notes">{% for note in nodes.uncertain %}<li class="badge badge--warning">{{ note }}</li>{% endfor %}</ul>{% endif %}
       </div>
-      <div class="grid gap-6 md:grid-cols-2">
-        {% if nodes.sign_text %}
-        <div class="placement__part" data-part="sign">
-          <h3 class="placement__sub">{% blocktranslate with a=nodes.south.sign b=nodes.north.sign %}{{ a }} → {{ b }}{% endblocktranslate %}</h3>
-          {% if nodes.sign_text.keynote %}<p class="placement__keynote">{{ nodes.sign_text.keynote }}</p>{% endif %}
-          {% if nodes.sign_text.summary %}<p>{{ nodes.sign_text.summary }}</p>{% endif %}
+    </details>
+  </section>
+  {% endif %}
+
+  {% if money %}
+  <section id="para" class="reading-section flex flex-col gap-4" aria-labelledby="para-h">
+    <div class="flex max-w-3xl flex-col gap-2">
+      <h2 id="para-h" class="text-2xl sm:text-3xl">{% translate "Para ve bolluk" %}</h2>
+      <p class="text-muted">{% translate "Haritada para üç yerden okunur: kazanç eviniz (2. ev) nasıl kazandığınızı, bu evi yöneten gezegen paranın hangi yoldan geldiğini, Jüpiter ise bolluğun kapısını gösterir." %}</p>
+    </div>
+    <details class="reading-card" id="p-money" data-money data-card>
+      <summary class="reading-card__summary">
+        <span class="placement__glyph astro-glyph" aria-hidden="true">{{ money.sign_symbol }}</span>
+        <span class="flex min-w-0 flex-1 flex-col gap-1">
+          <span class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <span class="placement__title">{% translate "Kazanç tarzınız" %}</span>
+            <span class="placement__where">{% blocktranslate with sign=money.sign %}2. ev {{ sign }} burcunda{% endblocktranslate %}</span>
+            {% if money.uncertain %}<span class="badge badge--warning">{% translate "saate bağlı" %}</span>{% endif %}
+          </span>
+          {% if money.sign_text.keynote %}<span class="placement__keynote">{{ money.sign_text.keynote }}</span>{% endif %}
+          <span class="placement__theme">{% if money.ruler.text %}{% blocktranslate with way=money.ruler.text.keynote %}Paranın yolu: {{ way }}{% endblocktranslate %}{% endif %}{% if money.ruler.text and money.jupiter.text %} · {% endif %}{% if money.jupiter.text %}{% blocktranslate with door=money.jupiter.text.keynote %}Bolluğun kapısı: {{ door }}{% endblocktranslate %}{% endif %}</span>
+        </span>
+        <span class="reading-card__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="reading-card__body">
+        {% if money.sign_text.summary %}
+        <div class="reading-part" data-part="sign">
+          <h3 class="placement__sub">{% blocktranslate with sign=money.sign %}Nasıl kazanırsınız · 2. ev {{ sign }} burcunda{% endblocktranslate %}</h3>
+          <p class="leading-relaxed">{{ money.sign_text.summary }}</p>
         </div>
         {% endif %}
-        {% if nodes.house_text %}
-        <div class="placement__part" data-part="house">
-          <h3 class="placement__sub">{% blocktranslate with a=nodes.south.house b=nodes.north.house %}{{ a }}. ev → {{ b }}. ev{% endblocktranslate %}</h3>
-          {% if nodes.house_text.keynote %}<p class="placement__keynote">{{ nodes.house_text.keynote }}</p>{% endif %}
-          {% if nodes.house_text.summary %}<p>{{ nodes.house_text.summary }}</p>{% endif %}
+        <div class="reading-part grid gap-5 md:grid-cols-2">
+          {% with r=money.ruler %}{% if r.text %}
+          <div class="flex flex-col gap-1.5" data-part="ruler">
+            <h3 class="placement__sub">{% translate "Paranın yolu" %}</h3>
+            <p class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ r.symbol }}</span> {% blocktranslate with body=r.label n=r.house %}2. evin yöneticisi {{ body }}, {{ n }}. evde{% endblocktranslate %}</p>
+            <p class="placement__keynote">{{ r.text.keynote }}</p>
+            <p class="text-sm leading-relaxed">{{ r.text.summary }}</p>
+          </div>
+          {% endif %}{% endwith %}
+          {% with j=money.jupiter %}{% if j.text %}
+          <div class="flex flex-col gap-1.5" data-part="jupiter">
+            <h3 class="placement__sub">{% translate "Bolluğun kapısı" %}</h3>
+            <p class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ j.symbol }}</span> {% blocktranslate with body=j.label n=j.house %}{{ body }}, {{ n }}. evde{% endblocktranslate %}</p>
+            <p class="placement__keynote">{{ j.text.keynote }}</p>
+            <p class="text-sm leading-relaxed">{{ j.text.summary }}</p>
+          </div>
+          {% endif %}{% endwith %}
+        </div>
+        {% if money.planets %}
+        <div class="reading-part" data-part="planets">
+          <h3 class="placement__sub">{% translate "Kazanç evinizdeki gezegenler" %}</h3>
+          <ul class="flex flex-col gap-3">
+            {% for p in money.planets %}
+            <li class="flex items-start gap-3" data-money-planet="{{ p.key }}">
+              <span class="placement__glyph astro-glyph" aria-hidden="true">{{ p.symbol }}</span>
+              <span class="flex flex-col gap-0.5">
+                <span><strong>{{ p.label }}</strong> · <span class="placement__keynote">{{ p.text.keynote }}</span></span>
+                <span class="text-sm leading-relaxed">{{ p.text.summary }}</span>
+              </span>
+            </li>
+            {% endfor %}
+          </ul>
         </div>
         {% endif %}
+        {% if money.sign_text.release or money.sign_text.toward %}
+        <div class="reading-part">
+          {% translate "Bolluğu tıkayan alışkanlıklar" as release_title %}{% translate "Bolluğu büyüten adımlar" as toward_title %}
+          {% include "astrology/partials/step_lists.html" with release=money.sign_text.release toward=money.sign_text.toward %}
+        </div>
+        {% endif %}
+        {% if money.uncertain %}<p class="text-xs text-muted">{% translate "Kazanç evinin burcu ve gezegenlerin evleri doğum saatine göre değişebilir." %}</p>{% endif %}
       </div>
-      {% if nodes.uncertain %}<ul class="placement__notes">{% for note in nodes.uncertain %}<li class="badge badge--warning">{{ note }}</li>{% endfor %}</ul>{% endif %}
-    </div>
+    </details>
   </section>
   {% endif %}
 
@@ -161,7 +258,7 @@
       <h2 id="kiron-h" class="text-2xl sm:text-3xl">{% translate "Kiron ve Lilith" %}</h2>
       <p class="text-muted">{% translate "Kiron, hassas bir noktanın zamanla başkalarına da iyi gelen bir bilgeliğe dönüştüğü yeri; Lilith, uysallaştırılmaya direnen özgür ve içgüdüsel yanınızı anlatır." %}</p>
     </div>
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid items-start gap-4 md:grid-cols-2">
       {% for card in point_cards %}{% include "astrology/partials/placement_card.html" %}{% endfor %}
     </div>
   </section>
@@ -171,21 +268,32 @@
   <section id="evler" class="reading-section flex flex-col gap-4" aria-labelledby="evler-h">
     <div class="flex max-w-3xl flex-col gap-2">
       <h2 id="evler-h" class="text-2xl sm:text-3xl">{% translate "Evleriniz: hayatın on iki alanı" %}</h2>
-      <p class="text-muted">{% translate "Bir evin başladığı burç o alana nasıl yaklaştığınızı, içindeki gezegenler o alanın hayatınızda ne kadar öne çıktığını gösterir. Boş bir ev önemsiz değildir; o alan daha sakin ve kendiliğinden işler." %}</p>
+      <p class="text-muted">{% translate "Bir evin başladığı burç o alana nasıl yaklaştığınızı, içindeki gezegenler o alanın hayatınızda ne kadar öne çıktığını gösterir." %}</p>
     </div>
-    <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-house-list>
+    <ol class="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3" data-house-list>
       {% for h in houses %}
-      <li class="house-card" data-house="{{ h.number }}">
-        <h3 class="house-card__title"><span class="house-card__num">{{ h.number }}</span><span>{{ h.area|default:_("Ev") }}</span></h3>
-        <p class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ h.sign_symbol }}</span> {% blocktranslate with sign=h.sign %}{{ sign }} burcunda başlar{% endblocktranslate %}</p>
-        {% if h.summary %}<p class="text-sm">{{ h.summary }}</p>{% endif %}
-        {% if h.bodies %}
-        <ul class="flex flex-wrap gap-1.5" aria-label="{% translate 'Bu evdeki gezegenler' %}">
-          {% for b in h.bodies %}<li><a class="chip" href="#p-{{ b.key }}"><span class="astro-glyph" aria-hidden="true">{{ b.symbol }}</span> {{ b.label }}</a></li>{% endfor %}
-        </ul>
-        {% else %}
-        <p class="text-xs text-muted">{% translate "Bu evde gezegen yok." %}</p>
-        {% endif %}
+      <li>
+        <details class="reading-card house-card" id="ev-{{ h.number }}" data-house="{{ h.number }}" data-card>
+          <summary class="reading-card__summary">
+            <span class="house-card__num" aria-hidden="true">{{ h.number }}</span>
+            <span class="flex min-w-0 flex-1 flex-col gap-1">
+              <span class="house-card__title"><span class="sr-only">{% blocktranslate with n=h.number %}{{ n }}. ev{% endblocktranslate %} · </span>{{ h.area|default:_("Ev") }}</span>
+              <span class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ h.sign_symbol }}</span> {% blocktranslate with sign=h.sign %}{{ sign }} burcunda başlar{% endblocktranslate %}</span>
+              <span class="text-xs text-muted">{% for b in h.bodies %}<span class="astro-glyph" aria-hidden="true">{{ b.symbol }}</span> {{ b.label }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "Gezegen yok" %}{% endfor %}</span>
+            </span>
+            <span class="reading-card__chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="reading-card__body">
+            {% if h.summary %}<p class="text-sm leading-relaxed">{{ h.summary }}</p>{% endif %}
+            {% if h.bodies %}
+            <ul class="flex flex-wrap gap-1.5" aria-label="{% translate 'Bu evdeki gezegenler' %}">
+              {% for b in h.bodies %}<li><a class="chip" href="#p-{{ b.key }}"><span class="astro-glyph" aria-hidden="true">{{ b.symbol }}</span> {{ b.label }}</a></li>{% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-xs text-muted">{% translate "Boş bir ev önemsiz değildir; o alan daha sakin ve kendiliğinden işler." %}</p>
+            {% endif %}
+          </div>
+        </details>
       </li>
       {% endfor %}
     </ol>

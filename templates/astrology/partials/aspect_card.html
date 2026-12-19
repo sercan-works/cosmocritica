@@ -1,0 +1,22 @@
+{% load i18n %}
+{% comment %}card from reading.aspect_cards: two planets (or a planet and an angle) in a major aspect.{% endcomment %}
+<details class="reading-card" id="a-{{ card.key }}" data-aspect-card="{{ card.key }}" data-card>
+  <summary class="reading-card__summary">
+    <span class="aspect-glyphs" aria-hidden="true"><span class="astro-glyph">{{ card.a.symbol }}</span><span class="tone-mark{% if card.tone %} tone-mark--{{ card.tone }}{% endif %}"></span><span class="astro-glyph">{{ card.b.symbol }}</span></span>
+    <span class="flex min-w-0 flex-1 flex-col gap-1">
+      <span class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <span class="placement__title">{% blocktranslate with a=card.a.label b=card.b.label %}{{ a }} ve {{ b }}{% endblocktranslate %}</span>
+        <span class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ card.symbol }}</span> {{ card.aspect }}</span>
+        <span class="badge">{{ card.strength }}</span>
+      </span>
+      {% with keynote=card.text.keynote|default:card.aspect_text.keynote %}{% if keynote %}<span class="placement__keynote">{{ keynote }}</span>{% endif %}{% endwith %}
+    </span>
+    <span class="reading-card__chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="reading-card__body">
+    {% if card.text.summary %}<p class="leading-relaxed">{{ card.text.summary }}</p>{% endif %}
+    {% if card.aspect_text %}
+    <p class="placement__part text-sm text-muted"><strong class="text-text">{{ card.aspect }}:</strong> {{ card.aspect_text.summary }}</p>
+    {% endif %}
+  </div>
+</details>

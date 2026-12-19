@@ -56,17 +56,70 @@
     @apply text-xs font-normal text-muted;
   }
 
-  /* One planet or point. */
-  .placement {
-    @apply flex flex-col gap-4 rounded-theme border border-border bg-surface/90 p-5 shadow-[0_10px_40px_-24px_rgb(0_0_0/0.5)] sm:p-6;
+  /* A reading card: closed it shows the one-line reading, open the full text. */
+  .reading-card {
+    @apply rounded-theme border border-border bg-surface/90 shadow-[0_10px_40px_-24px_rgb(0_0_0/0.5)] transition-colors duration-200;
     scroll-margin-top: 6rem;
   }
-  .placement:target {
+  .reading-card[open] {
+    @apply border-primary/40;
+  }
+  .reading-card:target {
     @apply border-primary;
   }
-  .placement__head {
-    @apply flex items-start gap-4;
+  .reading-card__summary {
+    @apply flex cursor-pointer list-none items-start gap-4 rounded-theme p-4 select-none sm:p-5;
   }
+  .reading-card__summary::-webkit-details-marker {
+    display: none;
+  }
+  .reading-card__summary:hover .reading-card__chevron {
+    @apply border-primary;
+  }
+  .reading-card__summary:focus-visible {
+    outline: 2px solid var(--cc-focus);
+    outline-offset: 2px;
+  }
+  /* A chevron drawn from two borders; it turns when the card opens. */
+  .reading-card__chevron {
+    @apply mt-2 size-2.5 shrink-0 rotate-45 border-r-2 border-b-2 border-muted transition-transform duration-200;
+  }
+  .reading-card[open] > .reading-card__summary .reading-card__chevron {
+    @apply mt-3 -rotate-135;
+  }
+  .reading-card__body {
+    @apply flex flex-col gap-4 px-4 pb-5 sm:px-5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reading-card,
+    .reading-card__chevron {
+      transition: none;
+    }
+  }
+
+  /* The wider aspects, folded away under one line. */
+  .reading-more__summary {
+    @apply flex w-fit cursor-pointer list-none items-center gap-3 rounded-theme border border-border px-4 py-2 text-sm font-semibold select-none hover:border-primary;
+  }
+  .reading-more__summary::-webkit-details-marker {
+    display: none;
+  }
+  .reading-more__summary:focus-visible {
+    outline: 2px solid var(--cc-focus);
+    outline-offset: 2px;
+  }
+  .reading-more__summary .reading-card__chevron {
+    @apply mt-0 -translate-y-0.5;
+  }
+  .reading-more[open] > .reading-more__summary .reading-card__chevron {
+    @apply translate-y-0.5 -rotate-135;
+  }
+
+  /* Two points and the tone of the aspect between them. */
+  .aspect-glyphs {
+    @apply flex h-11 w-20 shrink-0 items-center justify-center gap-2 rounded-full bg-surface-2 text-lg text-primary;
+  }
+
   .placement__glyph {
     @apply flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xl text-primary;
   }
@@ -111,15 +164,52 @@
   .node-axis__arrow {
     @apply hidden text-2xl text-primary sm:block;
   }
-
-  .house-card {
-    @apply flex flex-col gap-2 rounded-theme border border-border bg-surface/90 p-4;
+  /* One block of an open card (a node axis, a part of the money reading). */
+  .reading-part {
+    @apply flex flex-col gap-4 border-t border-border pt-5 first:border-t-0 first:pt-0;
   }
+  .step-list {
+    @apply flex flex-col gap-3 rounded-theme border p-4;
+  }
+  .step-list--release {
+    @apply border-border bg-surface-2/40;
+  }
+  .step-list--toward {
+    @apply border-primary/50 bg-primary/5;
+  }
+  .step-list__title {
+    @apply flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.14em] uppercase;
+  }
+  .step-list--release .step-list__title {
+    @apply text-muted;
+  }
+  .step-list--toward .step-list__title {
+    @apply text-primary;
+  }
+  .step-list__items {
+    @apply flex flex-col gap-2 text-sm leading-relaxed;
+  }
+  .step-list__items li {
+    @apply relative pl-6;
+  }
+  /* Loosen (−) and lean into (→). */
+  .step-list__items li::before {
+    @apply absolute left-0 font-semibold;
+  }
+  .step-list--release .step-list__items li::before {
+    content: "−";
+    @apply text-muted;
+  }
+  .step-list--toward .step-list__items li::before {
+    content: "→";
+    @apply text-primary;
+  }
+
   .house-card__title {
-    @apply flex items-baseline gap-2.5 font-sans text-base font-semibold;
+    @apply font-sans text-base font-semibold;
   }
   .house-card__num {
-    @apply font-display text-2xl leading-none text-primary;
+    @apply w-8 shrink-0 text-center font-display text-3xl leading-none text-primary;
   }
 
   .meter {

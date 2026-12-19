@@ -1,0 +1,291 @@
+# Para ve bolluk: kazanç evi (2. ev) hangi burçta başlıyor, bu evin yöneticisi hangi evde,
+# Jüpiter hangi evde ve 2. evde hangi gezegenler var. Cosmo Critica için özgün Türkçe metin.
+# toward: bolluğu büyüten adımlar; release: bolluğu tıkayan alışkanlıklar.
+status: review
+money:
+  signs:
+    aries:
+      keynote: Cesaretle kazanan
+      summary: Parayı inisiyatif alarak, ilk adımı atarak ve kendi işinizi kurarak kazanırsınız. Hızlı karar vermek size fırsat yaratır; ama aynı hız harcamada da işler.
+      toward:
+        - Kendi işinizi ya da projenizi başlatmak
+        - Rekabetin olduğu alanlarda cesurca yer almak
+        - Gelir hedeflerinizi açıkça koyup peşinden gitmek
+        - Girişkenliğinizi değerine göre ücretlendirmek
+        - Kazancın bir kısmını hemen bir kenara ayırmak
+      release:
+        - Anlık heveslerle para harcamak
+        - Sabırsızlıkla yatırımları erken bozmak
+        - Riskleri hesaplamadan atılmak
+        - Başkalarıyla yarışmak için harcamak
+        - Para işlerini sıkıcı bulup ertelemek
+    taurus:
+      keynote: Sabırla biriktiren
+      summary: Güvenceyi zamanla, düzenli emek ve akıllı birikimle kurarsınız; para sizin için huzur demektir. Kaliteye değer verirsiniz, ama konfora fazla tutunmak sizi yerinizde saydırabilir.
+      toward:
+        - Düzenli bir birikim alışkanlığı kurmak
+        - Kalıcı değeri olan şeylere yatırım yapmak
+        - El becerisi ve zevk isteyen yeteneklerinizi gelire dönüştürmek
+        - Bütçenizi sade ve görünür tutmak
+        - Fiyatınızı emeğinizin değerine göre koymak
+      release:
+        - Konfor için gereğinden fazla harcamak
+        - Değişim korkusuyla iyi fırsatları kaçırmak
+        - Güvenliği yalnızca sahip olduklarınızda aramak
+        - Paraya sıkı tutunurken cömertliği unutmak
+        - Bir işte yalnızca alışkanlıktan kalmak
+    gemini:
+      keynote: Fikirleriyle kazanan
+      summary: Para size iletişim, ticaret, yazı ve bağlantılar yoluyla gelir; birden fazla gelir kaynağı size iyi gelir. Merakınız fırsat yaratır, ama dağınıklık kazancı da dağıtabilir.
+      toward:
+        - Bilginizi ve iletişim becerinizi gelire dönüştürmek
+        - Birkaç küçük gelir kaynağı oluşturmak
+        - Ağınızı ve bağlantılarınızı canlı tutmak
+        - Harcamalarınızı not alıp takip etmek
+        - Öğrenmeye yatırım yapmak
+      release:
+        - Aynı anda çok işe başlayıp hiçbirini büyütmemek
+        - Ani fikirlerle plansız harcamak
+        - Para konuşmaktan kaçınmak ya da konuyu geçiştirmek
+        - Fazla seçenek arasında karar verememek
+        - Küçük harcamaların birikmesini görmezden gelmek
+    cancer:
+      keynote: Güvence için biriktiren
+      summary: Para sizin için sevdiklerinizi korumanın yoludur; birikim size duygusal güvence verir. Ev, gayrimenkul, gıda ya da bakım alanları kazanç kapınız olabilir; ama ruh haliniz harcamalarınızı yönetebilir.
+      toward:
+        - Beklenmedik durumlar için bir güvence fonu kurmak
+        - Ev ve gayrimenkul gibi kalıcı değerlere yönelmek
+        - Bakım, beslenme ya da yuva temalı işleri değerlendirmek
+        - Aile bütçesini açıkça ve birlikte konuşmak
+        - Sezgilerinizi para kararlarında bir ipucu olarak kullanmak
+      release:
+        - Duygusal anlarda alışverişle rahatlamak
+        - Kaybetme korkusuyla hiç risk almamak
+        - Başkalarının maddi yükünü sınırsızca taşımak
+        - Geçmişteki maddi sıkıntıları bugüne taşımak
+        - Parayı sevgiyi kanıtlamak için kullanmak
+    leo:
+      keynote: Yeteneğini parlatarak kazanan
+      summary: Yaratıcılığınız, liderliğiniz ve görünür olmanız size kazanç getirir; kendinize güvendiğinizde para da gelir. Cömertsiniz ve hayattan keyif almayı seversiniz, ama gösteriş harcamaları bütçenizi zorlayabilir.
+      toward:
+        - Yaratıcı yeteneklerinizi görünür kılıp ücretlendirmek
+        - Kendi adınızı ya da markanızı oluşturmak
+        - Liderlik ve görünürlük isteyen işlere talip olmak
+        - Cömertliğinize bir bütçe sınırı koymak
+        - Değerinizi söylemekten çekinmemek
+      release:
+        - İmaj için gelirinizin üzerinde harcamak
+        - Takdir görmediğiniz bir işte değerinizin altında kalmak
+        - Gururdan yardım ya da danışmanlık istememek
+        - Keyfi hep bugüne, birikimi hep yarına bırakmak
+        - Herkesin hesabını ödemeyi bir zorunluluk saymak
+    virgo:
+      keynote: Emek ve ustalıkla kazanan
+      summary: Para size dikkatli, düzenli ve faydalı işler yoluyla gelir; ustalaştıkça kazancınız artar. Bütçe yönetiminde yeteneklisiniz, ama kusursuzluk kaygısı emeğinizi düşük fiyatlandırmanıza yol açabilir.
+      toward:
+        - Bir alanda ustalaşıp uzmanlığınızı ücretlendirmek
+        - Basit ve düzenli bir bütçe sistemi kurmak
+        - Sağlık, hizmet, düzenleme ya da analiz alanlarını değerlendirmek
+        - Küçük ama düzenli kazançları biriktirmek
+        - Emeğinizin gerçek değerini hesaplamak
+      release:
+        - Kendinizi yeterince iyi bulmadığınız için düşük ücret istemek
+        - Para konusunda sürekli kaygılanmak
+        - Her kuruşu hesaplarken büyük fırsatları kaçırmak
+        - Fazla çalışmayı tek kazanç yolu sanmak
+        - Başkalarının işini karşılıksız üstlenmek
+    libra:
+      keynote: İlişkilerle ve zarafetle kazanan
+      summary: Kazancınız ortaklıklar, işbirlikleri ve insan ilişkileri yoluyla büyür; estetik ve diplomasi gelir kapınız olabilir. Güzel şeylere harcamayı seversiniz, ama kararsızlık ve herkesi memnun etme isteği maddi dengenizi bozabilir.
+      toward:
+        - Güvendiğiniz insanlarla ortaklıklar kurmak
+        - Tasarım, sanat, danışmanlık ya da arabuluculuk becerinizi değerlendirmek
+        - Gelirinizi ve giderinizi dengede tutan bir plan yapmak
+        - Ücret konuşmalarında adil ama net olmak
+        - Estetik zevkinizi gelire dönüştürmek
+      release:
+        - Hayır diyemediğiniz için para kaybetmek
+        - Hoş görünmek ya da beğenilmek için harcamak
+        - Kararı erteleyip fırsatı kaçırmak
+        - Maddi kararları tamamen partnerinize bırakmak
+        - Çatışmadan kaçmak için hakkınızı istememek
+    scorpio:
+      keynote: Derinlikten ve dönüşümden kazanan
+      summary: Para size araştırma, strateji, yatırım ve başkalarının kaynaklarını yönetmek yoluyla gelebilir; krizlerden güçlenerek çıkarsınız. Maddi konularda kontrollü ve ketumsunuz, ama ya hep ya hiç tavrı inişli çıkışlı dönemler getirebilir.
+      toward:
+        - Yatırım, finans ya da araştırma isteyen alanlara yönelmek
+        - Uzun vadeli ve stratejik bir birikim planı yapmak
+        - Ortak kaynakları açık ve güvenilir biçimde yönetmek
+        - Borçlarınızı bilinçli olarak yeniden düzenlemek
+        - Kriz dönemlerinde soğukkanlı kalıp fırsatı görmek
+      release:
+        - Parayı güç ve kontrol aracı olarak kullanmak
+        - Ya hep ya hiç tavrıyla büyük riskler almak
+        - Maddi konuları sevdiklerinizden saklamak
+        - Güvensizlikten her şeyi elde tutmaya çalışmak
+        - Kayıpları telafi etmek için hırsla harcamak
+    sagittarius:
+      keynote: Büyük düşünerek kazanan
+      summary: Para size eğitim, yayıncılık, seyahat, yabancı bağlantılar ve geniş vizyon yoluyla gelir; iyimserliğiniz fırsat çeker. Şansınız güçlüdür, ama aşırı güven ve abartılı harcamalar birikimi eritebilir.
+      toward:
+        - Bilginizi öğreterek ya da yayarak gelire dönüştürmek
+        - Uluslararası ya da uzak bağlantıları değerlendirmek
+        - Büyük hedefleri ölçülebilir adımlara bölmek
+        - Kazancın bir kısmını eğitime ve gelişime ayırmak
+        - Fırsat geldiğinde cesaretle evet demek
+      release:
+        - “Nasılsa gelir” diyerek plansız harcamak
+        - Riskleri hafife almak
+        - Vaatleri ve beklentileri abartmak
+        - Ayrıntılı bütçeyi sıkıcı bulup atlamak
+        - Hep daha büyüğünü ararken eldekini değerlendirmemek
+    capricorn:
+      keynote: Sabırla yükselen
+      summary: Kazancınızı disiplin, sorumluluk ve uzun vadeli planla kurarsınız; zaman sizin tarafınızdadır. Deneyim kazandıkça maddi gücünüz artar, ama kıtlık korkusu sizi gereğinden fazla kısıtlayabilir.
+      toward:
+        - Uzun vadeli finansal hedefler koymak
+        - Kariyerinizde adım adım yükselmeye yatırım yapmak
+        - Birikim ve emeklilik planını erken başlatmak
+        - Üstlendiğiniz sorumluluğun karşılığını istemek
+        - Başarılarınızı kutlayıp kendinizi ödüllendirmek
+      release:
+        - Hiç yetmeyecekmiş gibi kıtlık korkusuyla yaşamak
+        - Keyfe ve dinlenmeye harcamayı suç saymak
+        - Statü için harcamak
+        - Sonuç gecikince kendinizi yetersiz görmek
+        - Değerin yalnızca çok çalışarak üretilebileceğine inanmak
+    aquarius:
+      keynote: Yenilik ve toplulukla kazanan
+      summary: Para size teknoloji, yenilik, ağlar ve topluluklar yoluyla gelebilir; alışılmadık gelir yolları size uygundur. Özgürlüğünüz sizin için paradan önemlidir, ama ani değişimler gelirinizi düzensiz kılabilir.
+      toward:
+        - Teknoloji ve yenilikçi alanlarda fırsat aramak
+        - Topluluklar ve ağlar üzerinden iş geliştirmek
+        - Özgürlüğünüzü koruyan esnek gelir modelleri kurmak
+        - Düzensiz geliri dengelemek için bir yedek fon oluşturmak
+        - Geleceğe dönük fikirlerinize yatırım yapmak
+      release:
+        - Parayı önemsiz görüp düzenini ihmal etmek
+        - Ani kararlarla işi ya da yatırımı bozmak
+        - Bağımsızlık adına hiç plan yapmamak
+        - Herkes için çalışırken kendi kazancınızı unutmak
+        - Sisteme karşı durmak için maddi fırsatları reddetmek
+    pisces:
+      keynote: Sezgi ve ilhamla kazanan
+      summary: Para size sanat, şifa, yardım ve hayal gücü isteyen işler yoluyla gelebilir; sezgileriniz fırsatları önceden hisseder. Maddi konular size bulanık gelebilir; sınırlar ve somut bir plan bolluğun akmasını sağlar.
+      toward:
+        - Sanat, müzik, şifa ya da yardım alanındaki yeteneğinizi ücretlendirmek
+        - Harcamalarınızı görmek için basit bir sistem kurmak
+        - Maddi kararlarda güvendiğiniz bir danışmandan destek almak
+        - Sezgilerinizi rakamlarla sınamak
+        - Cömertliğinize net sınırlar koymak
+      release:
+        - Para işlerini görmezden gelmek ya da ertelemek
+        - Herkese yardım ederken kendinizi maddi olarak tüketmek
+        - Belirsiz vaatlere ya da hayallere yatırım yapmak
+        - Parayı manevi değerlerle çelişen bir şey saymak
+        - Kendi değerinizi düşük tutmak
+  rulers:
+    1:
+      keynote: Kendi emeğiniz ve kişiliğiniz
+      summary: Kazancınız doğrudan sizin varlığınıza, girişkenliğinize ve kişisel tarzınıza bağlıdır. Kendinizi ortaya koydukça para da gelir.
+    2:
+      keynote: Kendi yetenekleriniz ve değerleriniz
+      summary: Kazanç eviniz kendi gücünü taşır; para doğrudan yeteneklerinizden ve biriktirme alışkanlığınızdan gelir. Değerinizi bildikçe geliriniz güçlenir.
+    3:
+      keynote: İletişim, ticaret ve yakın çevre
+      summary: Paranız konuşarak, yazarak, satarak ya da yakın çevrenizdeki bağlantılar yoluyla gelir. Eğitim, kısa yolculuklar ve ağ kurmak kazancınızı besler.
+    4:
+      keynote: Ev, aile ve gayrimenkul
+      summary: Kazancınız evden çalışmak, aile işleri, gayrimenkul ya da köklerinizle ilgili alanlar yoluyla gelebilir. Güvenli bir yuva maddi gücünüzün temelidir.
+    5:
+      keynote: Yaratıcılık ve keyif
+      summary: Para size yaratıcı işler, eğlence, çocuklar ya da hobilerinizi gelire dönüştürmek yoluyla gelir. Sevdiğiniz işi yaptığınızda kazancınız artar; şansa dayalı risklere dikkat edin.
+    6:
+      keynote: Günlük iş ve hizmet
+      summary: Kazancınız düzenli çalışma, hizmet ve uzmanlık yoluyla gelir. Sağlıklı bir rutin ve iyi bir çalışma düzeni gelirinizin teminatıdır.
+    7:
+      keynote: Ortaklıklar ve müşteriler
+      summary: Paranız ortaklar, müşteriler ve birebir ilişkiler yoluyla gelir. Doğru kişiyle işbirliği yaptığınızda kazancınız katlanır.
+    8:
+      keynote: Ortak kaynaklar ve yatırım
+      summary: Kazancınız yatırım, kredi, miras, partnerinizin kaynakları ya da başkalarının parasını yönetmek yoluyla gelebilir. Paylaşmayı ve güvenmeyi öğrendikçe bolluk derinleşir.
+    9:
+      keynote: Eğitim, yayın ve uzak bağlantılar
+      summary: Para size öğretmek, yayıncılık, hukuk, seyahat ya da yurt dışı bağlantıları yoluyla gelir. Ufkunuzu genişlettikçe geliriniz de büyür.
+    10:
+      keynote: Kariyer ve itibar
+      summary: Kazancınız kariyerinizden, unvanınızdan ve toplumdaki itibarınızdan gelir. Hedeflerinize yatırım yaptıkça maddi gücünüz artar.
+    11:
+      keynote: Ağlar, topluluklar ve gelecek
+      summary: Para size arkadaşlar, topluluklar, kurumlar ve teknoloji yoluyla gelir. Doğru ağın içinde olmak fırsatlarınızı çoğaltır.
+    12:
+      keynote: Perde arkası ve iç dünya
+      summary: Kazancınız perde arkasındaki işler, sanat, şifa, kurumlar ya da yalnız çalışma yoluyla gelebilir. Sezgilerinize güvendiğinizde para sessizce akar; harcamalarınızı görünür tutmak önemlidir.
+  jupiter:
+    1:
+      keynote: Kendinize güvendiğinizde
+      summary: Bolluk, kendinizi ortaya koyduğunuzda ve iyimser duruşunuzla gelir. Kişisel girişimleriniz şans çeker.
+    2:
+      keynote: Doğrudan kazançta
+      summary: Jüpiter kazanç evinizde; para kazanmak ve biriktirmek konusunda doğal bir şansınız vardır. Cömertlik ile israf arasındaki dengeyi korudukça bolluk sürer.
+    3:
+      keynote: Bağlantılarda ve sözde
+      summary: Bolluk iletişim, yazı, ticaret ve yakın çevreniz yoluyla gelir. Konuştukça ve öğrendikçe fırsatlar çoğalır.
+    4:
+      keynote: Evde ve ailede
+      summary: Bolluk evinizden, ailenizden ya da gayrimenkulden gelebilir. Güvenli bir yuva size hem huzur hem şans getirir.
+    5:
+      keynote: Yaratıcılıkta ve keyifte
+      summary: Bolluk yaratıcılığınızdan, sevdiğiniz işlerden ve hayattan keyif almanızdan doğar. Neşeli olduğunuzda fırsatlar kendiliğinden gelir.
+    6:
+      keynote: Günlük işte ve hizmette
+      summary: Bolluk düzenli çalışmaktan, iyi bir iş ortamından ve faydalı olmaktan gelir. İşinizi sevdiğinizde kazancınız da büyür.
+    7:
+      keynote: Ortaklıklarda
+      summary: Bolluk ilişkiler ve ortaklıklar yoluyla gelir; doğru partner şansınızı büyütür. İşbirliği size tek başınıza ulaşabileceğinizden fazlasını getirir.
+    8:
+      keynote: Ortak kaynaklarda
+      summary: Bolluk yatırımlar, miras, partnerinizin kaynakları ya da destekler yoluyla gelebilir. Paylaştıkça çoğalan bir şansınız vardır.
+    9:
+      keynote: Geniş ufuklarda
+      summary: Bolluk eğitim, seyahat, yabancı bağlantılar ve inançlarınız yoluyla gelir. Ufkunuzu genişlettikçe şansınız da genişler.
+    10:
+      keynote: Kariyerde ve itibarda
+      summary: Bolluk kariyerinizden ve toplumdaki itibarınızdan gelir; yükselme fırsatları size kolay açılır. Sorumluluk aldıkça şansınız büyür.
+    11:
+      keynote: Arkadaşlarda ve topluluklarda
+      summary: Bolluk ağlarınızdan, arkadaşlarınızdan ve ortak projelerden gelir. Başkalarının hayallerine destek oldukça kendi şansınız da artar.
+    12:
+      keynote: Görünmeyen destekte
+      summary: Bolluk sessiz ve beklenmedik yollardan, perde arkasından ya da iç huzurunuzdan gelir. Zor anlarda görünmez bir koruma hissi taşırsınız.
+  planets:
+    sun:
+      keynote: Kazancı kimliğiyle iç içe
+      summary: Kendi değerinizi ve yeteneklerinizi ortaya koymak sizin için önemlidir; para özgüveninizin bir yansımasıdır. Kazancı kimliğinizin tek ölçüsü yapmamaya dikkat edin.
+    moon:
+      keynote: Para, duygusal güvence
+      summary: Maddi durumunuz ruh halinizle birlikte dalgalanabilir; birikim size huzur verir. Duygusal harcamalara karşı bir yedek fon iyi gelir.
+    mercury:
+      keynote: Zekâsıyla kazanan
+      summary: Fikirler, iletişim ve ticaret kazancınızın anahtarıdır. Birden fazla gelir kaynağı size uygundur.
+    venus:
+      keynote: Bolluğu kendine çeken
+      summary: Para size görece kolay gelir; zevk, sanat ve ilişkiler kazancınızı besler. Güzel şeylere harcama isteğinizi dengelemek önemlidir.
+    mars:
+      keynote: Mücadeleyle kazanan
+      summary: Para için cesurca çalışır, rekabetten çekinmezsiniz. Kazancınız hızlı gelebilir; aynı hızla harcamamaya dikkat edin.
+    jupiter:
+      keynote: Doğal bir maddi şans
+      summary: Bolluk size kolay gelir; cömert ve iyimsersiniz. Ölçüyü korudukça şansınız sürer.
+    saturn:
+      keynote: Güvenceyi emekle kuran
+      summary: Para size yavaş ama kalıcı biçimde gelir; erken yaşta maddi sorumluluk almış olabilirsiniz. Sabır ve disiplinle zamanla sağlam bir güvence kurarsınız.
+    uranus:
+      keynote: İnişli çıkışlı ama yenilikçi
+      summary: Geliriniz beklenmedik biçimde değişebilir; alışılmadık kazanç yolları size uygundur. Bir yedek fon özgürlüğünüzü korur.
+    neptune:
+      keynote: Sezgisel ama bulanık
+      summary: Para konusunda sezgileriniz güçlüdür ama sınırlarınız bulanık olabilir. Sanat ve yardım alanları kazanç getirebilir; harcamalarınızı görünür tutun.
+    pluto:
+      keynote: Kökten dönüşen bir kazanç
+      summary: Maddi hayatınız birkaç kez baştan kurulabilir; kayıplardan güçlenerek çıkarsınız. Parayı kontrol aracı değil dönüşüm gücü olarak kullandığınızda büyük kaynakları yönetebilirsiniz.

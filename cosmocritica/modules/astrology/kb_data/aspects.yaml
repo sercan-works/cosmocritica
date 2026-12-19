@@ -1,0 +1,178 @@
+# Açı türleri ve Güneş ile Ay'ın açıları. Tonlar: blend = kavuşum, soft = üçgen ve altmışlık,
+# hard = kare ve karşıtlık. Cosmo Critica için özgün Türkçe metin.
+status: review
+aspects:
+  conjunction:
+    keynote: İki gücün kaynaşması
+    summary: Kavuşumda iki gezegen aynı noktada buluşur ve enerjileri birbirinden ayırt edilemez hâle gelir. Bu birleşim haritanızın en yoğun temalarından birini oluşturur.
+  opposition:
+    keynote: İki uç arasında denge
+    summary: Karşıtlıkta iki gezegen birbirine karşıdan bakar; biri öne çıktığında öteki geri çekilir. Bu gerilim çoğu zaman ilişkiler üzerinden yaşanır ve iki yanı da kucakladıkça olgunluğa dönüşür.
+  trine:
+    keynote: Doğal akış ve yetenek
+    summary: Üçgende iki gezegen aynı elementten birbirini destekler; enerji zahmetsizce akar. Bu kolaylık bir yetenektir, ama farkına varılmazsa kullanılmadan kalabilir.
+  square:
+    keynote: Harekete geçiren sürtüşme
+    summary: Karede iki gezegen farklı yönlere çeker ve içsel bir gerilim yaratır. Bu sürtüşme rahatsız edici olabilir; ama sizi harekete geçiren ve en çok büyüten açılardandır.
+  sextile:
+    keynote: Fırsat ve işbirliği
+    summary: Altmışlıkta iki gezegen birbirini nazikçe destekler. Bu açı kendiliğinden işlemez; küçük bir çaba gösterdiğinizde fırsata dönüşür.
+pairs:
+  sun-moon:
+    blend:
+      keynote: İrade ile duygu aynı yönde
+      summary: İstekleriniz ile duygusal ihtiyaçlarınız büyük ölçüde örtüşür; ne istediğinizi bilir ve ona bütün varlığınızla yönelirsiniz. Bu birlik güçlü bir odak verir, ama farklı bakış açılarını görmek bilinçli çaba gerektirebilir.
+    soft:
+      keynote: İç huzur ve tutarlılık
+      summary: Kim olduğunuz ile nasıl hissettiğiniz birbirini destekler; kendinizle barışık bir duruşunuz vardır. Bu uyum ilişkilerinize de yansır ve çevrenize güven verir.
+    hard:
+      keynote: İstek ile ihtiyaç arasında gerilim
+      summary: Bilinçli hedefleriniz ile duygusal ihtiyaçlarınız zaman zaman ters yönlere çeker. Bu iç çekişme sizi yorabilir; iki yanınızı da dinlemeyi öğrendikçe derin bir öz farkındalık kazanırsınız.
+  sun-mercury:
+    blend:
+      keynote: Kimliğiyle düşünen
+      summary: Düşünceleriniz ve sözleriniz kim olduğunuzun doğrudan ifadesidir. Zihniniz canlı ve iradenize bağlıdır; fikirlerinizi kişisel algılamamak ve başka görüşlere açık kalmak önemlidir.
+  sun-venus:
+    blend:
+      keynote: Sıcak ve çekici bir kişilik
+      summary: Zarafet, sevgi ve uyum kişiliğinizin merkezinde yer alır. İnsanlar size kolayca ısınır; beğenilme isteğinin kendi değerlerinizin önüne geçmemesine dikkat edin.
+  sun-mars:
+    blend:
+      keynote: Güçlü irade, yüksek enerji
+      summary: Cesaretiniz ve harekete geçme isteğiniz kişiliğinizin ayrılmaz bir parçasıdır. Rekabetçi ve girişkensiniz; öfkenizi yönetmek bu gücü daha verimli kılar.
+    soft:
+      keynote: Kendinden emin eylem
+      summary: İstediğiniz şey için harekete geçmek size kolay gelir; enerjiniz ve iradeniz uyum içindedir. Liderlik, spor ve girişimcilik bu açının doğal kanallarıdır.
+    hard:
+      keynote: Sabırsız ve mücadeleci bir güç
+      summary: Enerjiniz yüksektir ama zaman zaman kontrolsüz akabilir; çatışmalara kolay girebilirsiniz. Bu gücü bir hedefe yönlendirdiğinizde büyük işler başarırsınız.
+  sun-jupiter:
+    blend:
+      keynote: İyimser ve cömert bir ruh
+      summary: Hayata geniş ve umutlu bir bakışınız vardır; şansın kapılarını kendi iyimserliğinizle açarsınız. Aşırıya kaçmamak ve vaatleri gerçekçi tutmak önemlidir.
+    soft:
+      keynote: Doğal bir şans ve güven
+      summary: Kendinize ve hayata duyduğunuz güven size fırsatlar getirir. Cömertliğiniz ve neşeniz insanları çevrenize toplar.
+    hard:
+      keynote: Büyük hayaller, büyük beklentiler
+      summary: Kendinizden ve hayattan çok şey bekleyebilir, sınırlarınızı zorlayabilirsiniz. Ölçülü olmayı öğrendikçe iyimserliğiniz gerçek bir güce dönüşür.
+  sun-saturn:
+    blend:
+      keynote: Ciddi, sorumlu ve dayanıklı
+      summary: Kimliğiniz disiplin ve sorumlulukla şekillenmiştir; hayatı erken yaşta ciddiye alırsınız. Kendinize karşı yumuşadıkça kalıcı bir otorite ve güven kazanırsınız.
+    soft:
+      keynote: Sağlam ve istikrarlı bir yapı
+      summary: Hedeflerinize sabırla ve kararlılıkla ilerlersiniz. Güvenilirliğiniz ve öz disiplininiz uzun vadeli başarı getirir.
+    hard:
+      keynote: Kendini kanıtlama baskısı
+      summary: Yeterince iyi olmadığınız hissiyle ya da dış engellerle sınanabilirsiniz. Bu zorluklar zamanla sizi güçlü, olgun ve kendi ayakları üzerinde duran biri yapar.
+  sun-uranus:
+    blend:
+      keynote: Özgün ve bağımsız bir kimlik
+      summary: Sıradan olmayı reddeder, kendi yolunuzu çizersiniz. Ani değişimlere açıksınız; özgürlük ihtiyacınızı ilişkilerinizle dengelemek önemlidir.
+    soft:
+      keynote: Yenilikçi bir kişilik
+      summary: Farklı fikirleri kolayca benimser, özgünlüğünüzü rahatça ifade edersiniz. Değişim sizi korkutmaz, aksine canlandırır.
+    hard:
+      keynote: Kurallara başkaldıran
+      summary: Kısıtlandığınızda isyan etme ve ani kararlar alma eğiliminiz olabilir. Özgürlüğünüzü bilinçli seçimlerle yaşadığınızda bu enerji yaratıcı bir güce dönüşür.
+  sun-neptune:
+    blend:
+      keynote: Hayalperest ve sezgisel bir benlik
+      summary: Kimliğiniz sanat, şefkat ve hayal gücüyle iç içedir. Başkalarının beklentileri içinde kaybolmamak için kendi sınırlarınızı netleştirmeniz önemlidir.
+    soft:
+      keynote: İlham dolu bir ruh
+      summary: Sezgileriniz güçlüdür ve yaratıcılığınız kolayca akar. Sanat, müzik ya da yardım alanlarında doğal bir yeteneğiniz vardır.
+    hard:
+      keynote: Kim olduğunu bulma arayışı
+      summary: Kendinizi tanımlamakta zorlanabilir, zaman zaman hayal kırıklıkları yaşayabilirsiniz. Gerçekçi hedefler koydukça hayal gücünüz size yol gösteren bir ışığa dönüşür.
+  sun-pluto:
+    blend:
+      keynote: Yoğun ve dönüştürücü bir güç
+      summary: Güçlü bir iradeniz ve derin bir yoğunluğunuz vardır; hayatınız birkaç kez kökten değişebilir. Gücünüzü kontrol için değil dönüşüm için kullandığınızda etkileyici bir lider olursunuz.
+    soft:
+      keynote: Derin bir içsel güç
+      summary: Zorluklardan güçlenerek çıkar, kendinizi yeniden yaratabilirsiniz. Odaklandığınız şeyi derinlemesine dönüştürme yeteneğiniz vardır.
+    hard:
+      keynote: Güç ve kontrol sınavları
+      summary: Otoriteyle ya da güç mücadeleleriyle karşılaşabilirsiniz. Kontrolü bırakmayı öğrendikçe sarsılmaz bir içsel güce kavuşursunuz.
+  moon-mercury:
+    blend:
+      keynote: Duygularıyla düşünen
+      summary: Düşünceleriniz ve hisleriniz iç içedir; duygularınızı kolayca dile getirirsiniz. Ruh haliniz kararlarınızı etkileyebilir; önemli konularda kendinize biraz zaman tanımak iyi gelir.
+    soft:
+      keynote: Duyguyu kelimeye dökebilen
+      summary: Hislerinizi anlamak ve ifade etmek size kolay gelir. İnsanları dinleme ve anlama yeteneğiniz güçlüdür.
+    hard:
+      keynote: Akıl ile kalp arasında
+      summary: Mantığınız ile duygularınız zaman zaman çatışabilir. İkisini de dinlemeyi öğrendikçe hem sezgisel hem net bir zihne kavuşursunuz.
+  moon-venus:
+    blend:
+      keynote: Şefkatli ve sevgi dolu
+      summary: Duygusal dünyanız yumuşaklık, güzellik ve sevgiyle doludur. Uyumlu ilişkiler size huzur verir; çatışmadan kaçınmak yerine ihtiyaçlarınızı söylemek önemlidir.
+    soft:
+      keynote: Duygusal uyum ve zarafet
+      summary: Sevgiyi kolayca verir ve alırsınız; insanlar yanınızda rahat eder. Güzel bir ortam ve sevdiklerinizle geçirilen zaman sizi besler.
+    hard:
+      keynote: Sevgi ile ihtiyaç arasında
+      summary: Duygusal ihtiyaçlarınız ile ilişkilerden beklentileriniz zaman zaman çelişebilir. Kendinizi sevmeyi öğrendikçe ilişkileriniz de dengelenir.
+  moon-mars:
+    blend:
+      keynote: Tutkulu ve hızlı tepki veren
+      summary: Duygularınızı yoğun ve anında yaşarsınız; korumacı ve cesursunuz. Öfkenin ardındaki duyguyu fark etmek tepkilerinizi yumuşatır.
+    soft:
+      keynote: Duygularıyla harekete geçen
+      summary: Hislerinizi eyleme dökmek size kolay gelir; sevdikleriniz için cesurca harekete geçersiniz. Duygusal dayanıklılığınız güçlüdür.
+    hard:
+      keynote: Çabuk alevlenen duygular
+      summary: Duygusal tepkileriniz ani ve sert olabilir. Enerjinizi spor ya da yaratıcı işlerle boşaltmak iç dengenizi korur.
+  moon-jupiter:
+    blend:
+      keynote: Cömert ve iyimser bir kalp
+      summary: Duygusal olarak cömert, sıcak ve iyimsersiniz. İnsanlara umut verirsiniz; duygularınızı abartmamaya dikkat edin.
+    soft:
+      keynote: Duygusal bolluk
+      summary: İç dünyanız güvenli ve umut doludur; zor zamanlarda bile toparlanırsınız. Başkalarına destek olmak size iyi gelir.
+    hard:
+      keynote: Hep fazlasını isteyen bir kalp
+      summary: Duygusal doyum için hep daha fazlasını arayabilirsiniz. Ölçülü olmayı öğrendikçe cömertliğiniz gerçek bir huzura dönüşür.
+  moon-saturn:
+    blend:
+      keynote: Duygularını koruyan
+      summary: Duygularınızı kolay göstermez, içinizde taşırsınız. Sorumluluk duygunuz güçlüdür; kendinize şefkat göstermeyi öğrenmek sizi hafifletir.
+    soft:
+      keynote: Duygusal olgunluk
+      summary: Zor duygularla sakin ve dengeli biçimde başa çıkarsınız. Güvenilir ve sadık bir dostsunuz.
+    hard:
+      keynote: Duygusal güvenlik arayışı
+      summary: Sevilmeye değer olmadığınız ya da yalnız kalacağınız hissiyle sınanabilirsiniz. İç güvenliğinizi kendiniz kurdukça kalıcı bir duygusal güç kazanırsınız.
+  moon-uranus:
+    blend:
+      keynote: Bağımsız ve değişken duygular
+      summary: Duygularınız hızlı değişir; özgürlüğünüze çok önem verirsiniz. Yakınlık ile bağımsızlık arasında denge kurmak sizin için önemlidir.
+    soft:
+      keynote: Özgür ve özgün bir iç dünya
+      summary: Duygusal olarak esnek ve açık fikirlisiniz. Sıra dışı ilişkiler ve farklı insanlar size iyi gelir.
+    hard:
+      keynote: Ani duygusal dalgalanmalar
+      summary: Huzursuzluk ve beklenmedik duygusal değişimler yaşayabilirsiniz. Kendinize alan tanıdığınızda bu enerji yaratıcı bir özgürlüğe dönüşür.
+  moon-neptune:
+    blend:
+      keynote: Derin empati ve hassasiyet
+      summary: Başkalarının duygularını süngerin suyu çektiği gibi çekersiniz. Sınır koymak ve yalnız kalmak enerjinizi korur.
+    soft:
+      keynote: Sezgisel ve şefkatli
+      summary: Sezgileriniz güçlüdür; insanların söylemediklerini hissedersiniz. Sanat ve yardım alanlarında doğal bir yeteneğiniz vardır.
+    hard:
+      keynote: Duygusal sis
+      summary: Duygularınızı ayırt etmek ya da gerçeği net görmek zaman zaman zorlaşabilir. Somut ilişkiler ve sağlıklı sınırlar size netlik kazandırır.
+  moon-pluto:
+    blend:
+      keynote: Yoğun ve derin duygular
+      summary: Duygularınızı tam ve yoğun yaşarsınız; yüzeysel olan sizi doyurmaz. Kontrol ihtiyacını bırakabildiğinizde duygusal gücünüz şifaya dönüşür.
+    soft:
+      keynote: Duygusal dayanıklılık
+      summary: Zor duygularla yüzleşmekten korkmazsınız; krizlerden güçlenerek çıkarsınız. Başkalarına derin bir destek sunabilirsiniz.
+    hard:
+      keynote: Duygusal güç mücadeleleri
+      summary: Kıskançlık, kayıp korkusu ya da yoğun duygusal krizler yaşayabilirsiniz. Bu derinlikle yüzleştikçe büyük bir içsel dönüşüm gerçekleşir.
