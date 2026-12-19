@@ -11,11 +11,10 @@ from django.core.exceptions import ValidationError
 from django.forms import formset_factory
 from django.utils.translation import gettext_lazy as _
 
-from cosmocritica.charts.forms import BirthDataForm, format_offset, parse_utc_offset
-from cosmocritica.charts.models import Person, Role
+from cosmocritica.charts.forms import PersonForm, format_offset, parse_utc_offset
+from cosmocritica.charts.models import Role
+from cosmocritica.charts.services import PersonEntry
 from cosmocritica.core.antibot import AntiBotFormMixin
-
-from .services import PersonEntry
 
 __all__ = [
     "CompositeFormSet",
@@ -28,52 +27,6 @@ __all__ = [
 ]
 
 PENTA_DEFAULT_ROLES = (Role.MOTHER, Role.FATHER, Role.CHILD, Role.CHILD, Role.SIBLING)
-
-
-class PersonForm(BirthDataForm):
-    """Birth data for one person (used alone, or as a formset member), or a saved person."""
-
-    saved = forms.ChoiceField(label=_("Kayıtlı kişi"), required=False)
-    field_order = ["saved"]
-
-    def __init__(self, *args, people=None, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.people: list[Person] = list(people or [])
-        self.fields["saved"].choices = [("", _("— Yeni kişi gir —"))] + [
-            (str(p.public_id), f"{p.name} · {p.birth_date:%d.%m.%Y}") for p in self.people
-        ]
-        if not self.people:
-            self.fields["saved"].widget = forms.HiddenInput()
-
-    def clean(self):
-        cleaned = super(BirthDataForm, self).clean()
-        saved_id = cleaned.get("saved")
-        if saved_id:
-            person = next((p for p in self.people if str(p.public_id) == saved_id), None)
-            if person is None:
-                self.add_error("saved", _("Bu kişi bulunamadı."))
-            cleaned["entry_saved"] = person
-            return cleaned
-        self.clean_birth(cleaned)
-        return cleaned
-
-    def entry(self) -> PersonEntry:
-        cd = self.cleaned_data
-        return PersonEntry(
-            saved=cd.get("entry_saved"),
-            data=cd.get("birth"),
-            resolution=cd.get("resolution"),
-            role=cd.get("role", ""),
-        )
-
-    def identity(self) -> str | None:
-        """Same value for two blocks that describe the same person (duplicate check)."""
-        cd = getattr(self, "cleaned_data", {})
-        if cd.get("entry_saved") is not None:
-            return cd["entry_saved"].fingerprint
-        if cd.get("birth") is not None:
-            return cd["birth"].fingerprint()
-        return None
 
 
 class PersonalChartForm(AntiBotFormMixin, PersonForm):

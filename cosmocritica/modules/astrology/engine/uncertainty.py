@@ -32,7 +32,8 @@ def scan_window(
     node_mode: NodeMode = NodeMode.TRUE,
 ) -> dict:
     start, end = provider.to_tt(start_utc), provider.to_tt(end_utc)
-    count = max(2, int((end - start) * 1440 / step_minutes) + 1)
+    # The small epsilon keeps float noise (119.99999… minutes) from dropping the last sample.
+    count = max(2, int((end - start) * 1440 / step_minutes + 1e-6) + 1)
     jds = np.linspace(start, end, count)
     lons = provider.longitudes(jds, WESTERN_BODIES, node_mode=node_mode)
     ramcs = normalize(np.asarray(provider.sidereal_time(jds)) + longitude)

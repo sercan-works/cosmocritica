@@ -33,12 +33,12 @@
             {% endif %}
             {% if form.utc_offset.errors %}<div class="sm:col-span-2">{% include "partials/forms/field.html" with field=form.utc_offset %}</div>{% endif %}
           </div>
-          {% include "humandesign/partials/antibot.html" %}
+          {% include "charts/partials/antibot.html" %}
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
             <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Harita çiziliyor…' %}">{% translate "Haritamı çiz" %}</button>
             <a class="text-sm text-muted underline underline-offset-4 hover:text-primary" href="{% url 'humandesign:personal-create' %}">{% translate "Tüm seçenekler" %}</a>
           </div>
-          {% include "humandesign/partials/privacy_note.html" %}
+          {% include "charts/partials/privacy_note.html" %}
         </form>
         {% endpartialdef %}
       </div>

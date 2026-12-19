@@ -1,0 +1,60 @@
+"""Astrology results stored per person (the person's birth data lives in ``charts.Person``)."""
+
+from __future__ import annotations
+
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+from .labels import HOUSE_SYSTEMS, SIGNS
+
+
+def _choices(vocabulary: dict) -> list[tuple[str, str]]:
+    return [(key, term.label) for key, term in vocabulary.items()]
+
+
+class PersonNatal(models.Model):
+    """Cached natal chart for one person. The person's input is the truth; this is recomputable.
+
+    Stale when ``input_hash`` (birth instant, place, house system, node mode, ephemeris,
+    engine MINOR) differs from what the current engine would compute, see
+    ``services.ensure_natal``.
+    """
+
+    person = models.OneToOneField(
+        "charts.Person", on_delete=models.CASCADE, primary_key=True, related_name="natal"
+    )
+    engine_version = models.CharField(_("motor sürümü"), max_length=16)
+    input_hash = models.CharField(max_length=64)
+    provider = models.CharField(_("efemeris"), max_length=40)
+    node_mode = models.CharField(_("düğüm"), max_length=8)
+    house_system = models.CharField(_("ev sistemi"), max_length=12, choices=_choices(HOUSE_SYSTEMS))
+    #: Differs from ``house_system`` when Placidus is undefined (polar latitudes) and we fell back.
+    house_system_used = models.CharField(
+        _("kullanılan ev sistemi"), max_length=12, choices=_choices(HOUSE_SYSTEMS), blank=True
+    )
+    birth_utc = models.DateTimeField(_("doğum anı (UTC)"))
+    time_known = models.BooleanField(_("saat biliniyor"), default=True)
+    #: Everything ``engine.compute_natal`` returned (bodies, angles, houses, aspects, balance…).
+    result = models.JSONField(default=dict)
+    #: For approximate/unknown birth times: which signs and houses vary across the possible window.
+    uncertainty = models.JSONField(null=True, blank=True)
+
+    # Denormalised for filtering and statistics in the admin.
+    sun_sign = models.CharField(_("Güneş burcu"), max_length=12, choices=_choices(SIGNS), db_index=True)
+    moon_sign = models.CharField(_("Ay burcu"), max_length=12, choices=_choices(SIGNS), db_index=True)
+    asc_sign = models.CharField(
+        _("yükselen"), max_length=12, choices=_choices(SIGNS), blank=True, db_index=True
+    )
+    time_certain = models.BooleanField(
+        _("saat kesin"),
+        default=True,
+        help_text=_("Hayır ise doğum saati belirsiz ve Ay burcu ya da yükselen pencere içinde değişiyor."),
+    )
+    computed_at = models.DateTimeField(_("hesaplandı"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("doğum haritası")
+        verbose_name_plural = _("doğum haritaları")
+
+    def __str__(self) -> str:
+        return f"{self.person} · {self.get_sun_sign_display()}"

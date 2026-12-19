@@ -8,8 +8,8 @@ from dataclasses import dataclass, field
 from django.utils.translation import gettext as _
 
 from cosmocritica.astro.bodies import HD_BODIES
-from cosmocritica.charts.forms import format_offset
-from cosmocritica.charts.models import Chart, ChartMember, LocalTimeStatus, TimeAccuracy
+from cosmocritica.charts.models import Chart, ChartMember
+from cosmocritica.charts.presenters import Attr, birth_facts
 
 from . import labels as L
 from .bodygraph.state import state_from_topology
@@ -21,17 +21,6 @@ from .kb_sections import gate_line_url, kb_url, variable_option_url
 from .models import PersonDesign
 
 CHANNEL_ROWS = {f"{a}-{b}": row for row in CHANNELS for a, b in [row.gates]}
-
-
-@dataclass
-class Attr:
-    """One labelled attribute: ``label: value`` where value links to the KB."""
-
-    label: str
-    value: str
-    url: str = ""
-    note: str = ""
-    key: str = ""
 
 
 @dataclass
@@ -230,32 +219,6 @@ def changing_activations(uncertainty: dict | None) -> list[dict]:
         side, _sep, body = key.partition(":")
         out.append({"side": sides.get(side, side), "body": L.label(L.PLANETS, body), "sequence": sequence})
     return out
-
-
-def birth_facts(person) -> list[Attr]:
-    """What we computed from, shown on every chart so users can check it."""
-    facts = [Attr(_("Doğum tarihi"), f"{person.birth_date:%d.%m.%Y}")]
-    if person.time_accuracy == TimeAccuracy.UNKNOWN:
-        facts.append(Attr(_("Doğum saati"), _("bilinmiyor (öğlen 12:00 ile hesaplandı)")))
-    else:
-        note = ""
-        if person.time_accuracy == TimeAccuracy.APPROX:
-            note = _("yaklaşık, ±%(minutes)s dakika") % {"minutes": person.time_window_minutes or 60}
-        facts.append(Attr(_("Doğum saati"), f"{person.birth_time:%H:%M}", note=note))
-    facts.append(Attr(_("Doğum yeri"), person.place_label))
-    status_note = {
-        LocalTimeStatus.LMT: _("yerel ortalama saat (boylamdan hesaplandı)"),
-        LocalTimeStatus.MANUAL_OFFSET: _("elle girilen UTC farkı"),
-        LocalTimeStatus.AMBIGUOUS_RESOLVED: _("yaz saati geçişinde seçilen saat"),
-    }.get(person.local_time_status, "")
-    facts.append(
-        Attr(
-            _("Hesaplanan an (UTC)"),
-            f"{person.birth_utc:%d.%m.%Y %H:%M} · {format_offset(person.utc_offset_minutes)}",
-            note=str(status_note),
-        )
-    )
-    return facts
 
 
 # --- chart contexts ------------------------------------------------------------------

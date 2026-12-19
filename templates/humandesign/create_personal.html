@@ -14,10 +14,10 @@
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       {% include "partials/forms/birth_fields.html" with pf=form show_is_self=True %}
-      {% include "humandesign/partials/antibot.html" %}
+      {% include "charts/partials/antibot.html" %}
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritamı hesapla" %}</button>
-        {% include "humandesign/partials/privacy_note.html" %}
+        {% include "charts/partials/privacy_note.html" %}
       </div>
     </form>
     {% endpartialdef %}

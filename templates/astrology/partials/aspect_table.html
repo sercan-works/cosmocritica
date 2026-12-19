@@ -1,0 +1,23 @@
+{% load i18n %}
+<table class="data-table" data-aspects>
+  <thead>
+    <tr>
+      <th scope="col">{% translate "Gök cismi" %}</th>
+      <th scope="col">{% translate "Açı" %}</th>
+      <th scope="col">{% translate "Gök cismi" %}</th>
+      <th scope="col">{% translate "Orb" %}</th>
+      <th scope="col">{% translate "Hareket" %}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr data-aspect="{{ row.key }}">
+      <td><span class="astro-glyph" aria-hidden="true">{{ row.a.symbol }}</span> {{ row.a.label }}</td>
+      <td><span class="astro-glyph" aria-hidden="true">{{ row.symbol }}</span> {{ row.label }}{% if row.out_of_sign %} <span class="text-muted text-xs" title="{% translate 'Açı burç sınırını aşıyor' %}">{% translate "(burç dışı)" %}</span>{% endif %}</td>
+      <td><span class="astro-glyph" aria-hidden="true">{{ row.b.symbol }}</span> {{ row.b.label }}</td>
+      <td class="tabular-nums">{{ row.orb }}</td>
+      <td class="text-sm text-muted">{{ row.motion }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

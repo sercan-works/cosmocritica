@@ -44,6 +44,7 @@ source_modules = [
     "cosmocritica.modules.humandesign.engine",
     "cosmocritica.modules.humandesign.bodygraph",
     "cosmocritica.modules.astrology.engine",
+    "cosmocritica.modules.astrology.wheel",
     "cosmocritica.theming.tokens",
     "cosmocritica.theming.contrast",
 ]

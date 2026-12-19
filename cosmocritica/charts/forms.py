@@ -20,7 +20,7 @@ from cosmocritica.geo.models import City
 from cosmocritica.geo.search import search_cities
 
 from .models import Gender, LocalTimeStatus, Person, TimeAccuracy
-from .services import BirthData
+from .services import BirthData, PersonEntry
 
 MIN_DATE = date(1850, 4, 1)
 MAX_DATE = date(2149, 12, 31)
@@ -259,3 +259,49 @@ class PersonEditForm(BirthDataForm):
         super().__init__(*args, **kwargs)
         self.person = person
         self.fields["is_self"].label = _("Bu kişi benim")
+
+
+class PersonForm(BirthDataForm):
+    """Birth data for one person (used alone, or as a formset member), or a saved person."""
+
+    saved = forms.ChoiceField(label=_("Kayıtlı kişi"), required=False)
+    field_order = ["saved"]
+
+    def __init__(self, *args, people=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.people: list[Person] = list(people or [])
+        self.fields["saved"].choices = [("", _("— Yeni kişi gir —"))] + [
+            (str(p.public_id), f"{p.name} · {p.birth_date:%d.%m.%Y}") for p in self.people
+        ]
+        if not self.people:
+            self.fields["saved"].widget = forms.HiddenInput()
+
+    def clean(self):
+        cleaned = super(BirthDataForm, self).clean()
+        saved_id = cleaned.get("saved")
+        if saved_id:
+            person = next((p for p in self.people if str(p.public_id) == saved_id), None)
+            if person is None:
+                self.add_error("saved", _("Bu kişi bulunamadı."))
+            cleaned["entry_saved"] = person
+            return cleaned
+        self.clean_birth(cleaned)
+        return cleaned
+
+    def entry(self) -> PersonEntry:
+        cd = self.cleaned_data
+        return PersonEntry(
+            saved=cd.get("entry_saved"),
+            data=cd.get("birth"),
+            resolution=cd.get("resolution"),
+            role=cd.get("role", ""),
+        )
+
+    def identity(self) -> str | None:
+        """Same value for two blocks that describe the same person (duplicate check)."""
+        cd = getattr(self, "cleaned_data", {})
+        if cd.get("entry_saved") is not None:
+            return cd["entry_saved"].fingerprint
+        if cd.get("birth") is not None:
+            return cd["birth"].fingerprint()
+        return None

@@ -12,16 +12,22 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from django.db import transaction
 from django.utils import timezone
 
 from cosmocritica.astro.provider import NodeMode
-from cosmocritica.astro.timeutil import Resolution
-from cosmocritica.charts.models import Chart, Person, Role, TimeAccuracy
-from cosmocritica.charts.services import BirthData, MemberSpec, Owner, begin_chart, save_chart, upsert_person
+from cosmocritica.charts.models import Chart, Person, Role
+from cosmocritica.charts.services import (
+    MemberSpec,
+    Owner,
+    PersonEntry,
+    begin_chart,
+    birth_window,
+    person_from_entry,
+    save_chart,
+)
 from cosmocritica.core.ephemeris import get_provider
 from cosmocritica.legal.models import ConsentSource, DocumentKind
 from cosmocritica.legal.services import record_consent
@@ -35,8 +41,6 @@ from .models.design import TRACKED_ATTRIBUTES
 MODULE = "humandesign"
 PERSONAL, COMPOSITE, PENTA = "personal", "composite", "penta"
 NODE_MODE = NodeMode.TRUE
-#: An "approximate" time without a stated window is scanned ±1 hour.
-DEFAULT_WINDOW_MINUTES = 60
 META_KEYS = ("engine_version", "provider", "node_mode", "input_hash", "birth_utc", "design_utc")
 
 
@@ -47,17 +51,8 @@ def expected_hash(person: Person) -> str:
     return engine.input_hash(person.birth_utc, get_provider().id, NODE_MODE)
 
 
-def time_window(person: Person):
-    """UTC range of possible birth instants, or None when the time is exact."""
-    if person.time_accuracy == TimeAccuracy.UNKNOWN:
-        # Stored instant is local noon: scan the whole local day around it.
-        return person.birth_utc - timedelta(hours=12), person.birth_utc + timedelta(hours=12) - timedelta(
-            minutes=1
-        )
-    if person.time_accuracy == TimeAccuracy.APPROX:
-        window = timedelta(minutes=person.time_window_minutes or DEFAULT_WINDOW_MINUTES)
-        return person.birth_utc - window, person.birth_utc + window
-    return None
+#: UTC range of possible birth instants (shared with other modules).
+time_window = birth_window
 
 
 def _design_fields(result: dict, uncertainty: dict | None) -> dict:
@@ -126,25 +121,6 @@ def ensure_design(
 # --- charts ----------------------------------------------------------------------
 
 
-@dataclass(frozen=True)
-class PersonEntry:
-    """One person as a form produced it: a saved person, or new birth data."""
-
-    saved: Person | None = None
-    data: BirthData | None = None
-    resolution: Resolution | None = None
-    role: str = ""
-    label: str = ""
-
-
-def _person(owner: Owner, entry: PersonEntry, request) -> Person:
-    if entry.saved is not None:
-        return entry.saved
-    assert entry.data is not None
-    person, _created = upsert_person(owner, entry.data, request=request, resolution=entry.resolution)
-    return person
-
-
 def group_hash(designs: Sequence[PersonDesign]) -> str:
     payload = "|".join(d.input_hash for d in designs) + f"|{engine.ENGINE_VERSION.rsplit('.', 1)[0]}"
     return hashlib.sha256(payload.encode()).hexdigest()
@@ -168,7 +144,7 @@ def _short_names(people: Sequence[Person], limit: int = 120) -> str:
 def create_personal(request, entry: PersonEntry) -> Chart:
     owner = begin_chart(request, MODULE, PERSONAL)
     with transaction.atomic():
-        person = _person(owner, entry, request)
+        person = person_from_entry(owner, entry, request)
         design, _ = ensure_design(person)
         role = entry.role or (Role.SELF if person.is_self else Role.OTHER)
         return save_chart(
@@ -190,7 +166,7 @@ def _create_group(request, kind: str, entries: Sequence[PersonEntry], title: str
 
 
 def _save_group(request, owner: Owner, kind: str, entries: Sequence[PersonEntry], title: str) -> Chart:
-    people = [_person(owner, e, request) for e in entries]
+    people = [person_from_entry(owner, e, request) for e in entries]
     if not title:
         title = _short_names(people)
     designs = [ensure_design(p)[0] for p in people]

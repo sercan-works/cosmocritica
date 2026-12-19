@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "cosmocritica.kb",
     # Modules
     "cosmocritica.modules.humandesign",
+    "cosmocritica.modules.astrology",
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,11 @@
+<div class="card flex flex-col gap-3">
+  <h3 class="text-lg">{{ title }}</h3>
+  <ul class="flex flex-col gap-2">
+    {% for row in rows %}
+    <li class="flex flex-col gap-1" data-balance="{{ row.key }}">
+      <div class="flex items-center justify-between gap-3"><span>{{ row.label }}</span><span class="share-bar">{{ row.count }}</span></div>
+      {% if row.bodies %}<div class="text-sm text-muted">{% for b in row.bodies %}<span class="astro-glyph" aria-hidden="true">{{ b.symbol }}</span> {{ b.label }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>

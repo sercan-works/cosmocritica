@@ -1,0 +1,8 @@
+{% load astro %}
+<div class="cc-admin-preview">
+  <div class="cc-admin-wheel">{% natal_wheel natal.result names titles prefix=prefix title=natal.person.name %}</div>
+  <ul class="cc-admin-facts">
+    {% for attr in facts %}<li>{{ attr.label }}: {{ attr.value }}{% if attr.note %} {{ attr.note }}{% endif %}</li>{% endfor %}
+    <li>motor {{ natal.engine_version }} · {{ natal.get_house_system_used_display|default:"ev yok" }}{% if not natal.time_certain %} · saat belirsiz{% endif %}</li>
+  </ul>
+</div>

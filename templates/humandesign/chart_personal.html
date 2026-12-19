@@ -9,7 +9,7 @@
       <p class="eyebrow">{% translate "Human Design · Kişisel harita" %}</p>
       <h1 class="text-3xl sm:text-5xl">{{ person.name }}</h1>
     </div>
-    {% include "humandesign/partials/chart_actions.html" %}
+    {% include "charts/partials/chart_actions.html" %}
   </header>
 
   <div class="grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
@@ -24,7 +24,7 @@
       {% partialdef summary inline %}
       <section class="card flex flex-col gap-4" data-chart-summary aria-label="{% translate 'Özet' %}">
         {% if show_full_link %}<h2 class="text-2xl">{{ person.name }}</h2>{% endif %}
-        {% include "humandesign/partials/attr_list.html" with attrs=headline %}
+        {% include "charts/partials/attr_list.html" with attrs=headline %}
         {% if not time_certain %}
         <p class="notice notice--warning" role="note">{% translate "Doğum saati kesin olmadığı için bazı özellikler değişebilir. Olasılıkları haritanın altında görebilirsiniz." %}</p>
         {% endif %}
@@ -33,7 +33,7 @@
       {% endpartialdef %}
       <section class="card flex flex-col gap-3" aria-labelledby="birth-h">
         <h2 id="birth-h" class="text-lg">{% translate "Hesaplamanın dayandığı bilgiler" %}</h2>
-        {% include "humandesign/partials/attr_list.html" with attrs=birth_facts %}
+        {% include "charts/partials/attr_list.html" with attrs=birth_facts %}
         <p class="help">{% blocktranslate with design=design_utc|date:"d.m.Y H:i" %}Tasarım anı (UTC): {{ design }} · Güneş'in 88° gerisi.{% endblocktranslate %}</p>
       </section>
     </div>
@@ -68,7 +68,7 @@
 
   <section class="flex flex-col gap-4" aria-labelledby="variables-h">
     <h2 id="variables-h" class="text-2xl">{% translate "Değişkenler" %} <span class="font-sans text-base text-muted">{{ variables_notation }}</span></h2>
-    <div class="card">{% include "humandesign/partials/attr_list.html" with attrs=variables %}</div>
+    <div class="card">{% include "charts/partials/attr_list.html" with attrs=variables %}</div>
   </section>
 
   <section class="flex flex-col gap-4" aria-labelledby="activations-h">
@@ -122,7 +122,7 @@
 
   <section class="flex flex-col gap-4" aria-labelledby="circuitry-h">
     <h2 id="circuitry-h" class="text-2xl">{% translate "Devreler" %}</h2>
-    <div class="card">{% include "humandesign/partials/attr_list.html" with attrs=circuitry %}</div>
+    <div class="card">{% include "charts/partials/attr_list.html" with attrs=circuitry %}</div>
     <p class="help">{% translate "Tanımlı kanalların devre gruplarına dağılımı." %}</p>
   </section>
 </article>

@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import date, time
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from django.db import transaction
@@ -33,6 +33,8 @@ from cosmocritica.core.registry import ChartKind, registry
 from .models import Chart, ChartMember, Person, Role, TimeAccuracy, Visibility
 
 UNKNOWN_TIME_NOON = time(12, 0)
+#: An "approximate" time without a stated window is taken as ±1 hour.
+DEFAULT_WINDOW_MINUTES = 60
 
 
 @dataclass(frozen=True)
@@ -118,6 +120,17 @@ class MemberSpec:
     label: str = ""
 
 
+@dataclass(frozen=True)
+class PersonEntry:
+    """One person as a chart form produced it: a saved person, or new birth data."""
+
+    saved: Person | None = None
+    data: BirthData | None = None
+    resolution: Resolution | None = None
+    role: str = ""
+    label: str = ""
+
+
 def get_kind(module: str, kind: str) -> ChartKind:
     chart_kind = registry.kind(module, kind)
     if chart_kind is None or not is_enabled(module):
@@ -176,6 +189,28 @@ def upsert_person(
         created_user_agent=request.META.get("HTTP_USER_AGENT", "")[:512] if request is not None else "",
     )
     return person, True
+
+
+def person_from_entry(owner: Owner, entry: PersonEntry, request) -> Person:
+    """The saved person a form picked, or the owner's row for the new birth data."""
+    if entry.saved is not None:
+        return entry.saved
+    assert entry.data is not None
+    person, _created = upsert_person(owner, entry.data, request=request, resolution=entry.resolution)
+    return person
+
+
+def birth_window(person: Person) -> tuple[datetime, datetime] | None:
+    """UTC range of possible birth instants, or None when the time is exact."""
+    if person.time_accuracy == TimeAccuracy.UNKNOWN:
+        # The stored instant is local noon: the whole local day around it.
+        return person.birth_utc - timedelta(hours=12), person.birth_utc + timedelta(hours=12) - timedelta(
+            minutes=1
+        )
+    if person.time_accuracy == TimeAccuracy.APPROX:
+        window = timedelta(minutes=person.time_window_minutes or DEFAULT_WINDOW_MINUTES)
+        return person.birth_utc - window, person.birth_utc + window
+    return None
 
 
 #: Inputs a person can change, as logged (values are never logged).

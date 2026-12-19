@@ -10,7 +10,7 @@
     {% if entry.keynote %}<p class="text-lg text-muted">{{ entry.keynote }}</p>{% endif %}
   </header>
   {% if page.facts %}
-  <section class="card max-w-3xl">{% include "humandesign/partials/attr_list.html" with attrs=page.facts %}</section>
+  <section class="card max-w-3xl">{% include "charts/partials/attr_list.html" with attrs=page.facts %}</section>
   {% endif %}
   {% if entry.summary %}<div class="prose-cc text-lg">{{ entry.summary|markdown }}</div>{% endif %}
   {% if entry.body_md %}<div class="prose-cc">{{ entry.body_md|markdown }}</div>{% endif %}

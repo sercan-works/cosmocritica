@@ -42,10 +42,10 @@
         <span>{{ form.third_party_ack.label }}{% if third_party_document %} <a class="underline" href="{{ third_party_document.get_absolute_url }}" target="_blank" rel="noopener">{% translate "Beyan metnini okuyun" %}</a>{% endif %}</span>
       </label>
       {{ form.third_party_ack.errors }}
-      {% include "humandesign/partials/antibot.html" %}
+      {% include "charts/partials/antibot.html" %}
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritayı hesapla" %}</button>
-        {% include "humandesign/partials/privacy_note.html" %}
+        {% include "charts/partials/privacy_note.html" %}
       </div>
     </div>
   </form>

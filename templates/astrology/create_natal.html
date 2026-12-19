@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ chart_kind.title }} · {% translate "Astroloji" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+  <div class="flex flex-col gap-6">
+    <header class="flex flex-col gap-2">
+      <p class="eyebrow">{% translate "Astroloji" %}</p>
+      <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
+      <p class="text-muted">{{ chart_kind.description }}</p>
+    </header>
+    <form method="post" action="{% url 'astrology:natal-create' %}" class="card flex flex-col gap-6" data-chart-form novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% include "partials/forms/birth_fields.html" with pf=form show_is_self=True %}
+      {% include "charts/partials/antibot.html" %}
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritamı hesapla" %}</button>
+        {% include "charts/partials/privacy_note.html" %}
+      </div>
+    </form>
+  </div>
+  <aside class="flex flex-col gap-4 text-sm">
+    <div class="card flex flex-col gap-3">
+      <h2 class="text-lg">{% translate "Neye ihtiyacınız var?" %}</h2>
+      <ul class="flex list-disc flex-col gap-1.5 pl-5 text-muted">
+        <li>{% translate "Doğum tarihi ve doğum yeri." %}</li>
+        <li>{% translate "Doğum saati: yükselen burç ve evler saate bağlıdır, yükselen yaklaşık her iki saatte bir değişir. Saati bilmiyorsanız gezegenlerin burçlarını yine hesaplarız; gün içinde Ay'ın burç değiştirip değiştirmediğini de gösteririz." %}</li>
+      </ul>
+    </div>
+  </aside>
+</section>
+{% endblock %}

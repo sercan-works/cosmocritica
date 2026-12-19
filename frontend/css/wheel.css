@@ -1,0 +1,122 @@
+/* Natal chart wheel — every colour comes from theme tokens (--cc-wheel-*). */
+
+.wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--cc-font-body);
+  /* Astrological glyphs live in the OS symbol fonts, not in the site's text fonts. */
+  --wh-symbols: "Noto Sans Symbols 2", "Noto Sans Symbols", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans",
+    var(--cc-font-body), sans-serif;
+}
+
+.wh-sign {
+  stroke: var(--cc-wheel-line);
+  stroke-width: 1;
+}
+.wh-sign.el-fire { fill: color-mix(in srgb, var(--cc-wheel-fire) 16%, transparent); }
+.wh-sign.el-earth { fill: color-mix(in srgb, var(--cc-wheel-earth) 16%, transparent); }
+.wh-sign.el-air { fill: color-mix(in srgb, var(--cc-wheel-air) 16%, transparent); }
+.wh-sign.el-water { fill: color-mix(in srgb, var(--cc-wheel-water) 16%, transparent); }
+
+.wh-sign-glyph {
+  font-family: var(--wh-symbols);
+  font-size: 20px;
+  text-anchor: middle;
+}
+.wh-sign-glyph.el-fire { fill: var(--cc-wheel-fire); }
+.wh-sign-glyph.el-earth { fill: var(--cc-wheel-earth); }
+.wh-sign-glyph.el-air { fill: var(--cc-wheel-air); }
+.wh-sign-glyph.el-water { fill: var(--cc-wheel-water); }
+
+.wh-ring {
+  fill: none;
+  stroke: var(--cc-wheel-line);
+  stroke-width: 1;
+}
+.wh-tick {
+  stroke: var(--cc-wheel-line);
+  stroke-width: 1;
+}
+.wh-tick--10 { stroke-width: 1.4; }
+
+.wh-cusp {
+  stroke: var(--cc-wheel-line);
+  stroke-width: 1;
+}
+.wh-house-number {
+  fill: var(--cc-text-muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.wh-axis {
+  stroke: var(--cc-wheel-angle);
+  stroke-width: 2;
+}
+.wh-axis-label {
+  fill: var(--cc-wheel-angle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.wh-aspect {
+  stroke-width: 1.2;
+}
+.wh-aspect--soft { stroke: var(--cc-wheel-aspect-soft); }
+.wh-aspect--hard { stroke: var(--cc-wheel-aspect-hard); }
+.wh-aspect--minor {
+  stroke: var(--cc-wheel-aspect-minor);
+  stroke-dasharray: 3 3;
+}
+.wh-aspect.is-tight { stroke-width: 2; }
+.wh-aspect.is-wide { stroke-opacity: 0.5; }
+
+.wh-marker,
+.wh-leader {
+  stroke: var(--cc-wheel-planet);
+  stroke-width: 1;
+}
+.wh-leader { stroke-opacity: 0.4; }
+.wh-glyph {
+  fill: var(--cc-wheel-planet);
+  font-family: var(--wh-symbols);
+  font-size: 19px;
+  text-anchor: middle;
+}
+.wh-degree {
+  fill: var(--cc-text-muted);
+  font-size: 10px;
+  text-anchor: middle;
+}
+.wh-body:hover .wh-glyph,
+.wh-body:focus-within .wh-glyph { fill: var(--cc-primary); }
+
+/* Glyphs in tables next to the wheel use the same symbol fonts. */
+.astro-glyph {
+  font-family: var(--wh-symbols, "Segoe UI Symbol", "Apple Symbols", sans-serif);
+}
+
+/* Aspect legend swatches under the wheel. */
+.legend-line {
+  display: inline-block;
+  width: 1.25rem;
+  height: 0;
+  border-top: 2px solid;
+}
+.legend-line--soft { border-color: var(--cc-wheel-aspect-soft); }
+.legend-line--hard { border-color: var(--cc-wheel-aspect-hard); }
+
+/* A halo in the card colour keeps labels readable where they cross axes and cusps. */
+.wh-glyph,
+.wh-degree,
+.wh-house-number,
+.wh-axis-label {
+  paint-order: stroke;
+  stroke: var(--cc-surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
