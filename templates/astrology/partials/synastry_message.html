@@ -1,0 +1,21 @@
+{% load i18n %}
+{% comment %}m from synastry_reading.MessageBuilder: one person's point in aspect to the other's, read with both names; area makes the id unique when a contact counts in two areas.{% endcomment %}
+<details class="reading-card message message--{{ m.effect }}" id="m-{{ area }}-{{ m.key }}" data-message="{{ m.key }}" data-card>
+  <summary class="reading-card__summary">
+    <span class="flex min-w-0 flex-1 flex-col gap-2">
+      <span class="message__route">
+        {% with s=m.sides.0 %}<span class="message__side"><span class="swatch swatch-wheel-{{ s.person }}" aria-hidden="true"></span><span class="astro-glyph" aria-hidden="true">{{ s.symbol }}</span> {{ s.owned }}</span>{% endwith %}
+        <span class="message__aspect"><span class="astro-glyph" aria-hidden="true">{{ m.symbol }}</span> {{ m.aspect }}</span>
+        {% with s=m.sides.1 %}<span class="message__side"><span class="swatch swatch-wheel-{{ s.person }}" aria-hidden="true"></span><span class="astro-glyph" aria-hidden="true">{{ s.symbol }}</span> {{ s.owned }}</span>{% endwith %}
+      </span>
+      {% if m.keynote %}<span class="message__text">{{ m.keynote }}</span>{% endif %}
+      <span class="message__meta"><span class="badge">{{ m.strength }}</span><span class="effect effect--{{ m.effect }}"><span class="effect__dot" aria-hidden="true"></span>{{ m.effect_label }}</span></span>
+    </span>
+    <span class="reading-card__chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="reading-card__body">
+    {% if m.text.summary %}<p class="leading-relaxed">{{ m.text.summary }}</p>{% endif %}
+    {% if m.aspect_text %}<p class="leading-relaxed"><strong>{{ m.aspect }}:</strong> {{ m.aspect_text.summary }}</p>{% endif %}
+    <p class="text-xs text-muted">{% blocktranslate with orb=m.orb|floatformat:1 %}Tam açıdan sapma (orb): {{ orb }}°{% endblocktranslate %}</p>
+  </div>
+</details>

@@ -1,0 +1,5 @@
+{% load i18n %}
+<nav class="tabs" aria-label="{% translate 'Sinastri görünümleri' %}">
+  <a class="tab{% if active == 'reading' %} is-active{% endif %}" href="{{ chart.get_absolute_url }}"{% if active == 'reading' %} aria-current="page"{% endif %}>{% translate "Yorum" %}</a>
+  <a class="tab{% if active == 'technical' %} is-active{% endif %}" href="{{ chart.get_absolute_url }}?teknik"{% if active == 'technical' %} aria-current="page"{% endif %}>{% translate "Teknik ayrıntılar" %}</a>
+</nav>

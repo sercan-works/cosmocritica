@@ -1,0 +1,85 @@
+# Sinastri: bir kişinin Venüs'ü ile öbürünün noktaları. {a} Venüs'ün sahibi, {b} öteki noktanın
+# sahibi; Venüs–Venüs simetriktir. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  pairs:
+    venus-venus:
+      blend:
+        keynote: "{a} ile {b} aynı şeylerden zevk alır"
+        summary: "Zevkleriniz, estetik anlayışınız ve sevgiyi gösterme biçiminiz çok benzer. Birlikte vakit geçirmek, alışveriş yapmak ya da sanatın tadını çıkarmak keyiflidir; bu bağ ilişkiye kolay bir uyum katar."
+      soft:
+        keynote: "{a} ile {b} sevgiyi benzer bir dille ifade eder"
+        summary: "Değerleriniz ve zevkleriniz birbirini tamamlar; birbirinizi mutlu etmenin yolunu kolayca bulursunuz. İlişkide nezaket ve uyum doğal olarak akar."
+      hard:
+        keynote: "{a} ile {b} zevklerde ve değerlerde ayrışabilir"
+        summary: "Neyin güzel olduğu, paranın nasıl harcanacağı ya da sevginin nasıl gösterileceği konusunda farklı düşünebilirsiniz. Bu farkları kabul edip birbirinizin zevkine alan açtığınızda ilişki zenginleşir."
+    venus-mars:
+      blend:
+        keynote: "{a} ile {b} arasında güçlü bir çekim var"
+        summary: "Sinastrinin en bilinen tutku göstergelerinden biri. {b:nin} arzusu {a:nin} sevgisiyle doğrudan buluşur: fiziksel ve romantik çekim yüksektir. Birbirinizi tamamlayan, alıcı ile atılganın buluştuğu bir denge kurarsınız."
+      soft:
+        keynote: "{a} ile {b} arasında tutku ve şefkat dengede"
+        summary: "{b:nin} enerjisi {a:e} kendini çekici hissettirir, {a:nin} sıcaklığı da {b:nin} tutkusunu yumuşatır. Romantizm ve cinsellik doğal biçimde akar; birbirinizden keyif alırsınız."
+      hard:
+        keynote: "{a} ile {b} arasında elektrikli ama çalkantılı bir çekim var"
+        summary: "Çekim çok güçlüdür; ama {b:nin} istekleri ile {a:nin} sevgi beklentileri her zaman aynı hızda ilerlemez. Tutku tartışmayla iç içe geçebilir. Arzuları ve sınırları açıkça konuşmak bu ateşi yakıcı değil ısıtıcı kılar."
+    venus-jupiter:
+      blend:
+        keynote: "{b}, {a:i} şımartır ve sevgisiyle büyütür"
+        summary: "{b:nin} cömertliği {a:nin} sevgisini çoğaltır; birlikte keyif almak, eğlenmek ve kutlamak kolaydır. Bu bağ ilişkiye bolluk, neşe ve iyimserlik getirir."
+      soft:
+        keynote: "{a} ile {b} birbirine iyi şans getirir"
+        summary: "{b} {a:nin} değerlerini destekler, {a} da {b:e} sevgi ve takdir sunar. Birlikte sosyal hayattan, seyahatten ve güzel şeylerden keyif alırsınız."
+      hard:
+        keynote: "{a} ile {b} birlikte aşırıya kaçabilir"
+        summary: "Birbirinize iyi gelirsiniz ama keyif, harcama ya da beklentiler kolayca abartılabilir. {b:nin} büyük vaatleri {a:nin} beklentilerini yükseltebilir. Ölçülü olmak bu bağın cömertliğini sürdürülebilir kılar."
+    venus-saturn:
+      blend:
+        keynote: "{b}, {a:nin} sevgisine bağlılık ve ciddiyet katar"
+        summary: "Uzun ilişkilerin ve evliliklerin klasik bağlarından biri. {b} {a:e} sadakat ve güvence sunar; ama {a} zaman zaman {b:nin} mesafeli tavrını sevgisizlik sanabilir. Sevginin sözle ve dokunuşla gösterilmesi bu bağı ısıtır."
+      soft:
+        keynote: "{a} ile {b} arasında kalıcı ve sadık bir bağ var"
+        summary: "{b:nin} tutarlılığı {a:nin} sevgisine güvenli bir zemin hazırlar; {a} da {b:nin} hayatına yumuşaklık ve güzellik katar. Zamanla güçlenen, olgun bir sevgidir."
+      hard:
+        keynote: "{a:nin} sevgisi {b:nin} temkinliliğiyle karşılaşabilir"
+        summary: "{b} duygularını göstermekte zorlanabilir ya da {a:i} eleştirebilir; {a} da kendini sevilmemiş ya da kısıtlanmış hissedebilir. Bu bağ ağır gelebilir ama ilişkiyi ciddiye almayı da öğretir. Takdiri ve sevgiyi düzenli dile getirmek dengeyi kurar."
+    venus-uranus:
+      blend:
+        keynote: "{b}, {a:nin} hayatına ani ve heyecanlı bir aşk getirir"
+        summary: "Çekim ilk görüşte başlayabilir; ilişki sürprizli, özgür ve sıra dışıdır. {b} {a:nin} sevgi anlayışını genişletir; ama istikrar için ikinizin de özgürlük ihtiyacına alan açması gerekir."
+      soft:
+        keynote: "{a} ile {b} sevgide özgürlüğü paylaşır"
+        summary: "{b} {a:nin} sevgisine heyecan katar, {a} da {b:nin} bağımsızlığına saygı duyar. Arkadaşlık ve romantizm iç içedir; birlikte yeni deneyimlerden keyif alırsınız."
+      hard:
+        keynote: "{a} ile {b} arasında çekim güçlü ama bağ kararsız"
+        summary: "{b:nin} ani mesafeleri ya da öngörülemez tavrı {a:nin} güvenini sarsabilir; {a:nin} yakınlık ihtiyacı da {b:e} kısıtlayıcı gelebilir. Heyecanı korurken bağlılık beklentilerini açıkça konuşmak gerekir."
+    venus-neptune:
+      blend:
+        keynote: "{a} ile {b} arasında masalsı bir aşk var"
+        summary: "{b} {a:i} idealize eder; aranızda romantik, şefkatli ve neredeyse ruhsal bir sevgi oluşur. Bu bağ ilişkiye büyü katar; yalnız birbirinizi gerçek hâlinizle görmeyi ihmal etmeyin."
+      soft:
+        keynote: "{a} ile {b} sevgiyi şefkat ve hayal gücüyle yaşar"
+        summary: "{b:nin} sezgisi {a:nin} sevgisini derinleştirir; birlikte sanat, müzik ve romantik anlar paylaşmak size iyi gelir. Bu bağ ilişkiye yumuşaklık ve incelik katar."
+      hard:
+        keynote: "{a} ile {b} birbirine dair yanılsamalara kapılabilir"
+        summary: "{b:nin} belirsizliği ya da gerçekçi olmayan beklentiler {a:i} hayal kırıklığına uğratabilir. Romantizm güçlüdür ama netlik zayıftır. Sözleri, sınırları ve beklentileri açıkça konuşmak bu sevgiyi korur."
+    venus-pluto:
+      blend:
+        keynote: "{b}, {a:i} büyüleyici ve yoğun bir tutkuyla sever"
+        summary: "Aranızda derin, takıntılı olabilecek kadar güçlü bir çekim vardır. {b:nin} tutkusu {a:nin} sevgisini dönüştürür; ama kıskançlık ve sahiplenme konuları gündeme gelebilir. Güven bu bağın anahtarıdır."
+      soft:
+        keynote: "{a} ile {b} arasında derin ve sadık bir sevgi var"
+        summary: "{b:nin} bağlılığı {a:nin} sevgisini derinleştirir; birlikte zor dönemleri atlatıp daha da yakınlaşırsınız. Tutku ile güven dengededir."
+      hard:
+        keynote: "{a} ile {b} arasındaki tutku güç mücadelesine dönüşebilir"
+        summary: "{b} {a:i} sahiplenmek ya da kontrol etmek isteyebilir; {a} da kendini sıkışmış hissedebilir. Çekim yoğun, bırakmak zordur. Kıskançlığı açıkça konuşmak ve birbirinizin özgürlüğüne saygı duymak bu bağı iyileştirir."
+    venus-asc:
+      blend:
+        keynote: "{a}, {b:i} ilk andan çekici ve sevimli bulur"
+        summary: "{a:nin} Venüs’ü {b:nin} yükseleninde: {a} {b:nin} görünüşünü ve tarzını beğenir, ona sevgiyle yaklaşır. Birlikte göründüğünüzde uyumlu ve çekici bir ikili olursunuz."
+      soft:
+        keynote: "{a} ile {b} birbirinin tarzını sever"
+        summary: "{a:nin} zevkleri {b:nin} kendini ifade biçimiyle uyumludur; birbirinize kolayca iltifat eder, birlikte keyifli vakit geçirirsiniz."
+      hard:
+        keynote: "{a} ile {b} birbirini hem çekici hem zorlayıcı bulur"
+        summary: "{a:nin} beklentileri {b:nin} tarzıyla tam örtüşmeyebilir; yine de bu temas güçlü bir romantik merak doğurur. Zevk farklılıklarını eleştiri konusu yapmamak çekimi korur."

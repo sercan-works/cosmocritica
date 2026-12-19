@@ -72,6 +72,25 @@ def money_row(part: str, value: str) -> tuple[dict, str]:
     raise ValueError(part)  # pragma: no cover - kb_keys builds every key
 
 
+def syn_pair_title(a: str, b: str, tone: str) -> str:
+    return _("Sinastri · %(a)s – %(b)s · %(tone)s") % {
+        "a": L.label(L.TEXT_BODIES, a),
+        "b": L.label(L.TEXT_BODIES, b),
+        "tone": L.label(L.PAIR_TONES, tone),
+    }
+
+
+def syn_area_title(area: str, band: str) -> str:
+    return _("Sinastri · %(area)s · %(band)s") % {
+        "area": L.label(L.AREAS, area),
+        "band": L.label(L.AREA_BANDS, band).lower(),
+    }
+
+
+def syn_all_title(band: str) -> str:
+    return _("Sinastri · genel · %(band)s") % {"band": L.label(L.HARMONY_BANDS, band).lower()}
+
+
 def row_for(key: str) -> tuple[dict, str]:
     """``(structural fields, title)`` for one key of :func:`kb_keys.all_keys`."""
     kind, *parts = key.split(":")
@@ -103,6 +122,13 @@ def row_for(key: str) -> tuple[dict, str]:
     elif kind == TextKind.MONEY:
         extra, title = money_row(*parts)
         fields.update(extra)
+    elif kind == TextKind.SYN_PAIR:
+        fields["body"], fields["other"], fields["tone"] = parts
+        title = syn_pair_title(*parts)
+    elif kind == TextKind.SYN_AREA:
+        title = syn_area_title(*parts)
+    elif kind == TextKind.SYN_ALL:
+        title = syn_all_title(*parts)
     else:  # pragma: no cover - kb_keys builds every key
         raise ValueError(key)
     return fields, title

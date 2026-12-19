@@ -15,6 +15,12 @@ from cosmocritica.kb.admin import KBStatusActions
 from . import kb_keys as K
 from .models import NODE_LIST_FIELDS, AstroText, PersonNatal
 
+NAMES_HELP = _(
+    "İsimler yer tutucuyla yazılır: {a} çiftteki ilk noktanın sahibi, {b} ikincinin. Ekler ünlü "
+    "uyumuna göre eklenir: {a:nin} → Ayşe’nin / Mehmet’in, {a:i} → Ayşe’yi, {a:e} → Ayşe’ye, "
+    "{a:de} → Ayşe’de, {a:den} → Ayşe’den, {a:le} → Ayşe’yle."
+)
+
 
 @admin.register(PersonNatal)
 class PersonNatalAdmin(ModelAdmin):
@@ -55,6 +61,15 @@ class AstroTextAdmin(KBStatusActions, ModelAdmin, TranslationAdmin):
             # Node axes and the money texts also list what to lean into and what to loosen.
             return (*fields[:-1], *NODE_LIST_FIELDS, fields[-1])
         return fields
+
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        form = super().get_form(request, obj, change=change, **kwargs)
+        if obj is not None and K.has_names(obj.key):
+            # Synastry pair texts name the two people through placeholders.
+            for name, field in form.base_fields.items():
+                if name.startswith(("keynote", "summary")):
+                    field.help_text = NAMES_HELP
+        return form
 
     def has_add_permission(self, request):
         return False

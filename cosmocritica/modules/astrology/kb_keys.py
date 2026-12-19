@@ -10,12 +10,20 @@ Money and abundance: ``money:sign:taurus`` (the sign on the 2nd house cusp: how 
 earn), ``money:ruler:10`` (the house the 2nd house's ruler sits in: where the money
 comes from), ``money:jupiter:5`` (Jupiter's house: where abundance opens) and
 ``money:planet:saturn`` (a planet in the 2nd house).
+
+Synastry (two people): ``syn_pair:moon:venus:soft`` (one person's point in aspect to the
+other's, the points in ``compatibility.READ_POINTS`` order, so the key holds whichever
+person's Moon), ``syn_area:moods:high`` (a life area's score band) and ``syn_all:mid``
+(the overall harmony band). Pair texts name the two people through placeholders: ``{a}``
+is the owner of the key's first point, ``{b}`` of the second (``{a:nin}`` and the other
+case endings of ``cosmocritica.core.turkish``).
 """
 
 from __future__ import annotations
 
 from itertools import combinations
 
+from .engine import compatibility as C
 from .engine.data.signs import ELEMENTS, MODALITIES, PLANETS, SIGNS
 
 HOUSES: tuple[int, ...] = tuple(range(1, 13))
@@ -45,6 +53,11 @@ POSSIBLE_TONES: dict[tuple[str, str], tuple[str, ...]] = {
 PAIR_ORDER: tuple[str, ...] = (*PLANET_KEYS, *ANGLE_KEYS)
 #: Texts that also list steps to lean into (``toward``) and habits to loosen (``release``).
 LIST_PREFIXES: tuple[str, ...] = ("in_sign:north_node:", "in_house:north_node:", "money:sign:")
+#: Synastry area texts by score band; ``quiet`` when the two charts barely touch there.
+AREA_BANDS: tuple[str, ...] = ("high", "mid", "low", "quiet")
+HARMONY_BANDS: tuple[str, ...] = ("high", "mid", "low")
+#: Texts that name the two people (``{a}``, ``{b:e}``…).
+NAMED_PREFIX = "syn_pair:"
 
 
 def sign_key(sign: str) -> str:
@@ -121,6 +134,29 @@ def money_planet_key(body: str) -> str:
     return f"money:planet:{body}"
 
 
+def syn_pair_key(a: str, b: str, tone: str) -> str:
+    return f"syn_pair:{a}:{b}:{tone}"
+
+
+def syn_area_key(area: str, band: str) -> str:
+    return f"syn_area:{area}:{band}"
+
+
+def syn_all_key(band: str) -> str:
+    return f"syn_all:{band}"
+
+
+def syn_pairs() -> list[tuple[str, str]]:
+    """Every pair of the two people's points with texts, a point with itself included
+    (her Sun and his Sun); pairs the age gap alone explains are left out."""
+    points = C.READ_POINTS
+    return [(a, b) for i, a in enumerate(points) for b in points[i:] if (a, b) not in C.AGE_PAIRS]
+
+
+def has_names(key: str) -> bool:
+    return key.startswith(NAMED_PREFIX)
+
+
 def has_lists(key: str) -> bool:
     return key.startswith(LIST_PREFIXES)
 
@@ -140,4 +176,7 @@ def all_keys() -> list[str]:
     keys += [money_ruler_key(h) for h in HOUSES]
     keys += [money_jupiter_key(h) for h in HOUSES]
     keys += [money_planet_key(p) for p in PLANET_KEYS]
+    keys += [syn_pair_key(a, b, t) for a, b in syn_pairs() for t in TONE_KEYS]
+    keys += [syn_area_key(area, band) for area in C.AREA_KEYS for band in AREA_BANDS]
+    keys += [syn_all_key(band) for band in HARMONY_BANDS]
     return keys

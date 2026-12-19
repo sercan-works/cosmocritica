@@ -45,7 +45,14 @@ def test_catalogue_has_every_combination_once():
     # Venus cannot make with the Sun or each other; then 10 planets on each of the two angles.
     pairs = (45 - 3) * 3 - 2 - 2 - 1 + 10 * 2
     money = 12 + 12 + 12 + 10  # 2nd house signs, its ruler's houses, Jupiter's houses, planets in the 2nd
-    assert len(keys) == len(set(keys)) == 12 + 16 + 12 + 4 + 3 + 15 * 12 + 13 * 12 + 5 + pairs + money
+    # Synastry: 11 points paired with each other and themselves (66) less the 14 pairs the age gap
+    # alone explains, three tones each; six areas in four bands; three overall bands.
+    synastry = (66 - 14) * 3 + 6 * 4 + 3
+    assert (
+        len(keys)
+        == len(set(keys))
+        == (12 + 16 + 12 + 4 + 3 + 15 * 12 + 13 * 12 + 5 + pairs + money + synastry)
+    )
     assert "in_sign:asc:leo" in keys
     assert "in_house:north_node:7" in keys
     assert "in_house:asc:1" not in keys  # the angles make the houses
@@ -79,6 +86,12 @@ def test_generated_titles_are_turkish():
     assert row_for("in_house:north_node:7")[1] == "Kuzey Ay Düğümü · 7. evde"
     assert row_for("house:10")[1] == "10. ev"
     assert row_for("body:mc")[1] == "Tepe noktası"
+    assert row_for("syn_pair:moon:venus:soft") == (
+        {"kind": "syn_pair", "body": "moon", "sign": "", "house": None, "other": "venus", "tone": "soft"},
+        "Sinastri · Ay – Venüs · uyumlu açı",
+    )
+    assert row_for("syn_area:duty:low")[1] == "Sinastri · Sorumluluk duygusu · emek istiyor"
+    assert row_for("syn_all:mid")[1] == "Sinastri · genel · uyum ve gerilim dengede"
 
 
 @pytest.mark.django_db

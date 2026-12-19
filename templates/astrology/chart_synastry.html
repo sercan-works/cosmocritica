@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% load i18n astro %}
+{% load i18n %}
 {% block title %}{{ chart.title }} · {% translate "Sinastri" %} · {{ SITE_NAME }}{% endblock %}
 {% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block content %}
-<article class="container-page flex flex-col gap-10 py-10">
+<article class="container-page flex flex-col gap-12 py-10" data-reading data-synastry-reading>
   <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div class="flex flex-col gap-2">
       <p class="eyebrow">{% translate "Astroloji · Sinastri" %}</p>
@@ -11,67 +11,152 @@
     </div>
     {% include "charts/partials/chart_actions.html" %}
   </header>
-
-  <div class="grid gap-8 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
-    <figure class="card flex flex-col gap-4">
-      {% natal_wheel result_a wheel_names wheel_titles prefix="synastry" title=chart.title outer=result_b aspects=wheel_aspects a_side="inner" outer_titles=outer_titles %}
-      <figcaption class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-        <span class="flex items-center gap-2"><span class="swatch swatch-wheel-1" aria-hidden="true"></span>{% blocktranslate with name=names.0 %}İç çember: {{ name }} (evler onun){% endblocktranslate %}</span>
-        <span class="flex items-center gap-2"><span class="swatch swatch-wheel-2" aria-hidden="true"></span>{% blocktranslate with name=names.1 %}Dış çember: {{ name }}{% endblocktranslate %}</span>
-        <span class="flex items-center gap-2"><span class="legend-line legend-line--soft" aria-hidden="true"></span>{% translate "Uyumlu açı" %}</span>
-        <span class="flex items-center gap-2"><span class="legend-line legend-line--hard" aria-hidden="true"></span>{% translate "Gergin açı" %}</span>
-        <span class="w-full">{% blocktranslate with n=wheel_lines %}Çarkta gezegenler ve açı noktaları arasındaki en dar {{ n }} açı çizilir; tamamı aşağıdaki tablolarda.{% endblocktranslate %}</span>
-      </figcaption>
-    </figure>
-    <div class="flex flex-col gap-6">
-      {% for p in people %}
-      <section class="card flex flex-col gap-3" aria-label="{{ p.member.person.name }}">
-        <h2 class="flex items-center gap-2 text-xl"><span class="swatch swatch-wheel-{{ forloop.counter }}" aria-hidden="true"></span>{{ p.member.person.name }}</h2>
-        {% include "charts/partials/attr_list.html" with attrs=p.headline %}
-        {% if not p.natal.time_known %}<p class="help">{% translate "Doğum saati bilinmiyor: yükselen ve evler yok, Ay'ın derecesi yaklaşık." %}</p>{% endif %}
-      </section>
-      {% endfor %}
-      <section class="card flex flex-col gap-3" aria-labelledby="tones-h">
-        <h2 id="tones-h" class="text-lg">{% translate "Açıların dağılımı" %}</h2>
-        <ul class="flex flex-wrap gap-x-6 gap-y-2">
-          {% for t in tones %}<li class="flex items-center gap-2" data-tone="{{ t.key }}"><span class="tone-mark{% if t.key != 'blend' %} tone-mark--{{ t.key }}{% endif %}" aria-hidden="true"></span>{{ t.label }} <span class="share-bar">{{ t.count }}</span></li>{% endfor %}
-        </ul>
-        <p class="help">{% translate "Açı sayısı tek başına bir uyum puanı değildir; hangi gezegenlerin bağlandığı daha çok şey söyler." %}</p>
-      </section>
-      {% if not time_certain %}
-      <p class="notice notice--warning" role="note">{% translate "Kişilerden en az birinin doğum saati kesin değil; Ay, yükselen ve ev yerleşimleri değişebilir." %}</p>
-      {% endif %}
+  <div class="flex flex-col gap-4">
+    {% include "astrology/partials/synastry_tabs.html" with active="reading" %}
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <nav class="reading-nav" aria-label="{% translate 'Bu sayfada' %}">
+        {% for s in sections %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
+      </nav>
+      <button type="button" class="btn btn-ghost !px-3 !py-1.5" data-expand-all aria-pressed="false" data-open-label="{% translate 'Tüm yorumları aç' %}" data-close-label="{% translate 'Tüm yorumları kapat' %}" hidden>{% translate "Tüm yorumları aç" %}</button>
     </div>
   </div>
 
-  <section class="flex flex-col gap-4" aria-labelledby="aspects-h">
-    <h2 id="aspects-h" class="text-2xl">{% translate "Aranızdaki açılar" %}</h2>
-    {% if aspects.personal %}
-    <h3 class="text-lg">{% translate "Temel bağlantılar" %}</h3>
-    <p class="text-muted text-sm">{% translate "Güneş, Ay, Venüs, Mars ve yükselen arasındaki açılar: ilişkide en çok hissedilenler." %}</p>
-    <div class="overflow-x-auto">{% include "astrology/partials/aspect_table.html" with rows=aspects.personal a_title=names.0 b_title=names.1 %}</div>
-    {% endif %}
-    {% if aspects.core %}
-    <h3 class="text-lg">{% translate "Diğer gezegen bağlantıları" %}</h3>
-    <div class="overflow-x-auto">{% include "astrology/partials/aspect_table.html" with rows=aspects.core a_title=names.0 b_title=names.1 %}</div>
-    {% endif %}
-    {% if aspects.other %}
-    <details class="card">
-      <summary class="cursor-pointer font-medium">{% blocktranslate count n=aspects.other|length %}Ay düğümleri, Kiron ve Lilith ile {{ n }} açı{% plural %}Ay düğümleri, Kiron ve Lilith ile {{ n }} açı{% endblocktranslate %}</summary>
-      <div class="mt-3 overflow-x-auto">{% include "astrology/partials/aspect_table.html" with rows=aspects.other a_title=names.0 b_title=names.1 %}</div>
-    </details>
-    {% endif %}
-    {% if not aspects.personal and not aspects.core and not aspects.other %}<p class="text-muted">{% translate "İki harita arasında orb içinde bir ana açı yok." %}</p>{% endif %}
-    <p class="help">{% translate "Sinastride orb doğum haritasındakinin dörtte üçüdür; yalnızca ana açılar gösterilir." %}</p>
-  </section>
+  {% with s=summary %}
+  <section id="ozet" class="reading-section grid gap-8 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start" aria-labelledby="ozet-h">
+    <div class="flex flex-col gap-4">
+      <div class="card compat" data-compat="{{ s.band }}">
+        <p class="eyebrow">{% translate "İlişki uyumu" %}</p>
+        <div class="compat__nums">
+          <p class="compat__num compat__num--harmony" data-harmony="{{ s.harmony_pct }}"><span class="compat__value">%{{ s.harmony_pct }}</span><span class="compat__label">{% translate "Uyum" %}</span></p>
+          <p class="compat__num compat__num--tension" data-tension="{{ s.tension_pct }}"><span class="compat__value">%{{ s.tension_pct }}</span><span class="compat__label">{% translate "Gerilim" %}</span></p>
+        </div>
+        <span class="split-bar" aria-hidden="true"><svg viewBox="0 0 100 4" preserveAspectRatio="none" focusable="false"><rect class="split-bar__harmony" width="{{ s.harmony_pct }}" height="4"/><rect class="split-bar__tension" x="{{ s.harmony_pct }}" width="{{ s.tension_pct }}" height="4"/></svg></span>
+        <p class="compat__band">{{ s.band_label }}</p>
+        <dl class="compat__facts">
+          <div data-fact="intensity">
+            <dt>{% translate "Bağ yoğunluğu" %}</dt>
+            <dd><span class="font-medium">{{ s.intensity_label }}</span><span class="reading-facts__note">{{ s.intensity_note }}</span></dd>
+          </div>
+          <div data-fact="contacts">
+            <dt>{% translate "Okunan temaslar" %}</dt>
+            <dd><span class="font-medium">{{ s.count }}</span>
+              <span class="reading-facts__note">{% blocktranslate with h=s.effects.harmony m=s.effects.mixed t=s.effects.tension %}{{ h }} uyumlu · {{ m }} karışık · {{ t }} gergin{% endblocktranslate %}</span></dd>
+          </div>
+        </dl>
+      </div>
+      {% for p in people %}
+      <section class="card flex flex-col gap-3" aria-label="{{ p.name }}" data-person="{{ p.number }}">
+        <div class="flex flex-col gap-0.5">
+          <h2 class="flex items-center gap-2 text-xl"><span class="swatch swatch-wheel-{{ p.number }}" aria-hidden="true"></span>{{ p.name }}</h2>
+          <p class="text-xs text-muted">{{ p.birth_line }}</p>
+        </div>
+        {% include "charts/partials/attr_list.html" with attrs=p.headline %}
+        {% if not p.time_known %}<p class="help">{% translate "Doğum saati bilinmiyor: yükselen yok, Ay'ın derecesi yaklaşık." %}</p>{% endif %}
+      </section>
+      {% endfor %}
+    </div>
 
-  <section class="flex flex-col gap-4" aria-labelledby="overlay-h">
-    <h2 id="overlay-h" class="text-2xl">{% translate "Birbirinizin evlerinde" %}</h2>
-    <p class="text-muted">{% translate "Bir kişinin gezegenleri öbürünün hangi yaşam alanını (evini) harekete geçiriyor." %}</p>
-    <div class="grid gap-6 lg:grid-cols-2">
-      {% include "astrology/partials/overlay_table.html" with rows=overlay_a_in_b guest=names.0 host=names.1 %}
-      {% include "astrology/partials/overlay_table.html" with rows=overlay_b_in_a guest=names.1 host=names.0 %}
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <h2 id="ozet-h" class="text-2xl sm:text-3xl">{% translate "İlişkinizin özeti" %}</h2>
+        {% if s.text %}
+        <p class="text-lg font-semibold">{{ s.text.keynote }}</p>
+        {% if s.text.summary %}<p class="leading-relaxed">{{ s.text.summary }}</p>{% endif %}
+        {% endif %}
+        <div class="flex flex-col gap-1 text-sm" data-standouts>
+          {% if s.best %}<p>{% blocktranslate with area=s.best.label anchor=s.best.anchor score=s.best.score %}En kolay aktığınız alan: <a class="text-primary underline underline-offset-4" href="#{{ anchor }}">{{ area }}</a> ({{ score }}/100).{% endblocktranslate %}</p>{% endif %}
+          {% if s.hardest %}<p>{% if s.hardest.band == "low" %}{% blocktranslate with area=s.hardest.label anchor=s.hardest.anchor score=s.hardest.score %}En çok emek isteyen alan: <a class="text-primary underline underline-offset-4" href="#{{ anchor }}">{{ area }}</a> ({{ score }}/100).{% endblocktranslate %}{% else %}{% blocktranslate with area=s.hardest.label anchor=s.hardest.anchor score=s.hardest.score %}Görece en çok özen isteyen alan: <a class="text-primary underline underline-offset-4" href="#{{ anchor }}">{{ area }}</a> ({{ score }}/100).{% endblocktranslate %}{% endif %}</p>{% endif %}
+          {% if s.even %}<p>{% translate "Alanların puanları birbirine yakın: ilişkinizde tek bir alan ötekilerden belirgin biçimde ayrılmıyor." %}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h3 class="text-xl">{% translate "Başlıklar bir bakışta" %}</h3>
+        <ul class="area-list">
+          {% for a in areas %}
+          <li class="area-row" data-area-row="{{ a.key }}" data-band="{{ a.band }}">
+            <a class="area-row__link" href="#{{ a.anchor }}">
+              <span class="area-row__head">
+                <span class="area-row__label">{{ a.label }}</span>
+                <span class="area-row__score"><span class="area-row__band area-row__band--{{ a.band }}">{{ a.band_label }}</span> <span class="tabular-nums">{{ a.score }}</span></span>
+              </span>
+              {% include "astrology/partials/score_bar.html" with value=a.score band=a.band %}
+              {% if a.text.keynote %}<span class="area-row__keynote">{{ a.text.keynote }}</span>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="help">{% translate "Puan, o alandaki temasların ne kadarının uyumlu aktığını gösterir: 50 dengedir; yukarısı kolaylık, aşağısı emek ister. Az temaslı alanların puanı 50’ye yakın kalır." %}</p>
+      </div>
+
+      {% if s.top %}
+      <div class="flex flex-col gap-3">
+        <h3 class="text-xl">{% translate "En güçlü bağlarınız" %}</h3>
+        <ol class="flex flex-col gap-2" data-top-contacts>
+          {% for m in s.top %}
+          <li><a class="top-contact" href="#m-{{ m.areas.0 }}-{{ m.key }}">
+            <span class="aspect-glyphs" aria-hidden="true"><span class="astro-glyph">{{ m.sides.0.symbol }}</span><span class="tone-mark{% if m.tone %} tone-mark--{{ m.tone }}{% endif %}"></span><span class="astro-glyph">{{ m.sides.1.symbol }}</span></span>
+            <span class="flex min-w-0 flex-col">
+              <span class="text-sm font-medium">{{ m.sides.0.owned }} · {{ m.aspect }} · {{ m.sides.1.owned }}</span>
+              {% if m.keynote %}<span class="text-sm text-muted">{{ m.keynote }}</span>{% endif %}
+            </span>
+          </a></li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endif %}
+
+      {% if not time_known %}
+      <p class="notice" role="note">{% translate "Kişilerden birinin doğum saati bilinmediği için onun yükseleni okunamadı; Ay’ın derecesi de yaklaşık olduğundan Ay temasları değişebilir." %}</p>
+      {% elif not time_certain %}
+      <p class="notice notice--warning" role="note">{% translate "Kişilerden en az birinin doğum saati kesin değil; Ay ve yükselen temasları değişebilir." %}</p>
+      {% endif %}
     </div>
   </section>
+  {% endwith %}
+
+  {% for a in areas %}
+  <section id="{{ a.anchor }}" class="reading-section flex flex-col gap-5" aria-labelledby="{{ a.anchor }}-h" data-area="{{ a.key }}">
+    <div class="flex max-w-3xl flex-col gap-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="{{ a.anchor }}-h" class="text-2xl sm:text-3xl">{{ a.label }}</h2>
+        <p class="area-score" data-score="{{ a.score }}"><span class="area-row__band area-row__band--{{ a.band }}">{{ a.band_label }}</span> <span class="area-score__value tabular-nums">{{ a.score }}</span><span class="text-sm text-muted">/100</span></p>
+      </div>
+      {% include "astrology/partials/score_bar.html" with value=a.score band=a.band %}
+      <p class="text-muted">{{ a.question }} <span class="text-sm">({{ a.points }})</span></p>
+      {% if a.text %}
+      <div class="flex flex-col gap-1.5">
+        {% if a.text.keynote %}<p class="font-semibold">{{ a.text.keynote }}</p>{% endif %}
+        {% if a.text.summary %}<p class="leading-relaxed">{{ a.text.summary }}</p>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% if a.main %}
+    <div class="grid items-start gap-3 md:grid-cols-2" data-messages>
+      {% for m in a.main %}{% include "astrology/partials/synastry_message.html" with area=a.key %}{% endfor %}
+    </div>
+    {% if a.more %}
+    <details class="reading-more" data-more>
+      <summary class="reading-more__summary">
+        <span>{% blocktranslate count n=a.more|length %}Daha hafif temaslar · {{ n }}{% plural %}Daha hafif temaslar · {{ n }}{% endblocktranslate %}</span>
+        <span class="reading-card__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="grid items-start gap-3 pt-3 md:grid-cols-2">
+        {% for m in a.more %}{% include "astrology/partials/synastry_message.html" with area=a.key %}{% endfor %}
+      </div>
+    </details>
+    {% endif %}
+    {% else %}
+    <p class="text-muted">{% translate "Bu alanda haritalarınız arasında orb içinde bir temas yok." %}</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <footer class="flex max-w-3xl flex-col gap-2 border-t border-border pt-6 text-sm text-muted">
+    <p>{% translate "Sinastri bir ilişkinin kaderini değil, iki kişinin birbirini nasıl etkileme eğiliminde olduğunu anlatır. Gergin temaslar ilişkiyi bozmaz; çoğu zaman en çok büyüten yerlerdir. Puanlar bir başlangıç noktasıdır, ilişkinin değerini ölçmez." %}</p>
+    <p>{% translate "Puanlar gezegenler ve yükselen arasındaki ana açılardan hesaplanır; Ay düğümleri, Kiron ve Lilith teknik ayrıntılarda gösterilir ama puana katılmaz." %}</p>
+    {% if in_review %}<p>{% translate "Yorum metinleri uzman incelemesinden geçiyor; yayımlanana kadar değişebilir." %}</p>{% endif %}
+    <p><a class="text-primary underline underline-offset-4" href="{{ chart.get_absolute_url }}?teknik">{% translate "Çift çark, açı tabloları ve birbirinizin evleri için Teknik ayrıntılar" %}</a></p>
+  </footer>
 </article>
 {% endblock %}

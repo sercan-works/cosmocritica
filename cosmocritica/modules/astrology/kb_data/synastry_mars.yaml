@@ -1,0 +1,75 @@
+# Sinastri: bir kişinin Mars'ı ile öbürünün noktaları. {a} Mars'ın sahibi, {b} öteki noktanın
+# sahibi; Mars–Mars simetriktir. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  pairs:
+    mars-mars:
+      blend:
+        keynote: "{a} ile {b} aynı tempoda hareket eder"
+        summary: "Enerjileriniz ve harekete geçme biçimleriniz çok benzer; birlikte spor yapmak, iş başarmak ya da macera yaşamak keyiflidir. Ama ikiniz de aynı anda öfkelendiğinizde kıvılcım çabuk yangına dönebilir."
+      soft:
+        keynote: "{a} ile {b} birlikte güçlü bir ekip olur"
+        summary: "Enerjileriniz birbirini destekler; ortak hedeflere birlikte koşmak size kolay gelir. Fiziksel uyum ve ortak istek bu bağın güçlü yanlarıdır."
+      hard:
+        keynote: "{a} ile {b} arasında rekabet ve sürtüşme çıkabilir"
+        summary: "Harekete geçme biçimleriniz çatışır: biriniz hızlanırken öteki frene basar ya da ikiniz de aynı anda liderliği istersiniz. Öfke çabuk parlar. Enerjinizi spora, işe ya da ortak bir hedefe yönlendirmek bu gerilimi verimli kılar."
+    mars-jupiter:
+      blend:
+        keynote: "{b}, {a:nin} cesaretini ve girişimlerini büyütür"
+        summary: "{b} {a:nin} hedeflerine inanır ve onu cesaretlendirir; birlikte büyük işlere girişmek size iyi gelir. Bu bağ ilişkiye enerji, iyimserlik ve macera katar."
+      soft:
+        keynote: "{a} ile {b} birlikte şans ve fırsat yaratır"
+        summary: "{b:nin} vizyonu {a:nin} enerjisiyle buluşur; seyahat, spor ya da ortak girişimler bu bağı besler. Birbirinizi harekete geçirirsiniz."
+      hard:
+        keynote: "{a} ile {b} birlikte fazla risk alabilir"
+        summary: "{b:nin} iyimserliği {a:nin} aceleciliğini körükleyebilir; sonucu düşünmeden atılmak kolaylaşır. Ya da {b:nin} öğütleri {a:e} kısıtlayıcı gelebilir. Heyecanı bir planla dengelemek bu bağı verimli kılar."
+    mars-saturn:
+      blend:
+        keynote: "{b}, {a:nin} enerjisine disiplin ve yön verir"
+        summary: "{b} {a:nin} aceleciliğini dengeler, onu daha sabırlı ve stratejik olmaya yönlendirir. Ancak {a} zaman zaman kendini frenlenmiş hissedebilir. Saygı çerçevesinde bu bağ birlikte kalıcı işler başarmanızı sağlar."
+      soft:
+        keynote: "{a} ile {b} birlikte kalıcı işler başarır"
+        summary: "{b:nin} sabrı {a:nin} enerjisiyle birleşir: azim ve dayanıklılık bu bağın güçlü yanıdır. Birlikte uzun vadeli hedeflere çalışmak size kolay gelir."
+      hard:
+        keynote: "{b}, {a:nin} hevesini kırabilir"
+        summary: "{b:nin} eleştirileri ya da temkinliliği {a:nin} enerjisini bastırabilir; {a} da bu yüzden öfkelenebilir ya da içine kapanabilir. Bu, sinastrinin zorlayıcı bağlarından biridir. Kuralları birlikte koymak ve karşılıklı saygıyı korumak gerilimi azaltır."
+    mars-uranus:
+      blend:
+        keynote: "{a} ile {b} arasında elektrikli bir enerji var"
+        summary: "Birlikte heyecan verici, cesur ve sıra dışı işlere girişirsiniz; fiziksel çekim de ani ve güçlüdür. Yalnız bu enerji kolayca sabırsızlığa ve ani tartışmalara dönüşebilir."
+      soft:
+        keynote: "{a} ile {b} birlikte cesur ve yenilikçi olur"
+        summary: "{b} {a:nin} enerjisine özgünlük katar; birlikte yeni şeyler denemek ve sınırları zorlamak ikinize de iyi gelir."
+      hard:
+        keynote: "{a} ile {b} arasında ani patlamalar olabilir"
+        summary: "{b:nin} öngörülemezliği {a:nin} sabrını zorlar; {a:nin} tepkileri de {b:i} uzaklaştırabilir. Heyecan yüksek, istikrar düşüktür. Gerginliği fiziksel etkinlikle boşaltmak ve kararları aceleye getirmemek bu bağı dengeler."
+    mars-neptune:
+      blend:
+        keynote: "{b}, {a:nin} tutkusuna romantizm ve hayal gücü katar"
+        summary: "Aranızda büyüleyici, neredeyse rüya gibi bir çekim vardır. {b} {a:nin} enerjisini yumuşatır ve ilhama dönüştürür; ama net olmayan beklentiler kafa karışıklığı yaratabilir."
+      soft:
+        keynote: "{a} ile {b} tutkuyu ve şefkati birleştirir"
+        summary: "{b:nin} sezgisi {a:nin} enerjisine incelik katar; birlikte yaratıcı ya da yardım odaklı işler yapmak size iyi gelir."
+      hard:
+        keynote: "{a} ile {b} birbirinin niyetini yanlış okuyabilir"
+        summary: "{b:nin} kaçamak tavrı {a:i} hayal kırıklığına uğratabilir; {a:nin} doğrudanlığı da {b:i} incitebilir. Arzular ve beklentiler konusunda açık olmak yanlış anlamaları önler."
+    mars-pluto:
+      blend:
+        keynote: "{a} ile {b} arasında çok yoğun bir enerji ve tutku var"
+        summary: "Fiziksel çekim ve birlikte harekete geçme gücünüz olağanüstüdür; ama bu yoğunluk kolayca güç mücadelesine dönebilir. Enerjinizi ortak bir hedefe yönlendirdiğinizde birlikte dağları yerinden oynatırsınız."
+      soft:
+        keynote: "{a} ile {b} birlikte güçlü ve kararlı olur"
+        summary: "{b:nin} derinliği {a:nin} enerjisine odak katar; birlikte zorlukların üstesinden gelme gücünüz yüksektir. Tutku ve dayanıklılık bu bağın güçlü yanlarıdır."
+      hard:
+        keynote: "{a} ile {b} arasında güç mücadelesi sertleşebilir"
+        summary: "{b} {a:i} kontrol etmek isteyebilir, {a} da buna öfkeyle karşılık verebilir. Bu, sinastrinin en yoğun bağlarından biridir. Öfkeyi güvenli yollarla ifade etmek ve kimsenin kazanmak zorunda olmadığını hatırlamak bu bağı dönüştürür."
+    mars-asc:
+      blend:
+        keynote: "{a}, {b:i} harekete geçirir ve ona enerji verir"
+        summary: "{a:nin} Mars’ı {b:nin} yükseleninde: {a:nin} enerjisi {b:e} doğrudan ulaşır. Fiziksel çekim güçlüdür; ama {a:nin} doğrudanlığı zaman zaman {b:e} baskın gelebilir."
+      soft:
+        keynote: "{a} ile {b} birlikte hareketli ve cesur olur"
+        summary: "{a:nin} enerjisi {b:nin} tarzıyla uyumludur; birlikte hareket etmek, spor yapmak ya da yeni işlere girişmek size kolay gelir."
+      hard:
+        keynote: "{a} ile {b} arasında hem çekim hem sürtünme var"
+        summary: "{a:nin} enerjisi {b:e} zaman zaman fazla yüklenici gelebilir; {b:nin} tepkileri de {a:i} kışkırtabilir. Bu temas güçlü bir çekim de taşır; tempo farkını konuşmak sürtünmeyi azaltır."

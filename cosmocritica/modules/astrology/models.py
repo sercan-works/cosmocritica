@@ -73,6 +73,9 @@ class TextKind(models.TextChoices):
     ASPECT = "aspect", _("Açı türü")
     PAIR = "pair", _("İki gezegen arasındaki açı")
     MONEY = "money", _("Para ve bolluk")
+    SYN_PAIR = "syn_pair", _("Sinastri · iki kişi arasındaki açı")
+    SYN_AREA = "syn_area", _("Sinastri · yaşam alanı")
+    SYN_ALL = "syn_all", _("Sinastri · genel uyum")
 
 
 #: Bullet lists the lunar-node and money texts fill (one item per line; see ``kb_keys.has_lists``).

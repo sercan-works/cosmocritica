@@ -188,11 +188,16 @@ def test_synastry_creates_a_two_person_chart(client, cities, legal):
     assert consent.document.kind == DocumentKind.THIRD_PARTY
     assert consent.metadata == {"chart": str(chart.public_id), "kind": "astrology.synastry", "people": 2}
 
+    # The chart opens on the plain-language reading; the wheel and the tables are technical.
     html = client.get(response["Location"]).content.decode()
+    assert "data-synastry-reading" in html
+    assert "wheel--bi" not in html
+    html = client.get(response["Location"] + "?teknik").content.decode()
     assert "wheel--bi" in html
     assert "Aranızdaki açılar" in html
     assert html.count("data-overlay") == 2
     assert "Ayşe → Mehmet evleri" in html
+    assert 'aria-current="page"' in html
 
 
 def test_same_person_twice_is_rejected(client, cities, legal):
@@ -206,8 +211,10 @@ def test_synastry_without_a_birth_time_has_no_overlay_for_that_host(client, citi
     client.post(SYNASTRY, pair_post(cities["izmir"], people))
     chart = Chart.objects.get()
     assert chart.result["overlays"]["a_in_b"] is None
-    html = client.get(chart.get_absolute_url()).content.decode()
+    html = client.get(chart.get_absolute_url() + "?teknik").content.decode()
     assert "Mehmet için doğum saati bilinmediğinden" in html
+    html = client.get(chart.get_absolute_url()).content.decode()
+    assert "yükseleni okunamadı" in html
 
 
 def test_synastry_recomputes_when_a_member_changes(client, cities, legal):

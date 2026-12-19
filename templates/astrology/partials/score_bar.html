@@ -1,0 +1,2 @@
+{% comment %}value 0–100 and the band (high/mid/low/quiet) of a synastry score; drawn in SVG because the CSP forbids inline styles.{% endcomment %}
+<span class="score-bar" aria-hidden="true"><svg viewBox="0 0 100 4" preserveAspectRatio="none" focusable="false"><rect class="score-bar__track" width="100" height="4"/><rect class="score-bar__fill score-bar__fill--{{ band }}" width="{{ value }}" height="4"/></svg></span>

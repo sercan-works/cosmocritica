@@ -1,0 +1,116 @@
+# Sinastri: bir kişinin Güneş'i ile öbürünün noktaları. {a} çiftteki ilk noktanın (burada Güneş'in)
+# sahibi, {b} ikincinin sahibi; Güneş–Güneş gibi aynı noktada ikisi de simetriktir.
+# Ekler: {a:nin} {a:i} {a:e} {a:de} {a:den} {a:le}. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  pairs:
+    sun-sun:
+      blend:
+        keynote: "{a} ile {b} hayata benzer bir yerden bakar"
+        summary: "Güneşleriniz aynı noktada: temel değerleriniz, enerjiniz ve neyi önemsediğiniz birbirine çok yakın. Bu güçlü bir tanıdıklık hissi verir; yalnız ikiniz de aynı anda sahnede olmak isterseniz sırayla parlamayı öğrenmeniz gerekir."
+      soft:
+        keynote: "{a} ile {b} birbirinin özünü kolayca onaylar"
+        summary: "Kimlikleriniz birbirini destekler: biriniz kendisi olduğunda öteki rahatsız olmaz, tersine cesaret bulur. Ortak hedeflerde aynı yöne bakmak size zahmetsiz gelir; bu doğal uyumu ortak bir projeye dönüştürmek ilişkiyi güçlendirir."
+      hard:
+        keynote: "{a} ile {b} farklı yönlere çeken iradeler taşır"
+        summary: "İkiniz de hayatı kendi yolunuzla yaşamak istersiniz ve bu yollar zaman zaman kesişir. Rekabet ya da güç denemesi hissi doğabilir; ama bu sürtünme birbirinizi tembelleşmekten de korur. Kimin haklı olduğuna değil, neyin ikinize de iyi geldiğine odaklandığınızda farklılıklarınız tamamlayıcıya dönüşür."
+    sun-moon:
+      blend:
+        keynote: "{a:nin} varlığı {b:e} kendini evinde gibi hissettirir"
+        summary: "Sinastrinin en çok aranan bağlarından biri. {a:nin} yaşam enerjisi {b:nin} duygusal ihtiyaçlarıyla doğrudan buluşur: {b} kendini anlaşılmış, {a} kendini değerli hisseder. Birbirinizin ritmine kolayca uyum sağlarsınız."
+      soft:
+        keynote: "{a} ile {b} arasında doğal bir yakınlık var"
+        summary: "{a:nin} kim olduğu ile {b:nin} neye ihtiyaç duyduğu birbirine kolayca uyar. Gündelik hayatı paylaşmak, birlikte yaşamak ya da çalışmak size rahat gelir; {b} {a:nin} yanında gevşer, {a} da {b:nin} şefkatinden güç alır."
+      hard:
+        keynote: "{a:nin} istekleri {b:nin} duygusal ihtiyaçlarıyla çekişebilir"
+        summary: "{a} ileri atılmak istediğinde {b} güven ve süreklilik arayabilir. Bu bağ ikinizi birbirine çeker ama ritimleriniz her zaman denk düşmez. {a:nin} {b:nin} duygularına zaman tanıması, {b:nin} de ihtiyaçlarını açıkça söylemesi dengeyi kurar."
+    sun-mercury:
+      blend:
+        keynote: "{b}, {a:i} sözle en iyi anlatan kişidir"
+        summary: "{b:nin} düşünme biçimi {a:nin} kimliğiyle iç içe geçer: {b} {a:nin} fikirlerini anlar, sözleriyle onu destekler. Uzun sohbetler, ortak planlar ve birlikte öğrenmek bu ilişkinin doğal yakıtıdır."
+      soft:
+        keynote: "{a} ile {b} birbirini zahmetsizce anlar"
+        summary: "{b:nin} sözleri {a:e} ilham verir, {a:nin} hedefleri de {b:nin} zihnini harekete geçirir. Birlikte karar almak, plan yapmak ve sorun çözmek kolaydır; fikir alışverişi ilişkiyi canlı tutar."
+      hard:
+        keynote: "{b:nin} eleştirileri {a:nin} özgüvenine dokunabilir"
+        summary: "{b} düşündüğünü söylediğinde {a} bunu kişisel bir sorgulama gibi algılayabilir; {a:nin} kesin tavrı da {b:e} söz hakkı bırakmıyormuş gibi gelebilir. Konuşmadan önce niyeti netleştirmek, tartışmaları verimli bir fikir alışverişine dönüştürür."
+    sun-venus:
+      blend:
+        keynote: "{b}, {a:i} olduğu gibi sever ve beğenir"
+        summary: "Klasik bir aşk ve sevgi göstergesi. {b:nin} şefkati ve beğenisi doğrudan {a:nin} özüne yönelir; {a} {b:nin} yanında kendini çekici ve değerli hisseder. Birlikte güzel vakit geçirmek, sanatı ve keyfi paylaşmak kolaydır."
+      soft:
+        keynote: "{a} ile {b} arasında sıcak bir sevgi akışı var"
+        summary: "{b} {a:nin} kişiliğinden hoşlanır, {a} da {b:nin} zarafetini takdir eder. Bu bağ ilişkiye nezaket, dostluk ve romantizm katar; küçük jestler ikiniz için de büyük anlam taşır."
+      hard:
+        keynote: "{a} ile {b} sevgiyi farklı biçimlerde ister"
+        summary: "Birbirinizden hoşlanırsınız ama zevkleriniz, değerleriniz ya da sevgiyi gösterme biçiminiz her zaman örtüşmez. {b} daha fazla ilgi beklerken {a} kendi yoluna dalmış olabilir. Birbirinizin sevgi dilini öğrenmek bu çekimi kalıcı bir yakınlığa dönüştürür."
+    sun-mars:
+      blend:
+        keynote: "{b}, {a:i} harekete geçiren bir kıvılcımdır"
+        summary: "{b:nin} enerjisi {a:nin} iradesiyle buluşur: birlikte cesur, hızlı ve üretken olursunuz. Fiziksel çekim ve heyecan yüksektir; ancak ikiniz de aynı anda yön belirlemek isterseniz kısa süreli sürtüşmeler çıkabilir."
+      soft:
+        keynote: "{a} ile {b} birlikte cesaret ve enerji bulur"
+        summary: "{b} {a:nin} hedeflerini destekler, {a} da {b:nin} enerjisine yön verir. Spor, ortak projeler ya da birlikte girişilen maceralar bu bağı besler; birbirinizi canlı ve istekli tutarsınız."
+      hard:
+        keynote: "{a} ile {b} arasında hem çekim hem rekabet var"
+        summary: "{b:nin} atılganlığı {a:e} meydan okuma gibi gelebilir, {a:nin} kararlılığı da {b:nin} sabrını zorlayabilir. Bu enerji ilişkiyi heyecanlı tutar ama öfke çabuk parlayabilir. Gücünüzü birbirinize karşı değil, ortak bir hedefe yönelttiğinizde güçlü bir ekip olursunuz."
+    sun-jupiter:
+      blend:
+        keynote: "{b}, {a:nin} en büyük destekçisidir"
+        summary: "{b} {a:nin} potansiyeline inanır, onu büyümeye ve kendine güvenmeye cesaretlendirir. Bu bağ ilişkiye iyimserlik, cömertlik ve şans getirir; birlikte geleceğe dair büyük planlar kurmak kolaydır."
+      soft:
+        keynote: "{b} ile birlikteyken {a:nin} ufku genişler"
+        summary: "{b:nin} bilgeliği ve iyimserliği {a:e} iyi gelir; {a} da {b:e} kendini cömert ve anlamlı hissettirir. Seyahat, öğrenme ve ortak inançlar bu bağı derinleştirir."
+      hard:
+        keynote: "{b:nin} beklentileri {a:e} fazla büyük gelebilir"
+        summary: "{b} {a:i} desteklemek ister ama bazen fazla öğüt verir ya da gerçekçi olmayan vaatlerde bulunur. {a} da {b:nin} cömertliğine fazla yaslanabilir. Sözleri ölçülü tutmak ve sınırları netleştirmek bu bağın iyimserliğini korur."
+    sun-saturn:
+      blend:
+        keynote: "{b}, {a:e} sağlam bir zemin sunar ama sınırlar da koyar"
+        summary: "Uzun ilişkilerde sık görülen, kalıcılık getiren bir bağ. {b} {a:nin} hayatına düzen, sorumluluk ve güven katar; ama {a} zaman zaman kendini yargılanmış ya da kısıtlanmış hissedebilir. Takdirin sesli dile getirilmesi bu bağı yumuşatır."
+      soft:
+        keynote: "{b}, {a:nin} hedeflerine kalıcılık kazandırır"
+        summary: "{b:nin} sabrı ve gerçekçiliği {a:nin} hayallerini somutlaştırmasına yardım eder. Birbirinize güvenir, zor dönemlerde yan yana durursunuz. Bu, zamanla güçlenen olgun bir bağdır."
+      hard:
+        keynote: "{b:nin} temkinliliği {a:nin} canlılığını frenleyebilir"
+        summary: "{b} {a:i} korumak ya da yönlendirmek isterken farkında olmadan eleştirel ve soğuk görünebilir; {a} da bu yüzden kendini küçümsenmiş hissedebilir. {b} övgüyü esirgemediğinde, {a} da sınırların bir sevgi biçimi olabileceğini gördüğünde bu bağ olgunlaştırıcı bir güce dönüşür."
+    sun-uranus:
+      blend:
+        keynote: "{b}, {a:nin} hayatına heyecan ve sürpriz getirir"
+        summary: "{b} {a:i} alışkanlıklarından çıkarır, onu daha özgür ve yenilikçi olmaya davet eder. İlişki elektrikli ve öngörülemezdir; ikinize de nefes alacak alan tanıdığınızda canlılığını uzun süre korur."
+      soft:
+        keynote: "{a} ile {b} birbirine özgürlük ve ilham verir"
+        summary: "{b} {a:nin} özgünlüğünü destekler; birlikte yeni fikirler denemekten keyif alırsınız. Bu bağ ilişkiye dostluk ve hafiflik katar; birbirinizi değiştirmeye çalışmadan büyütürsünüz."
+      hard:
+        keynote: "{b:nin} öngörülemezliği {a:i} tedirgin edebilir"
+        summary: "{b} bağımsızlığına düşkündür ve {a:nin} beklentilerine ani dönüşlerle karşılık verebilir. Çekim güçlü ama istikrar zayıf olabilir. Özgürlük alanlarını önceden konuşmak sürprizlerin krize dönüşmesini önler."
+    sun-neptune:
+      blend:
+        keynote: "{b}, {a:i} idealize eder; aranızda büyülü bir bağ var"
+        summary: "{b} {a:i} romantik, neredeyse masalsı bir gözle görür; {a} da {b:nin} hassasiyetinden ilham alır. Bu bağ şefkat ve sanatsal paylaşım getirir; ama gerçek kişiyi değil bir hayali sevme riskine karşı açık konuşmak gerekir."
+      soft:
+        keynote: "{a} ile {b} arasında sezgisel ve şefkatli bir anlayış var"
+        summary: "{b} {a:nin} ruhunu sezgiyle anlar, {a} da {b:nin} hayallerine yön verir. Müzik, sanat, maneviyat ya da birlikte hayal kurmak bu bağı besler."
+      hard:
+        keynote: "{a} ile {b} birbirini olduğundan farklı görebilir"
+        summary: "{b:nin} beklentileri ya da kaçamak tavrı {a:nin} kafasını karıştırabilir; {a} da {b:nin} hassasiyetini fark etmeden incitebilir. Belirsizlikleri açıkça konuşmak ve sözleri netleştirmek hayal kırıklıklarını önler."
+    sun-pluto:
+      blend:
+        keynote: "{b}, {a} üzerinde derin ve dönüştürücü bir etki bırakır"
+        summary: "Yoğun bir bağ: aranızda güçlü bir çekim ve kolay kolay kopmayan bir bağlılık oluşur. {b} {a:i} derinden etkiler, onu dönüşmeye zorlar. Güç dengesini gözetmek ve kontrol ihtiyacını konuşmak bu yoğunluğu şifaya çevirir."
+      soft:
+        keynote: "{b}, {a:e} kendi gücünü keşfettirir"
+        summary: "{b:nin} derinliği {a:i} cesaretlendirir; birlikte krizleri atlatma ve yeniden doğma gücünüz yüksektir. Bu bağ ilişkiye sadakat ve derin bir güven katar."
+      hard:
+        keynote: "{a} ile {b} arasında güç mücadelesi çıkabilir"
+        summary: "{b} {a:i} etkilemek ya da yönlendirmek isteyebilir, {a} da buna direnir. Çekim yoğun, duygular güçlüdür; kıskançlık ve kontrol konuları gündeme gelebilir. Açık sınırlar ve karşılıklı saygı bu bağı yıkıcı değil dönüştürücü kılar."
+    sun-asc:
+      blend:
+        keynote: "{a}, {b:nin} hemen fark ettiği ve sıcaklıkla karşıladığı kişidir"
+        summary: "{a:nin} Güneş’i {b:nin} yükseleninde: {b} {a:nin} varlığını ilk andan itibaren güçlü biçimde hisseder. {a} {b:nin} kendini ifade etmesine ışık tutar; birlikte göründüğünüzde doğal bir uyum yayarsınız."
+      soft:
+        keynote: "{a} ile {b} birbirinin tarzını kolayca benimser"
+        summary: "{a:nin} kişiliği {b:nin} dışa dönük tarzıyla uyumludur. Sosyal ortamlarda iyi bir ikili olursunuz; birbirinizi destekleyen bir enerji taşırsınız."
+      hard:
+        keynote: "{a} ile {b} birbirini hem çeker hem zorlar"
+        summary: "{a:nin} kişiliği {b:nin} kendini sunma biçimine karşıdan bakar: bu, karşıtların çekimini de taşıyabilir, sürtünmeyi de. {b} {a:i} zaman zaman baskın bulabilir, {a} da {b:nin} tepkilerini soğuk algılayabilir. İlk izlenimlerin ötesine geçip birbirinizi tanımaya zaman ayırdığınızda bu temas tamamlayıcıya dönüşür."

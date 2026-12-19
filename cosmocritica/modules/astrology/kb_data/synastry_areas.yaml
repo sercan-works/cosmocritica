@@ -1,0 +1,94 @@
+# Sinastri: altı yaşam alanının puan bantlarına göre metinleri ve genel uyum metinleri.
+# high = akıcı, mid = dengeli, low = emek istiyor, quiet = haritalar o alanda pek dokunmuyor.
+# Bu metinler isim kullanmaz, ikisine birden "siz" diye seslenir. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  areas:
+    moods:
+      high:
+        keynote: "Duygusal olarak birbirinizin limanısınız"
+        summary: "Birbirinizin yanında kolayca rahatlar, duygularınızı açmakta zorlanmazsınız. Ruh hâlleriniz birbirini besler; zor günlerde aranan ilk kişi olursunuz. Bu güveni rutinlere ve küçük özen gösterilerine dönüştürmek onu kalıcı kılar."
+      mid:
+        keynote: "Duygusal bağınız hem sıcak hem öğretici"
+        summary: "Birbirinize yakınlık duyarsınız ama duygusal ihtiyaçlarınız her zaman aynı anda örtüşmez. Bazı günler birbirinizi sezgiyle anlar, bazı günler açıklamak zorunda kalırsınız. Duyguları adlandırmak ve sormak bu dengeyi güçlendirir."
+      low:
+        keynote: "Duygusal ritimleriniz emek istiyor"
+        summary: "Biriniz yakınlık ararken öteki alan isteyebilir; tepkileriniz birbirinizi kolayca yanlış anlamaya açıktır. Bu, ilişkinin olmayacağı anlamına gelmez; duygusal güveni bilinçli olarak, sabırla ve açık konuşarak kurmanız gerektiğini gösterir."
+      quiet:
+        keynote: "Duygusal alanda haritalarınız birbirine az dokunuyor"
+        summary: "Ay’larınız arasında belirgin bir temas yok: ne güçlü bir çekim ne de belirgin bir sürtünme. Duygusal yakınlık burada kendiliğinden gelmez; ortak deneyimlerle ve zamanla birlikte inşa edilir."
+    love:
+      high:
+        keynote: "Aranızda canlı bir çekim ve keyif var"
+        summary: "Birbirinizi çekici bulur, birlikte zevk almayı bilirsiniz. Romantizm, şefkat ve tutku doğal biçimde akar. Bu kıvılcımı korumak için birbirinize zaman ayırmayı ve sürprizleri ihmal etmeyin."
+      mid:
+        keynote: "Çekiminiz güçlü ama dengelenmeyi bekliyor"
+        summary: "Aranızda gerçek bir çekim var; ama sevgiyi gösterme ve arzuyu yaşama biçimleriniz zaman zaman ayrışır. Birbirinizin sevgi dilini öğrendikçe tutku ile şefkat arasındaki dengeyi kurarsınız."
+      low:
+        keynote: "Aşk ve tutku alanında sürtünme var"
+        summary: "Çekim olabilir ama beklentiler, tempo ya da zevkler kolayca çatışır; kıskançlık ya da kırgınlık çabuk birikebilir. Arzuları ve sınırları açıkça konuşmak bu alandaki gerilimi yakınlığa dönüştürmenin yoludur."
+      quiet:
+        keynote: "Romantik alanda haritalarınız sessiz"
+        summary: "Venüs ve Mars’larınız arasında belirgin bir temas yok. Bu, çekimin olmadığı değil, astrolojik olarak vurgulanmadığı anlamına gelir; aşkınız daha çok dostluk, ortak değerler ya da zamanla derinleşen bir yakınlık üzerinden büyüyebilir."
+    identity:
+      high:
+        keynote: "Özleriniz birbirini destekliyor"
+        summary: "Birbirinizin kim olduğunu kolayca kabul eder ve onaylarsınız. Yan yana olduğunuzda ikiniz de kendiniz olmaya cesaret bulursunuz; ortak hedeflerde aynı yöne bakmak size doğal gelir."
+      mid:
+        keynote: "Kimlikleriniz hem buluşuyor hem ayrışıyor"
+        summary: "Birçok konuda birbirinizi anlar, bazı konularda ise farklı yönlere çekersiniz. Bu fark ilişkiye canlılık katar; birbirinizin bireyselliğine alan tanıdığınızda dengelenir."
+      low:
+        keynote: "İradeleriniz farklı yönlere çekiyor"
+        summary: "İkiniz de güçlü bir kişilik taşıyorsunuz ve bu kişilikler kolayca rekabete girebilir. Kimin yöneteceği değil, nasıl birlikte yöneteceğiniz sorusuna odaklandığınızda bu sürtünme ikinizi de güçlendirir."
+      quiet:
+        keynote: "Temel kimlikleriniz birbirine pek dokunmuyor"
+        summary: "Güneş’leriniz ve yükselenleriniz arasında belirgin bir temas yok. Birbirinizin hayat yoluna fazla karışmadan yan yana yürüyebilirsiniz; ortak bir hedef bu bağa yön verir."
+    mind:
+      high:
+        keynote: "Zihinleriniz aynı dili konuşuyor"
+        summary: "Konuşmak, plan yapmak ve birlikte karar almak size kolay gelir. Birbirinizi yarım cümleden anlar, fikirlerinizle birbirinizi beslersiniz. İyi iletişim bu ilişkinin en güçlü sigortasıdır."
+      mid:
+        keynote: "İletişiminiz akıcı ama yer yer yanlış anlamalara açık"
+        summary: "Çoğu konuda rahatça anlaşırsınız; bazı konularda ise farklı düşünme biçimleriniz tartışmaya yol açabilir. Dinlemeye zaman ayırmak bu farkları zenginliğe çevirir."
+      low:
+        keynote: "Konuşma biçimleriniz çatışabiliyor"
+        summary: "Biriniz bir şey söylediğinde öteki bambaşka bir şey anlayabilir; tartışmalar çabuk sertleşebilir. Önemli konuları sakin bir anda konuşmak, varsayımları sormak ve birbirinizi sonuna kadar dinlemek iletişimi onarır."
+      quiet:
+        keynote: "Zihinsel alanda haritalarınız sessiz"
+        summary: "Merkür’leriniz arasında belirgin bir temas yok. İletişiminiz ne özellikle kolay ne özellikle zor; ortak ilgi alanları ve düzenli sohbetlerle kendi dilinizi oluşturursunuz."
+    luck:
+      high:
+        keynote: "Birbirinize kapılar açıyorsunuz"
+        summary: "Birlikteyken ikiniz de daha iyimser, cömert ve cesur olursunuz. Fırsatları birlikte yakalamak, öğrenmek ve büyümek bu ilişkinin doğal akışıdır. Birbirinize inanmanız ortak şansınızı çoğaltır."
+      mid:
+        keynote: "Birlikte büyüme potansiyeliniz var"
+        summary: "Birbirinize umut ve destek verirsiniz; ama bazen beklentiler abartılabilir ya da fırsatlar ertelenebilir. Ortak hedefleri somut planlara dönüştürmek bu potansiyeli gerçeğe çevirir."
+      low:
+        keynote: "Büyüme yönleriniz ayrışabiliyor"
+        summary: "Neyin fırsat olduğu, ne kadar risk alınacağı ya da hayattan ne beklendiği konusunda farklı düşünebilirsiniz; vaatler bazen tutulamayabilir. Ölçülü beklentiler ve ortak bir vizyon bu alandaki gerilimi azaltır."
+      quiet:
+        keynote: "Şans ve fırsat alanında belirgin bir vurgu yok"
+        summary: "Jüpiter’leriniz kişisel noktalarınıza belirgin bir temas yapmıyor. Birlikte büyümeniz şanstan çok bilinçli seçimlerden ve ortak çabadan gelir."
+    duty:
+      high:
+        keynote: "İlişkinize sağlam bir temel kuruyorsunuz"
+        summary: "Birbirinize güvenir, sorumlulukları adil biçimde paylaşırsınız. Zor dönemlerde yan yana durmak size doğal gelir; bu, zamanla güçlenen ve kalıcılık vaat eden bir bağdır."
+      mid:
+        keynote: "Bağlılığın dengesini birlikte kuruyorsunuz"
+        summary: "Birbirinize güvenirsiniz ama sınırlar, kurallar ya da sorumluluklar konusunda zaman zaman farklı beklentileriniz olabilir. Bu konuları açıkça konuşmak ilişkiye sağlam bir çerçeve verir."
+      low:
+        keynote: "Sorumluluklar ve sınırlar ağır gelebiliyor"
+        summary: "Biriniz kendini kısıtlanmış ya da eleştirilmiş hissedebilir; beklentiler kolayca yüke dönüşebilir. Bu bağ ciddiyet de getirir: takdiri dile getirmek ve kuralları birlikte koymak ağırlığı güvene dönüştürür."
+      quiet:
+        keynote: "Satürn temasları belirgin değil"
+        summary: "Satürn’leriniz kişisel noktalarınıza belirgin bir temas yapmıyor. İlişkinin kalıcılığını astrolojik bir bağdan çok ortak kararlarınız ve birbirinize verdiğiniz sözler belirler."
+  overall:
+    high:
+      keynote: "İlişkinizde uyum ağır basıyor"
+      summary: "Haritalarınız birbirine çoğunlukla destekleyici biçimde dokunuyor: birbirinizin yanında kolayca rahatlar, birlikte büyürsünüz. Gergin temaslar da var ve bunlar ilişkiye derinlik katar; ama genel akış sizden yana. Bu kolaylığı hafife almadan beslemek ilişkiyi güçlü tutar."
+    mid:
+      keynote: "Uyum ve gerilim dengede"
+      summary: "Haritalarınız birbirine hem kolaylık hem meydan okuma getiriyor. Bazı alanlarda doğal bir akış, bazılarında emek isteyen sürtünmeler var. Bu, canlı ve öğretici bir ilişkinin işaretidir: güçlü yanlarınıza yaslanıp zor alanlara sabırla yaklaşmak dengeyi kurar."
+    low:
+      keynote: "Gerilim ağır basıyor; bu ilişki sizi büyütüyor"
+      summary: "Haritalarınız birbirine sık sık zorlayıcı açılarla dokunuyor: tepkiler çabuk çatışabilir, beklentiler kolayca ayrışabilir. Bu bir yasak değil; birçok güçlü ilişki bu tür temaslardan doğar. Açık iletişim, sabır ve karşılıklı saygı bu gerilimi derin bir bağa dönüştürür."

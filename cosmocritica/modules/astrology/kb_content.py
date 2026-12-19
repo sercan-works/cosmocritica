@@ -40,6 +40,17 @@ carry ``toward`` and ``release`` lists::
       jupiter: {5: {…}}      # Jupiter's house
       planets: {saturn: {…}} # a planet in the 2nd house
 
+Synastry texts sit under ``synastry`` in a file without ``body:``. Pair texts name the
+two people (``{a}`` owns the pair's first point, ``{b}`` the second; see ``named``)::
+
+    synastry:
+      pairs:
+        moon-venus:
+          soft: {keynote: "{b}, {a:nin} duygularına şefkatle karşılık verir", summary: …}
+      areas:
+        moods: {high: {…}, mid: {…}, low: {…}, quiet: {…}}
+      overall: {high: {…}, mid: {…}, low: {…}}
+
 Ownership works as in the Human Design KB (see ``cosmocritica.kb.seeding``): once an
 editor changes a row in the admin, the seed skips it and reports a conflict unless
 ``force`` is given. The status is set once, when a row first gets text.
@@ -59,6 +70,7 @@ from cosmocritica.kb.models import KBStatus
 from cosmocritica.kb.seeding import lang, text_fields, text_hash
 
 from . import kb_keys as K
+from . import named
 from .models import AstroText
 
 DATA_DIR = Path(__file__).with_name("kb_data")
@@ -134,6 +146,21 @@ def _money_entries(raw: dict, status: str) -> dict[str, dict]:
     }
 
 
+def _synastry_entries(raw: dict, status: str) -> dict[str, dict]:
+    synastry = raw.get("synastry") or {}
+    entries = {}
+    for pair, tones in (synastry.get("pairs") or {}).items():
+        a, _sep, b = str(pair).partition("-")
+        for tone, values in (tones or {}).items():
+            entries[K.syn_pair_key(a, b, tone)] = {"status": status, **_joined(values or {})}
+    for area, bands in (synastry.get("areas") or {}).items():
+        for band, values in (bands or {}).items():
+            entries[K.syn_area_key(area, band)] = {"status": status, **_joined(values or {})}
+    for band, values in (synastry.get("overall") or {}).items():
+        entries[K.syn_all_key(band)] = {"status": status, **_joined(values or {})}
+    return entries
+
+
 def load_data(data_dir: Path = DATA_DIR) -> tuple[dict[str, dict], list[str]]:
     """``({key: values}, errors)`` from every YAML file."""
     data: dict[str, dict] = {}
@@ -146,6 +173,7 @@ def load_data(data_dir: Path = DATA_DIR) -> tuple[dict[str, dict], list[str]]:
             groups = {g: _entries(raw, g, build, status) for g, build in BASIC_GROUPS.items()}
             groups["pairs"] = _pair_entries(raw, status)
             groups["money"] = _money_entries(raw, status)
+            groups["synastry"] = _synastry_entries(raw, status)
         else:
             groups = {
                 "signs": _entries(raw, "signs", lambda s, b=body: K.in_sign_key(b, s), status),
@@ -170,6 +198,10 @@ def validate(key: str, values: dict, known: set[str], fields: tuple[str, ...]) -
         for name in fields
         if name in values and not isinstance(values[name], str)
     ]
+    for name in fields:
+        if isinstance(values.get(name), str):
+            bad = named.problems(values[name], named=K.has_names(key))
+            errors += [f"{key}: “{name}” içinde geçersiz yer tutucu {token}" for token in bad]
     return errors
 
 

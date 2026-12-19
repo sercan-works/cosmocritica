@@ -1,0 +1,95 @@
+# Sinastri: bir kişinin Merkür'ü ile öbürünün noktaları. {a} Merkür'ün sahibi, {b} öteki noktanın
+# sahibi; Merkür–Merkür simetriktir. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  pairs:
+    mercury-mercury:
+      blend:
+        keynote: "{a} ile {b} aynı dalga boyunda düşünür"
+        summary: "Zihinleriniz benzer biçimde çalışır: aynı şeylere merak duyar, birbirinizin cümlesini tamamlarsınız. Sohbet bu ilişkinin kalbidir; yalnız aynı fikirde olmadığınızda inatlaşmamaya dikkat edin."
+      soft:
+        keynote: "{a} ile {b} zahmetsizce anlaşır"
+        summary: "Düşünme biçimleriniz birbirini tamamlar; konuşmak, plan yapmak ve birlikte öğrenmek akıcıdır. Bu bağ ilişkiye zekâ, mizah ve dostluk katar."
+      hard:
+        keynote: "{a} ile {b} aynı konuya farklı açılardan bakar"
+        summary: "Biriniz hızlı ve sezgisel düşünürken öteki ayrıntıya ve mantığa yaslanabilir; konuşmalar kolayca tartışmaya dönebilir. Farklı bakış açılarınızı bir rekabet değil bir kaynak olarak gördüğünüzde birlikte daha iyi kararlar alırsınız."
+    mercury-venus:
+      blend:
+        keynote: "{a:nin} sözleri {b:nin} kalbine dokunur"
+        summary: "{a} {b:e} güzel ve nazik şeyler söylemeyi bilir; {b} de {a:nin} fikirlerini takdir eder. Sohbetleriniz keyifli, flörtöz ve uyumludur; sanat, kitaplar ve zevkler üzerine konuşmak sizi yakınlaştırır."
+      soft:
+        keynote: "{a} ile {b} arasında tatlı ve kolay bir iletişim var"
+        summary: "{a:nin} düşünceleri {b:nin} zevkleriyle uyumludur; birbirinizi incitmeden konuşmayı bilirsiniz. Bu bağ ilişkiye nezaket ve incelik katar."
+      hard:
+        keynote: "{a:nin} sözleri {b:nin} hassasiyetini gözden kaçırabilir"
+        summary: "{a} düşündüğünü olduğu gibi söylediğinde {b} bunu kaba bulabilir; {b:nin} dolaylı anlatımı da {a:i} şaşırtabilir. Nezaketle dürüstlük arasındaki dengeyi gözetmek iletişiminizi yumuşatır."
+    mercury-mars:
+      blend:
+        keynote: "{b}, {a:nin} fikirlerini eyleme dönüştürür"
+        summary: "{a} düşünür, {b} harekete geçer: birlikte hızlı ve etkili bir ekip olursunuz. Konuşmalarınız canlı ve heyecanlıdır; ama {b:nin} sabırsızlığı tartışmaları sertleştirebilir."
+      soft:
+        keynote: "{a} ile {b} birlikte hızlı karar alır"
+        summary: "{b:nin} enerjisi {a:nin} fikirlerine güç katar; {a} da {b:nin} eylemlerine yön verir. Birlikte sorun çözmek ve proje yürütmek size kolay gelir."
+      hard:
+        keynote: "{a} ile {b} arasındaki tartışmalar çabuk alevlenir"
+        summary: "{b} {a:nin} sözlerini meydan okuma olarak algılayabilir; {a} da {b:nin} tepkilerini saldırgan bulabilir. Kelimeler keskinleşebilir. Konuşmaya ara vermeyi ve sakinleşince devam etmeyi bilmek bu bağı canlı ama yapıcı tutar."
+    mercury-jupiter:
+      blend:
+        keynote: "{b}, {a:nin} fikirlerine geniş bir ufuk açar"
+        summary: "{b} {a:nin} düşüncelerini destekler ve büyütür; birlikte öğrenmek, seyahat etmek ve fikir üretmek size iyi gelir. Konuşmalarınız ilham verici ve iyimserdir."
+      soft:
+        keynote: "{a} ile {b} birbirinin zihnini besler"
+        summary: "{b:nin} bilgeliği {a:nin} merakıyla buluşur; birlikte felsefe, kültür ve gelecek planları üzerine konuşmaktan keyif alırsınız. Bu bağ ilişkiye anlam ve neşe katar."
+      hard:
+        keynote: "{a} ile {b} ayrıntılarla büyük resim arasında bocalayabilir"
+        summary: "{b} büyük konuşup ayrıntıları atlayabilir, {a} da her şeyi sorgulayarak {b:nin} coşkusunu söndürebilir. Ya da ikiniz de fazla söz verip az uygulayabilirsiniz. Planları somut adımlara bölmek bu bağı verimli kılar."
+    mercury-saturn:
+      blend:
+        keynote: "{b}, {a:nin} fikirlerine ciddiyet ve yapı kazandırır"
+        summary: "{b} {a:nin} düşüncelerini dikkatle dinler ve onları gerçekçi planlara dönüştürmesine yardım eder. Ancak {a} zaman zaman {b:nin} eleştirilerini ağır bulabilir. Yapıcı geri bildirim bu bağı güçlendirir."
+      soft:
+        keynote: "{a} ile {b} birlikte sağlam kararlar alır"
+        summary: "{b:nin} deneyimi {a:nin} fikirlerini olgunlaştırır; birlikte uzun vadeli planlar yapmak ve sözünüzü tutmak kolaydır. Bu bağ ilişkiye güvenilirlik katar."
+      hard:
+        keynote: "{b:nin} eleştirileri {a:i} susturabilir"
+        summary: "{b} {a:nin} fikirlerine şüpheyle yaklaştığında {a} kendini yetersiz ya da dinlenmemiş hissedebilir; iletişim resmî ve soğuk bir hâl alabilir. {b:nin} takdirini dile getirmesi, {a:nin} da fikirlerini somut temellere oturtması bu bağı dengeler."
+    mercury-uranus:
+      blend:
+        keynote: "{b}, {a:nin} zihnine şimşek gibi fikirler getirir"
+        summary: "Konuşmalarınız sürprizli, hızlı ve yenilikçidir; birbirinizin düşüncelerini beklenmedik yönlere taşırsınız. Bu bağ ilişkiye zihinsel heyecan katar; yalnız sözlerin aceleyle söylenmesine dikkat edin."
+      soft:
+        keynote: "{a} ile {b} birlikte özgün fikirler üretir"
+        summary: "{b} {a:nin} düşüncelerine cesaret verir; teknoloji, bilim ya da yeni fikirler üzerine konuşmak ikinizi de heyecanlandırır. Birbirinizin fikir özgürlüğüne saygı duyarsınız."
+      hard:
+        keynote: "{a} ile {b} arasındaki konuşmalar kopuk ve aceleci olabilir"
+        summary: "{b:nin} ani fikir değişiklikleri ya da sözünü kesmesi {a:i} sinirlendirebilir; {a:nin} düzen arayışı da {b:e} sıkıcı gelebilir. Birbirinizi sonuna kadar dinlemek iletişimi rahatlatır."
+    mercury-neptune:
+      blend:
+        keynote: "{b}, {a:nin} düşüncelerine hayal gücü ve sezgi katar"
+        summary: "Konuşmalarınız şiirsel, yaratıcı ve sezgiseldir; birbirinizi yarım kelimeden anlayabilirsiniz. Yalnız önemli konularda belirsizlik kalmaması için kararları açıkça netleştirin."
+      soft:
+        keynote: "{a} ile {b} birbirini sezgiyle anlar"
+        summary: "{b:nin} hayal gücü {a:nin} düşüncelerine ilham verir; birlikte sanat, müzik ya da maneviyat üzerine konuşmak size iyi gelir. İletişiminiz yumuşak ve şefkatlidir."
+      hard:
+        keynote: "{a} ile {b} arasında yanlış anlamalar kolay oluşur"
+        summary: "{b:nin} belirsiz ya da kaçamak anlatımı {a:nin} kafasını karıştırabilir; {a:nin} net cevap beklemesi de {b:i} sıkıştırabilir. Önemli konuları yazıya dökmek ve varsayımları sormak güveni korur."
+    mercury-pluto:
+      blend:
+        keynote: "{b}, {a:nin} düşüncelerinin derinine iner"
+        summary: "Konuşmalarınız yüzeyde kalmaz; birbirinizin zihnini derinden etkilersiniz. {b:nin} ikna gücü yüksektir; {a:nin} fikirlerine saygı duyduğu sürece bu bağ ikinizi de zihinsel olarak dönüştürür."
+      soft:
+        keynote: "{a} ile {b} birlikte derinlemesine düşünür"
+        summary: "{b} {a:nin} fikirlerine odak ve güç katar; araştırmak, sırları çözmek ve derin konular konuşmak sizi yakınlaştırır."
+      hard:
+        keynote: "{b}, {a:nin} fikirlerini değiştirmeye zorlayabilir"
+        summary: "{b:nin} ısrarı ya da sorgulayıcı tavrı {a:e} baskı gibi gelebilir; konuşmalar kimin haklı olduğu üzerine bir güç mücadelesine dönebilir. Fikir ayrılıklarını kazanılacak bir savaş gibi görmemek bu bağı rahatlatır."
+    mercury-asc:
+      blend:
+        keynote: "{a}, {b:i} çok iyi anlar ve onunla kolayca konuşur"
+        summary: "{a:nin} Merkür’ü {b:nin} yükseleninde: {a:nin} sözleri {b:e} doğrudan ulaşır. Birlikte konuşmak, fikir alışverişi yapmak ve plan kurmak kolaydır; {a} {b:nin} sözcüsü gibi olabilir."
+      soft:
+        keynote: "{a} ile {b} arasında rahat bir iletişim var"
+        summary: "{a:nin} düşünme biçimi {b:nin} tarzıyla uyumludur; sohbetleriniz akıcıdır ve birbirinizi kolayca anlarsınız."
+      hard:
+        keynote: "{a:nin} sözleri {b:nin} tarzıyla çatışabilir"
+        summary: "{a:nin} yorumları {b:e} eleştiri gibi gelebilir; {b:nin} tepkileri de {a:i} yanlış anlaşılmış hissettirebilir. Yine de bu temas güçlü bir merak da doğurur; açık ve sakin konuşmak arayı kolayca kapatır."

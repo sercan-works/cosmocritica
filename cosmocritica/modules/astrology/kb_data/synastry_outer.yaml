@@ -1,0 +1,77 @@
+# Sinastri: Jüpiter–Satürn ve yükselenle kurulan temaslar. {a} çiftteki ilk noktanın sahibi,
+# {b} ikincinin (burada çoğunlukla yükselenin) sahibi; Yükselen–Yükselen simetriktir.
+# Jüpiter–Jüpiter, Satürn–Satürn gibi yalnız yaş farkından doğan çiftler okunmaz.
+# Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  pairs:
+    jupiter-saturn:
+      blend:
+        keynote: "{a} ile {b} birlikte hayal ile gerçeği dengeler"
+        summary: "{a} büyük düşünür, {b} bunu sağlam adımlara dönüştürür. Ortak bir hedef, iş ya da aile kurmak için güçlü bir temel oluşturursunuz; bu bağ ilişkiye uzun vadeli bir yön verir."
+      soft:
+        keynote: "{a} ile {b} birlikte kalıcı bir gelecek inşa eder"
+        summary: "{a:nin} iyimserliği {b:nin} gerçekçiliğiyle dengelenir. Birlikte plan yapmak, parayı ve kaynakları yönetmek size kolay gelir."
+      hard:
+        keynote: "{a:nin} iyimserliği {b:nin} temkinliliğiyle çatışabilir"
+        summary: "{a} fırsatların peşinden koşmak isterken {b} riskleri hesaplar; bu da büyüme ile güvenlik arasında çekişme yaratabilir. İki bakış açısının da ilişkiyi koruduğunu görmek aranızda verimli bir denge kurar."
+    jupiter-asc:
+      blend:
+        keynote: "{a}, {b:e} kendini değerli ve şanslı hissettirir"
+        summary: "{a:nin} Jüpiter’i {b:nin} yükseleninde: {a} {b:i} cesaretlendirir, onun öz güvenini artırır. Birlikte olduğunuzda {b} kendini daha iyimser ve özgür hisseder."
+      soft:
+        keynote: "{a} ile {b} birbirine iyi gelir"
+        summary: "{a:nin} cömertliği {b:nin} tarzıyla uyumludur; birlikte sosyal ortamlarda parlar, birbirinize fırsatlar açarsınız."
+      hard:
+        keynote: "{a:nin} öğütleri {b:e} fazla gelebilir"
+        summary: "{a} {b:i} desteklemek ister ama bazen fazla yönlendirici ya da abartılı olabilir. Yine de bu temas birbirinize karşı genel bir iyi niyet de taşır; ölçülü destek bu bağı güçlendirir."
+    saturn-asc:
+      blend:
+        keynote: "{a}, {b:e} ciddiyet ve güven sunar ama onu sınırlayabilir de"
+        summary: "{a:nin} Satürn’ü {b:nin} yükseleninde: {a} {b:e} sorumluluk ve olgunluk kazandırır. {b} zaman zaman {a:nin} yanında kendini yargılanmış hissedebilir; ama bu bağ kalıcılık da getirir."
+      soft:
+        keynote: "{a}, {b:e} istikrar ve destek sunar"
+        summary: "{a:nin} sabrı {b:nin} tarzını dengeler; birlikte güvenilir ve ciddi bir ikili olursunuz."
+      hard:
+        keynote: "{a:nin} eleştirileri {b:nin} öz güvenini zorlayabilir"
+        summary: "{a} {b:nin} tarzına mesafeli ya da eleştirel yaklaşabilir; {b} de bu yüzden kendini kısıtlanmış hissedebilir. Bu temas ilişkiye ciddiyet de katar; yapıcı geri bildirim ve takdir dengeyi kurar."
+    uranus-asc:
+      blend:
+        keynote: "{a}, {b:nin} hayatına özgürlük ve sürpriz getirir"
+        summary: "{a:nin} Uranüs’ü {b:nin} yükseleninde: {a} {b:i} değişmeye ve kendini yeniden keşfetmeye teşvik eder. İlişki heyecan verici ama öngörülemezdir."
+      soft:
+        keynote: "{a}, {b:i} daha özgür ve özgün olmaya cesaretlendirir"
+        summary: "{a:nin} yenilikçi enerjisi {b:nin} tarzına canlılık katar; birlikteyken alışılmışın dışına çıkmak ikinize de iyi gelir."
+      hard:
+        keynote: "{a:nin} öngörülemezliği {b:i} tedirgin edebilir"
+        summary: "{a:nin} ani değişimleri ya da mesafesi {b:nin} düzenini sarsabilir. Yine de bu temas taze bir heyecan getirir; özgürlük ve istikrar beklentilerini konuşmak dengeyi kurar."
+    neptune-asc:
+      blend:
+        keynote: "{a}, {b:i} romantik ve idealize bir gözle görür"
+        summary: "{a:nin} Neptün’ü {b:nin} yükseleninde: aranızda büyüleyici ve şefkatli bir bağ oluşur. Yalnız {a:nin} {b:i} gerçekte olduğu gibi görmesi zaman alabilir."
+      soft:
+        keynote: "{a} ile {b} arasında sezgisel bir yakınlık var"
+        summary: "{a:nin} şefkati ve hayal gücü {b:nin} tarzına incelik katar; birbirinizi sezgiyle anlarsınız."
+      hard:
+        keynote: "{a} ile {b} birbirine dair yanılsamalara kapılabilir"
+        summary: "{a:nin} belirsizliği ya da gerçekçi olmayan beklentileri {b:nin} kafasını karıştırabilir. Açık ve dürüst iletişim bu temasın büyüsünü hayal kırıklığından korur."
+    pluto-asc:
+      blend:
+        keynote: "{a}, {b} üzerinde güçlü ve dönüştürücü bir etki bırakır"
+        summary: "{a:nin} Plüton’u {b:nin} yükseleninde: {a} {b:i} derinden etkiler, onu kendini yeniden tanımlamaya zorlar. Çekim yoğundur; güç dengesini gözetmek önemlidir."
+      soft:
+        keynote: "{a}, {b:e} kendi gücünü keşfettirir"
+        summary: "{a:nin} derinliği {b:nin} tarzına güç ve kararlılık katar; birlikteyken {b} kendini daha güçlü hisseder."
+      hard:
+        keynote: "{a} ile {b} arasında güç ve kontrol konuları belirebilir"
+        summary: "{a} {b:i} değiştirmeye ya da yönlendirmeye çalışabilir; {b} de buna direnebilir. Bu temas yoğun bir çekim de taşır; karşılıklı saygı ve açık sınırlar onu dönüştürücü kılar."
+    asc-asc:
+      blend:
+        keynote: "{a} ile {b} dünyaya benzer bir tarzla bakar"
+        summary: "Yükselenleriniz aynı noktada: kendinizi sunma biçiminiz, ilk tepkileriniz ve yaşama yaklaşımınız çok benzer. Birbirinizi ilk andan tanıdık bulursunuz."
+      soft:
+        keynote: "{a} ile {b} birbirinin tarzını doğal olarak tamamlar"
+        summary: "Kendinizi ifade etme biçimleriniz uyumludur; birlikte rahat ve doğal görünürsünüz. Sosyal ortamlarda iyi bir ikili olursunuz."
+      hard:
+        keynote: "{a} ile {b} hayata farklı tarzlarla yaklaşır"
+        summary: "Biriniz atılgan davranırken öteki temkinli kalabilir; ilk tepkileriniz çatışabilir. Bu temas karşıtların çekimini de taşır; farklı tarzlarınızı tamamlayıcı gördüğünüzde birbirinizi dengelersiniz."

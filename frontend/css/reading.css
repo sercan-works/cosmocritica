@@ -224,4 +224,157 @@
   .meter__seg.is-on {
     @apply bg-primary;
   }
+
+  /* Synastry reading: harmony against tension, the six areas and the messages. */
+  .compat {
+    @apply flex flex-col gap-4;
+  }
+  .compat__nums {
+    @apply grid grid-cols-2 gap-3;
+  }
+  .compat__num {
+    @apply flex flex-col;
+  }
+  .compat__num--tension {
+    @apply items-end text-right;
+  }
+  .compat__value {
+    @apply font-display text-5xl leading-none tabular-nums;
+  }
+  .compat__num--harmony .compat__value {
+    color: var(--cc-wheel-aspect-soft);
+  }
+  .compat__num--tension .compat__value {
+    color: var(--cc-wheel-aspect-hard);
+  }
+  .compat__label {
+    @apply text-xs font-semibold tracking-[0.14em] text-muted uppercase;
+  }
+  .compat__band {
+    @apply font-semibold;
+  }
+  .compat__facts {
+    @apply flex flex-col gap-3 border-t border-border pt-4;
+  }
+  .compat__facts dt {
+    @apply text-xs text-muted;
+  }
+  .compat__facts dd {
+    @apply flex flex-col gap-0.5;
+  }
+  .split-bar,
+  .score-bar {
+    @apply block w-full overflow-hidden rounded-full;
+  }
+  .split-bar {
+    @apply h-3;
+  }
+  .score-bar {
+    @apply h-2;
+  }
+  .split-bar svg,
+  .score-bar svg {
+    @apply block h-full w-full;
+  }
+  .split-bar__harmony {
+    fill: var(--cc-wheel-aspect-soft);
+  }
+  .split-bar__tension {
+    fill: var(--cc-wheel-aspect-hard);
+  }
+  .score-bar__track {
+    fill: var(--cc-surface-2);
+  }
+  .score-bar__fill {
+    fill: var(--cc-primary);
+  }
+  .score-bar__fill--high {
+    fill: var(--cc-wheel-aspect-soft);
+  }
+  .score-bar__fill--low {
+    fill: var(--cc-wheel-aspect-hard);
+  }
+  .score-bar__fill--quiet {
+    fill: var(--cc-text-muted);
+  }
+
+  .area-list {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+  .area-row__link {
+    @apply flex h-full flex-col gap-2 rounded-theme border border-border bg-surface/90 p-4 no-underline transition-colors hover:border-primary;
+  }
+  .area-row__head {
+    @apply flex items-baseline justify-between gap-3;
+  }
+  .area-row__label {
+    @apply font-semibold;
+  }
+  .area-row__score {
+    @apply flex items-baseline gap-2 font-display text-2xl leading-none;
+  }
+  .area-row__keynote {
+    @apply text-sm text-muted;
+  }
+  .area-row__band {
+    @apply font-sans text-xs font-semibold tracking-[0.1em] text-muted uppercase;
+  }
+  .area-row__band--high {
+    color: var(--cc-wheel-aspect-soft);
+  }
+  .area-row__band--low {
+    color: var(--cc-wheel-aspect-hard);
+  }
+  .area-score {
+    @apply flex items-baseline gap-2;
+  }
+  .area-score__value {
+    @apply font-display text-4xl leading-none;
+  }
+
+  .top-contact {
+    @apply flex items-center gap-3 rounded-theme border border-border bg-surface/90 p-3 no-underline transition-colors hover:border-primary;
+  }
+
+  /* A message: whose point meets whose, and what it means for the two of them. */
+  .message {
+    @apply border-l-4;
+  }
+  .message--harmony {
+    border-left-color: var(--cc-wheel-aspect-soft);
+  }
+  .message--tension {
+    border-left-color: var(--cc-wheel-aspect-hard);
+  }
+  .message--mixed {
+    border-left-color: var(--cc-primary);
+  }
+  .message__route {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium;
+  }
+  .message__side {
+    @apply inline-flex items-center gap-1.5;
+  }
+  .message__aspect {
+    @apply inline-flex items-center gap-1.5 text-muted;
+  }
+  .message__text {
+    @apply text-base leading-snug font-semibold;
+  }
+  .message__meta {
+    @apply flex flex-wrap items-center gap-2 text-xs;
+  }
+  .effect {
+    @apply inline-flex items-center gap-1.5 text-muted;
+  }
+  .effect__dot {
+    @apply inline-block size-2 rounded-full;
+    background: var(--cc-primary);
+  }
+  .effect--harmony .effect__dot {
+    background: var(--cc-wheel-aspect-soft);
+  }
+  .effect--tension .effect__dot {
+    background: var(--cc-wheel-aspect-hard);
+  }
 }

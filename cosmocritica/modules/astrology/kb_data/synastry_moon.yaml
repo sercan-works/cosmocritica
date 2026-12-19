@@ -1,0 +1,105 @@
+# Sinastri: bir kişinin Ay'ı ile öbürünün noktaları. {a} Ay'ın sahibi, {b} öteki noktanın sahibi;
+# Ay–Ay simetriktir. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  pairs:
+    moon-moon:
+      blend:
+        keynote: "{a} ile {b} duygusal olarak aynı dili konuşur"
+        summary: "Ay’larınız aynı noktada: neye üzüldüğünüz, neyle rahatladığınız, evden ne beklediğiniz birbirine çok benzer. Birbirinizi açıklamaya gerek kalmadan anlarsınız; yalnız ikiniz de aynı anda kötü hissettiğinizde birinin dengeyi tutması gerekir."
+      soft:
+        keynote: "{a} ile {b} birbirinin duygusal ritmine kolayca uyar"
+        summary: "Duygusal ihtiyaçlarınız birbirini tamamlar; birlikte yaşamak, ev kurmak ve gündelik alışkanlıkları paylaşmak rahattır. Birbirinizin yanında gevşer, kendinizi evde hissedersiniz."
+      hard:
+        keynote: "{a} ile {b} duygularını farklı biçimlerde yaşar"
+        summary: "Biriniz duygularını hemen dışa vururken öteki içine kapanabilir; rahatlama yollarınız ve ev hayatından beklentileriniz ayrışabilir. Birbirinizin tepkisini kişisel algılamamak ve “şu an neye ihtiyacın var?” diye sormak bu farkı bir zenginliğe dönüştürür."
+    moon-mercury:
+      blend:
+        keynote: "{b}, {a:nin} duygularını sözlere dökmesine yardım eder"
+        summary: "{b} {a:nin} ne hissettiğini kolayca anlar ve bunu ona açıklayabilir; {a} da {b:nin} fikirlerine duygusal bir derinlik katar. Kalpten konuşmalar ve uzun sohbetler bu bağın en güzel yanıdır."
+      soft:
+        keynote: "{a} ile {b} duygular ve düşünceler arasında rahatça gidip gelir"
+        summary: "{b:nin} sözleri {a:i} sakinleştirir, {a:nin} sezgileri de {b:nin} düşüncelerini zenginleştirir. Gündelik konuşmalar akıcıdır; birbirinizi dinlemek size kolay gelir."
+      hard:
+        keynote: "{b:nin} mantığı {a:nin} duygularıyla çatışabilir"
+        summary: "{a} anlaşılmak isterken {b} çözüm ya da analiz sunabilir; bu da {a:e} duygularının küçümsendiği hissini verebilir. {b:nin} önce dinlemesi, {a:nin} da hislerini açıkça adlandırması iletişimi yumuşatır."
+    moon-venus:
+      blend:
+        keynote: "{b}, {a:e} şefkat ve sevgiyle karşılık verir"
+        summary: "Sinastrinin en tatlı bağlarından biri. {b} {a:nin} duygusal ihtiyaçlarını sezgiyle karşılar, {a} da {b:e} sevildiğini hissettirir. Birlikte huzur, keyif ve sıcak bir yuva duygusu yaratırsınız."
+      soft:
+        keynote: "{a} ile {b} arasında yumuşak ve sevgi dolu bir akış var"
+        summary: "{b:nin} nezaketi {a:i} rahatlatır; {a:nin} şefkati de {b:e} kendini değerli hissettirir. Birbirinize özen göstermek size doğal gelir; bu bağ ilişkiye kalıcı bir sıcaklık katar."
+      hard:
+        keynote: "{a} ile {b} sevgiyi farklı biçimlerde gösterir"
+        summary: "Birbirinize sevgi beslersiniz ama {a:nin} duygusal ihtiyaçları ile {b:nin} zevkleri ya da sevgi gösterme biçimi her zaman örtüşmez. Küçük kırgınlıklar birikebilir. Ne istediğinizi nazikçe söylemek bu bağın şefkatini korur."
+    moon-mars:
+      blend:
+        keynote: "{b}, {a:nin} duygularını harekete geçirir"
+        summary: "{b:nin} enerjisi ve arzusu {a:nin} duygularıyla doğrudan buluşur: güçlü bir fiziksel ve duygusal çekim vardır. {b:nin} {a:i} koruma isteği belirgindir; ama aceleci tavırlar {a:nin} hassasiyetini incitebilir."
+      soft:
+        keynote: "{b}, {a:i} korur ve cesaretlendirir"
+        summary: "{b:nin} kararlılığı {a:e} güven verir, {a:nin} şefkati de {b:nin} enerjisini yumuşatır. Tutku ile sıcaklık dengededir; birlikte harekete geçmek size kolay gelir."
+      hard:
+        keynote: "{b:nin} sertliği {a:nin} hassasiyetine dokunabilir"
+        summary: "{b} sabırsız ya da fazla doğrudan davrandığında {a} kendini incinmiş ya da baskı altında hissedebilir; {a:nin} alınganlığı da {b:i} öfkelendirebilir. Tutku yüksektir ama tartışmalar çabuk alevlenir. Tepki vermeden önce bir nefes almak bu bağı tutkulu ama güvenli kılar."
+    moon-jupiter:
+      blend:
+        keynote: "{b}, {a:e} kendini güvende ve değerli hissettirir"
+        summary: "{b:nin} cömertliği ve iyimserliği {a:nin} duygusal dünyasını genişletir. {a} zor anlarda {b:nin} desteğine güvenebilir. Bu bağ ilişkiye neşe, bolluk ve sıcak bir aile duygusu getirir."
+      soft:
+        keynote: "{a} ile {b} birbirine moral ve umut verir"
+        summary: "{b} {a:nin} duygularına anlayışla yaklaşır; {a} da {b:e} sevgi ve aidiyet duygusu sunar. Birlikte büyümek, kutlamak ve paylaşmak kolaydır."
+      hard:
+        keynote: "{b:nin} iyimserliği {a:nin} duygularını hafife alabilir"
+        summary: "{b} {a:i} neşelendirmek isterken onun gerçek duygularını görmezden gelebilir; ya da ikiniz de rahatlık uğruna fazla harcayıp fazla erteleyebilirsiniz. Abartıdan kaçınıp duyguları olduğu gibi kabul etmek bu bağı dengeler."
+    moon-saturn:
+      blend:
+        keynote: "{b}, {a:e} güvenlik verir ama duygularını da frenleyebilir"
+        summary: "Uzun ilişkilerde sık görülen, bağlılık getiren bir bağ. {b} {a:nin} duygusal hayatına istikrar ve sorumluluk katar; ama {a} zaman zaman kendini soğuk karşılanmış ya da yargılanmış hissedebilir. {b:nin} sıcaklığını açıkça göstermesi bu bağı güçlendirir."
+      soft:
+        keynote: "{b}, {a:e} sarsılmaz bir güven sunar"
+        summary: "{b:nin} sadakati ve tutarlılığı {a:i} rahatlatır; {a} da {b:nin} katı yanlarını yumuşatır. Zamanla derinleşen, güvenilir ve olgun bir duygusal bağdır."
+      hard:
+        keynote: "{a:nin} duygusal ihtiyaçları {b:nin} mesafesiyle karşılaşabilir"
+        summary: "{b} duygularını kontrol altında tutma eğilimindedir; {a} da bu yüzden kendini yalnız ya da yetersiz hissedebilir. Bu bağ ağır gelebilir ama ilişkiye ciddiyet de katar. Duyguları eleştiriden ayırmak ve küçük sevgi gösterilerini ihmal etmemek dengeyi kurar."
+    moon-uranus:
+      blend:
+        keynote: "{b}, {a:nin} duygusal dünyasına heyecan ve değişim getirir"
+        summary: "{b} {a:i} alışılmışın dışına çeker, ona yeni duygusal deneyimler yaşatır. Çekim ani ve güçlüdür; ama {a:nin} güven ihtiyacı ile {b:nin} özgürlük ihtiyacı arasındaki dengeyi gözetmek gerekir."
+      soft:
+        keynote: "{a} ile {b} birbirine duygusal özgürlük tanır"
+        summary: "{b} {a:nin} duygularına önyargısız yaklaşır; birlikte yeni şeyler denemek ikinize de iyi gelir. Bu bağ ilişkiye canlılık ve dostluk katar."
+      hard:
+        keynote: "{b:nin} ani değişimleri {a:nin} güvenini sarsabilir"
+        summary: "{b} plansız, mesafeli ya da öngörülemez davrandığında {a} kendini dengesiz hissedebilir. Heyecan yüksek ama huzur kırılgandır. Özgürlük ve yakınlık ihtiyaçlarını açıkça konuşmak sürprizleri yumuşatır."
+    moon-neptune:
+      blend:
+        keynote: "{a} ile {b} arasında neredeyse ruhsal bir yakınlık var"
+        summary: "{b} {a:nin} duygularını sezgiyle anlar; aranızda kelimelere gerek kalmadan hissedilen bir bağ oluşur. Şefkat ve romantizm yüksektir; yalnız sınırların bulanıklaşmaması için gerçekçi beklentiler koymak önemlidir."
+      soft:
+        keynote: "{b}, {a:nin} duygularına şefkatle ve sezgiyle yaklaşır"
+        summary: "Birbirinizin ruh hâlini kolayca sezersiniz; birlikte müzik, sanat ya da sessizlik paylaşmak size iyi gelir. Bu bağ ilişkiye yumuşaklık ve hayal gücü katar."
+      hard:
+        keynote: "{a} ile {b} birbirinin duygularını yanlış okuyabilir"
+        summary: "{b:nin} belirsizliği ya da kaçamak tavrı {a:i} güvensiz hissettirebilir; {a:nin} beklentileri de {b:e} ağır gelebilir. Kırgınlıkları içinizde biriktirmek yerine açıkça konuşmak hayal kırıklıklarını önler."
+    moon-pluto:
+      blend:
+        keynote: "{b}, {a:nin} duygularına derinden dokunur"
+        summary: "Aranızda yoğun, sarsıcı ve kolay unutulmayan bir duygusal bağ vardır. {b} {a:nin} en derin duygularını açığa çıkarır; bu hem iyileştirici hem zorlayıcı olabilir. Kıskançlık ve kontrol eğilimlerini fark edip konuşmak bu bağı dönüştürücü kılar."
+      soft:
+        keynote: "{b}, {a:e} duygusal derinlik ve güç kazandırır"
+        summary: "{b:nin} bağlılığı {a:i} güçlendirir; birlikte zor dönemleri atlatıp daha da yakınlaşırsınız. Bu bağ ilişkiye sadakat ve derin bir duygusal güven katar."
+      hard:
+        keynote: "{a} ile {b} arasında duygusal güç oyunları çıkabilir"
+        summary: "{b} {a:nin} duygularını yönlendirmek ya da kontrol etmek isteyebilir; {a} da kendini savunmasız hissedebilir. Bağ yoğundur ve kolay bırakılmaz. Güveni yönlendirmeyle değil açıklıkla kurmak bu bağı iyileştirici kılar."
+    moon-asc:
+      blend:
+        keynote: "{b}, {a:nin} yanında kendini kabul edilmiş hisseder"
+        summary: "{a:nin} Ay’ı {b:nin} yükseleninde: {a} {b:i} sezgisel olarak anlar ve ona şefkatle yaklaşır. Birlikte vakit geçirmek rahat ve doğaldır; aranızda ailevi bir yakınlık duygusu oluşur."
+      soft:
+        keynote: "{a} ile {b} birbirinin yanında kolayca rahatlar"
+        summary: "{a:nin} duygusal sıcaklığı {b:nin} tarzıyla uyumludur. Gündelik hayatta birbirinize iyi gelir, kolayca uyum sağlarsınız."
+      hard:
+        keynote: "{a} ile {b} birbirini hem çeker hem yanlış anlayabilir"
+        summary: "{a:nin} duygusal tepkileri {b:e} fazla yoğun gelebilir; {b:nin} tavrı da {a:nin} ihtiyaçlarını görmüyormuş gibi algılanabilir. Bu temas güçlü bir çekim de taşır; birbirinizin ruh hâlini sormak yanlış anlamaları azaltır."
