@@ -1,0 +1,77 @@
+# Merkür burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: mercury
+status: review
+signs:
+  aries:
+    keynote: Hızlı, doğrudan ve cesur düşünce
+    summary: Kararlarınızı çabuk verir, söyleyeceğinizi dolandırmadan söylersiniz. Tartışmadan çekinmezsiniz; dinlemeye zaman ayırmak fikirlerinizi daha da güçlendirir.
+  taurus:
+    keynote: Sağlam ve pratik bir zihin
+    summary: Acele etmeden düşünür, bir kez karar verince kolay kolay fikir değiştirmezsiniz. Somut ve işe yarar bilgiye değer verirsiniz; yeni fikirlere açık kalmak esneklik kazandırır.
+  gemini:
+    keynote: Çevik, meraklı ve konuşkan
+    summary: Bilgiyi hızla kapar, birçok konuyla aynı anda ilgilenebilirsiniz. Esprili ve akıcı bir iletişiminiz vardır; odaklanmak için zihninizi bilinçli olarak yavaşlatmanız gerekebilir.
+  cancer:
+    keynote: Sezgiyle düşünen
+    summary: Düşünceleriniz duygularınızla iç içedir; insanları ve ortamları sezgiyle okursunuz. Belleğiniz güçlüdür; eleştiriyi kişisel algılamamak iletişiminizi rahatlatır.
+  leo:
+    keynote: Etkileyici ve yaratıcı anlatım
+    summary: Fikirlerinizi tutkuyla ve sahne ustalığıyla anlatırsınız. İnsanları ikna etmekte başarılısınız; farklı görüşlere de söz hakkı tanımak sizi daha etkili kılar.
+  virgo:
+    keynote: Analitik ve titiz bir zihin
+    summary: Ayrıntıları fark eder, bilgiyi düzenler ve sorunlara pratik çözümler bulursunuz. Keskin bir eleştiri yeteneğiniz vardır; bunu kendinize karşı yumuşak kullanmak önemlidir.
+  libra:
+    keynote: Dengeli ve diplomatik iletişim
+    summary: Bir konunun tüm yanlarını tartmayı ve adil bir sonuca varmayı seversiniz. Nazik ve ikna edici konuşursunuz; karar aşamasında fazla uzun tartmak sizi yorabilir.
+  scorpio:
+    keynote: Derinlere inen, araştıran zihin
+    summary: Yüzeydeki bilgiyle yetinmez, gerçeğin peşine düşersiniz. Sözleriniz etkili ve keskin olabilir; düşüncelerinizi paylaşmak için güven ortamı aramanız doğaldır.
+  sagittarius:
+    keynote: Geniş ufuklu ve açık sözlü
+    summary: Büyük resmi görür, fikirleri anlam ve felsefe üzerinden değerlendirirsiniz. Dürüstlüğünüz takdir edilir; ayrıntıları atlamamaya ve sözlerinizi yumuşatmaya özen gösterin.
+  capricorn:
+    keynote: Planlı ve gerçekçi düşünce
+    summary: Düşüncelerinizi yapılandırır, hedefe yönelik ve ciddi bir iletişim kurarsınız. Sorumlu ve güvenilir bir zihniniz vardır; fazla katı olmamak yaratıcılığınızı açar.
+  aquarius:
+    keynote: Özgün ve yenilikçi fikirler
+    summary: Alışılmışın dışında düşünür, geleceğe dair fikirler üretirsiniz. Bağımsız bir zihniniz vardır; fikirlerinizi savunurken inatlaşmamaya dikkat edin.
+  pisces:
+    keynote: Hayal gücüyle düşünen
+    summary: Düşünceleriniz sezgisel, imgesel ve şiirseldir. Sanatsal ve empatik bir iletişiminiz vardır; somut ayrıntıları not almak dağınıklığı azaltır.
+houses:
+  1:
+    keynote: Zihniyle tanınan
+    summary: Konuşkanlığınız, merakınız ve hazırcevaplığınız ilk fark edilen özelliklerinizdendir. Kendinizi kelimelerle tanımlar, fikirlerinizle var olursunuz.
+  2:
+    keynote: Fikirden değer üreten
+    summary: Düşünce gücünüzü para kazanmak ve kaynak yönetmek için kullanabilirsiniz. Yazı, ticaret ya da danışmanlık gibi alanlar size uygun olabilir.
+  3:
+    keynote: Doğal bir iletişimci
+    summary: Öğrenmek, yazmak, konuşmak ve yakın çevreyle bağ kurmak size kolay gelir. Zihniniz sürekli yeni bilgiler arar.
+  4:
+    keynote: Evde düşünen
+    summary: Ev ortamı, aile sohbetleri ve geçmiş düşünce dünyanızı şekillendirir. Evden çalışmak ya da aile tarihini araştırmak size uygun olabilir.
+  5:
+    keynote: Oyunbaz ve yaratıcı zihin
+    summary: Fikirlerinizi yaratıcı yollarla ifade etmeyi seversiniz. Yazı, oyun, eğlence ve çocuklarla iletişim size keyif verir.
+  6:
+    keynote: Pratik çözümler üreten
+    summary: Zihniniz iş süreçlerini düzenlemek ve sorun çözmek için çalışır. Ayrıntılara dikkatiniz işte büyük bir avantajdır; zihinsel yorgunluğa dikkat edin.
+  7:
+    keynote: Diyalogla düşünen
+    summary: Fikirlerinizi en iyi bir başkasıyla konuşurken netleştirirsiniz. Ortaklıklarda iletişim, uzlaşma ve anlaşma becerileriniz öne çıkar.
+  8:
+    keynote: Sırları çözen zihin
+    summary: Psikoloji, araştırma ve gizli kalmış konular zihninizi çeker. Derin sohbetleri yüzeysel olanlara tercih edersiniz.
+  9:
+    keynote: Büyük fikirlerin peşinde
+    summary: Felsefe, yüksek öğrenim, yabancı diller ve kültürler zihninizi besler. Öğretmek ve yayın yapmak size uygun alanlar olabilir.
+  10:
+    keynote: Sözüyle iz bırakan
+    summary: Kariyerinizde iletişim, yazı, eğitim ya da ticaret öne çıkabilir. Fikirlerinizle toplum içinde tanınma potansiyeliniz vardır.
+  11:
+    keynote: Fikir ağları kuran
+    summary: Arkadaş çevreniz ve gruplardaki tartışmalar zihninizi canlı tutar. Ortak projelerde fikir üreten ve bağlantı kuran kişi siz olabilirsiniz.
+  12:
+    keynote: İç sesi güçlü
+    summary: Düşünceleriniz çoğu zaman içinizde, sessizce olgunlaşır. Sezgileriniz güçlüdür; yazmak ya da meditasyon zihninizi berraklaştırır.

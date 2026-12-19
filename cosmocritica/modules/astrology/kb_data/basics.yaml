@@ -1,0 +1,149 @@
+# Temel tanımlar: burçlar, gezegenler ve noktalar, evler, elementler, nitelikler.
+# Cosmo Critica için özgün Türkçe metin. Başlıklar yapıdan gelir (kb_structure).
+status: review
+signs:
+  aries:
+    keynote: Cesur, girişken, doğrudan
+    summary: Koç, zodyağın başlangıcıdır ve ilk adımı atma cesaretini temsil eder. Hızlı karar verir, rekabetten çekinmez; sabır ise çoğu zaman öğrenilmesi gereken derstir.
+  taurus:
+    keynote: Sakin, kararlı, güven arayan
+    summary: Boğa, elle tutulur olanı sever; konfor, güzellik ve emeğin karşılığı onun için önemlidir. Yavaş ama emin adımlarla ilerler; değişime direnci hem gücü hem sınavıdır.
+  gemini:
+    keynote: Meraklı, konuşkan, çok yönlü
+    summary: İkizler, bilgi toplayan ve bağlantı kuran zihindir. Aynı anda birçok konuyla ilgilenebilir; derinleşmek yerine dağılmak en tipik tuzağıdır.
+  cancer:
+    keynote: Şefkatli, koruyucu, duygusal
+    summary: Yengeç, aidiyet ve yuva duygusunu temsil eder. Sevdiklerini sahiplenir, geçmişe ve anılara bağlıdır; kırıldığında kabuğuna çekilebilir.
+  leo:
+    keynote: Cömert, yaratıcı, görünür olmak isteyen
+    summary: Aslan, kalbinden yaşamak ve kendini ifade etmek ister. Sıcaklığı ve cömertliğiyle çevresini ısıtır; takdir görmediğinde ise gururu incinir.
+  virgo:
+    keynote: Titiz, yardımsever, analitik
+    summary: Başak, ayrıntıyı görür ve işleri düzeltmek ister. Faydalı olmaktan doyum alır; kendine ve başkalarına karşı aşırı eleştirel olmamaya dikkat etmesi gerekir.
+  libra:
+    keynote: Uyumlu, adil, ilişki odaklı
+    summary: Terazi, denge ve karşılıklılık arar. İnceliği ve estetik duygusuyla insanları bir araya getirir; herkesi memnun etme çabası kararsızlığa dönüşebilir.
+  scorpio:
+    keynote: Derin, tutkulu, sezgisel
+    summary: Akrep, yüzeyin altına bakar; yarım yamalak bağlar onu tatmin etmez. Güçlü sezgisi ve dayanıklılığı vardır; kontrol ve kıskançlık temaları dönüşmeyi bekler.
+  sagittarius:
+    keynote: İyimser, özgür, anlam arayan
+    summary: Yay, ufku genişletmek ister; yolculuk, felsefe, inanç ve keşif onun alanıdır. Neşesi ve dürüstlüğü ilham verir; sabırsızlık ve abartı onun gölgesidir.
+  capricorn:
+    keynote: Disiplinli, sorumlu, hedef odaklı
+    summary: Oğlak, uzun vadeli düşünür ve sağlam yapılar kurar. Emeğiyle zirveye tırmanır; duygularını geri plana atıp fazla sertleşmek onun riskidir.
+  aquarius:
+    keynote: Özgün, bağımsız, ileri görüşlü
+    summary: Kova, kalıpları sorgular ve geleceği düşünür. Topluluk ve dostluk onun için önemlidir; duygusal mesafe ve inatçılık dengelenmesi gereken yanlarıdır.
+  pisces:
+    keynote: Hayalperest, empatik, sezgisel
+    summary: Balık, sınırları eriten ve bütünle bağ kuran burçtur. Hayal gücü ve şefkati çok güçlüdür; gerçeklerden kaçmak yerine onları yumuşatmayı öğrenmesi gerekir.
+bodies:
+  sun:
+    keynote: Kimliğiniz ve yaşam enerjiniz
+    summary: Güneş, kim olduğunuzu ve neyle parladığınızı gösterir. Hayattaki temel amacınız, iradeniz ve kendinizi ifade etme biçiminiz onun konumunda okunur.
+  moon:
+    keynote: Duygularınız ve iç dünyanız
+    summary: Ay, duygusal ihtiyaçlarınızı ve kendinizi güvende hissetme biçiminizi anlatır. Alışkanlıklarınız, tepkileriniz ve sizi besleyen şeyler burada saklıdır.
+  mercury:
+    keynote: Düşünme ve iletişim tarzınız
+    summary: Merkür, nasıl düşündüğünüzü, öğrendiğinizi ve konuştuğunuzu gösterir. Merakınız, karar verme biçiminiz ve günlük bağlantılarınız onun alanıdır.
+  venus:
+    keynote: Sevgi, zevk ve değerleriniz
+    summary: Venüs, neyi ve nasıl sevdiğinizi anlatır. İlişkilerde aradığınız uyum, güzellik anlayışınız ve parayla ilişkiniz onun konumunda görünür.
+  mars:
+    keynote: Enerjiniz, cesaretiniz ve isteğiniz
+    summary: Mars, harekete geçme biçiminizi ve neyin peşinden koştuğunuzu gösterir. Öfke, rekabet, tutku ve mücadele gücünüz onun konumunda okunur.
+  jupiter:
+    keynote: Büyüme, şans ve inançlarınız
+    summary: Jüpiter, hayatın size cömert davrandığı ve sizin de cömert olduğunuz alanı gösterir. İyimserliğiniz, öğrenme isteğiniz ve anlam arayışınız onunla genişler.
+  saturn:
+    keynote: Sorumluluk, sınırlar ve olgunluk
+    summary: Satürn, zorlandığınız ama zamanla ustalaştığınız alanı anlatır. Erken yaşta ağır gelen şey, disiplin ve sabırla yıllar içinde gücünüze dönüşür.
+  uranus:
+    keynote: Özgürlük, yenilik ve sürprizler
+    summary: Uranüs, kalıpları kırmak istediğiniz ve beklenmedik olanla karşılaştığınız alanı gösterir. Özgünlüğünüz ve değişim ihtiyacınız onunla ortaya çıkar.
+  neptune:
+    keynote: Hayaller, sezgi ve ilham
+    summary: Neptün, sınırların eridiği, hayal gücünün ve şefkatin büyüdüğü alanı anlatır. İlham verdiği kadar yanılsamaya da açık olduğu için netlik ister.
+  pluto:
+    keynote: Dönüşüm, güç ve derinlik
+    summary: Plüton, hayatınızda köklü dönüşümlerin yaşandığı alanı gösterir. Kontrol, güç ve yeniden doğuş temaları burada yoğunlaşır; bırakmayı öğrendikçe güçlenirsiniz.
+  north_node:
+    keynote: Büyüme yönünüz
+    summary: Kuzey Düğüm, bu hayatta geliştirmeye çağrıldığınız nitelikleri gösterir. Başta yabancı ve zor gelir; ama yöneldikçe size en çok doyum veren yol budur.
+  south_node:
+    keynote: Tanıdık birikiminiz
+    summary: Güney Düğüm, size kendiliğinden gelen yetenekleri ve alışkanlıkları gösterir. Güvenli bir sığınaktır; ama orada fazla kalmak gelişimi yavaşlatır.
+  chiron:
+    keynote: Yaranız ve şifa gücünüz
+    summary: Kiron, kendinizi en hassas hissettiğiniz noktayı anlatır. Bu yarayla barıştıkça, aynı konuda başkalarına yol gösteren bir bilgeliğe dönüşür.
+  lilith:
+    keynote: Uysallaşmayan, özgür yanınız
+    summary: Lilith (Kara Ay), uysallaştırılmaya direnen içgüdüsel tarafınızı gösterir. Utanç ya da öfkeyle yaşanabilir; kabul edildiğinde kişisel gücün kaynağı olur.
+  asc:
+    keynote: Dışa yansıyan tarzınız
+    summary: Yükselen, doğduğunuz anda doğu ufkunda yükselen burçtur. İnsanların sizde ilk fark ettiği şeyi, yeni durumlara yaklaşımınızı ve hayata giriş biçiminizi anlatır.
+  mc:
+    keynote: Hedefleriniz ve toplumdaki yeriniz
+    summary: Tepe noktası (MC), haritanın en yüksek noktasıdır. Kariyer yöneliminizi, toplumda nasıl tanınmak istediğinizi ve uzun vadeli hedeflerinizi gösterir.
+houses:
+  1:
+    keynote: Benlik, görünüş ve ilk izlenim
+    summary: Birinci ev, kendinizi dünyaya nasıl sunduğunuzu anlatır. Bedeniniz, tavrınız ve hayata başlama biçiminiz bu alandadır.
+  2:
+    keynote: Para, değerler ve özgüven
+    summary: İkinci ev, sahip olduklarınızı ve neye değer verdiğinizi gösterir. Kazanç, harcama alışkanlıkları ve kendinize duyduğunuz değer burada okunur.
+  3:
+    keynote: İletişim, öğrenme ve yakın çevre
+    summary: Üçüncü ev, günlük düşünme ve konuşma alanınızdır. Kardeşler, komşular, kısa yolculuklar ve temel eğitim bu evin konularıdır.
+  4:
+    keynote: Ev, aile ve kökler
+    summary: Dördüncü ev, haritanın temelidir. Yuva, aile, çocukluk ve kendinizi içten güvende hissettiğiniz yer bu alanda anlatılır.
+  5:
+    keynote: Yaratıcılık, aşk ve keyif
+    summary: Beşinci ev, kalpten gelen ifadenin alanıdır. Flört, hobiler, sanat, oyun ve çocuklar burada yer alır.
+  6:
+    keynote: Günlük düzen, iş ve sağlık
+    summary: Altıncı ev, gündelik hayatın işleyişini anlatır. Çalışma alışkanlıkları, hizmet, rutinler ve beden sağlığı bu evin konularıdır.
+  7:
+    keynote: Ortaklıklar ve yakın ilişkiler
+    summary: Yedinci ev, birebir ilişkilerin alanıdır. Evlilik, iş ortaklıkları ve karşınızdakinde aradığınız nitelikler burada görünür.
+  8:
+    keynote: Paylaşım, derin bağ ve dönüşüm
+    summary: Sekizinci ev, derin bağların ve ortak kaynakların alanıdır. Yakınlık, miras, krizler ve yeniden doğuş temaları bu evde işlenir.
+  9:
+    keynote: İnanç, keşif ve uzak ufuklar
+    summary: Dokuzuncu ev, anlam arayışınızı anlatır. Yüksek eğitim, felsefe, inanç, yurt dışı ve uzun yolculuklar bu alandadır.
+  10:
+    keynote: Kariyer, hedef ve itibar
+    summary: Onuncu ev, toplumdaki yerinizi gösterir. Meslek, başarı, otoriteyle ilişki ve nasıl tanındığınız bu evin konularıdır.
+  11:
+    keynote: Dostluk, topluluk ve gelecek
+    summary: On birinci ev, ait olduğunuz grupları ve geleceğe dair umutlarınızı anlatır. Arkadaşlar, sosyal çevre ve ortak idealler burada yer alır.
+  12:
+    keynote: İç dünya, dinlenme ve bilinçaltı
+    summary: On ikinci ev, gözden uzak olanın alanıdır. Yalnızlık, rüyalar, sezgi, ruhsal arayış ve gizli güçler bu evde saklıdır.
+elements:
+  fire:
+    keynote: Coşkulu, hızlı, ilham veren
+    summary: Enerjinizi eylemden ve heyecandan alırsınız. Cesaretiniz ve coşkunuz çevrenize ilham verir; sabır ve bir işi sürdürmek ise çaba ister.
+  earth:
+    keynote: Gerçekçi, sağlam, üretken
+    summary: Elle tutulur sonuçlara ve güvenliğe önem verirsiniz. Sabırlı ve güvenilirsiniz; değişime direnmek en tipik tuzağınızdır.
+  air:
+    keynote: Düşünen, iletişim kuran, sosyal
+    summary: Hayatı fikirler ve ilişkiler üzerinden yaşarsınız. Konuşmak, öğrenmek ve bağlantı kurmak sizi besler; duyguları fazla akılla karşılamamaya dikkat edin.
+  water:
+    keynote: Duygusal, sezgisel, şefkatli
+    summary: Dünyayı önce hissederek algılarsınız. Empatiniz ve sezginiz güçlüdür; başkalarının duygularını üstlenmemek için sınır koymayı öğrenmek önemlidir.
+modalities:
+  cardinal:
+    keynote: Başlatan, harekete geçiren
+    summary: Yeni bir şeye başlamak ve inisiyatif almak size kolay gelir. Başladığınız işi sürdürmek ve tamamlamak ise bilinçli bir çaba ister.
+  fixed:
+    keynote: Kararlı, dayanıklı, sadık
+    summary: Bir şeye bağlandığınızda kolay kolay vazgeçmezsiniz. Sebatınız büyük bir güçtür; ama değişim gerektiğinde esnemek zor gelebilir.
+  mutable:
+    keynote: Uyumlu, esnek, çok yönlü
+    summary: Değişen koşullara hızla uyum sağlarsınız. Esnekliğiniz bir yetenektir; dağılmamak için öncelik belirlemek size iyi gelir.

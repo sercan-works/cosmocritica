@@ -1,0 +1,78 @@
+# Kuzey Ay Düğümü burçlarda ve evlerde. Güney Düğüm her zaman karşı burçta ve karşı evdedir;
+# metinler bu ekseni birlikte anlatır. Cosmo Critica için özgün Türkçe metin.
+body: north_node
+status: review
+signs:
+  aries:
+    keynote: Kendi ayakları üzerinde durmak
+    summary: Başkalarına uyum sağlamak ve onay beklemek size tanıdık gelir. Büyümeniz, kendi isteklerinizi tanıyıp cesaretle harekete geçtiğinizde başlar.
+  taurus:
+    keynote: Sadeliğe ve huzura yönelmek
+    summary: Kriz, yoğunluk ve başkalarının kaynakları size tanıdık alanlardır. Kendi değerlerinizi kurmak ve hayatın basit keyiflerinde huzur bulmak büyüme yolunuzdur.
+  gemini:
+    keynote: Merakla dinlemek
+    summary: Büyük doğrular ve kesin inançlar size kolay gelir. Gelişiminiz, soru sormayı, dinlemeyi ve farklı bakış açılarını merakla keşfetmeyi öğrendiğinizde hızlanır.
+  cancer:
+    keynote: Duygulara ve yuvaya açılmak
+    summary: Başarı, kontrol ve sorumluluk size tanıdık bir alan. Büyümeniz, duygularınızı kabul edip sevdiklerinizle sıcak bir yuva kurduğunuzda gelir.
+  leo:
+    keynote: Kalbinden yaşamak
+    summary: Grubun içinde kaybolmak ve geri planda kalmak size rahat gelir. Gelişiminiz, kendi yaratıcılığınızı ortaya koyup görünür olmaya cesaret ettiğinizde başlar.
+  virgo:
+    keynote: Hayali düzene dökmek
+    summary: Hayallere, sezgilere ve kaçışa yönelmek size tanıdıktır. Büyümeniz, günlük bir düzen kurup somut ve faydalı işler ürettiğinizde gerçekleşir.
+  libra:
+    keynote: Birlikte büyümek
+    summary: Tek başına hareket etmek ve kendi yolunuzu çizmek size kolay gelir. Gelişiminiz, işbirliği yapmayı ve karşınızdakini gerçekten görmeyi öğrendiğinizde başlar.
+  scorpio:
+    keynote: Değişime teslim olmak
+    summary: Güvenliğe, konfora ve alışkanlıklara tutunmak size tanıdıktır. Büyümeniz, derin bağlara açılıp değişime izin verdiğinizde gerçekleşir.
+  sagittarius:
+    keynote: Anlamın peşinden gitmek
+    summary: Bilgi toplamak ve her şeyi konuşmak size kolay gelir. Gelişiminiz, kendi inancınızı bulup büyük resme güvendiğinizde başlar.
+  capricorn:
+    keynote: Sorumluluk alıp yön çizmek
+    summary: Ailenin ve tanıdık duyguların güvenliği size rahat gelir. Büyümeniz, kendi hedeflerinizi koyup dünyada sorumluluk aldığınızda gerçekleşir.
+  aquarius:
+    keynote: Topluluk için var olmak
+    summary: Kişisel ışığınız ve takdir görmek size tanıdık bir alan. Gelişiminiz, yeteneklerinizi ortak bir amaç için kullandığınızda derinleşir.
+  pisces:
+    keynote: Akışa güvenmek
+    summary: Kontrol, analiz ve kusursuzluk çabası size tanıdıktır. Büyümeniz, sezgilerinize güvenip hayata ve şefkate teslim olduğunuzda başlar.
+houses:
+  1:
+    keynote: Kendini öne koymak
+    summary: Başkalarının ihtiyaçlarına göre şekillenmek size tanıdık gelir. Büyümeniz, kendi kimliğinizi ve bağımsızlığınızı ortaya koyduğunuzda başlar.
+  2:
+    keynote: Kendi değerini kurmak
+    summary: Başkalarının kaynakları ve yoğun bağlar size tanıdık bir alan. Gelişiminiz, kendi emeğinizle güvence oluşturup öz değerinizi tanıdığınızda hızlanır.
+  3:
+    keynote: Yakındakini keşfetmek
+    summary: Büyük fikirler ve uzak ufuklar size kolay gelir. Büyümeniz, yakın çevrenizle iletişim kurup günlük öğrenmeye açıldığınızda gelir.
+  4:
+    keynote: Köklerine dönmek
+    summary: Kariyer ve toplumsal başarı size tanıdık bir alan. Gelişiminiz, iç dünyanıza, ailenize ve yuvanıza zaman ayırdığınızda derinleşir.
+  5:
+    keynote: Kalbini ortaya koymak
+    summary: Grupların içinde olmak ve ortak hedeflerin peşinden gitmek size rahat gelir. Büyümeniz, kişisel yaratıcılığınızı ve sevme cesaretinizi ortaya koyduğunuzda başlar.
+  6:
+    keynote: Gündelik hayatta faydalı olmak
+    summary: İçe çekilmek ve hayallere dalmak size tanıdıktır. Gelişiminiz, düzenli bir rutin kurup somut biçimde faydalı olduğunuzda gerçekleşir.
+  7:
+    keynote: Ortaklığı öğrenmek
+    summary: Kendi başınıza karar vermek size doğal gelir. Büyümeniz, ilişkilerde paylaşmayı ve karşınızdakini dinlemeyi öğrendiğinizde başlar.
+  8:
+    keynote: Paylaşmaya ve dönüşmeye açılmak
+    summary: Kendi kaynaklarınıza ve konforunuza tutunmak size tanıdıktır. Gelişiminiz, derin bağlara açılıp paylaşmaya cesaret ettiğinizde gelir.
+  9:
+    keynote: Ufkunu genişletmek
+    summary: Bilgi toplamak ve gündelik ayrıntılar size kolay gelir. Büyümeniz, anlam aradığınızda, yolculuğa çıktığınızda ve kendi felsefenizi kurduğunuzda gerçekleşir.
+  10:
+    keynote: Dünyada yerini almak
+    summary: Ailenin ve evin güvenli alanı size tanıdık gelir. Gelişiminiz, kendi hedeflerinizi koyup toplumda sorumluluk aldığınızda başlar.
+  11:
+    keynote: Ortak hayallere katılmak
+    summary: Kişisel ifadeniz ve takdir görmek size tanıdıktır. Büyümeniz, topluluklarla birlikte çalışıp ortak bir gelecek için emek verdiğinizde gelir.
+  12:
+    keynote: İç dünyaya güvenmek
+    summary: Sürekli çalışmak, düzenlemek ve kontrol etmek size tanıdıktır. Gelişiminiz, durup içinize dönmeyi ve sezgilerinize güvenmeyi öğrendiğinizde başlar.

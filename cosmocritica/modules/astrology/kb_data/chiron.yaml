@@ -1,0 +1,77 @@
+# Kiron burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: chiron
+status: review
+signs:
+  aries:
+    keynote: Var olma hakkı
+    summary: Kendinizi ortaya koyma ve var olma hakkınız konusunda derin bir hassasiyet taşıyabilirsiniz. Cesaretinizi buldukça başkalarına da kendileri olma gücü verirsiniz.
+  taurus:
+    keynote: Değer ve güvenlik hassasiyeti
+    summary: Öz değer ve maddi güvenlik konusunda kırılganlık yaşayabilirsiniz. Kendi değerinizi içten kurdukça başkalarına da güven aşılarsınız.
+  gemini:
+    keynote: Anlaşılma ihtiyacı
+    summary: Kendinizi ifade etmek ya da anlaşılmak konusunda hassasiyetiniz olabilir. Kendi sesinizi buldukça başkalarına iletişimde yol gösterirsiniz.
+  cancer:
+    keynote: Aidiyet ve yuva hassasiyeti
+    summary: Ait olma, beslenme ve aile konularında hassas bir noktanız olabilir. Kendinize şefkat göstermeyi öğrendikçe başkalarına güvenli bir liman olursunuz.
+  leo:
+    keynote: Görülme ve takdir ihtiyacı
+    summary: Kendinizi ifade etmek ve görülmek konusunda kırılganlık yaşayabilirsiniz. Işığınızı onaya bağlamadan gösterdikçe başkalarının yaratıcılığını da cesaretlendirirsiniz.
+  virgo:
+    keynote: Kusursuz olma baskısı
+    summary: Yeterince iyi olmama hissi ve aşırı öz eleştiri hassas noktanız olabilir. Kusurlarınızla barıştıkça başkalarına şefkatli bir şifacı olursunuz.
+  libra:
+    keynote: İlişkide denge hassasiyeti
+    summary: İlişkilerde kabul görme ve denge kurma konusunda hassasiyetiniz olabilir. Kendinizle barıştıkça başkalarına sağlıklı ilişki kurmayı gösterirsiniz.
+  scorpio:
+    keynote: Güven ve kayıp hassasiyeti
+    summary: Güven, kayıp ve yakınlık konularında derin bir hassasiyet taşıyabilirsiniz. Bu derinlikle yüzleştikçe başkalarına dönüşüm yolunda rehber olursunuz.
+  sagittarius:
+    keynote: Anlam arayışında kırılma
+    summary: İnanç, anlam ve hakikat konusunda sorgulamalar yaşayabilirsiniz. Kendi deneyiminize dayanan bilgeliği buldukça başkalarına ilham verirsiniz.
+  capricorn:
+    keynote: Başarı ve otorite hassasiyeti
+    summary: Yeterince başarılı olamama korkusu ya da otoriteyle ilgili zorluklar hassas noktanız olabilir. Kendi iç otoritenizi kurdukça başkalarına güvenilir bir rehber olursunuz.
+  aquarius:
+    keynote: Farklı olma hassasiyeti
+    summary: Farklı hissetme, dışlanma ya da bir yere ait olamama konusunda hassasiyetiniz olabilir. Özgünlüğünüzü kabul ettikçe başkalarına da kendileri olma cesareti verirsiniz.
+  pisces:
+    keynote: Kaybolma ve sınırsızlık hassasiyeti
+    summary: Ayrılık, kayıp ya da sınır koyamama konusunda derin bir hassasiyet taşıyabilirsiniz. Şefkatinizi kendinize de yönelttikçe başkalarına ruhsal bir şifa sunarsınız.
+houses:
+  1:
+    keynote: Kimlikteki hassasiyet
+    summary: Kendinizi ortaya koymak ve olduğunuz gibi kabul edilmek hassas bir konu olabilir. Kendinizi kabul ettikçe başkalarına da kendini sevme cesareti verirsiniz.
+  2:
+    keynote: Öz değerdeki hassasiyet
+    summary: Para ve öz değer konusunda kırılganlık hissedebilirsiniz. Değerinizi kendi içinizde buldukça başkalarına da güven aşılarsınız.
+  3:
+    keynote: İfadedeki hassasiyet
+    summary: Konuşmak, öğrenmek ya da anlaşılmak konusunda zorluklar yaşamış olabilirsiniz. Kendi sesinizi buldukça başkalarına iletişimde şifa olursunuz.
+  4:
+    keynote: Köklerdeki hassasiyet
+    summary: Aile ve çocukluk dönemine ait yaralar taşıyabilirsiniz. Kendi iç yuvanızı kurdukça başkalarına güvenli bir alan sunarsınız.
+  5:
+    keynote: Yaratıcılıktaki hassasiyet
+    summary: Kendinizi ifade etmek, oyun ya da aşk konusunda kırılganlık yaşayabilirsiniz. Neşenizi yeniden buldukça başkalarının yaratıcılığını da iyileştirirsiniz.
+  6:
+    keynote: Beden ve iş düzenindeki hassasiyet
+    summary: Sağlık, iş ya da günlük düzen konusunda hassasiyetler yaşayabilirsiniz. Kendinize özen göstermeyi öğrendikçe başkalarına da şifa ve destek sunarsınız.
+  7:
+    keynote: İlişkilerdeki hassasiyet
+    summary: Yakın ilişkiler sizi en çok yaralayan ve en çok iyileştiren alan olabilir. Kendi değerinizi bildikçe başkalarına sağlıklı bağ kurmayı gösterirsiniz.
+  8:
+    keynote: Derin bağdaki hassasiyet
+    summary: Güven, kayıp ve yakınlık konularında derin yaralar taşıyabilirsiniz. Bu yaralarla yüzleştikçe başkalarına kriz anlarında güçlü bir destek olursunuz.
+  9:
+    keynote: İnançtaki hassasiyet
+    summary: İnanç ve anlam arayışında kırılmalar yaşayabilirsiniz. Kendi hakikatinizi buldukça başkalarına bilge bir rehber olursunuz.
+  10:
+    keynote: Kariyerdeki hassasiyet
+    summary: Başarı, tanınma ya da otorite konusunda kırılganlık hissedebilirsiniz. Kendi yolunuzu buldukça başkalarına mesleki rehberlik edebilirsiniz.
+  11:
+    keynote: Aidiyetteki hassasiyet
+    summary: Gruplar içinde dışarıda kalma ya da farklı hissetme deneyimleri yaşayabilirsiniz. Özgünlüğünüzü kabul ettikçe topluluklarda şifa veren bir rol üstlenirsiniz.
+  12:
+    keynote: Görünmeyen hassasiyet
+    summary: Kaynağını kolayca bilmediğiniz içsel kaygılar taşıyabilirsiniz. İçsel çalışma ve şefkat bu yaraları derin bir bilgeliğe dönüştürür.

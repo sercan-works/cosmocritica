@@ -2,6 +2,8 @@
 
 * valid POST → 302 to ``/harita/<uuid>/`` (works without JavaScript); the transit
   entry lands on the natal chart's transit view (``?transit=``)
+* a natal chart opens on its plain-language reading; ``?teknik`` shows the
+  calculation details
 * invalid → 422 with the form re-rendered
 * access policy denial → 403/429
 """
@@ -20,9 +22,11 @@ from cosmocritica.core.registry import registry
 from cosmocritica.legal.models import DocumentKind
 from cosmocritica.legal.services import current_document
 
-from . import presenters, services
+from . import presenters, reading, services
 from .forms import NatalChartForm, SynastryChartForm, SynastryFormSet
 
+#: Query flag of the natal chart's technical view (degrees, cusps, aspects, settings).
+TECHNICAL = "teknik"
 PERSON_TEMPLATE = "astrology/create_natal.html"
 GROUP_TEMPLATE = "astrology/create_synastry.html"
 
@@ -124,4 +128,7 @@ def chart_detail(request, chart):
             "transit_range": services.TRANSIT_RANGE,
         }
         return render(request, "astrology/chart_transit.html", context)
-    return render(request, "astrology/chart_natal.html", {**base, **presenters.natal_context(member, natal)})
+    if TECHNICAL in request.GET:
+        context = {**base, **presenters.natal_context(member, natal)}
+        return render(request, "astrology/chart_natal_technical.html", context)
+    return render(request, "astrology/chart_natal.html", {**base, **reading.reading_context(member, natal)})

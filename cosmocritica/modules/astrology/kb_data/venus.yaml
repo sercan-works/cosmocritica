@@ -1,0 +1,77 @@
+# Venüs burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: venus
+status: review
+signs:
+  aries:
+    keynote: Tutkulu ve doğrudan sevgi
+    summary: Hoşlandığınız birinin peşinden cesurca gidersiniz; heyecan ve kovalamaca sizi çeker. Sevginizi açıkça gösterirsiniz; ilk ateş sönünce ilgiyi taze tutmak çaba ister.
+  taurus:
+    keynote: Sadık, şefkatli ve duyusal
+    summary: Sevgide güven, dokunuş ve istikrar ararsınız; bağlandığınızda çok sadıksınız. Güzel şeylere ve konfora düşkünsünüz; sahiplenicilik konusunda dengede kalmak önemlidir.
+  gemini:
+    keynote: Eğlenceli ve zihinsel bir çekim
+    summary: Sizi önce zekâ, sohbet ve espri cezbeder. Hafif, oyunbaz ve meraklı bir sevgi diliniz vardır; derin duygusal bağa zaman tanımak ilişkilerinizi güçlendirir.
+  cancer:
+    keynote: Koruyan ve besleyen sevgi
+    summary: Sevdiklerinizi şefkatle sarar, onlar için güvenli bir liman olursunuz. Duygusal güven sizin için her şeydir; kırılganlığınızı göstermek yakınlığı artırır.
+  leo:
+    keynote: Gösterişli ve cömert sevgi
+    summary: Sevginizi büyük jestlerle, sıcaklık ve sadakatle gösterirsiniz. Hayranlık görmek ve özel hissetmek istersiniz; bu ihtiyacı açıkça söylemek ilişkiyi besler.
+  virgo:
+    keynote: İlgiyle gösterilen sevgi
+    summary: Sevginizi küçük ayrıntılarda, ilgilenerek ve yardım ederek ifade edersiniz. Seçicisiniz; mükemmeli aramak yerine gerçek insanı kabul etmek sizi mutlu eder.
+  libra:
+    keynote: Zarif, uyumlu ve romantik
+    summary: İlişkilerde denge, incelik ve karşılıklılık ararsınız. Estetik duygunuz güçlüdür; uyumu korumak için kendi isteğinizden vazgeçmemeye dikkat edin.
+  scorpio:
+    keynote: Yoğun, derin ve tutkulu bağlar
+    summary: Sevgide ya hep ya hiç diyebilirsiniz; yüzeysel ilişkiler size göre değildir. Sadakatiniz derindir; kıskançlık ve kontrol yerine güveni seçmek bağı güçlendirir.
+  sagittarius:
+    keynote: Özgür ve maceracı bir kalp
+    summary: Birlikte keşfedebileceğiniz ve büyüyebileceğiniz bir ilişki istersiniz. Neşeli ve dürüst bir sevgi diliniz vardır; özgürlük ile bağlılığı dengelemek önemlidir.
+  capricorn:
+    keynote: Ciddi, sadık ve kalıcı sevgi
+    summary: Sevgide zamanla kanıtlanan bağlılığa ve güvenilirliğe değer verirsiniz. Duygularınızı yavaş açarsınız; kalıcı ilişkiler kurmakta çok başarılısınız.
+  aquarius:
+    keynote: Arkadaşlıkla başlayan sevgi
+    summary: İlişkide özgürlük, saygı ve zihinsel uyum ararsınız; aşk sizin için önce dostluktur. Sıra dışı insanlardan hoşlanabilirsiniz; duygusal yakınlığa alan açmak bağı derinleştirir.
+  pisces:
+    keynote: Romantik ve fedakâr bir sevgi
+    summary: Sevgide ruhsal bir bağ ve koşulsuz kabul ararsınız. Şefkatiniz sınırsızdır; karşınızdakini idealize etmeden görmek sizi hayal kırıklığından korur.
+houses:
+  1:
+    keynote: Çekiciliğiyle fark edilen
+    summary: Zarafetiniz ve sıcaklığınız ilk izlenimde öne çıkar. İnsanlarla kolay uyum kurar, ortamları yumuşatırsınız.
+  2:
+    keynote: Güzelliği ve konforu seven
+    summary: Kaliteli şeylere, sanata ve maddi güvenceye değer verirsiniz. Para kazanmaya doğal bir yatkınlığınız olabilir; harcamalarda dengeyi gözetin.
+  3:
+    keynote: Tatlı dilli
+    summary: Nazik ve hoş bir iletişim tarzınız vardır. Kardeşler ve yakın çevreyle ilişkiler genellikle keyiflidir; yazı ve konuşmada estetik bir dokunuşunuz olur.
+  4:
+    keynote: Yuvasını güzelleştiren
+    summary: Evinizi huzurlu ve güzel bir yer hâline getirmek size mutluluk verir. Aile ilişkilerinde uyum ararsınız.
+  5:
+    keynote: Aşkı ve keyfi seven
+    summary: Romantizm, flört, sanat ve eğlence hayatınızda önemli bir yer tutar. Yaratıcı ifadeniz ve çocuklarla ilişkiniz size neşe verir.
+  6:
+    keynote: İşine özen katan
+    summary: Uyumlu bir çalışma ortamı sizin için çok önemlidir. İş arkadaşlarınızla iyi geçinir, yaptığınız işe estetik ve özen katarsınız.
+  7:
+    keynote: İlişki için doğmuş
+    summary: Ortaklıklar ve evlilik hayatınızda merkezi bir yer tutar. Uyumlu ilişkiler kurma yeteneğiniz güçlüdür; partnerinizde zarafet ve denge ararsınız.
+  8:
+    keynote: Derin yakınlık arayan
+    summary: Sevgide tam bir paylaşım ve yoğun bir bağ istersiniz. Ortak kaynaklar ve miras konuları hayatınızda olumlu bir rol oynayabilir.
+  9:
+    keynote: Uzaklara gönül veren
+    summary: Farklı kültürler, yolculuklar ve felsefe kalbinizi çeker. Yabancı biriyle ilişki ya da yurt dışıyla bir bağ sizin için anlamlı olabilir.
+  10:
+    keynote: Zarafetiyle yükselen
+    summary: Kariyerinizde diplomasi, sanat, güzellik ya da insan ilişkileri öne çıkabilir. Toplum içinde sevilen ve beğenilen bir imajınız olabilir.
+  11:
+    keynote: Dostluğa değer veren
+    summary: Arkadaşlarınızla güçlü ve keyifli bağlar kurarsınız. Sosyal çevreniz size fırsatlar ve sevgi getirir.
+  12:
+    keynote: Sessiz ve fedakâr sevgi
+    summary: Sevginizi sessizce, fedakârlıkla ve çoğu zaman karşılık beklemeden yaşarsınız. Sanat ve ruhsal uğraşlar kalbinizi besler; kendinizi ihmal etmemeye dikkat edin.

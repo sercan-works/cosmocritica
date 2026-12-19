@@ -1,0 +1,137 @@
+/* Natal reading (the chart page's plain-language view). Colours come from theme tokens. */
+
+@layer components {
+  .reading-nav {
+    @apply flex flex-wrap gap-2 text-sm;
+  }
+  .reading-nav a {
+    @apply rounded-full border border-border px-3 py-1 text-muted no-underline transition-colors hover:border-primary hover:text-text;
+  }
+  .reading-section {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Sun, Moon, Ascendant. */
+  .trio {
+    @apply flex flex-col gap-3;
+  }
+  .trio__item {
+    @apply flex items-start gap-4 rounded-theme border border-border bg-surface/90 p-4;
+  }
+  .trio__glyph {
+    @apply flex size-12 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-surface-2 text-2xl text-primary;
+  }
+  .trio__label {
+    @apply text-xs font-semibold tracking-[0.14em] text-muted uppercase;
+  }
+  .trio__label span {
+    @apply font-normal tracking-normal normal-case;
+  }
+  .trio__sign {
+    @apply font-display text-2xl;
+  }
+  .trio__sign a {
+    @apply no-underline hover:text-primary;
+  }
+  .trio__keynote {
+    @apply text-sm;
+  }
+
+  .reading-facts {
+    @apply grid gap-3 sm:grid-cols-3;
+  }
+  .reading-facts > div {
+    @apply flex flex-col gap-1 rounded-theme bg-surface-2 px-4 py-3;
+  }
+  .reading-facts dt {
+    @apply text-xs text-muted;
+  }
+  .reading-facts dd {
+    @apply flex flex-col gap-1 font-medium;
+  }
+  .reading-facts dd a {
+    @apply no-underline hover:text-primary;
+  }
+  .reading-facts__note {
+    @apply text-xs font-normal text-muted;
+  }
+
+  /* One planet or point. */
+  .placement {
+    @apply flex flex-col gap-4 rounded-theme border border-border bg-surface/90 p-5 shadow-[0_10px_40px_-24px_rgb(0_0_0/0.5)] sm:p-6;
+    scroll-margin-top: 6rem;
+  }
+  .placement:target {
+    @apply border-primary;
+  }
+  .placement__head {
+    @apply flex items-start gap-4;
+  }
+  .placement__glyph {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xl text-primary;
+  }
+  .placement__title {
+    @apply text-xl;
+  }
+  .placement__where {
+    @apply text-sm font-medium;
+  }
+  .placement__theme {
+    @apply text-sm text-muted;
+  }
+  .placement__part {
+    @apply flex flex-col gap-1.5 border-t border-border pt-4 leading-relaxed;
+  }
+  .placement__sub {
+    @apply font-sans text-xs font-semibold tracking-[0.14em] text-muted uppercase;
+  }
+  .placement__keynote {
+    @apply font-semibold;
+  }
+  .placement__notes {
+    @apply flex flex-wrap gap-2;
+  }
+  .badge {
+    @apply rounded-full bg-surface-2 px-3 py-1 text-xs;
+  }
+  .badge--warning {
+    @apply border border-warning/60 bg-transparent;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-xs no-underline hover:border-primary;
+  }
+
+  /* Lunar nodes: south → north. */
+  .node-axis {
+    @apply grid items-center gap-4 sm:grid-cols-[1fr_auto_1fr];
+  }
+  .node-axis__end {
+    @apply flex items-start gap-3;
+  }
+  .node-axis__arrow {
+    @apply hidden text-2xl text-primary sm:block;
+  }
+
+  .house-card {
+    @apply flex flex-col gap-2 rounded-theme border border-border bg-surface/90 p-4;
+  }
+  .house-card__title {
+    @apply flex items-baseline gap-2.5 font-sans text-base font-semibold;
+  }
+  .house-card__num {
+    @apply font-display text-2xl leading-none text-primary;
+  }
+
+  .meter {
+    @apply flex flex-col gap-1.5;
+  }
+  .meter__track {
+    @apply grid grid-cols-10 gap-1;
+  }
+  .meter__seg {
+    @apply h-2 rounded-full bg-surface-2;
+  }
+  .meter__seg.is-on {
+    @apply bg-primary;
+  }
+}

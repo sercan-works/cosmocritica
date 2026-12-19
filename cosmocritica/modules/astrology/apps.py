@@ -1,4 +1,5 @@
 from django.apps import AppConfig
+from django.db.models.signals import post_migrate
 from django.utils.translation import gettext_lazy as _
 
 
@@ -10,12 +11,18 @@ class AstrologyConfig(AppConfig):
     def ready(self) -> None:
         from cosmocritica.core.registry import ChartKind, ModuleDescriptor, registry
 
+        from .kb_structure import on_post_migrate
+
+        post_migrate.connect(on_post_migrate, sender=self, dispatch_uid="astrology-kb-structure")
+
         prefix = "cosmocritica.modules.astrology"
         registry.register(
             ModuleDescriptor(
                 slug="astrology",
                 name=_("Astroloji"),
-                description=_("Doğum haritası: gezegenler, burçlar, evler, açılar ve element dengesi."),
+                description=_(
+                    "Doğum haritası yorumu: gezegenleriniz hangi burçta ve evde, kişiliğinize ne anlatıyor."
+                ),
                 index_url_name="astrology:index",
                 order=20,
                 chart_detail_view=f"{prefix}.views.chart_detail",

@@ -24,6 +24,7 @@ seed:            ## Download ephemeris, seed themes, legal docs and knowledge ba
 	$(MANAGE) seed_themes
 	$(MANAGE) seed_legal
 	$(MANAGE) seed_hd_kb
+	$(MANAGE) seed_astro_kb
 
 assets:          ## Build CSS/JS once
 	npm run build

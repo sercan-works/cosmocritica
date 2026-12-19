@@ -5,7 +5,9 @@ from __future__ import annotations
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from .labels import HOUSE_SYSTEMS, SIGNS
+from cosmocritica.kb.models import KBText
+
+from .labels import HOUSE_SYSTEMS, SIGNS, TEXT_BODIES
 
 
 def _choices(vocabulary: dict) -> list[tuple[str, str]]:
@@ -58,3 +60,36 @@ class PersonNatal(models.Model):
 
     def __str__(self) -> str:
         return f"{self.person} · {self.get_sun_sign_display()}"
+
+
+class TextKind(models.TextChoices):
+    SIGN = "sign", _("Burç")
+    BODY = "body", _("Gezegen / nokta")
+    HOUSE = "house", _("Ev")
+    IN_SIGN = "in_sign", _("Burçta")
+    IN_HOUSE = "in_house", _("Evde")
+    ELEMENT = "element", _("Element")
+    MODALITY = "modality", _("Nitelik")
+
+
+class AstroText(KBText):
+    """One interpretation text the natal reading shows: a sign, a body, a house, or a body in one.
+
+    Rows come from ``kb_structure.sync_structure()`` (keys and titles never change);
+    texts are seeded from ``kb_data/*.yaml`` or written in the admin. ``key`` is built
+    by ``kb_keys``.
+    """
+
+    key = models.CharField(_("anahtar"), max_length=40, unique=True, editable=False)
+    kind = models.CharField(_("tür"), max_length=10, choices=TextKind, editable=False, db_index=True)
+    body = models.CharField(
+        _("gezegen / nokta"), max_length=12, choices=_choices(TEXT_BODIES), blank=True, editable=False
+    )
+    sign = models.CharField(_("burç"), max_length=12, choices=_choices(SIGNS), blank=True, editable=False)
+    house = models.PositiveSmallIntegerField(_("ev"), null=True, blank=True, editable=False)
+    order = models.PositiveIntegerField(_("sıra"), default=0, editable=False)
+
+    class Meta:
+        ordering = ["order", "key"]
+        verbose_name = _("yorum metni")
+        verbose_name_plural = _("yorum metinleri")

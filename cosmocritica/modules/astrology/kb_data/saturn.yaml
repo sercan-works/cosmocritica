@@ -1,0 +1,77 @@
+# Satürn burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: saturn
+status: review
+signs:
+  aries:
+    keynote: Sabırla gelişen cesaret
+    summary: Kendiniz için harekete geçmek başlarda zor gelebilir. Zamanla bağımsız ve kararlı bir liderliği adım adım öğrenirsiniz.
+  taurus:
+    keynote: Güvenceyi sabırla kurmak
+    summary: Maddi güvenlik ve öz değer konusunda kaygılar yaşayabilirsiniz. Sabırlı emekle sağlam ve kalıcı bir temel kurarsınız.
+  gemini:
+    keynote: Düşüncede disiplin
+    summary: Kendinizi ifade etmek ya da öğrenmek konusunda erken yaşta çekingenlik yaşayabilirsiniz. Zamanla derin ve güvenilir bir zihin geliştirirsiniz.
+  cancer:
+    keynote: Duygusal güvenliği inşa etmek
+    summary: Duygularınızı göstermek ya da güvende hissetmek zor gelebilir. Kendi iç güvenliğinizi kurdukça başkalarına sağlam bir destek olursunuz.
+  leo:
+    keynote: Kendini ifade etmeyi öğrenmek
+    summary: Görünür olmak ve takdir istemek konusunda çekingen olabilirsiniz. Zamanla yaratıcılığınızı disiplinle ustalığa dönüştürürsünüz.
+  virgo:
+    keynote: Kusursuzluk baskısıyla barışmak
+    summary: Hata yapma korkusu ve yoğun öz eleştiri yaşayabilirsiniz. Düzenli emekle gerçek bir uzmanlık kazanırsınız.
+  libra:
+    keynote: İlişkilerde olgunluk
+    summary: İlişkilerde sorumluluk ve denge kurmak bir ders gibi gelebilir. Zamanla adil, kalıcı ve olgun bağlar kurarsınız.
+  scorpio:
+    keynote: Derinliklerle yüzleşmek
+    summary: Güven, yakınlık ve kontrol konularında zorlanabilirsiniz. Korkularınızla yüzleştikçe büyük bir içsel güç kazanırsınız.
+  sagittarius:
+    keynote: İnancı sınamak
+    summary: Anlam ve inanç konusunda sorgulamalar yaşayabilirsiniz. Zamanla kendi deneyimlerinize dayanan sağlam bir dünya görüşü geliştirirsiniz.
+  capricorn:
+    keynote: Doğal bir sorumluluk duygusu
+    summary: Erken olgunlaşır, sorumluluk almayı bilirsiniz. Hedeflerinize sabırla ilerler, kalıcı yapılar kurarsınız; kendinize karşı fazla sert olmamaya dikkat edin.
+  aquarius:
+    keynote: Bireysellik ile toplum arasında denge
+    summary: Topluluğa uyum ile özgün olmak arasında gerilim yaşayabilirsiniz. Zamanla yenilikçi fikirlerinizi somut ve kalıcı yapılara dönüştürürsünüz.
+  pisces:
+    keynote: Hayalleri gerçeğe bağlamak
+    summary: Belirsizlik ve kaygıyla başa çıkmak zor gelebilir. Sezgilerinizi disiplinle birleştirdikçe ruhsal ve yaratıcı bir olgunluğa ulaşırsınız.
+houses:
+  1:
+    keynote: Ciddi ve sorumlu bir duruş
+    summary: Erken yaşta olgun görünür, kendinize karşı ciddi davranırsınız. Zamanla kendinden emin ve güvenilir bir kişilik oluşturursunuz.
+  2:
+    keynote: Güvence için çalışan
+    summary: Para ve kaynaklar konusunda temkinli, hatta kaygılı olabilirsiniz. Disiplinli birikimle zaman içinde sağlam bir güvence kurarsınız.
+  3:
+    keynote: Sözünü tartarak söyleyen
+    summary: İletişimde dikkatli ve ölçülüsünüz; öğrenme süreciniz zaman alabilir. Sonunda derin ve güvenilir bir düşünce yapısı kazanırsınız.
+  4:
+    keynote: Temelleri sağlam kuran
+    summary: Ailede ya da çocuklukta erken sorumluluklar veya duygusal mesafe yaşamış olabilirsiniz. Zamanla kendi sağlam yuvanızı kurarsınız.
+  5:
+    keynote: Keyfe izin vermeyi öğrenen
+    summary: Kendinizi ifade etmek, oyun ve romantizm konusunda çekingen olabilirsiniz. Yaratıcılığınızı disiplinle besledikçe kalıcı eserler ortaya çıkarırsınız.
+  6:
+    keynote: Çalışkan ve özenli
+    summary: İşinizi ciddiyetle ve titizlikle yaparsınız. Sağlık ve rutinler konusunda disiplin önemlidir; kendinize fazla yüklenmemeye dikkat edin.
+  7:
+    keynote: İlişkilerde ciddi
+    summary: Ortaklıklarda sorumluluk ve bağlılık ararsınız; ilişkiler geç ya da zorlu başlayabilir. Kurduğunuz bağlar ise zamanla güçlenir ve kalıcı olur.
+  8:
+    keynote: Derinliklerde sınanan
+    summary: Güven, yakınlık ve ortak kaynaklar konusunda sınavlar yaşayabilirsiniz. Bu alanda olgunlaştıkça büyük bir içsel dayanıklılık kazanırsınız.
+  9:
+    keynote: İnancını sorgulayan
+    summary: İnanç ve felsefe konusunda ciddi ve sorgulayıcısınız. Zamanla deneyime dayanan derin bir bilgelik geliştirirsiniz.
+  10:
+    keynote: Zirveye adım adım
+    summary: Kariyerinizde büyük sorumluluklar ve yüksek hedefler vardır. Başarı geç ama kalıcı gelir; otoriteyle ilişkiniz önemli bir derstir.
+  11:
+    keynote: Seçici dostluklar
+    summary: Az ama sağlam ve uzun soluklu dostluklar kurarsınız. Topluluk içinde sorumluluk almak sizi olgunlaştırır.
+  12:
+    keynote: İçsel korkularla barışan
+    summary: Bilinçaltındaki kaygılar ve yalnızlık hissi bir sınav olabilir. İçe dönüş ve ruhsal disiplin size derin bir huzur kazandırır.

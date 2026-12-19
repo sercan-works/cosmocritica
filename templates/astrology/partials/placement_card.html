@@ -1,0 +1,32 @@
+{% load i18n %}
+{% comment %}card from reading.Reader.card / angle_card: one planet or point, its sign and house in plain words.{% endcomment %}
+<article class="placement" id="p-{{ card.key }}" data-placement="{{ card.key }}">
+  <header class="placement__head">
+    <span class="placement__glyph astro-glyph" aria-hidden="true">{{ card.symbol }}</span>
+    <div class="flex min-w-0 flex-col gap-0.5">
+      <h3 class="placement__title">{{ card.label }}</h3>
+      <p class="placement__where"><span class="astro-glyph" aria-hidden="true">{{ card.sign_symbol }}</span> {{ card.sign }}{% if card.house %} · {% blocktranslate with n=card.house %}{{ n }}. ev{% endblocktranslate %}{% endif %}</p>
+      {% if card.theme %}<p class="placement__theme">{{ card.theme }}</p>{% endif %}
+    </div>
+  </header>
+  {% if card.sign_text %}
+  <div class="placement__part" data-part="sign">
+    <h4 class="placement__sub">{% blocktranslate with sign=card.sign %}{{ sign }} burcunda{% endblocktranslate %}</h4>
+    {% if card.sign_text.keynote %}<p class="placement__keynote">{{ card.sign_text.keynote }}</p>{% endif %}
+    {% if card.sign_text.summary %}<p>{{ card.sign_text.summary }}</p>{% endif %}
+  </div>
+  {% endif %}
+  {% if card.house_text %}
+  <div class="placement__part" data-part="house">
+    <h4 class="placement__sub">{% blocktranslate with n=card.house %}{{ n }}. evde{% endblocktranslate %}{% if card.house_area %} · {{ card.house_area }}{% endif %}</h4>
+    {% if card.house_text.keynote %}<p class="placement__keynote">{{ card.house_text.keynote }}</p>{% endif %}
+    {% if card.house_text.summary %}<p>{{ card.house_text.summary }}</p>{% endif %}
+  </div>
+  {% endif %}
+  {% if card.badges or card.uncertain %}
+  <ul class="placement__notes">
+    {% for badge in card.badges %}<li class="badge">{{ badge }}</li>{% endfor %}
+    {% for note in card.uncertain %}<li class="badge badge--warning">{{ note }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</article>

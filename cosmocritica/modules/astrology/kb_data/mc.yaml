@@ -1,0 +1,40 @@
+# Tepe noktası (MC) burçlarda. Cosmo Critica için özgün Türkçe metin.
+body: mc
+status: review
+signs:
+  aries:
+    keynote: Öncü ve girişimci bir yol
+    summary: Kariyerde liderlik etmek, yeni işler başlatmak ve rekabet etmek size uygun düşer. Bağımsız çalışabildiğiniz alanlarda parlarsınız.
+  taurus:
+    keynote: Kalıcı değer üreten bir yol
+    summary: Finans, sanat, tasarım ya da doğayla ilgili alanlar size uygun olabilir. Sabırla ve istikrarla sağlam bir kariyer kurarsınız.
+  gemini:
+    keynote: İletişimle ilerleyen bir yol
+    summary: Yazı, eğitim, medya ya da ticaret gibi iletişime dayalı alanlar size uygundur. Çeşitlilik ve öğrenme fırsatı veren işlerde mutlu olursunuz.
+  cancer:
+    keynote: Bakım veren bir yol
+    summary: İnsanlara destek olan, besleyen ve koruyan meslekler size uygun düşer. Aile ve güven duygusu kariyer seçimlerinizi etkiler.
+  leo:
+    keynote: Sahnede parlayan bir yol
+    summary: Yaratıcı, görünür ve liderlik gerektiren alanlarda tanınma potansiyeliniz yüksektir. Kendinizi ifade edebildiğiniz bir iş size uygundur.
+  virgo:
+    keynote: Uzmanlıkla yükselen bir yol
+    summary: Analiz, sağlık, hizmet ve ayrıntı gerektiren alanlar size uygun düşer. Faydalı ve titiz işinizle tanınırsınız.
+  libra:
+    keynote: Uyum ve estetikle ilerleyen bir yol
+    summary: Hukuk, diplomasi, sanat, tasarım ya da insan ilişkileri gibi alanlar size uygundur. İşbirliği ve adalet kariyer değerlerinizdir.
+  scorpio:
+    keynote: Derinlikle güçlenen bir yol
+    summary: Araştırma, psikoloji, finans ya da kriz yönetimi gibi alanlar size uygun olabilir. Dönüştürücü ve etkili bir mesleki iz bırakırsınız.
+  sagittarius:
+    keynote: Ufuk açan bir yol
+    summary: Eğitim, yayıncılık, seyahat, hukuk ya da felsefe gibi alanlar size uygundur. Anlam ve özgürlük veren işlerde başarılı olursunuz.
+  capricorn:
+    keynote: Zirveye tırmanan bir yol
+    summary: Yönetim, kurumlar ve sorumluluk gerektiren alanlarda yükselme potansiyeliniz yüksektir. Kariyerinizi sabırla ve disiplinle inşa edersiniz.
+  aquarius:
+    keynote: Yenilik getiren bir yol
+    summary: Teknoloji, bilim, toplumsal projeler ya da sıra dışı alanlar size uygun olabilir. Farkınızı ortaya koyabildiğiniz işlerde parlarsınız.
+  pisces:
+    keynote: İlham veren bir yol
+    summary: Sanat, şifa, maneviyat ya da yardım alanları size uygun düşer. İşinizde bir anlam ve ilham bulmak sizin için önemlidir.

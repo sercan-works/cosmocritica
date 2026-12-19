@@ -1,0 +1,77 @@
+# Güneş burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: sun
+status: review
+signs:
+  aries:
+    keynote: Cesaretle öne çıkan bir benlik
+    summary: Kendinizi en canlı, bir şeyi ilk kez yaparken ve meydan okumalarla karşılaştığınızda hissedersiniz. Doğrudan ve dürüstsünüz; hızınız bazen sabırsızlığa dönüşebilir.
+  taurus:
+    keynote: Sakin, kararlı ve güven veren
+    summary: Yaşamı acele etmeden, duyularınızla ve kendi temponuzda yaşamak istersiniz. Güvenilirliğiniz ve sebatınız büyük bir güçtür; değişim kapıyı çaldığında direnmek yerine esnemek size iyi gelir.
+  gemini:
+    keynote: Meraklı ve hareketli bir zihin
+    summary: Kimliğinizi öğrenerek, konuşarak ve farklı insanlarla bağ kurarak bulursunuz. Çok yönlülüğünüz sizi ilginç kılar; bir konuda derinleşmek ise bilinçli bir tercih gerektirir.
+  cancer:
+    keynote: Koruyan ve besleyen bir kalp
+    summary: Sevdiklerinize sahip çıkmak ve güvenli bir yuva kurmak, kim olduğunuzun merkezindedir. Sezginiz güçlüdür; kırıldığınızda içe kapanmak yerine ihtiyacınızı söylemek önemlidir.
+  leo:
+    keynote: Sıcak, cömert ve yaratıcı
+    summary: Kendinizi ifade ettiğinizde ve kalbinizden yaptığınız işle görüldüğünüzde parlarsınız. Çevrenizi ısıtan bir neşeniz vardır; değerinizi alkışa bağlamamak size özgürlük kazandırır.
+  virgo:
+    keynote: İşleri iyileştiren titiz bir göz
+    summary: Faydalı olmak ve işleri doğru yapmak size anlam verir. Ayrıntıları görme beceriniz değerlidir; kusursuzluk beklentisini kendinize karşı yumuşatmak huzur getirir.
+  libra:
+    keynote: Uyum ve adalet arayan bir ruh
+    summary: Kendinizi en iyi ilişkiler içinde, karşılıklılık ve denge kurarak tanırsınız. Zarafetiniz ve diplomasiniz insanları yakınlaştırır; herkesi memnun etmeye çalışırken kendi isteğinizi kaybetmeyin.
+  scorpio:
+    keynote: Derin, yoğun ve dönüştüren
+    summary: Yüzeyde kalmak size göre değildir; hayatı, insanları ve kendinizi derinlemesine anlamak istersiniz. Dayanıklılığınız ve sezginiz güçlüdür; güveni kontrolle değil açıklıkla kurmak sizi özgürleştirir.
+  sagittarius:
+    keynote: Özgür, iyimser ve anlam arayan
+    summary: Yeni ufuklar, fikirler ve deneyimler sizi canlı tutar. Neşeniz ve açık sözlülüğünüz ilham verir; vaatlerinizi gerçekçi tutmak güvenilirliğinizi artırır.
+  capricorn:
+    keynote: Hedefine adım adım tırmanan
+    summary: Sorumluluk almak ve kalıcı bir şey inşa etmek kimliğinizin temelidir. Disiplininiz ve sabrınız sizi ileri taşır; başarının yanında keyfe ve duygulara da yer açmak dengeyi sağlar.
+  aquarius:
+    keynote: Özgün ve özgür düşünen
+    summary: Kendinizi kalıpların dışında, kendi doğrularınızla yaşarken bulursunuz. İnsanlığa ve geleceğe dair fikirleriniz güçlüdür; yakın ilişkilerde duygusal mesafeyi azaltmak sizi zenginleştirir.
+  pisces:
+    keynote: Empatik, hayalperest ve sezgisel
+    summary: Hayatı sezgilerinizle, hayal gücünüzle ve başkalarının duygularını hissederek yaşarsınız. Şefkatiniz büyük bir armağandır; kendinizi korumak için sağlıklı sınırlar çizmek önemlidir.
+houses:
+  1:
+    keynote: Kendini ortaya koyan bir duruş
+    summary: Kişiliğiniz kolayca fark edilir; hayata öne çıkarak ve kendi yolunuzu çizerek katılırsınız. Bağımsızlık ve kendini gerçekleştirme sizin için temel bir ihtiyaçtır.
+  2:
+    keynote: Değer üreten ve güvence kuran
+    summary: Kendinizi, emeğinizle bir şey kazandığınızda ve sağlam bir zemin kurduğunuzda güçlü hissedersiniz. Değerlerinizi bilmek özgüveninizin de temelidir.
+  3:
+    keynote: Fikirleriyle parlayan
+    summary: Konuşmak, yazmak, öğrenmek ve öğretmek kim olduğunuzun önemli bir parçasıdır. Yakın çevreniz ve kardeşlerinizle ilişkileriniz kimliğinizi şekillendirir.
+  4:
+    keynote: Kökleriyle güçlenen
+    summary: Ev, aile ve özel hayatınız kimliğinizin merkezindedir. Kendinizi en iyi, güvendiğiniz bir yuvada ve sevdiklerinizin arasında ifade edersiniz.
+  5:
+    keynote: Sahnede ve kalpte parlayan
+    summary: Yaratıcılık, aşk, oyun ve çocuklarla ilgili her şey size yaşam enerjisi verir. Kendinizi ifade etmek ve hayattan keyif almak sizin için bir ihtiyaçtır.
+  6:
+    keynote: Faydalı olmaktan güç alan
+    summary: Kimliğinizi işinizde, günlük düzeninizde ve başkalarına hizmet ederek bulursunuz. Sağlığınıza ve rutinlerinize özen göstermek enerjinizi doğrudan etkiler.
+  7:
+    keynote: İlişkilerde kendini bulan
+    summary: Kendinizi en iyi birebir ilişkilerde ve ortaklıklarda tanırsınız. Karşınızdaki kişi size ayna tutar; ilişkide kendinizi kaybetmemek önemlidir.
+  8:
+    keynote: Derinlerde güç bulan
+    summary: Yoğun bağlar, ortak kaynaklar ve hayatın gizemli yanları sizi çeker. Krizlerden güçlenerek çıkar, her dönüşümle kendinizi yeniden tanırsınız.
+  9:
+    keynote: Ufuklarla büyüyen
+    summary: Öğrenmek, seyahat etmek ve hayatın anlamını araştırmak kimliğinizin merkezindedir. İnançlarınız ve dünya görüşünüz size yön verir.
+  10:
+    keynote: Hedefleriyle tanınan
+    summary: Kariyer, başarı ve toplumdaki yeriniz sizin için çok önemlidir. Bir alanda adınızla tanınmak ve sorumluluk almak sizi canlı tutar.
+  11:
+    keynote: Toplulukla parlayan
+    summary: Arkadaşlarınız, ait olduğunuz gruplar ve ortak idealler kimliğinizi besler. Geleceğe dair hayallerinizi başkalarıyla birlikte gerçekleştirmekten güç alırsınız.
+  12:
+    keynote: Sessizce derinleşen
+    summary: Işığınız çoğu zaman perde arkasında, yalnız kaldığınızda ya da başkalarına yardım ederken parlar. İç dünyanız zengindir; kendinize dinlenme ve içe dönme zamanı tanıyın.

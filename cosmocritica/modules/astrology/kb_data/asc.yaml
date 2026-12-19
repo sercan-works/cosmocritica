@@ -1,0 +1,40 @@
+# Yükselen burçlar. Cosmo Critica için özgün Türkçe metin.
+body: asc
+status: review
+signs:
+  aries:
+    keynote: Enerjik ve doğrudan bir ilk izlenim
+    summary: İnsanlar sizi cesur, hızlı ve girişken biri olarak görür. Yeni durumlara düşünmeden atılırsınız; bu sizi öncü yapar ama sabır da gerektirir.
+  taurus:
+    keynote: Sakin ve güven veren bir duruş
+    summary: Çevrenize huzurlu, sağlam ve güvenilir bir izlenim bırakırsınız. Yeni durumlara temkinli ve kendi temponuzda yaklaşırsınız.
+  gemini:
+    keynote: Canlı, meraklı ve konuşkan
+    summary: İnsanlar sizi esprili, hareketli ve sohbeti keyifli biri olarak tanır. Yeni durumlara merakla ve soru sorarak yaklaşırsınız.
+  cancer:
+    keynote: Sıcak ve koruyucu bir hava
+    summary: Çevrenize yumuşak, şefkatli ve sezgisel bir izlenim bırakırsınız. Yeni insanlara önce temkinli yaklaşır, güvendikten sonra çok yakın olursunuz.
+  leo:
+    keynote: Göz alıcı ve kendinden emin
+    summary: İnsanlar sizi sıcak, karizmatik ve dikkat çeken biri olarak görür. Girdiğiniz ortamda fark edilmek size doğal gelir.
+  virgo:
+    keynote: Düzenli ve özenli bir izlenim
+    summary: Çevreniz sizi dikkatli, mütevazı ve yardımsever biri olarak tanır. Yeni durumları önce gözlemler, sonra adım atarsınız.
+  libra:
+    keynote: Zarif, nazik ve uyumlu
+    summary: İnsanlar sizi kibar, çekici ve diplomatik biri olarak görür. Yeni ortamlarda uyum kurmak ve herkesi rahat ettirmek size kolay gelir.
+  scorpio:
+    keynote: Yoğun ve gizemli bir varlık
+    summary: Çevrenize derin, etkileyici ve biraz gizemli bir izlenim bırakırsınız. Kendinizi kolay açmaz, önce karşınızdakini okursunuz.
+  sagittarius:
+    keynote: Neşeli ve özgür ruhlu
+    summary: İnsanlar sizi iyimser, açık sözlü ve maceraya hazır biri olarak görür. Yeni durumlara heyecanla ve geniş bir bakışla yaklaşırsınız.
+  capricorn:
+    keynote: Ciddi, olgun ve güvenilir
+    summary: Çevreniz sizi sorumlu, ağırbaşlı ve hedef odaklı biri olarak tanır. Yeni durumlara planlı ve temkinli yaklaşırsınız.
+  aquarius:
+    keynote: Farklı, özgün ve bağımsız
+    summary: İnsanlar sizi sıra dışı, arkadaş canlısı ama biraz mesafeli biri olarak görür. Yeni durumlara kendi özgün bakışınızla yaklaşırsınız.
+  pisces:
+    keynote: Yumuşak, rüya gibi ve empatik
+    summary: Çevrenize nazik, hassas ve sezgisel bir izlenim bırakırsınız. Ortamın havasını hemen hisseder, ona uyum sağlarsınız.

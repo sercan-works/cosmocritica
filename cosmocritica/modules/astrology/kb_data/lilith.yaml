@@ -1,0 +1,77 @@
+# Lilith (ortalama Kara Ay) burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: lilith
+status: review
+signs:
+  aries:
+    keynote: Kimseye boyun eğmeyen irade
+    summary: Bağımsızlığınız ve öfkeniz bastırılmaya gelmez. Bu ateşi kabul ettiğinizde cesur ve özgür bir güce dönüşür.
+  taurus:
+    keynote: Bedenin ve hazzın özgürlüğü
+    summary: Haz, beden ve sahiplik konusunda toplumsal kalıplara direnirsiniz. Kendi ihtiyaçlarınızı utanmadan sahiplendiğinizde derin bir güç bulursunuz.
+  gemini:
+    keynote: Susturulamayan ses
+    summary: Düşüncelerinizi söylemek ve merakınızı yaşamak konusunda kısıtlamalara direnirsiniz. Sesinizi özgürce kullandığınızda etkileyici bir güç kazanırsınız.
+  cancer:
+    keynote: Duygusal özgürlük
+    summary: Hep bakım veren olma beklentisine ve duygusal bağımlılığa karşı içsel bir direnç taşıyabilirsiniz. Kendi ihtiyaçlarınızı da gözettiğinizde gerçek bir şefkat gücü bulursunuz.
+  leo:
+    keynote: Parlamaktan çekinmeyen
+    summary: Görünür olmak ve takdir istemek konusunda bastırılmış bir arzu taşıyabilirsiniz. Işığınızı utanmadan gösterdiğinizde büyüleyici bir güç ortaya çıkar.
+  virgo:
+    keynote: Kusursuzluğa başkaldırı
+    summary: Kusursuz olma baskısına ve hizmet etme beklentisine karşı içsel bir direnç taşırsınız. Kendi kurallarınızı belirlediğinizde özgürleşirsiniz.
+  libra:
+    keynote: İlişkide eşitlik talebi
+    summary: İlişkilerde uyum uğruna kendinizi silmeye karşı güçlü bir direnç taşırsınız. Eşitliği talep ettiğinizde ilişkileriniz de sağlıklı hâle gelir.
+  scorpio:
+    keynote: Yoğunluğun gücü
+    summary: Tutku, cinsellik ve güç konularında bastırılmaya gelmeyen bir derinliğiniz vardır. Bu yoğunluğu kabul ettiğinizde dönüştürücü bir güce sahip olursunuz.
+  sagittarius:
+    keynote: Özgür düşünce
+    summary: Dogmalara ve size dayatılan inançlara karşı içsel bir isyan taşırsınız. Kendi hakikatinizi aradığınızda ilham veren bir güç bulursunuz.
+  capricorn:
+    keynote: Otoriteye meydan okuma
+    summary: Kurallara ve otoriteye karşı güçlü bir direnç taşıyabilirsiniz. Kendi otoritenizi kurduğunuzda bu enerji sağlam bir liderliğe dönüşür.
+  aquarius:
+    keynote: Uyumsuz olmanın gücü
+    summary: Topluma uyma baskısına karşı güçlü bir özgürlük arzusu taşırsınız. Farklılığınızı sahiplendiğinizde çevrenize de cesaret verirsiniz.
+  pisces:
+    keynote: Sınırların ötesinde
+    summary: Gerçeklikten kaçma ya da kurban rolüne düşme eğilimiyle içsel bir mücadele yaşayabilirsiniz. Sezgilerinizi sahiplendiğinizde derin bir ruhsal güç bulursunuz.
+houses:
+  1:
+    keynote: Bastırılamayan kişilik
+    summary: Kendinizi olduğunuz gibi gösterme konusunda güçlü bir ihtiyaç taşırsınız. İnsanlar sizde hem çekici hem de tedirgin edici bir yoğunluk görebilir.
+  2:
+    keynote: Değerlerde bağımsızlık
+    summary: Para ve sahiplik konusunda toplumsal kalıplara direnirsiniz. Kendi değer sisteminizi kurduğunuzda güçlenirsiniz.
+  3:
+    keynote: Sözün gücü
+    summary: Söylenmemesi gerekeni söyleme cesaretine sahipsiniz. Sözlerinizi bilinçli kullandığınızda güçlü bir etki yaratırsınız.
+  4:
+    keynote: Ailede bastırılan
+    summary: Aile içinde bastırılmış duygular ya da kurallar size miras kalmış olabilir. Bunları fark ettiğinizde kendi özgür yuvanızı kurarsınız.
+  5:
+    keynote: Tutkunun özgürlüğü
+    summary: Aşkta, hazda ve yaratıcılıkta sınırları zorlama eğiliminiz vardır. Bu tutkuyu yaratıcı ifadeye dönüştürdüğünüzde parlarsınız.
+  6:
+    keynote: Dayatılan düzene direnç
+    summary: Günlük işlerde ve rutinlerde size dayatılan düzene direnirsiniz. Kendi çalışma biçiminizi bulduğunuzda verimli olursunuz.
+  7:
+    keynote: İlişkide güç dengesi
+    summary: İlişkilerde güç ve bağımsızlık temaları öne çıkar. Eşitliği koruduğunuzda yoğun ve dönüştürücü bağlar kurarsınız.
+  8:
+    keynote: Derinlerde saklı güç
+    summary: Tutku, yakınlık ve tabu konularında yoğun bir enerji taşırsınız. Bu enerjiyi kabul ettiğinizde derin bir dönüşüm yaşarsınız.
+  9:
+    keynote: İnançta isyan
+    summary: Size öğretilen inançları sorgulama ve kendi yolunuzu arama ihtiyacı duyarsınız. Bu arayış sizi özgün bir bilgeliğe taşır.
+  10:
+    keynote: Toplumsal kalıplara meydan okuma
+    summary: Kariyerinizde ve toplumdaki yerinizde kalıplara uymayı reddedebilirsiniz. Kendi yolunuzu çizdiğinizde etkileyici bir lider olursunuz.
+  11:
+    keynote: Grupta farklı ses
+    summary: Topluluk içinde aykırı ve özgür bir ses olabilirsiniz. Farklılığınız grubun değişmesine katkı sağlar.
+  12:
+    keynote: Bilinçaltındaki gölge
+    summary: Bastırılmış arzular ve korkular bilinçaltınızda güçlü bir yer tutar. İçsel çalışma bu gölgeyi bir güç kaynağına dönüştürür.

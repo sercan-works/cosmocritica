@@ -1,0 +1,77 @@
+# Jüpiter burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: jupiter
+status: review
+signs:
+  aries:
+    keynote: Cesaretle büyüyen
+    summary: Fırsatlar en çok inisiyatif aldığınızda ve yeni bir şey başlattığınızda gelir. İyimserliğiniz başkalarını da harekete geçirir; acelecilik ise şansınızı zorlayabilir.
+  taurus:
+    keynote: Bereketi sabırla çoğaltan
+    summary: Kalıcı değer ve maddi güvence oluşturma konusunda şanslısınız. Sabırlı yatırımlar ve hayattan keyif almak sizi büyütür.
+  gemini:
+    keynote: Bilgiyle genişleyen
+    summary: Öğrenmek, iletişim kurmak ve bağlantılar oluşturmak fırsatlarınızı artırır. Merakınız sizi pek çok kapıya taşır; derinleştikçe bilgi bilgeliğe dönüşür.
+  cancer:
+    keynote: Şefkatle büyüyen
+    summary: Aile, yuva ve duygusal bağlar hayatınıza bereket getirir. Başkalarını beslemek ve korumak size de iyi gelir.
+  leo:
+    keynote: Cömert ve parlak
+    summary: Yaratıcılık ve kendinizi ifade etmek size fırsatlar getirir. Cömertliğiniz ve sıcaklığınız insanları size çeker.
+  virgo:
+    keynote: Emek ve özenle gelen bereket
+    summary: Ayrıntılara özen, çalışkanlık ve faydalı olmak büyümenizin anahtarıdır. Küçük ama düzenli adımlar büyük sonuçlar doğurur.
+  libra:
+    keynote: İlişkilerle büyüyen
+    summary: Ortaklıklar, işbirlikleri ve uyumlu ilişkiler size şans getirir. Adalet duygunuz ve diplomasiniz kapılar açar.
+  scorpio:
+    keynote: Derinlikte bereket bulan
+    summary: Dönüşüm, araştırma ve ortak kaynaklar alanında büyürsünüz. Krizleri fırsata çevirme yeteneğiniz güçlüdür.
+  sagittarius:
+    keynote: Ufukları sınırsız
+    summary: Seyahat, felsefe, eğitim ve inanç sizi büyüten alanlardır. Doğal bir iyimserliğiniz ve şansınız vardır; abartmamaya dikkat edin.
+  capricorn:
+    keynote: Emekle kazanılan başarı
+    summary: Fırsatlar disiplin, sabır ve sorumluluk aldıkça gelir. Gerçekçi hedefler kalıcı ve sağlam bir büyüme sağlar.
+  aquarius:
+    keynote: Yenilikle genişleyen
+    summary: Topluluklar, dostluklar ve yenilikçi fikirler size fırsat getirir. İnsanlara fayda sağlayan projelerde şanslısınız.
+  pisces:
+    keynote: Şefkatle büyüyen ruh
+    summary: Sezgi, merhamet ve ruhsal arayış hayatınıza bereket getirir. Başkalarına yardım ettikçe kendiniz de büyürsünüz.
+houses:
+  1:
+    keynote: İyimser ve cömert bir duruş
+    summary: Sıcak, iyimser ve güven veren bir izlenim bırakırsınız. Hayata açık yaklaşımınız size fırsatlar getirir.
+  2:
+    keynote: Bereketli kaynaklar
+    summary: Para ve kaynaklar konusunda genellikle şanslısınız. Cömertliğiniz kadar harcamalarınızı da dengelemek önemlidir.
+  3:
+    keynote: Öğrenmekle genişleyen
+    summary: Eğitim, yazı ve iletişim alanlarında fırsatlarınız boldur. Kardeşler ve yakın çevre size destek olur.
+  4:
+    keynote: Bereketli bir yuva
+    summary: Aile ve ev hayatınız size koruma ve bolluk sağlar. Geniş bir ev ya da kalabalık bir aile hayaliniz olabilir.
+  5:
+    keynote: Neşe ve yaratıcılıkta şanslı
+    summary: Yaratıcılık, aşk, eğlence ve çocuklar hayatınıza mutluluk getirir. Kendinizi ifade ettikçe fırsatlar çoğalır.
+  6:
+    keynote: İşte bereket
+    summary: Çalışma hayatınızda destek ve fırsatlar bulursunuz. Sağlığınız genellikle güçlüdür; aşırılıklardan kaçınmak önemlidir.
+  7:
+    keynote: İlişkilerde şanslı
+    summary: Ortaklıklar ve evlilik size büyüme ve fırsat getirir. Cömert ve destekleyici partnerler hayatınıza girebilir.
+  8:
+    keynote: Ortak kaynaklarla gelen bolluk
+    summary: Miras, ortak yatırımlar ya da partnerinizin kaynakları size fayda sağlayabilir. Derin dönüşümlerden güçlenerek çıkarsınız.
+  9:
+    keynote: Bilgelik yolunda
+    summary: Yüksek eğitim, seyahat, felsefe ve inanç alanlarında doğal bir şansınız var. Öğretmek ve keşfetmek sizi büyütür.
+  10:
+    keynote: Kariyerde yükselen
+    summary: Mesleğinizde tanınma ve başarı potansiyeliniz yüksektir. İtibarınız ve sorumluluklarınız zamanla genişler.
+  11:
+    keynote: Dostlarla gelen fırsatlar
+    summary: Geniş ve destekleyici bir sosyal çevreniz olabilir. Arkadaşlarınız ve gruplar hayallerinize ulaşmanızda yardımcı olur.
+  12:
+    keynote: Görünmez bir koruma
+    summary: Zor zamanlarda görünmez bir destek hissedersiniz. Ruhsal uğraşlar, yardım çalışmaları ve içe dönüş size huzur ve bilgelik getirir.

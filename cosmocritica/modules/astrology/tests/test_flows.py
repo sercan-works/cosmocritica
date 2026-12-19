@@ -75,13 +75,29 @@ def test_natal_post_redirects_to_chart_page(client, cities):
     page = client.get(response["Location"])
     assert page.status_code == 200
     html = page.content.decode()
-    for key in ("sun", "moon", "asc", "ruler", "element", "modality"):
-        assert f'data-attr="{key}"' in html
+    # The default view is the plain-language reading.
+    for key in ("sun", "moon", "asc"):
+        assert f'data-trio="{key}"' in html
+    for key in ("ruler", "element", "modality"):
+        assert f'data-fact="{key}"' in html
     assert 'class="wheel ' in html
     assert html.count('class="wh-body"') == 14
-    assert "data-houses" in html
-    assert "data-aspects" in html
+    assert html.count("data-placement=") == 14  # 10 planets, Chiron, Lilith, ASC, MC
+    assert "data-nodes" in html
+    assert html.count('class="house-card"') == 12
     assert "İkizler" in html  # Sun in Gemini
+    assert "15.06.1985 · 14:30 · İzmir" in html
+    assert "data-aspects" not in html  # the tables live on the technical view
+    assert 'class="wh-aspect wh-aspect--' not in html  # and so do the wheel's aspect lines
+    assert f'href="{chart.get_absolute_url()}?teknik"' in html
+
+    technical = client.get(chart.get_absolute_url() + "?teknik").content.decode()
+    for key in ("sun", "moon", "asc", "ruler", "element", "modality"):
+        assert f'data-attr="{key}"' in technical
+    assert "data-houses" in technical
+    assert "data-aspects" in technical
+    assert 'aria-current="page">Teknik ayrıntılar' in technical
+    assert 'class="wh-aspect wh-aspect--' in technical
 
 
 def test_invalid_form_is_422_and_logs_field_names_only(client, cities):
@@ -108,9 +124,15 @@ def test_unknown_birth_time_has_no_houses_and_scans_signs_only(client, cities):
     assert natal.uncertainty["samples"] == 360
     assert all(key.startswith("sign:") for key in natal.uncertainty["attributes"])
     html = client.get(response["Location"]).content.decode()
-    assert "data-houses" not in html
+    assert "data-house-list" not in html
+    assert 'id="yukselen"' not in html
     assert 'class="wh-cusp"' not in html
-    assert "bilinmiyor (öğlen 12:00 ile hesaplandı)" in html
+    assert "saat bilinmiyor" in html
+    assert "Yükselen burcu bulmak için doğum saati gerekir." in html
+    assert 'data-part="house"' not in html
+    technical = client.get(response["Location"] + "?teknik").content.decode()
+    assert "data-houses" not in technical
+    assert "bilinmiyor (öğlen 12:00 ile hesaplandı)" in technical
 
 
 def test_moon_changing_sign_during_an_unknown_day_is_shown(client, cities):
@@ -122,9 +144,12 @@ def test_moon_changing_sign_during_an_unknown_day_is_shown(client, cities):
     moon = {o["value"] for o in natal.uncertainty["attributes"]["sign:moon"]}
     assert moon == {"taurus", "gemini"}
     assert natal.time_certain is False
-    html = client.get(Chart.objects.get().get_absolute_url()).content.decode()
-    assert "Doğum saatine göre değişenler" in html
-    assert "Ay burcu" in html
+    url = Chart.objects.get().get_absolute_url()
+    html = client.get(url).content.decode()
+    assert "Doğum saatine göre değişebilir: İkizler %59 · Boğa %41" in html  # under the Moon
+    technical = client.get(url + "?teknik").content.decode()
+    assert "Doğum saatine göre değişenler" in technical
+    assert "Ay burcu" in technical
 
 
 def test_approximate_time_scans_rising_sign_and_houses(client, cities):
@@ -145,7 +170,7 @@ def test_polar_birth_falls_back_to_porphyry(client, cities):
     assert response.status_code == 302
     natal = PersonNatal.objects.get()
     assert (natal.house_system, natal.house_system_used) == ("placidus", "porphyry")
-    html = client.get(response["Location"]).content.decode()
+    html = client.get(response["Location"] + "?teknik").content.decode()
     assert "Porphyry kullanıldı" in html
 
 

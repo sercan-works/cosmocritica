@@ -1,0 +1,77 @@
+# Neptün burçlarda (kuşak teması) ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: neptune
+status: review
+signs:
+  aries:
+    keynote: Cesur idealler
+    summary: Yeni başlangıçları ve bireysel cesareti idealize eden bir kuşaktasınız. Hayallerinizi eyleme dönüştürme isteğiniz güçlüdür.
+  taurus:
+    keynote: Doğa ve güzellik hayali
+    summary: Doğaya, sanata ve huzurlu bir yaşama dair ortak hayalleri olan bir kuşaktasınız. Maddi olanda ruhsal bir anlam ararsınız.
+  gemini:
+    keynote: Hayal gücüyle iletişim
+    summary: Söz, hikâye ve bilgi yoluyla ilham arayan bir kuşaktasınız. Fikirlerin büyüsüne ve iletişimin gücüne inanırsınız.
+  cancer:
+    keynote: Yuva ve aidiyet hayali
+    summary: Aile, vatan ve aidiyet duygusunu idealize eden bir kuşaktasınız. Duygusal güvenliğe dair derin bir özlem taşırsınız.
+  leo:
+    keynote: Yaratıcılığın büyüsü
+    summary: Sanatı, sahneyi ve romantizmi idealize eden bir kuşaktasınız. Kendini ifade etmeyi ilham verici bir güç olarak görürsünüz.
+  virgo:
+    keynote: Hizmette ideal
+    summary: Çalışmayı, şifayı ve faydalı olmayı idealize eden bir kuşaktasınız. Düzen ile şefkati birleştirmeye çalışırsınız.
+  libra:
+    keynote: İdeal ilişki arayışı
+    summary: Aşkı, uyumu ve barışı idealize eden bir kuşaktasınız. İlişkilerde ruhsal bir ortaklık hayali taşırsınız.
+  scorpio:
+    keynote: Derinliklere dalış
+    summary: Psikolojiyi, gizemi ve dönüşümü keşfetmek isteyen bir kuşaktasınız. Yüzeyin ardındaki gerçeği arama isteğiniz güçlüdür.
+  sagittarius:
+    keynote: Anlam ve özgürlük arayışı
+    summary: İnançta, yolculukta ve felsefede ilham arayan bir kuşaktasınız. Farklı kültürler ve ruhsal öğretiler size çekici gelir.
+  capricorn:
+    keynote: Gerçekçi hayaller
+    summary: Kurumlar, başarı ve düzen hakkındaki idealleri sorgulayan bir kuşaktasınız. Hayallerinizi somut ve kalıcı hâle getirmek istersiniz.
+  aquarius:
+    keynote: İnsanlık için hayaller
+    summary: Teknoloji, topluluk ve kolektif idealler konusunda ilham dolu bir kuşaktasınız. Daha adil ve birbirine bağlı bir dünya hayal edersiniz.
+  pisces:
+    keynote: Sınırsız empati ve sezgi
+    summary: Sanat, maneviyat ve şefkat konusunda son derece hassas bir kuşaktasınız. Sezgileriniz güçlüdür; sınırlarınızı korumayı öğrenmek önemlidir.
+houses:
+  1:
+    keynote: Gizemli ve etkileyici
+    summary: Çevrenize gizemli, yumuşak ve değişken bir izlenim bırakırsınız. İnsanlar size kendi hayallerini yansıtabilir; kim olduğunuzu netleştirmek önemlidir.
+  2:
+    keynote: Parayla ilişkide sezgi
+    summary: Para ve değerler konusunda idealist ya da dağınık olabilirsiniz. Sanat ve ruhsal alanlar kazanç kaynağınız olabilir; somut planlama önemlidir.
+  3:
+    keynote: Şiirsel bir zihin
+    summary: Düşünceleriniz sezgisel ve hayal doludur. Yazı, müzik ve sanat aracılığıyla iletişim kurmakta yeteneklisiniz.
+  4:
+    keynote: Hayaldeki yuva
+    summary: Ev ve aile konusunda idealize edilmiş bir özlem taşıyabilirsiniz. Huzurlu ve ruhsal bir yuva sizin için önemlidir.
+  5:
+    keynote: İlhamla yaratan
+    summary: Yaratıcılığınız sınırsız ve sanatsaldır. Aşkta romantik ve idealistsiniz; karşınızdaki gerçek insanı görmeye özen gösterin.
+  6:
+    keynote: Şifa ve hizmet
+    summary: Başkalarına yardım etmek ve şifa vermek size anlam verir. Düzenli bir rutin enerjinizi dengelemek için önemlidir.
+  7:
+    keynote: İdeal partner arayışı
+    summary: İlişkilerde ruhsal bir bağ ve koşulsuz sevgi ararsınız. Partnerinizi idealize etmemek ve sınırları korumak önemlidir.
+  8:
+    keynote: Ruhsal derinlik
+    summary: Yakınlıkta ruhsal bir birleşme ararsınız. Ortak kaynaklar konusunda dikkatli ve net olmak önemlidir.
+  9:
+    keynote: Maneviyata açılan
+    summary: İnanç, felsefe ve ruhsal arayış hayatınızda büyük yer tutar. Uzak yerler ve farklı kültürler size ilham verir.
+  10:
+    keynote: İlham veren bir kariyer
+    summary: Sanat, şifa ya da yardım alanında bir kariyer size uygun olabilir. Mesleki hedeflerinizi netleştirmek önemlidir.
+  11:
+    keynote: İdealist dostluklar
+    summary: Ortak hayalleri olan topluluklara çekilirsiniz. Arkadaşlarınızı seçerken sezgilerinize ve gerçeklere birlikte bakın.
+  12:
+    keynote: Derin sezgi ve maneviyat
+    summary: Bilinçaltınızla güçlü bir bağınız vardır; rüyalar ve sezgiler size yol gösterir. Yalnız kalmak ve ruhsal uğraşlar sizi yeniler.

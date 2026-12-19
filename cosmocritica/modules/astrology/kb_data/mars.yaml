@@ -1,0 +1,77 @@
+# Mars burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: mars
+status: review
+signs:
+  aries:
+    keynote: Ateşli, cesur ve hızlı
+    summary: Harekete geçmek size doğal gelir; zorluklar karşısında geri adım atmazsınız. Enerjiniz yüksektir; sabırsızlığı ve ani öfkeyi yönetmek gücünüzü daha verimli kılar.
+  taurus:
+    keynote: Yavaş ama durdurulamaz
+    summary: Enerjinizi sabırla ve kararlılıkla kullanırsınız; bir işe başladığınızda sonuna kadar götürürsünüz. Kolay kızmazsınız ama kızdığınızda zor yatışırsınız.
+  gemini:
+    keynote: Zihinsel ve çevik enerji
+    summary: Enerjinizi fikirlere, sözlere ve aynı anda birçok işe dağıtırsınız. Tartışmada hızlı ve etkilisiniz; tek bir hedefe odaklanmak başarınızı artırır.
+  cancer:
+    keynote: Koruyarak savaşan
+    summary: En güçlü hâlinize sevdiklerinizi korurken ulaşırsınız. Öfkenizi doğrudan değil dolaylı yollardan gösterebilirsiniz; duygularınızı açıkça söylemek enerjinizi özgürleştirir.
+  leo:
+    keynote: Gururlu ve yaratıcı güç
+    summary: Enerjinizi tutkuyla ve sahne ışığında kullanırsınız; liderlik etmek size yakışır. Cömert ve cesursunuz; gururunuz incindiğinde tepkiniz büyük olabilir.
+  virgo:
+    keynote: Verimli ve titiz çalışan
+    summary: Enerjinizi planlı, düzenli ve faydalı işlere yönlendirirsiniz. Becerikli ve çalışkansınız; mükemmeliyetçilik ve kaygı enerjinizi tüketmesin.
+  libra:
+    keynote: Diplomatik mücadele
+    summary: Mücadeleyi adalet ve denge adına yaparsınız; doğrudan çatışma yerine uzlaşmayı tercih edersiniz. İsteğinizi açıkça ortaya koymak, ertelemekten daha iyi sonuç verir.
+  scorpio:
+    keynote: Yoğun, stratejik ve dirençli
+    summary: Enerjinizi derin bir odak ve sarsılmaz bir kararlılıkla kullanırsınız. Zorluklar karşısında dayanıklısınız; gücünüzü kontrol için değil dönüşüm için kullanmak sizi yüceltir.
+  sagittarius:
+    keynote: Maceracı ve coşkulu
+    summary: Enerjiniz özgürlük, keşif ve bir amaç uğruna harekete geçer. İyimser ve cesursunuz; aceleci davranmak yerine plan yapmak sizi hedefinize daha hızlı ulaştırır.
+  capricorn:
+    keynote: Disiplinli ve hırslı
+    summary: Enerjinizi uzun vadeli hedeflere, stratejiyle ve sabırla yönlendirirsiniz. Dayanıklı ve kararlısınız; çalışmaya ara verip dinlenmeyi de öğrenmek önemlidir.
+  aquarius:
+    keynote: Sıra dışı ve bağımsız eylem
+    summary: Enerjiniz yenilik, özgürlük ve ortak idealler için harekete geçer. Kendi yolunuzda ilerlemek istersiniz; isyan etmek ile değişim yaratmak arasındaki farkı gözetin.
+  pisces:
+    keynote: Sezgiyle hareket eden
+    summary: Enerjiniz dalgalı ve sezgiseldir; bir ideale ya da başkalarına yardım etmeye yöneldiğinde güçlenir. Doğrudan çatışmadan kaçınabilirsiniz; sınır koymak gücünüzü korur.
+houses:
+  1:
+    keynote: Enerjisiyle öne çıkan
+    summary: Atılgan, cesur ve rekabetçi bir izlenim bırakırsınız. Hayata doğrudan dalarsınız; fiziksel hareket enerjinizi dengeler.
+  2:
+    keynote: Kazanmak için çalışan
+    summary: Enerjinizi maddi güvence ve kaynak oluşturmak için kullanırsınız. Para kazanmak için çok çalışabilirsiniz; ani harcamalara dikkat edin.
+  3:
+    keynote: Sözleriyle mücadele eden
+    summary: Tartışmalarda hızlı ve keskinsiniz; fikirlerinizi tutkuyla savunursunuz. Yakın çevreyle sürtüşmeler olabilir; sözlerinizin etkisini gözetin.
+  4:
+    keynote: Evinde enerjik
+    summary: Aile ve ev hayatınız hareketli ve canlıdır. Evinizi kendi ellerinizle kurmak size iyi gelir; ailedeki gerginlikleri açık konuşarak çözmek önemlidir.
+  5:
+    keynote: Tutkuyla yaratan
+    summary: Spor, oyun, aşk ve yaratıcılık enerjinizi en iyi aktardığınız alanlardır. Romantik ilişkilerde tutkulu ve girişkensiniz.
+  6:
+    keynote: Çalışkan ve üretken
+    summary: İş hayatınızda yüksek bir enerji ve çalışma gücü gösterirsiniz. Fiziksel aktivite sağlığınız için önemlidir; aşırı çalışmaya dikkat edin.
+  7:
+    keynote: İlişkide tutkulu
+    summary: Hareketli, enerjik ve güçlü partnerler sizi çeker. İlişkilerde tutku da sürtüşme de olabilir; çatışmayı birlikte büyümek için kullanabilirsiniz.
+  8:
+    keynote: Derin ve yoğun güç
+    summary: Tutkularınız yoğundur ve krizlerde büyük bir güç gösterirsiniz. Ortak kaynaklar ve yakınlık konularında güçlü istekleriniz vardır.
+  9:
+    keynote: İnançları için savaşan
+    summary: İnandığınız fikirleri tutkuyla savunursunuz. Macera, seyahat ve öğrenmek enerjinizi canlandırır.
+  10:
+    keynote: Hedefe kilitlenen
+    summary: Kariyerinizde hırslı, rekabetçi ve girişkensiniz. Liderlik etmek ve kendi işinizi yönetmek size uygun olabilir.
+  11:
+    keynote: Topluluğu harekete geçiren
+    summary: Grup içinde öncü ve harekete geçiren kişi olabilirsiniz. Ortak bir amaç için mücadele etmek size enerji verir.
+  12:
+    keynote: Gücünü içten yöneten
+    summary: Enerjinizi çoğu zaman perde arkasında kullanırsınız. Öfkeyi bastırmak yerine spor, meditasyon ya da yaratıcı işlerle dönüştürmek size iyi gelir.

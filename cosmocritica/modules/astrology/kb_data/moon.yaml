@@ -1,0 +1,77 @@
+# Ay burçlarda ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: moon
+status: review
+signs:
+  aries:
+    keynote: Hızlı alevlenen, çabuk geçen duygular
+    summary: Duygularınızı anında ve doğrudan yaşarsınız; içinizde tutmak size göre değildir. Bağımsız hareket edebildiğinizde güvende hissedersiniz; öfkenin altındaki kırgınlığı fark etmek ilişkilerinizi kolaylaştırır.
+  taurus:
+    keynote: Huzur ve istikrar arayan bir iç dünya
+    summary: Tanıdık ortamlar, güzel yemekler, dokunuş ve düzen sizi sakinleştirir. Duygusal olarak sadık ve dengelisiniz; değişimle karşılaştığınızda kendinize uyum için zaman tanıyın.
+  gemini:
+    keynote: Konuşarak rahatlayan bir kalp
+    summary: Duygularınızı anlamak için onları kelimelere dökmeye ihtiyaç duyarsınız. Sohbet ve zihinsel uyarım sizi besler; bazen hissetmek yerine düşünmeye kaçabilirsiniz.
+  cancer:
+    keynote: Derin, şefkatli ve koruyucu
+    summary: Duygularınız güçlü, sezgileriniz keskindir; sevdiklerinizi beslemek size iyi gelir. Güvende hissetmek için sıcak bir yuvaya ve duygusal yakınlığa ihtiyaç duyarsınız.
+  leo:
+    keynote: Sevilmek ve görülmek isteyen bir kalp
+    summary: Duygularınızı sıcak, cömert ve göz önünde ifade edersiniz. Takdir edildiğinizde çiçek açarsınız; ilgi görmediğinizde incinmeniz doğaldır ve bunu dile getirmek sizi rahatlatır.
+  virgo:
+    keynote: Düzenle huzur bulan
+    summary: İşler yolunda ve her şey yerli yerinde olduğunda içiniz rahatlar. Sevginizi yardım ederek ve ilgilenerek gösterirsiniz; kaygıyı fazla düşünmek yerine bedeninizle yatıştırmayı deneyin.
+  libra:
+    keynote: Uyum ve yakınlık arayan
+    summary: Duygusal dengeniz, çevrenizdeki uyuma ve ilişkilerinizin huzuruna bağlıdır. Çatışmadan kaçınmak isteyebilirsiniz; ihtiyacınızı açıkça söylemek ilişkileri daha da güçlendirir.
+  scorpio:
+    keynote: Yoğun ve derin hisseden
+    summary: Duygularınızı tam ve yoğun yaşarsınız; yüzeysel bağlar sizi doyurmaz. Güven duymadan açılmazsınız; kırgınlıkları bırakabildiğinizde içsel gücünüz katlanır.
+  sagittarius:
+    keynote: Özgürlükle nefes alan bir ruh
+    summary: Hareket, keşif ve iyimserlik size duygusal güç verir. Kısıtlandığınızda daralırsınız; zor duygulardan hemen kaçmak yerine onlarla biraz kalmak sizi derinleştirir.
+  capricorn:
+    keynote: Duygularını kontrol altında tutan
+    summary: Duygularınızı ciddiyetle ve çoğu zaman içinizde yaşarsınız. Sorumluluk ve düzen size güven verir; zayıf görünmekten korkmadan destek istemek sizi hafifletir.
+  aquarius:
+    keynote: Bağımsız ve gözlemci bir iç dünya
+    summary: Duygularınıza biraz mesafeden, anlamaya çalışarak bakarsınız. Özgürlüğünüze saygı duyulduğunda yakınlaşırsınız; hislerinizi kişisel bir ihtiyaç olarak kabul etmek sizi rahatlatır.
+  pisces:
+    keynote: Sınırsız empati, derin hassasiyet
+    summary: Başkalarının duygularını kendi duygularınız gibi hissedebilirsiniz. Sanat, müzik ve yalnız kalınan anlar sizi besler; enerjinizi korumak için sınır koymayı öğrenmek önemlidir.
+houses:
+  1:
+    keynote: Duyguları yüzünden okunan
+    summary: Hisleriniz dışarıya kolayca yansır; çevreniz ruh halinizi hemen fark eder. Duygusal tepkileriniz kişiliğinizin belirgin bir parçasıdır.
+  2:
+    keynote: Güvenceyle rahatlayan
+    summary: Maddi güven ve sahip olduklarınız duygusal huzurunuzu doğrudan etkiler. Kazancınız ve harcamalarınız ruh halinize göre dalgalanabilir.
+  3:
+    keynote: Konuşarak sakinleşen
+    summary: Duygularınızı yazarak, konuşarak ve paylaşarak işlersiniz. Kardeşler ve yakın çevre duygusal hayatınızda önemli bir yer tutar.
+  4:
+    keynote: Yuvasında kök salan
+    summary: Ev ve aile, duygusal güvenliğinizin tam merkezidir. Kendi yuvanızı kurmak ve onu sıcak tutmak size derin bir huzur verir.
+  5:
+    keynote: Yaratarak ve severek beslenen
+    summary: Oyun, yaratıcılık, romantizm ve çocuklar sizi duygusal olarak besler. Hislerinizi ifade edebildiğinizde kendinizi canlı hissedersiniz.
+  6:
+    keynote: Rutinle dengelenen
+    summary: Günlük düzen ve faydalı bir iş duygusal dengenizi korur. Stres bedeninize kolay yansıyabilir; sağlıklı alışkanlıklar ruh halinizi de iyileştirir.
+  7:
+    keynote: Yakınlığa ihtiyaç duyan
+    summary: Duygusal doyumu büyük ölçüde ilişkilerinizde ararsınız. Partnerinizle güçlü bir bağ size güven verir; kendi ihtiyaçlarınızı da gözetmeyi unutmayın.
+  8:
+    keynote: Derin bağlarda yoğunlaşan
+    summary: Duygularınız yoğundur ve yakınlıkta tam bir güven ararsınız. Kriz anlarında beklenmedik bir dayanıklılık gösterirsiniz.
+  9:
+    keynote: Ufuk açtıkça rahatlayan
+    summary: Yolculuklar, öğrenmek ve bir inanç sistemi duygusal güvenliğinizi destekler. Hayata anlam yükleyebildiğinizde huzur bulursunuz.
+  10:
+    keynote: Duygularını işine taşıyan
+    summary: Toplumdaki yeriniz ve kariyeriniz duygusal olarak sizin için çok önemlidir. İnsanlarla ilgilenen ve bakım veren rollerde parlayabilirsiniz.
+  11:
+    keynote: Dostlarıyla beslenen
+    summary: Arkadaşlarınız sizin için ikinci bir aile gibidir. Bir topluluğa ait olmak ve ortak hayaller kurmak duygusal huzurunuzu artırır.
+  12:
+    keynote: Duygularını içinde yaşayan
+    summary: Hislerinizi çoğu zaman kimseye göstermeden yaşarsınız. Yalnız kalmak, rüyalar ve içe dönüş sizi yeniler; duygularınızı bastırmak yerine güvendiğiniz biriyle paylaşın.

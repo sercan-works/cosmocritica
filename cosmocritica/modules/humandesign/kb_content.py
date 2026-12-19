@@ -27,21 +27,17 @@ Incarnation crosses and their families get Turkish titles generated from
 
 from __future__ import annotations
 
-import hashlib
-import json
 from collections import Counter
-from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
-from django.conf import settings
 from django.db import transaction
 from django.utils import timezone, translation
-from modeltranslation.translator import translator
 
 from cosmocritica.core.markdown import render_markdown
 from cosmocritica.kb.models import KBStatus
+from cosmocritica.kb.seeding import lang, text_fields, text_hash
 
 from . import labels as L
 from . import models as m
@@ -55,20 +51,6 @@ CHILDREN = {
     "lines": (m.GateLine, "gate", "line"),
     "options": (m.VariableOption, "variable", "key"),
 }
-
-
-def lang() -> str:
-    return settings.MODELTRANSLATION_DEFAULT_LANGUAGE
-
-
-def text_fields(model) -> tuple[str, ...]:
-    """The model's translatable text fields (the ones the seed may write)."""
-    return tuple(sorted(translator.get_options_for_model(model).all_fields))
-
-
-def text_hash(obj, fields: Iterable[str]) -> str:
-    payload = {f: getattr(obj, f"{f}_{lang()}") or "" for f in fields}
-    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 @dataclass

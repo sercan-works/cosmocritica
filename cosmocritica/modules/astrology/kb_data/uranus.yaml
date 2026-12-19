@@ -1,0 +1,77 @@
+# Uranüs burçlarda (kuşak teması) ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: uranus
+status: review
+signs:
+  aries:
+    keynote: Öncü bir kuşağın cesareti
+    summary: Bağımsızlık ve yeni başlangıçlar konusunda atak bir kuşağa aitsiniz. Bireysel cesaret ve öncülük, kuşağınızın değişim gücüdür.
+  taurus:
+    keynote: Değerleri yeniden tanımlayan kuşak
+    summary: Para, doğa ve maddi güvence konusundaki alışılmış anlayışı değiştiren bir kuşaktasınız. Kalıcı olanı yenilikle birleştirmek sizin için önemlidir.
+  gemini:
+    keynote: İletişimde devrim
+    summary: İletişim, bilgi ve öğrenme biçimlerinde yenilikleri benimseyen bir kuşaktasınız. Zihinsel özgürlük ve farklı fikirler sizin için değerlidir.
+  cancer:
+    keynote: Aile kavramını değiştiren
+    summary: Aile, yuva ve aidiyet konusunda geleneksel kalıpları sorgulayan bir kuşaktasınız. Kendi seçtiğiniz aile ve özgür bir yuva anlayışı size yakındır.
+  leo:
+    keynote: Kendini özgürce ifade eden kuşak
+    summary: Yaratıcılık, aşk ve bireysel ifade alanında kalıpları kıran bir kuşaktasınız. Özgün olmak ve kendinizi cesurca göstermek önemlidir.
+  virgo:
+    keynote: Çalışma ve sağlıkta yenilik
+    summary: İş, sağlık ve günlük yaşam düzenine yenilik getiren bir kuşaktasınız. Teknolojiyi ve yeni yöntemleri pratik hayata uygulamakta başarılısınız.
+  libra:
+    keynote: İlişkileri yeniden tanımlayan
+    summary: Evlilik ve ortaklık kavramlarını sorgulayan, eşitlik arayan bir kuşaktasınız. İlişkide özgürlük ve karşılıklı saygı sizin için vazgeçilmezdir.
+  scorpio:
+    keynote: Tabuları yıkan kuşak
+    summary: Güç, cinsellik ve dönüşüm konularındaki tabuları sarsan bir kuşaktasınız. Derin psikolojik değişimlere cesaretle yaklaşırsınız.
+  sagittarius:
+    keynote: İnançta özgürlük
+    summary: İnanç, eğitim ve dünya görüşü konusunda sınırları genişleten bir kuşaktasınız. Küresel düşünmek ve farklı kültürleri keşfetmek size doğal gelir.
+  capricorn:
+    keynote: Yapıları dönüştüren kuşak
+    summary: Kurumlar, otorite ve iş dünyasında köklü değişimler gerçekleştiren bir kuşaktasınız. Geleneği yenilikle birleştirme gücünüz vardır.
+  aquarius:
+    keynote: Geleceği kuran kuşak
+    summary: Teknoloji, topluluk ve insanlık idealleri konusunda ileri görüşlü bir kuşaktasınız. Özgünlük ve kolektif dönüşüm sizin doğanızda vardır.
+  pisces:
+    keynote: Ruhsal uyanışın kuşağı
+    summary: Sanat, maneviyat ve kolektif bilinç alanında yenilikler getiren bir kuşaktasınız. Sezgi ve hayal gücünü yeni yollarla ifade edersiniz.
+houses:
+  1:
+    keynote: Sıra dışı ve özgün
+    summary: Kişiliğiniz alışılmışın dışındadır; bağımsızlığınız hemen fark edilir. Kendinizi zaman zaman yeniden icat etme ihtiyacı duyarsınız.
+  2:
+    keynote: Kazançta dalgalanma ve yenilik
+    summary: Para ve kaynaklar konusunda beklenmedik iniş çıkışlar yaşayabilirsiniz. Yenilikçi ve sıra dışı yollarla kazanç sağlama potansiyeliniz vardır.
+  3:
+    keynote: Parlak ve sıra dışı fikirler
+    summary: Zihniniz hızlı, özgün ve yenilikçidir; ani içgörüler yaşarsınız. Alışılmadık öğrenme yöntemleri size daha uygundur.
+  4:
+    keynote: Alışılmadık bir yuva
+    summary: Ev ve aile hayatınızda değişkenlik ya da sıra dışı düzenler olabilir. Özgürlüğünüzü kısıtlamayan bir yuva ararsınız.
+  5:
+    keynote: Aşkta ve yaratıcılıkta sürpriz
+    summary: Romantik ilişkileriniz beklenmedik ve heyecan verici olabilir. Yaratıcılığınız özgün ve deneyseldir.
+  6:
+    keynote: Esnek çalışma ihtiyacı
+    summary: Katı rutinler size göre değildir; özgür ve değişken bir iş düzeni ararsınız. Teknoloji ve yenilik iş hayatınızda öne çıkabilir.
+  7:
+    keynote: Özgürlük tanıyan ilişkiler
+    summary: İlişkilerde bağımsızlığa ve kişisel alana ihtiyaç duyarsınız. Sıra dışı partnerler ya da alışılmadık ilişki biçimleri size çekici gelebilir.
+  8:
+    keynote: Ani dönüşümler
+    summary: Hayatınızdaki derin değişimler çoğu zaman beklenmedik şekilde gelir. Psikoloji ve gizemli konulara özgün bir bakışınız vardır.
+  9:
+    keynote: Özgür düşünce
+    summary: İnanç ve felsefede kalıpları sorgulayan, kendi yolunu çizen bir anlayışınız vardır. Beklenmedik yolculuklar ve keşifler hayatınızı değiştirebilir.
+  10:
+    keynote: Alışılmadık bir kariyer
+    summary: Kariyerinizde ani değişimler ya da sıra dışı bir meslek söz konusu olabilir. Bağımsız çalışmak ve yenilik yapmak sizi tatmin eder.
+  11:
+    keynote: Topluluğun yenilikçisi
+    summary: Farklı ve özgün insanlardan oluşan bir çevreniz olabilir. Ortak idealler ve gelecek vizyonu sizi harekete geçirir.
+  12:
+    keynote: İç dünyada uyanış
+    summary: Ani sezgiler ve içgörüler yaşayabilirsiniz. Özgürlük ihtiyacınızı bazen gizli tutarsınız; içsel çalışma büyük bir özgürleşme getirir.

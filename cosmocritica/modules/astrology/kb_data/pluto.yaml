@@ -1,0 +1,77 @@
+# Plüton burçlarda (kuşak teması) ve evlerde. Cosmo Critica için özgün Türkçe metin.
+body: pluto
+status: review
+signs:
+  aries:
+    keynote: Bireysel gücün dönüşümü
+    summary: Cesaret ve bireysel irade yoluyla köklü değişimler yaratan bir kuşaktasınız. Yeniden başlama gücünüz büyüktür.
+  taurus:
+    keynote: Değerlerin dönüşümü
+    summary: Para, kaynaklar ve doğayla ilişkide derin bir dönüşüm yaşayan bir kuşaktasınız. Gerçek değerin ne olduğunu yeniden tanımlarsınız.
+  gemini:
+    keynote: Bilginin gücü
+    summary: İletişim ve bilgi aracılığıyla dönüşüm yaratan bir kuşaktasınız. Sözün ve fikrin gücünü derinden hissedersiniz.
+  cancer:
+    keynote: Aile ve köklerde dönüşüm
+    summary: Aile, vatan ve güvenlik kavramlarında köklü değişimler yaşayan bir kuşaktasınız. Duygusal köklerinizle yüzleşmek size güç verir.
+  leo:
+    keynote: Kendini ifade etmenin gücü
+    summary: Bireysel ifade, yaratıcılık ve liderlik alanında dönüşüm getiren bir kuşaktasınız. Kendinizi ortaya koyma isteğiniz güçlüdür.
+  virgo:
+    keynote: Çalışma ve sağlıkta dönüşüm
+    summary: İş, sağlık ve günlük yaşam alışkanlıklarında köklü değişimler getiren bir kuşaktasınız. Arınma ve verimlilik sizin için önemlidir.
+  libra:
+    keynote: İlişkilerde dönüşüm
+    summary: Evlilik, ortaklık ve adalet kavramlarını dönüştüren bir kuşaktasınız. İlişkilerde eşitlik ve derin bağ ararsınız.
+  scorpio:
+    keynote: Derin psikolojik güç
+    summary: Güç, yakınlık ve dönüşüm konularında yoğun bir kuşaktasınız. Krizleri yeniden doğuşa dönüştürme yeteneğiniz güçlüdür.
+  sagittarius:
+    keynote: İnançların dönüşümü
+    summary: Din, eğitim ve dünya görüşünde köklü değişimler yaşayan bir kuşaktasınız. Küresel bir bakış açısı ve anlam arayışı sizi şekillendirir.
+  capricorn:
+    keynote: Yapıların dönüşümü
+    summary: Kurumlarda, otoritede ve ekonomik sistemlerde köklü değişime tanıklık eden bir kuşaktasınız. Gücü sorumlulukla kullanmak sizin dersinizdir.
+  aquarius:
+    keynote: Toplumsal dönüşümün kuşağı
+    summary: Teknoloji ve topluluk yoluyla kolektif dönüşüm yaratan bir kuşaktasınız. Gücün paylaşılması ve özgürlük temel temalarınızdır.
+  pisces:
+    keynote: Ruhsal dönüşüm
+    summary: Maneviyatta, sanatta ve kolektif bilinçte derin bir dönüşüm yaşayan bir kuşaktasınız. Sınırların ötesini hissetme gücünüz büyüktür.
+houses:
+  1:
+    keynote: Yoğun ve etkileyici bir varlık
+    summary: Güçlü ve etkileyici bir enerjiniz vardır; insanlar sizi kolay unutmaz. Hayatınız boyunca kendinizi birkaç kez baştan yaratabilirsiniz.
+  2:
+    keynote: Değerlerde dönüşüm
+    summary: Para ve sahip olduklarınızla ilişkiniz derin dönüşümler geçirir. Kaynakları yönetme ve yeniden yaratma gücünüz büyüktür.
+  3:
+    keynote: Derin ve etkili sözler
+    summary: Sözleriniz ve fikirleriniz güçlü bir etki bırakır. Araştırmak ve gerçeği ortaya çıkarmak size doğal gelir.
+  4:
+    keynote: Köklerde dönüşüm
+    summary: Aile ve çocukluk geçmişiniz derin izler bırakmış olabilir. Bu köklerle yüzleşmek size büyük bir içsel güç kazandırır.
+  5:
+    keynote: Tutkuyla yaratan
+    summary: Aşk ve yaratıcılık sizin için yoğun ve dönüştürücü deneyimlerdir. Kendinizi ifade ettikçe derin bir güç keşfedersiniz.
+  6:
+    keynote: İşte ve sağlıkta dönüşüm
+    summary: Çalışma alışkanlıklarınız ve sağlığınız zaman içinde köklü değişimler geçirebilir. İşinize derin bir odak ve kararlılık getirirsiniz.
+  7:
+    keynote: İlişkilerde derin dönüşüm
+    summary: Yakın ilişkileriniz yoğun ve dönüştürücüdür. Güç dengesine dair farkındalık ilişkilerinizi sağlıklı kılar.
+  8:
+    keynote: Derinliklerin ustası
+    summary: Kriz, yakınlık ve dönüşüm konularında doğal bir gücünüz vardır. Psikoloji ve gizemli konular sizi derinden çeker.
+  9:
+    keynote: İnançta dönüşüm
+    summary: İnancınız ve dünya görüşünüz hayatınız boyunca köklü değişimler geçirebilir. Gerçeği arama isteğiniz güçlüdür.
+  10:
+    keynote: Kariyerde güç
+    summary: Kariyerinizde güçlü bir etki ve liderlik potansiyeliniz vardır. Hedefleriniz uğruna kendinizi dönüştürmekten çekinmezsiniz.
+  11:
+    keynote: Toplulukta dönüştürücü güç
+    summary: Gruplar ve topluluklar içinde dönüştürücü bir rol oynayabilirsiniz. Dostluklarınız yoğun ve derin olabilir.
+  12:
+    keynote: Gizli içsel güç
+    summary: Bilinçaltınızda büyük bir güç saklıdır. İçsel çalışma ve şifa süreçleri sizi derinden dönüştürür.

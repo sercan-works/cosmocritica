@@ -133,3 +133,7 @@ def name_of(key: str) -> str:
 
 def wheel_names() -> dict[str, str]:
     return {key: name_of(key) for vocabulary in (BODIES, ANGLES, SIGNS, ASPECTS) for key in vocabulary}
+
+
+#: Everything that has its own reading text: the bodies plus the Ascendant and the Midheaven.
+TEXT_BODIES: dict[str, Term] = {**BODIES, "asc": ANGLES["asc"], "mc": ANGLES["mc"]}
