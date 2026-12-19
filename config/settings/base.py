@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     # Modules
     "cosmocritica.modules.humandesign",
     "cosmocritica.modules.astrology",
+    "cosmocritica.modules.tarot",
 ]
 
 MIDDLEWARE = [

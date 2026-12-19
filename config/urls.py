@@ -39,6 +39,7 @@ urlpatterns += i18n_patterns(
     path(_("harita/"), include("cosmocritica.charts.urls")),
     path("human-design/", include("cosmocritica.modules.humandesign.urls")),
     path(_("astroloji/"), include("cosmocritica.modules.astrology.urls")),
+    path("tarot/", include("cosmocritica.modules.tarot.urls")),
     path("kvkk/", include("cosmocritica.legal.urls")),
     path("", include("cosmocritica.core.urls")),
     prefix_default_language=False,
