@@ -46,8 +46,9 @@ def test_catalogue_has_every_combination_once():
     pairs = (45 - 3) * 3 - 2 - 2 - 1 + 10 * 2
     money = 12 + 12 + 12 + 10  # 2nd house signs, its ruler's houses, Jupiter's houses, planets in the 2nd
     # Synastry: 11 points paired with each other and themselves (66) less the 14 pairs the age gap
-    # alone explains, three tones each; six areas in four bands; three overall bands.
-    synastry = (66 - 14) * 3 + 6 * 4 + 3
+    # alone explains, three tones each; 10 planets in the other's 12 houses; six areas in four
+    # bands; three overall bands.
+    synastry = (66 - 14) * 3 + 10 * 12 + 6 * 4 + 3
     assert (
         len(keys)
         == len(set(keys))
@@ -89,6 +90,10 @@ def test_generated_titles_are_turkish():
     assert row_for("syn_pair:moon:venus:soft") == (
         {"kind": "syn_pair", "body": "moon", "sign": "", "house": None, "other": "venus", "tone": "soft"},
         "Sinastri · Ay – Venüs · uyumlu açı",
+    )
+    assert row_for("syn_house:venus:7") == (
+        {"kind": "syn_house", "body": "venus", "sign": "", "house": 7, "other": "", "tone": ""},
+        "Sinastri · Venüs öbürünün 7. evinde",
     )
     assert row_for("syn_area:duty:low")[1] == "Sinastri · Sorumluluk duygusu · emek istiyor"
     assert row_for("syn_all:mid")[1] == "Sinastri · genel · uyum ve gerilim dengede"

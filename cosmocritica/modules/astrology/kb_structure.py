@@ -80,6 +80,13 @@ def syn_pair_title(a: str, b: str, tone: str) -> str:
     }
 
 
+def syn_house_title(body: str, house: int) -> str:
+    return _("Sinastri · %(body)s öbürünün %(n)s. evinde") % {
+        "body": L.label(L.TEXT_BODIES, body),
+        "n": house,
+    }
+
+
 def syn_area_title(area: str, band: str) -> str:
     return _("Sinastri · %(area)s · %(band)s") % {
         "area": L.label(L.AREAS, area),
@@ -125,6 +132,9 @@ def row_for(key: str) -> tuple[dict, str]:
     elif kind == TextKind.SYN_PAIR:
         fields["body"], fields["other"], fields["tone"] = parts
         title = syn_pair_title(*parts)
+    elif kind == TextKind.SYN_HOUSE:
+        fields["body"], fields["house"] = parts[0], int(parts[1])
+        title = syn_house_title(parts[0], int(parts[1]))
     elif kind == TextKind.SYN_AREA:
         title = syn_area_title(*parts)
     elif kind == TextKind.SYN_ALL:

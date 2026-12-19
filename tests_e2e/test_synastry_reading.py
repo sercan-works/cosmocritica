@@ -56,6 +56,11 @@ def test_synastry_reading(live_server, page, cities, console_errors):
     top.click()
     assert page.locator(f"#{target} .reading-card__body p").first.is_visible()
 
+    # A house overlay card reads one person's planet in the other's house.
+    overlay = page.locator("[data-overlay-card]").first
+    overlay.locator("summary").click()
+    assert overlay.locator(".reading-card__body p").is_visible()
+
     # Every card opens at once, and the technical tab still has the wheel.
     page.locator("[data-expand-all]").click()
     assert page.locator("details[data-card]:not([open]), details[data-more]:not([open])").count() == 0

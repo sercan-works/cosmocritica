@@ -47,6 +47,9 @@ two people (``{a}`` owns the pair's first point, ``{b}`` the second; see ``named
       pairs:
         moon-venus:
           soft: {keynote: "{b}, {a:nin} duygularına şefkatle karşılık verir", summary: …}
+      houses:                 # {a} owns the planet, {b} the house
+        venus:
+          7: {keynote: "{a}, {b:nin} ilişki alanına sevgi getirir", summary: …}
       areas:
         moods: {high: {…}, mid: {…}, low: {…}, quiet: {…}}
       overall: {high: {…}, mid: {…}, low: {…}}
@@ -153,6 +156,9 @@ def _synastry_entries(raw: dict, status: str) -> dict[str, dict]:
         a, _sep, b = str(pair).partition("-")
         for tone, values in (tones or {}).items():
             entries[K.syn_pair_key(a, b, tone)] = {"status": status, **_joined(values or {})}
+    for body, houses in (synastry.get("houses") or {}).items():
+        for house, values in (houses or {}).items():
+            entries[K.syn_house_key(body, house)] = {"status": status, **_joined(values or {})}
     for area, bands in (synastry.get("areas") or {}).items():
         for band, values in (bands or {}).items():
             entries[K.syn_area_key(area, band)] = {"status": status, **_joined(values or {})}

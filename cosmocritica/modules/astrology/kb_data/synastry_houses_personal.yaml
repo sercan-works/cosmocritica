@@ -1,0 +1,190 @@
+# Sinastri ev yerleşimleri: bir kişinin kişisel gezegeni öbürünün evinde. {a} gezegenin sahibi,
+# {b} evin sahibi. Ekler: {a:nin} {a:i} {a:e} {a:de} {a:den} {a:le}. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  houses:
+    sun:
+      1:
+        keynote: "{a}, {b:nin} kendini ifade edişine ışık tutar"
+        summary: "{a:nin} varlığı {b:nin} özgüvenini ve görünürlüğünü doğrudan etkiler; {b} onun yanında kendini daha canlı hisseder. {a} da {b:i} kendi kişiliğinin bir yansıması gibi görebilir; yalnız {b:nin} kendi tarzını gölgelememeye dikkat etmek gerekir."
+      2:
+        keynote: "{a}, {b:nin} değerlerine ve maddi güvenliğine dokunur"
+        summary: "{a} {b:nin} neye değer verdiğini, parayı ve kaynakları nasıl kullandığını etkiler; çoğu zaman {b:nin} öz değer duygusunu güçlendirir. Ortak harcamalar ve kaynaklar konusunda konuşmak bu temasın iyi işlemesini sağlar."
+      3:
+        keynote: "{a}, {b:nin} gündelik düşüncelerine ve sohbetlerine canlılık katar"
+        summary: "Aranızdaki konuşmalar {b:nin} zihnini açar; {a} {b:e} yeni fikirler, kitaplar ve yerler gösterir. Gündelik iletişim, kısa yolculuklar ve birlikte öğrenmek bu ilişkinin doğal parçasıdır."
+      4:
+        keynote: "{a}, {b:e} kendini evinde hissettirir"
+        summary: "{a:nin} varlığı {b:nin} ev hayatını, aile duygusunu ve köklerini harekete geçirir. Birlikte yuva kurmak ve aileyle bağ kurmak bu ilişkide öne çıkar; {a} {b:nin} hayatında tanıdık ve güven veren bir merkez olabilir."
+      5:
+        keynote: "{a}, {b:nin} hayatına aşk, neşe ve yaratıcılık getirir"
+        summary: "Romantik ilişkiler için en sevilen yerleşimlerden biri. {b} {a:nin} yanında oyunbaz, yaratıcı ve sevilmiş hisseder; birlikte eğlenmek, flört etmek ve hayattan keyif almak kolaydır."
+      6:
+        keynote: "{a}, {b:nin} günlük düzenine ve işine dahil olur"
+        summary: "{a} {b:nin} rutinlerini, çalışma alışkanlıklarını ve sağlığını etkiler; birlikte iş yapmak ya da gündelik sorumlulukları paylaşmak doğal gelir. İlişkinin romantik yanını rutinin içinde kaybetmemeye özen gösterin."
+      7:
+        keynote: "{a}, {b:nin} gözünde ideal bir eş ya da ortaktır"
+        summary: "Sinastrinin en güçlü ortaklık göstergelerinden biri. {b} {a:de} aradığı partneri görür; birlikte bir çift ya da ekip olarak düşünmek ikinize de doğal gelir. Karşılıklılığı korumak bu bağı kalıcı kılar."
+      8:
+        keynote: "{a}, {b:i} derinden etkiler ve dönüştürür"
+        summary: "Bu yerleşim yoğun bir yakınlık, güçlü bir çekim ve ortak kaynaklar üzerinden derin bir bağ getirir. {b} {a:nin} yanında en mahrem yanlarıyla yüzleşebilir; güven kurulduğunda bu bağ ikinizi de dönüştürür."
+      9:
+        keynote: "{a}, {b:nin} ufkunu genişletir"
+        summary: "{a} {b:e} yeni inançlar, kültürler ve bakış açıları tanıtır; birlikte seyahat etmek, öğrenmek ve hayatın anlamı üzerine konuşmak bu ilişkiyi besler. {b} {a:i} bir öğretmen ya da ilham kaynağı gibi görebilir."
+      10:
+        keynote: "{a}, {b:nin} hedeflerine ve itibarına ışık tutar"
+        summary: "{a} {b:nin} kariyerini ve toplum içindeki yerini etkiler; onu daha görünür olmaya ve hedeflerine yönelmeye cesaretlendirir. Birlikte bir iş ya da ortak bir amaç kurmak bu bağı güçlendirir."
+      11:
+        keynote: "{a}, {b:nin} hem dostu hem gelecek planlarının parçasıdır"
+        summary: "Aranızda güçlü bir arkadaşlık ve ortak idealler vardır; {a} {b:nin} sosyal çevresine kolayca katılır. Birlikte hayal kurmak ve geleceği planlamak bu ilişkinin doğal akışıdır."
+      12:
+        keynote: "{a}, {b:nin} iç dünyasına sessizce dokunur"
+        summary: "{a:nin} etkisi {b:nin} hayatında görünenden çok hissedilir; aranızda sezgisel, ruhsal ya da gizli kalan bir bağ olabilir. {b} {a:nin} yanında dinlenir ama kendini tam ifade etmekte zorlanabilir; açık konuşmak bu bağı aydınlatır."
+    moon:
+      1:
+        keynote: "{a}, {b:nin} yanında kendini duygusal olarak rahat hisseder"
+        summary: "{a:nin} duyguları {b:nin} kişiliğiyle doğrudan buluşur; {a} {b:nin} ruh hâline karşı çok duyarlıdır. Bu, şefkatli ve yakın bir bağ getirir; yalnız {b} zaman zaman {a:nin} duygusal tepkilerini kişisel algılayabilir."
+      2:
+        keynote: "{a}, {b:nin} hayatında güven ve süreklilik arar"
+        summary: "{a} {b:nin} maddi dünyasına ve değerlerine duygusal olarak bağlanır; {b:nin} sağladığı güvenlik {a:i} rahatlatır. Para ve sahiplik konularında duyguları da hesaba katmak bu bağı dengeler."
+      3:
+        keynote: "{a}, {b} ile gündelik sohbetlerde duygusal bir yakınlık bulur"
+        summary: "Aranızdaki konuşmalar sıcak ve samimidir; {a} duygularını {b:e} kolayca anlatır. Küçük mesajlar, gündelik paylaşımlar ve yakın çevreyle vakit geçirmek bu bağı besler."
+      4:
+        keynote: "{a}, {b:nin} ev hayatına sıcaklık ve aile duygusu katar"
+        summary: "Ev ve aile için en uyumlu yerleşimlerden biri. {a} {b:nin} evinde kendini gerçekten evinde hisseder; birlikte yuva kurmak, yemek paylaşmak ve aile bağları kurmak size doğal gelir."
+      5:
+        keynote: "{a}, {b} ile birlikteyken neşelenir ve sevgisini rahatça gösterir"
+        summary: "{a:nin} duyguları {b:nin} aşk ve eğlence alanında canlanır; aranızda tatlı, oyunbaz bir romantizm vardır. Çocuklar, hobiler ve yaratıcı işler bu bağı derinleştirir."
+      6:
+        keynote: "{a}, {b:nin} günlük hayatına özen ve bakım getirir"
+        summary: "{a} {b:nin} rutinlerine, sağlığına ve işlerine şefkatle katılır; gündelik yardımlaşma bu ilişkinin dilidir. Bakım vermenin tek taraflı bir yüke dönüşmemesine dikkat edin."
+      7:
+        keynote: "{a}, {b} ile duygusal bir ortaklık kurar"
+        summary: "{a} {b:i} doğal bir hayat arkadaşı gibi hisseder; birlikte olmak ikinize de güven verir. Bu yerleşim evlilik ve uzun ilişkiler için destekleyicidir; duygusal ihtiyaçları açıkça konuşmak ortaklığı güçlendirir."
+      8:
+        keynote: "{a}, {b} ile derin ve yoğun bir duygusal bağ kurar"
+        summary: "{a:nin} duyguları {b:nin} en mahrem alanına dokunur; aranızda güçlü bir yakınlık ve bazen sahiplenme duygusu oluşur. Güven ve açıklık bu yoğunluğu iyileştirici kılar."
+      9:
+        keynote: "{a}, {b} ile hayata dair anlam ve ufuk paylaşır"
+        summary: "{a} {b:nin} inançlarına ve keşif isteğine duygusal olarak bağlanır; birlikte seyahat etmek ve yeni şeyler öğrenmek size iyi gelir. Farklı inançlar ve kültürler bu ilişkide zenginlik kaynağıdır."
+      10:
+        keynote: "{a}, {b:nin} hedeflerini ve toplumdaki yerini sahiplenir"
+        summary: "{a} {b:nin} kariyerine ve itibarına duygusal olarak destek verir, onun başarısıyla gurur duyar. Bu bağ ilişkinin dışarıdan da görünür olmasını sağlar; özel hayat ile iş hayatı arasındaki dengeyi gözetin."
+      11:
+        keynote: "{a}, {b:nin} hayatında yakın bir dost gibidir"
+        summary: "{a} {b:nin} arkadaş çevresinde ve ortak hayallerde kendini rahat hisseder; aranızda dostluk temelli sıcak bir bağ vardır. Birlikte gelecek planları yapmak bu yakınlığı derinleştirir."
+      12:
+        keynote: "{a}, {b:nin} iç dünyasını sezgiyle hisseder"
+        summary: "Aranızda kelimelere gerek kalmayan, sezgisel ve ruhsal bir bağ vardır; {a} {b:nin} saklı duygularını kolayca sezer. Yalnız söylenmeyen duygular birikmesin diye zaman zaman açıkça konuşmak gerekir."
+    mercury:
+      1:
+        keynote: "{a:nin} sözleri {b:nin} kendini görme biçimini etkiler"
+        summary: "{a:nin} fikirleri ve yorumları {b:e} doğrudan ulaşır; {b} bunları kişiliği hakkında bir ayna gibi algılar. Aranızda canlı bir zihinsel uyum vardır; yapıcı söz seçimi bu etkiyi olumlu tutar."
+      2:
+        keynote: "{a}, {b:e} para ve değerler konusunda fikir verir"
+        summary: "{a} {b:nin} maddi kararlarına ve önceliklerine kafa yorar, pratik öneriler sunar. Birlikte bütçe yapmak ve kaynakları planlamak bu yerleşimde kolaydır."
+      3:
+        keynote: "{a} ile {b} arasında sohbet hiç bitmez"
+        summary: "{a:nin} zihni {b:nin} iletişim alanında rahatça dolaşır; konuşmak, yazışmak ve birlikte öğrenmek ikinize de keyif verir. Zihinsel uyum için en güçlü yerleşimlerden biridir."
+      4:
+        keynote: "{a}, {b} ile aile ve ev hakkında çok konuşur"
+        summary: "{a} {b:nin} ev hayatına fikir ve hareket getirir; ev düzeni, aile meseleleri ve geçmiş üzerine konuşmalar ilişkinizin önemli bir parçasıdır. Evde açık bir iletişim ortamı kurmak bu bağı güçlendirir."
+      5:
+        keynote: "{a}, {b:i} esprileri ve fikirleriyle eğlendirir"
+        summary: "{a:nin} zekâsı {b:nin} keyif ve aşk alanında parlar; flörtöz sohbetler, oyunlar ve yaratıcı fikirler aranızda kolayca akar. Birlikte gülmek bu ilişkinin yakıtıdır."
+      6:
+        keynote: "{a}, {b:nin} işine ve günlük düzenine pratik katkılar sunar"
+        summary: "{a} {b:nin} rutinlerini düzenlemesine, işlerini planlamasına ve sağlığına dikkat etmesine yardım eder. Birlikte çalışmak verimlidir; yalnız sürekli öneri vermenin eleştiriye dönüşmemesine dikkat edin."
+      7:
+        keynote: "{a}, {b} için ideal bir konuşma ortağıdır"
+        summary: "{a} {b:nin} ortaklık alanına fikir alışverişi ve uzlaşma getirir; birlikte karar almak ve anlaşmalar yapmak kolaydır. İlişkinin temeli büyük ölçüde iyi iletişime dayanır."
+      8:
+        keynote: "{a}, {b} ile derin ve mahrem konuları konuşur"
+        summary: "{a:nin} merakı {b:nin} en derin alanına yönelir; sırlar, korkular ve ortak kaynaklar hakkında açık konuşabilirsiniz. Sorgulayıcı tonun baskıya dönüşmemesine dikkat etmek güveni korur."
+      9:
+        keynote: "{a}, {b:e} yeni fikirler ve bakış açıları kazandırır"
+        summary: "Felsefe, inanç, kültür ve seyahat üzerine konuşmalarınız {b:nin} ufkunu genişletir; birlikte öğrenmek ve keşfetmek size iyi gelir."
+      10:
+        keynote: "{a}, {b:nin} kariyerine fikir ve strateji katar"
+        summary: "{a} {b:nin} hedefleri üzerine düşünür, ona iş ve itibar konusunda yol gösterir. Birlikte plan yapmak ve ortak projeler yürütmek bu bağı verimli kılar."
+      11:
+        keynote: "{a}, {b} ile fikirlerini ve hayallerini paylaşır"
+        summary: "{a} {b:nin} arkadaş çevresine ve gelecek planlarına zihinsel bir canlılık getirir; aranızda fikir temelli güçlü bir dostluk vardır."
+      12:
+        keynote: "{a}, {b:nin} saklı düşüncelerine ulaşır"
+        summary: "{a} {b:nin} kolay kolay dile getirmediği düşünceleri sezer ve onları konuşulabilir kılar; aranızda sezgisel bir iletişim vardır. Yine de önemli konular belirsiz kalmasın diye açıkça konuşmak gerekir."
+    venus:
+      1:
+        keynote: "{a}, {b:i} olduğu gibi çekici ve sevimli bulur"
+        summary: "{a:nin} sevgisi {b:nin} kişiliğine ve görünüşüne yönelir; {b} {a:nin} yanında kendini güzel ve beğenilmiş hisseder. Güçlü bir çekim ve kolay bir uyum getiren bir yerleşimdir."
+      2:
+        keynote: "{a}, {b:nin} hayatına bolluk ve güzellik katar"
+        summary: "{a} {b:nin} değerlerini paylaşır ve onun öz değer duygusunu besler; hediyeler, ortak zevkler ve konfor bu ilişkide önemlidir. Maddi konularda cömertlik dengeli kaldığında bu bağ güven verir."
+      3:
+        keynote: "{a}, {b} ile tatlı ve nazik bir iletişim kurar"
+        summary: "{a:nin} sözleri {b:e} sevgi ve incelik taşır; küçük mesajlar, iltifatlar ve keyifli sohbetler aranızda kolayca akar."
+      4:
+        keynote: "{a}, {b:nin} evine huzur ve güzellik getirir"
+        summary: "{a} {b:nin} ev hayatını sıcak ve keyifli kılar; birlikte ev kurmak, evi güzelleştirmek ve aileyle vakit geçirmek size iyi gelir. Uzun soluklu bir yuva için destekleyici bir yerleşimdir."
+      5:
+        keynote: "{a}, {b:nin} hayatına romantizm ve keyif getirir"
+        summary: "Aşk için en tatlı yerleşimlerden biri. {b} {a:nin} yanında kendini sevilmiş ve neşeli hisseder; flört, sanat, eğlence ve yaratıcılık bu ilişkiyi besler."
+      6:
+        keynote: "{a}, {b:nin} gündelik hayatını güzelleştirir"
+        summary: "{a} {b:nin} rutinlerine incelik ve yardımseverlik katar; birlikte çalışmak ya da gündelik işleri paylaşmak keyifli olur. Sevgiyi küçük, düzenli jestlerle göstermek bu bağın dilidir."
+      7:
+        keynote: "{a}, {b} için uyumlu bir hayat arkadaşıdır"
+        summary: "Evlilik ve ortaklık için en güçlü yerleşimlerden biri. {a} {b:nin} ortaklık alanına sevgi, uyum ve denge getirir; birlikte bir çift olmak ikinize de doğal gelir."
+      8:
+        keynote: "{a} ile {b} arasında derin bir tutku ve yakınlık var"
+        summary: "{a:nin} sevgisi {b:nin} en mahrem alanına dokunur; güçlü bir cinsel ve duygusal çekim oluşur. Ortak kaynaklar ve güven konuları da bu bağın parçasıdır; kıskançlığı açıkça konuşmak yakınlığı korur."
+      9:
+        keynote: "{a}, {b} ile keşfetmekten ve öğrenmekten keyif alır"
+        summary: "{a} {b:nin} ufkunu sevgiyle genişletir; birlikte seyahat etmek, farklı kültürleri tanımak ve ortak inançlar paylaşmak bu ilişkiyi besler."
+      10:
+        keynote: "{a}, {b:nin} hedeflerini ve itibarını destekler"
+        summary: "{a} {b:nin} kariyerine zarafet ve sosyal destek katar; birlikte göründüğünüzde iyi bir izlenim bırakırsınız. İş ile ilişkiyi bir arada yürütmek bu yerleşimde kolaydır."
+      11:
+        keynote: "{a} ile {b} arasında sevgi dolu bir dostluk var"
+        summary: "{a} {b:nin} sosyal çevresine kolayca uyum sağlar; aranızdaki ilişki arkadaşlıkla romantizmi birleştirir. Ortak hayaller ve sosyal etkinlikler bu bağı güçlendirir."
+      12:
+        keynote: "{a}, {b:i} sessiz ve şefkatli bir sevgiyle sever"
+        summary: "{a:nin} sevgisi {b:nin} iç dünyasına dokunur; aranızda ruhsal, fedakâr ya da gizli kalan bir sevgi olabilir. Bu bağın sağlıklı kalması için duyguların gün ışığına çıkması önemlidir."
+    mars:
+      1:
+        keynote: "{a}, {b:i} harekete geçirir ve ona meydan okur"
+        summary: "{a:nin} enerjisi {b:nin} kişiliğine doğrudan çarpar; güçlü bir fiziksel çekim ve canlılık oluşur. Ama {a:nin} doğrudanlığı {b:e} zaman zaman baskın gelebilir; tempo farkını konuşmak gerekir."
+      2:
+        keynote: "{a}, {b:nin} maddi hayatına hareket ve hız getirir"
+        summary: "{a} {b:i} kazanmaya ve kaynaklarını değerlendirmeye cesaretlendirir; ama para konusunda aceleci kararlar ya da tartışmalar da çıkabilir. Ortak harcama kuralları koymak bu enerjiyi verimli kılar."
+      3:
+        keynote: "{a}, {b} ile canlı ve hararetli konuşmalar yapar"
+        summary: "{a:nin} enerjisi {b:nin} iletişim alanında tartışmayı ve fikir alışverişini hızlandırır; konuşmalar heyecanlı ama sert olabilir. Kelimeleri dikkatle seçmek bu canlılığı yapıcı kılar."
+      4:
+        keynote: "{a}, {b:nin} ev hayatına enerji ve hareket getirir"
+        summary: "{a} {b:nin} evinde işler başlatır, değişiklikler yapar; ama ev ve aile konularında gerginlik de çıkabilir. Evde herkesin alanına saygı duymak bu enerjiyi dengeler."
+      5:
+        keynote: "{a}, {b:nin} hayatına tutku ve heyecan getirir"
+        summary: "Romantik ve cinsel çekim için güçlü bir yerleşim. {a} {b:nin} aşk ve eğlence alanını canlandırır; birlikte spor, oyun ve macera keyiflidir. Rekabet fazla kızışmadığında bu ateş ilişkiyi canlı tutar."
+      6:
+        keynote: "{a}, {b:i} çalışmaya ve harekete geçmeye teşvik eder"
+        summary: "{a} {b:nin} günlük düzenine enerji katar; birlikte spor yapmak ya da iş yürütmek verimlidir. Ama işlerin nasıl yapılacağı konusunda sürtüşmeler çıkabilir; görev paylaşımını netleştirmek yardımcı olur."
+      7:
+        keynote: "{a}, {b:nin} ortaklık alanına tutku ve mücadele getirir"
+        summary: "{a} {b} için hem çekici hem zorlayıcı bir partnerdir; ilişki canlı ama zaman zaman çatışmalı olabilir. Sorunları birbirinize karşı değil, birlikte çözülecek bir mesele olarak görmek bu bağı güçlendirir."
+      8:
+        keynote: "{a} ile {b} arasında yoğun bir cinsel çekim ve tutku var"
+        summary: "{a:nin} enerjisi {b:nin} en mahrem alanına dokunur; tutku derin ve güçlüdür. Ortak kaynaklar ve kontrol konularında güç mücadelesi çıkabilir; açıklık ve güven bu yoğunluğu dengeler."
+      9:
+        keynote: "{a}, {b:i} keşfetmeye ve maceraya sürükler"
+        summary: "{a} {b:e} ufkunu genişletmesi için cesaret verir; birlikte seyahat etmek, spor yapmak ya da yeni şeyler öğrenmek heyecan vericidir. İnançlar konusunda hararetli tartışmalar çıkabilir; farklı görüşlere saygı önemlidir."
+      10:
+        keynote: "{a}, {b:nin} hedeflerine güç ve hız katar"
+        summary: "{a} {b:i} kariyerinde daha atılgan olmaya teşvik eder; ama yönlendirme isteği zaman zaman {b:e} baskı gibi gelebilir. Desteğin rekabete dönüşmemesine dikkat edin."
+      11:
+        keynote: "{a}, {b} ile ortak hedefler için harekete geçer"
+        summary: "{a} {b:nin} arkadaş çevresine ve gelecek planlarına enerji katar; birlikte bir amaç için çalışmak ikinize de iyi gelir. Grup içinde liderlik sürtüşmelerini önlemek için rolleri konuşun."
+      12:
+        keynote: "{a:nin} enerjisi {b:nin} iç dünyasında sessizce hissedilir"
+        summary: "{a:nin} öfkesi ya da arzusu {b:nin} bilinçaltında güçlü bir etki bırakır; dile getirilmeyen gerilimler birikebilir. Duyguları açıkça ifade etmek ve gizli kırgınlıkları konuşmak bu bağı sağlıklı tutar."

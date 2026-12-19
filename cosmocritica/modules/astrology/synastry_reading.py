@@ -1,11 +1,13 @@
 """The synastry reading: two people's charts read against each other, in plain words.
 
-The synastry chart's default view (the wheel, the aspect tables and the house
-overlays are on the technical view, ``presenters.synastry_context``). It opens on
-the scores: harmony against tension, how much the charts touch, and the six life
-areas of :mod:`.engine.compatibility`, each with its band text. Then every scored
-contact is a message that names the two people ("Mehmet, Ayşe’nin duygularına…"),
-listed under each area it counts in.
+The synastry chart's default view (the wheel, the aspect tables and the overlay
+tables are on the technical view, ``presenters.synastry_context``). It opens on the
+scores: harmony against tension, how much the charts touch, and the six life areas
+of :mod:`.engine.compatibility`, each with its band text. Then every scored contact
+is a message that names the two people ("Mehmet, Ayşe’nin duygularına…"), listed
+under each area it counts in. Last, the house overlays: each person's planets in the
+other's houses, read the same way ("Mehmet, Ayşe’nin ev hayatına…"). The overlays
+need the host's birth time and add nothing to the scores.
 """
 
 from __future__ import annotations
@@ -34,6 +36,12 @@ TOP_CONTACTS = 3
 EVEN_GAP = 10
 #: A contact's harmony share → what it adds to the score.
 EFFECTS = ((0.7, "harmony"), (0.31, "mixed"))
+#: Overlay planets folded away: slow movers, read after the personal and social planets.
+SLOW_PLANETS = frozenset({"uranus", "neptune", "pluto"})
+#: A house that holds this many of the other person's planets is called out.
+FOCUS_PLANETS = 3
+#: Overlay directions in the stored result: (key, guest index, host index).
+OVERLAYS = (("a_in_b", 0, 1), ("b_in_a", 1, 0))
 EFFECT_LABELS = {
     "harmony": gettext_lazy("Uyumu besler"),
     "mixed": gettext_lazy("Hem çeker hem zorlar"),
@@ -41,8 +49,12 @@ EFFECT_LABELS = {
 }
 
 
-def needed_keys(scores: dict) -> set[str]:
+def needed_keys(scores: dict, overlays: dict | None = None) -> set[str]:
     keys = {K.syn_all_key(scores["harmony_band"])}
+    for overlay in (overlays or {}).values():
+        for planet, house in (overlay or {}).items():
+            if planet in K.PLANET_KEYS and house:
+                keys |= {K.syn_house_key(planet, house), K.house_key(house)}
     keys |= {K.syn_area_key(area["key"], area["band"]) for area in scores["areas"]}
     for contact in scores["contacts"]:
         aspect = contact["aspect"]
@@ -197,10 +209,101 @@ def person_card(member: ChartMember, natal: PersonNatal, number: int) -> dict:
     }
 
 
+def _owned_list(owner: str, planets: list[str]) -> str:
+    """ "Mehmet’in Güneş’i, Venüs’ü ve Mars’ı"."""
+    owned = [L.label(L.OWNED, p) for p in planets]
+    joined = (
+        owned[0]
+        if len(owned) == 1
+        else _("%(items)s ve %(last)s")
+        % {
+            "items": ", ".join(owned[:-1]),
+            "last": owned[-1],
+        }
+    )
+    return f"{inflect(owner, 'nin')} {joined}"
+
+
+def overlay_section(
+    overlay: dict[str, int] | None,
+    guest: tuple[str, int],
+    host: tuple[str, int, PersonNatal],
+    texts: dict[str, Text],
+) -> dict:
+    """One direction of the overlays: the guest's planets in the host's houses."""
+    (guest_name, guest_number), (host_name, host_number, host_natal) = guest, host
+    section = {
+        "guest": guest_name,
+        "host": host_name,
+        "guest_number": guest_number,
+        "host_number": host_number,
+        "title": _("%(guest)s gezegenleri %(host)s hayatında")
+        % {"guest": inflect(guest_name, "nin"), "host": inflect(host_name, "nin")},
+        "missing": overlay is None,
+        "uncertain": overlay is not None and not host_natal.time_certain,
+        "main": [],
+        "more": [],
+        "focus": [],
+    }
+    if overlay is None:
+        return section
+    owners = {"a": guest_name, "b": host_name}
+    by_house: dict[int, list[str]] = {}
+    for planet in K.PLANET_KEYS:
+        house = overlay.get(planet)
+        if not house:
+            continue
+        by_house.setdefault(house, []).append(planet)
+        text = texts.get(K.syn_house_key(planet, house))
+        area = texts.get(K.house_key(house))
+        card = {
+            "key": f"{guest_number}-{planet}",
+            "planet": side(planet, guest_name, guest_number),
+            "house": house,
+            "host_house": _("%(host)s %(n)s. evi") % {"host": inflect(host_name, "nin"), "n": house},
+            "area": area.keynote if area else "",
+            "keynote": named.fill(text.keynote, owners) if text else "",
+            "summary": named.fill(text.summary, owners) if text else "",
+        }
+        section["more" if planet in SLOW_PLANETS else "main"].append(card)
+    for house, planets in sorted(by_house.items()):
+        if len(planets) >= FOCUS_PLANETS:
+            area = texts.get(K.house_key(house))
+            section["focus"].append(
+                {
+                    "house": house,
+                    "area": area.keynote if area else "",
+                    "line": _("%(host)s %(n)s. evi öne çıkıyor: %(planets)s burada.")
+                    % {
+                        "host": inflect(host_name, "nin"),
+                        "n": house,
+                        "planets": _owned_list(guest_name, planets),
+                    },
+                }
+            )
+    return section
+
+
+def overlay_sections(
+    pairs: list[tuple[ChartMember, PersonNatal]], overlays: dict, texts: dict[str, Text]
+) -> list[dict]:
+    names = [m.person.name for m, _n in pairs]
+    return [
+        overlay_section(
+            overlays.get(key),
+            (names[g], g + 1),
+            (names[h], h + 1, pairs[h][1]),
+            texts,
+        )
+        for key, g, h in OVERLAYS
+    ]
+
+
 def sections_nav(areas: list[dict]) -> list[dict]:
     return [
         {"id": "ozet", "label": _("Özet")},
         *({"id": a["anchor"], "label": a["label"]} for a in areas),
+        {"id": "evler", "label": _("Ev yerleşimleri")},
     ]
 
 
@@ -208,7 +311,8 @@ def synastry_reading_context(pairs: list[tuple[ChartMember, PersonNatal]], resul
     (ma, na), (mb, nb) = pairs
     names = (ma.person.name, mb.person.name)
     scores = C.score(result["aspects"])
-    texts = load_texts(needed_keys(scores))
+    overlays = result.get("overlays") or {}
+    texts = load_texts(needed_keys(scores, overlays))
     builder = MessageBuilder(names, texts)
     messages = [builder.build(c) for c in scores["contacts"]]
     areas = area_sections(scores, messages, texts)
@@ -217,6 +321,7 @@ def synastry_reading_context(pairs: list[tuple[ChartMember, PersonNatal]], resul
         "people": [person_card(m, n, i) for i, (m, n) in enumerate(pairs, start=1)],
         "summary": summary(scores, areas, messages, texts),
         "areas": areas,
+        "overlays": overlay_sections(pairs, overlays, texts),
         "sections": sections_nav(areas),
         "time_known": na.time_known and nb.time_known,
         "time_certain": na.time_certain and nb.time_certain,

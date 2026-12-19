@@ -152,6 +152,38 @@
   </section>
   {% endfor %}
 
+  <section id="evler" class="reading-section flex flex-col gap-8" aria-labelledby="evler-h" data-overlays>
+    <div class="flex max-w-3xl flex-col gap-2">
+      <h2 id="evler-h" class="text-2xl sm:text-3xl">{% translate "Birbirinizin hayatında: ev yerleşimleri" %}</h2>
+      <p class="text-muted">{% translate "Bir kişinin gezegeni öbürünün hangi evine düşüyorsa, o kişi öbürünün hayatının o alanını harekete geçirir: orada daha çok hissedilir, daha çok iz bırakır. Ev yerleşimleri uyum puanına katılmaz; ilişkinin nerede yaşandığını anlatır." %}</p>
+    </div>
+    {% for o in overlays %}
+    <div class="flex flex-col gap-4" data-overlay-reading="{{ o.guest_number }}">
+      <h3 class="flex items-center gap-2 text-xl"><span class="swatch swatch-wheel-{{ o.guest_number }}" aria-hidden="true"></span>{{ o.title }}</h3>
+      {% if o.missing %}
+      <p class="text-muted">{% blocktranslate with host=o.host guest=o.guest %}{{ host }} için doğum saati bilinmediğinden evleri hesaplanamıyor; {{ guest }} gezegenlerinin onun hangi yaşam alanına düştüğü okunamıyor.{% endblocktranslate %}</p>
+      {% else %}
+      {% for f in o.focus %}<p class="font-medium" data-overlay-focus="{{ f.house }}">{{ f.line }}{% if f.area %} <span class="text-muted">({{ f.area }})</span>{% endif %}</p>{% endfor %}
+      {% if o.uncertain %}<p class="help">{% blocktranslate with host=o.host %}{{ host }} için doğum saati kesin olmadığından ev sınırına yakın gezegenler komşu eve kayabilir.{% endblocktranslate %}</p>{% endif %}
+      <div class="grid items-start gap-3 md:grid-cols-2">
+        {% for c in o.main %}{% include "astrology/partials/synastry_overlay_card.html" %}{% endfor %}
+      </div>
+      {% if o.more %}
+      <details class="reading-more" data-more>
+        <summary class="reading-more__summary">
+          <span>{% blocktranslate count n=o.more|length %}Yavaş gezegenler · {{ n }}{% plural %}Yavaş gezegenler · {{ n }}{% endblocktranslate %}</span>
+          <span class="reading-card__chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="grid items-start gap-3 pt-3 md:grid-cols-2">
+          {% for c in o.more %}{% include "astrology/partials/synastry_overlay_card.html" %}{% endfor %}
+        </div>
+      </details>
+      {% endif %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
   <footer class="flex max-w-3xl flex-col gap-2 border-t border-border pt-6 text-sm text-muted">
     <p>{% translate "Sinastri bir ilişkinin kaderini değil, iki kişinin birbirini nasıl etkileme eğiliminde olduğunu anlatır. Gergin temaslar ilişkiyi bozmaz; çoğu zaman en çok büyüten yerlerdir. Puanlar bir başlangıç noktasıdır, ilişkinin değerini ölçmez." %}</p>
     <p>{% translate "Puanlar gezegenler ve yükselen arasındaki ana açılardan hesaplanır; Ay düğümleri, Kiron ve Lilith teknik ayrıntılarda gösterilir ama puana katılmaz." %}</p>

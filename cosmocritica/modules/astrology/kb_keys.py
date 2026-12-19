@@ -13,10 +13,12 @@ comes from), ``money:jupiter:5`` (Jupiter's house: where abundance opens) and
 
 Synastry (two people): ``syn_pair:moon:venus:soft`` (one person's point in aspect to the
 other's, the points in ``compatibility.READ_POINTS`` order, so the key holds whichever
-person's Moon), ``syn_area:moods:high`` (a life area's score band) and ``syn_all:mid``
-(the overall harmony band). Pair texts name the two people through placeholders: ``{a}``
-is the owner of the key's first point, ``{b}`` of the second (``{a:nin}`` and the other
-case endings of ``cosmocritica.core.turkish``).
+person's Moon), ``syn_house:venus:7`` (one person's planet in the other's house),
+``syn_area:moods:high`` (a life area's score band) and ``syn_all:mid`` (the overall harmony
+band). Pair and house texts name the two people through placeholders: in a pair ``{a}`` is
+the owner of the key's first point and ``{b}`` of the second; in a house text ``{a}`` owns
+the planet and ``{b}`` the house (``{a:nin}`` and the other case endings of
+``cosmocritica.core.turkish``).
 """
 
 from __future__ import annotations
@@ -57,7 +59,7 @@ LIST_PREFIXES: tuple[str, ...] = ("in_sign:north_node:", "in_house:north_node:",
 AREA_BANDS: tuple[str, ...] = ("high", "mid", "low", "quiet")
 HARMONY_BANDS: tuple[str, ...] = ("high", "mid", "low")
 #: Texts that name the two people (``{a}``, ``{b:e}``…).
-NAMED_PREFIX = "syn_pair:"
+NAMED_PREFIXES: tuple[str, ...] = ("syn_pair:", "syn_house:")
 
 
 def sign_key(sign: str) -> str:
@@ -138,6 +140,10 @@ def syn_pair_key(a: str, b: str, tone: str) -> str:
     return f"syn_pair:{a}:{b}:{tone}"
 
 
+def syn_house_key(body: str, house: int) -> str:
+    return f"syn_house:{body}:{house}"
+
+
 def syn_area_key(area: str, band: str) -> str:
     return f"syn_area:{area}:{band}"
 
@@ -154,7 +160,7 @@ def syn_pairs() -> list[tuple[str, str]]:
 
 
 def has_names(key: str) -> bool:
-    return key.startswith(NAMED_PREFIX)
+    return key.startswith(NAMED_PREFIXES)
 
 
 def has_lists(key: str) -> bool:
@@ -177,6 +183,7 @@ def all_keys() -> list[str]:
     keys += [money_jupiter_key(h) for h in HOUSES]
     keys += [money_planet_key(p) for p in PLANET_KEYS]
     keys += [syn_pair_key(a, b, t) for a, b in syn_pairs() for t in TONE_KEYS]
+    keys += [syn_house_key(p, h) for p in PLANET_KEYS for h in HOUSES]
     keys += [syn_area_key(area, band) for area in C.AREA_KEYS for band in AREA_BANDS]
     keys += [syn_all_key(band) for band in HARMONY_BANDS]
     return keys

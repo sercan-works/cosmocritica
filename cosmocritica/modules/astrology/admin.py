@@ -16,7 +16,8 @@ from . import kb_keys as K
 from .models import NODE_LIST_FIELDS, AstroText, PersonNatal
 
 NAMES_HELP = _(
-    "İsimler yer tutucuyla yazılır: {a} çiftteki ilk noktanın sahibi, {b} ikincinin. Ekler ünlü "
+    "İsimler yer tutucuyla yazılır: açı metinlerinde {a} çiftteki ilk noktanın sahibi, {b} ikincinin; "
+    "ev metinlerinde {a} gezegenin sahibi, {b} evin sahibi. Ekler ünlü "
     "uyumuna göre eklenir: {a:nin} → Ayşe’nin / Mehmet’in, {a:i} → Ayşe’yi, {a:e} → Ayşe’ye, "
     "{a:de} → Ayşe’de, {a:den} → Ayşe’den, {a:le} → Ayşe’yle."
 )

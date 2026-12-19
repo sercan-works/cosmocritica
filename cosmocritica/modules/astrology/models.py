@@ -74,6 +74,7 @@ class TextKind(models.TextChoices):
     PAIR = "pair", _("İki gezegen arasındaki açı")
     MONEY = "money", _("Para ve bolluk")
     SYN_PAIR = "syn_pair", _("Sinastri · iki kişi arasındaki açı")
+    SYN_HOUSE = "syn_house", _("Sinastri · öbürünün evinde")
     SYN_AREA = "syn_area", _("Sinastri · yaşam alanı")
     SYN_ALL = "syn_all", _("Sinastri · genel uyum")
 

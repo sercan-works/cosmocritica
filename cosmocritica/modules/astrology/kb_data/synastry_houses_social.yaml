@@ -1,0 +1,191 @@
+# Sinastri ev yerleşimleri: bir kişinin sosyal ya da yavaş gezegeni öbürünün evinde. {a} gezegenin
+# sahibi, {b} evin sahibi. Yavaş gezegenler burçlarını kuşakla paylaşır ama hangi eve düştükleri
+# kişiye özeldir. Cosmo Critica için özgün Türkçe metin.
+status: review
+synastry:
+  houses:
+    jupiter:
+      1:
+        keynote: "{a}, {b:nin} özgüvenini büyütür"
+        summary: "{a} {b:i} olduğu gibi destekler, onu daha iyimser ve cesur olmaya teşvik eder; {b} {a:nin} yanında kendini şanslı hisseder."
+      2:
+        keynote: "{a}, {b:nin} hayatına bolluk ve fırsat getirir"
+        summary: "{a} {b:nin} maddi dünyasını genişletir, ona kazanç ve değer fırsatları sunar. Cömertlikte ve harcamada ölçüyü korumak bu bolluğu kalıcı kılar."
+      3:
+        keynote: "{a}, {b:nin} zihnini açar ve ona ilham verir"
+        summary: "{a} {b} ile iyimser, öğretici ve geniş ufuklu konuşmalar yapar; birlikte öğrenmek ve yeni fikirler keşfetmek size keyif verir."
+      4:
+        keynote: "{a}, {b:nin} evine bereket ve huzur getirir"
+        summary: "{a} {b:nin} ev ve aile hayatını genişletir; birlikte daha büyük bir ev, kalabalık bir aile ya da sıcak bir yuva kurmak bu yerleşimde kolaydır."
+      5:
+        keynote: "{a}, {b:nin} hayatına neşe, şans ve eğlence getirir"
+        summary: "{a} {b:nin} aşk ve keyif alanını cömertçe besler; birlikte eğlenmek, yaratmak ve çocuklarla vakit geçirmek size iyi gelir. Aşırılığa kaçmadıkça bu bağ ilişkiye bolluk katar."
+      6:
+        keynote: "{a}, {b:nin} işine ve günlük hayatına destek olur"
+        summary: "{a} {b:nin} rutinlerini kolaylaştırır, işinde ona fırsatlar ve iyimserlik getirir; sağlık ve iyi alışkanlıklar konusunda da cesaretlendirici olabilir."
+      7:
+        keynote: "{a}, {b} için şans getiren bir ortaktır"
+        summary: "Ortaklık ve evlilik için çok destekleyici bir yerleşim. {a} {b:nin} ortaklık alanına cömertlik, iyi niyet ve büyüme getirir; birlikte bir çift olarak gelişirsiniz."
+      8:
+        keynote: "{a}, {b} ile paylaşılan her şeyde bolluk getirir"
+        summary: "{a} {b:nin} yakınlık ve paylaşım alanını genişletir; ortak yatırımlar, miras ya da destek konularında şans getirebilir. Duygusal derinlik de bu ilişkide büyüme kaynağıdır."
+      9:
+        keynote: "{a}, {b:nin} ufkunu sonuna kadar açar"
+        summary: "Seyahat, eğitim, inanç ve felsefe bu ilişkinin merkezindedir; {a} {b} için bir öğretmen ya da ilham kaynağı olabilir. Birlikte büyümek ikinize de doğal gelir."
+      10:
+        keynote: "{a}, {b:nin} kariyerine şans ve itibar getirir"
+        summary: "{a} {b:nin} hedeflerine inanır ve ona kapılar açar; birlikte göründüğünüzde ikinizin de itibarı artar."
+      11:
+        keynote: "{a}, {b:nin} arkadaş çevresini ve hayallerini büyütür"
+        summary: "{a} {b:i} yeni insanlarla tanıştırır, gelecek planlarına iyimserlik katar; aranızda cömert ve destekleyici bir dostluk vardır."
+      12:
+        keynote: "{a}, {b:nin} iç dünyasına koruyucu bir şefkat getirir"
+        summary: "{a:nin} varlığı {b:e} sessiz bir güven ve ruhsal destek verir; zor dönemlerde {a} {b} için bir sığınak olabilir. Maneviyat ve şifa bu ilişkide önemli bir yer tutar."
+    saturn:
+      1:
+        keynote: "{a}, {b:e} ciddiyet ve sorumluluk kazandırır"
+        summary: "{a} {b:nin} kişiliğine ve tarzına olgunlaştırıcı bir etki yapar; ama {b} zaman zaman kendini yargılanmış ya da kısıtlanmış hissedebilir. Eleştiriyi yapıcı tutmak bu bağı güven verici kılar."
+      2:
+        keynote: "{a}, {b:nin} maddi hayatına düzen ve güvence getirir"
+        summary: "{a} {b:i} parayı ve kaynakları dikkatli yönetmeye teşvik eder; uzun vadeli güvenlik kurmak için iyi bir yerleşimdir. Ama aşırı tutumluluk ya da kısıtlama {b:e} ağır gelebilir."
+      3:
+        keynote: "{a}, {b:nin} düşüncelerine yapı ve derinlik katar"
+        summary: "{a} {b} ile ciddi ve anlamlı konuşmalar yapar; ama {b} zaman zaman sözlerinin tartıldığını ya da eleştirildiğini hissedebilir. Takdiri dile getirmek iletişimi rahatlatır."
+      4:
+        keynote: "{a}, {b:nin} evine ve ailesine sağlamlık getirir"
+        summary: "{a} {b:nin} ev hayatında sorumluluk alır, güvenli bir temel kurar; ama ev ortamı zaman zaman katı ya da ağır hissedilebilir. Sıcaklığı ve esnekliği korumak bu yerleşimi kalıcı kılar."
+      5:
+        keynote: "{a}, {b:nin} aşk ve keyif alanına ciddiyet getirir"
+        summary: "{a} romantik ilişkiye bağlılık ve kalıcılık katar; ama {b} zaman zaman eğlencenin ve kendiliğindenliğin bastırıldığını hissedebilir. Oyuna ve keyfe bilinçli olarak yer açmak dengeyi kurar."
+      6:
+        keynote: "{a}, {b:nin} günlük hayatına disiplin getirir"
+        summary: "{a} {b:nin} rutinlerini düzenlemesine, işinde sorumluluk almasına ve sağlığına dikkat etmesine yardım eder. Bu destek eleştiriye dönüşmediğinde ikiniz için de verimli bir düzen kurulur."
+      7:
+        keynote: "{a}, {b} için bağlılık ve kalıcılık getiren bir ortaktır"
+        summary: "Uzun ilişkiler ve evlilik için klasik bir yerleşim. {a} {b:nin} ortaklık alanına ciddiyet, sadakat ve sorumluluk katar; ama ilişki zaman zaman bir görev gibi hissedilebilir. Sevgiyi ve takdiri düzenli dile getirmek bu bağı ısıtır."
+      8:
+        keynote: "{a}, {b} ile derin ama temkinli bir bağ kurar"
+        summary: "{a} {b:nin} yakınlık ve ortak kaynaklar alanında sınırlar ve kurallar koyar; güven yavaş kurulur ama kurulduğunda sağlamdır. Kontrol ve korku konularını açıkça konuşmak bu bağı rahatlatır."
+      9:
+        keynote: "{a}, {b:nin} inançlarına gerçekçilik katar"
+        summary: "{a} {b:nin} büyük fikirlerini ve planlarını somut bir temele oturtur; ama {b} zaman zaman hayallerinin frenlendiğini hissedebilir. Birlikte uzun vadeli öğrenme ya da seyahat planları yapmak bu bağı verimli kılar."
+      10:
+        keynote: "{a}, {b:nin} kariyerinde yol gösterici olur"
+        summary: "{a} {b:nin} hedeflerine disiplin ve strateji katar, onun toplumdaki yerini sağlamlaştırmasına yardım eder. Ama yönlendirme isteği bazen baskıya dönüşebilir; karşılıklı saygıyı korumak gerekir."
+      11:
+        keynote: "{a}, {b:nin} gelecek planlarına sağlamlık katar"
+        summary: "{a} {b} için güvenilir ve sadık bir dosttur; birlikte uzun vadeli hedefler kurarsınız. Ama {b:nin} sosyal hayatı ya da hayalleri konusunda {a} zaman zaman fazla temkinli davranabilir."
+      12:
+        keynote: "{a}, {b:nin} iç dünyasında sessiz bir koruma ya da ağırlık olarak hissedilir"
+        summary: "{a:nin} etkisi {b:nin} bilinçaltında derindir; bu hem güven veren bir koruma hem de dile gelmeyen kaygılar olabilir. Korkuları ve beklentileri açıkça konuşmak bu bağı hafifletir."
+    uranus:
+      1:
+        keynote: "{a}, {b:i} daha özgür ve özgün olmaya teşvik eder"
+        summary: "{a:nin} varlığı {b:nin} kişiliğine heyecan ve değişim getirir; {b} onun yanında kendini yeniden keşfeder. Ama öngörülemezlik ilişkiyi zaman zaman sarsabilir."
+      2:
+        keynote: "{a}, {b:nin} maddi hayatına beklenmedik değişimler getirir"
+        summary: "{a} {b:i} para ve değerler konusunda yeni yollar denemeye teşvik eder; ama ani kararlar istikrarı sarsabilir. Ortak finansal planlarda esneklik ile güvenlik arasında denge kurmak gerekir."
+      3:
+        keynote: "{a}, {b:nin} düşüncelerine sürpriz ve yenilik katar"
+        summary: "Konuşmalarınız hızlı, sıra dışı ve ilham vericidir; {a} {b:i} alışılmışın dışında düşünmeye yöneltir. Ani fikir değişiklikleri iletişimi zaman zaman kopuk kılabilir."
+      4:
+        keynote: "{a}, {b:nin} ev hayatına değişim ve hareket getirir"
+        summary: "{a} {b:nin} ev düzenini ve aile alışkanlıklarını sarsabilir; taşınmalar ya da beklenmedik değişiklikler gündeme gelebilir. Evde özgürlük ile istikrar arasında denge kurmak gerekir."
+      5:
+        keynote: "{a}, {b:nin} aşk hayatına heyecan ve sürpriz getirir"
+        summary: "Aranızda ani ve elektrikli bir çekim vardır; ilişki eğlenceli, sıra dışı ve özgürdür. Bu heyecanın kalıcı bir bağa dönüşmesi için bağlılık beklentilerini konuşmak gerekir."
+      6:
+        keynote: "{a}, {b:nin} günlük düzenini değiştirir"
+        summary: "{a} {b:nin} rutinlerine yenilik ve esneklik katar; ama düzensizlik ve plansızlık da getirebilir. Gündelik işlerde ortak bir esneklik payı bırakmak işleri kolaylaştırır."
+      7:
+        keynote: "{a}, {b:nin} ortaklık alanına özgürlük ve sürpriz getirir"
+        summary: "{a} {b} için heyecan verici ama öngörülemez bir partnerdir; ilişki alışılmışın dışında bir biçim alabilir. İkinizin de özgürlük ihtiyacına alan açtığınızda bu bağ canlı kalır."
+      8:
+        keynote: "{a}, {b:nin} en derin alanında ani uyanışlar yaratır"
+        summary: "{a} {b:nin} yakınlık ve dönüşüm alanında beklenmedik değişimler başlatır; cinsellik ve ortak kaynaklar konusunda deneysel ya da dengesiz bir enerji olabilir. Güveni korumak için açık konuşmak önemlidir."
+      9:
+        keynote: "{a}, {b:nin} inançlarını sarsar ve ufkunu genişletir"
+        summary: "{a} {b:i} yeni fikirler, sıra dışı inançlar ve beklenmedik yolculuklarla tanıştırır; birlikte keşfetmek heyecan vericidir."
+      10:
+        keynote: "{a}, {b:nin} kariyerinde beklenmedik yönler açar"
+        summary: "{a} {b:i} hedeflerini yeniden düşünmeye ve özgün bir yol seçmeye teşvik eder; ama ani değişimler istikrarı sarsabilir."
+      11:
+        keynote: "{a} ile {b} arasında özgür ve sıra dışı bir dostluk var"
+        summary: "{a} {b:nin} arkadaş çevresine ve gelecek hayallerine yenilik katar; ortak idealler ve topluluk projeleri bu bağı güçlendirir. Uranüs için en rahat yerleşimlerden biridir."
+      12:
+        keynote: "{a}, {b:nin} bilinçaltında beklenmedik uyanışlar başlatır"
+        summary: "{a} {b:nin} iç dünyasını sarsan, gizli kalmış yanları ortaya çıkaran bir etki yapar; bu hem özgürleştirici hem huzursuz edici olabilir. Sezgileri açıkça paylaşmak dengeyi kurar."
+    neptune:
+      1:
+        keynote: "{a}, {b:i} idealize eder ve ona hayranlıkla bakar"
+        summary: "{a} {b:nin} kişiliğini romantik ve ilham verici bulur; aranızda büyüleyici bir bağ oluşur. Ama {a:nin} {b:i} gerçekte olduğu gibi görmesi zaman alabilir; beklentileri gerçekçi tutmak önemlidir."
+      2:
+        keynote: "{a}, {b:nin} değerlerine hayal gücü ve şefkat katar"
+        summary: "{a} {b:nin} maddi dünyasına manevi ya da sanatsal bir boyut getirir; ama para konusunda belirsizlik ve dağınıklık da olabilir. Ortak finansal konuları netleştirmek hayal kırıklığını önler."
+      3:
+        keynote: "{a}, {b} ile sezgisel ve şiirsel bir iletişim kurar"
+        summary: "Konuşmalarınız hayal gücü ve sezgiyle doludur; ama yanlış anlamalar ve belirsizlikler de kolay oluşur. Önemli konuları açıkça netleştirmek iletişimi korur."
+      4:
+        keynote: "{a}, {b:nin} evine şefkat ve ruhsal bir sıcaklık getirir"
+        summary: "{a} {b:nin} ev hayatına huzurlu, sanatsal ya da manevi bir hava katar; ama ev ve aile konularında belirsizlikler de olabilir. Ev içi sorumlulukları netleştirmek bu yerleşimi dengeler."
+      5:
+        keynote: "{a}, {b:nin} aşk hayatına romantizm ve büyü getirir"
+        summary: "Aranızda masalsı, ilham verici bir romantizm vardır; sanat, müzik ve hayal gücü bu ilişkiyi besler. İdealize etme eğilimi hayal kırıklığına yol açmasın diye gerçekçi kalmak önemlidir."
+      6:
+        keynote: "{a}, {b:nin} günlük hayatına şefkat ve hassasiyet katar"
+        summary: "{a} {b:nin} rutinlerine anlayış ve yardımseverlik getirir; ama düzen ve sorumluluklar konusunda dağınıklık da olabilir. Gündelik işleri açıkça paylaşmak işleri kolaylaştırır."
+      7:
+        keynote: "{a}, {b} için bir ruh eşi gibi hissedilir"
+        summary: "{a} {b:nin} ortaklık alanına derin bir şefkat ve romantizm getirir; ama ilişkiyi idealize etmek ya da sorunları görmezden gelmek de kolaydır. Gerçekçi beklentiler ve dürüst iletişim bu bağı korur."
+      8:
+        keynote: "{a} ile {b} arasında ruhsal ve gizemli bir yakınlık var"
+        summary: "{a} {b:nin} en mahrem alanına derin bir duygusal ve ruhsal boyut katar; ama ortak kaynaklar ve sınırlar konusunda belirsizlik olabilir. Güveni açıklıkla kurmak bu bağı derinleştirir."
+      9:
+        keynote: "{a}, {b:nin} inançlarına ve hayallerine ilham verir"
+        summary: "Maneviyat, sanat ve uzak ufuklar bu ilişkinin önemli bir parçasıdır; birlikte hayal kurmak ve anlam aramak size iyi gelir."
+      10:
+        keynote: "{a}, {b:nin} hedeflerine ilham ve vizyon katar"
+        summary: "{a} {b:nin} kariyerini idealize eder ve ona yaratıcı bir yön verebilir; ama hedefler konusunda belirsizlik de getirebilir. Hayalleri somut adımlara dönüştürmek bu etkiyi verimli kılar."
+      11:
+        keynote: "{a}, {b:nin} hayallerine ve dostluklarına ilham katar"
+        summary: "{a} {b} için idealize edilmiş bir dost ya da ortak hayallerin parçasıdır; birlikte yardımlaşma, sanat ya da maneviyat odaklı topluluklara katılmak size iyi gelir."
+      12:
+        keynote: "{a} ile {b} arasında derin ve sezgisel bir ruh bağı var"
+        summary: "{a} {b:nin} iç dünyasına doğrudan dokunur; aranızda kelimelere gerek kalmayan bir anlayış oluşur. Bu bağın sağlıklı kalması için sınırları ve gerçekleri gözden kaçırmamak gerekir."
+    pluto:
+      1:
+        keynote: "{a}, {b} üzerinde güçlü ve dönüştürücü bir etki bırakır"
+        summary: "{a:nin} varlığı {b:i} derinden etkiler, onu kendini yeniden tanımlamaya zorlar; çekim yoğundur. Güç dengesini gözetmek ve kontrol eğilimlerini konuşmak bu etkiyi iyileştirici kılar."
+      2:
+        keynote: "{a}, {b:nin} değerlerini ve maddi hayatını dönüştürür"
+        summary: "{a} {b:nin} parayla ve öz değerle ilişkisini derinden etkiler; birlikte güçlü kaynaklar kurabilirsiniz. Ama para üzerinden kontrol konuları çıkabilir; şeffaflık bu bağı korur."
+      3:
+        keynote: "{a}, {b:nin} düşüncelerini derinleştirir"
+        summary: "Konuşmalarınız yoğun ve sorgulayıcıdır; {a} {b:i} yüzeyin altına bakmaya zorlar. Ama ısrarcı ya da ikna etmeye çalışan bir tavır baskıya dönüşebilir; fikir ayrılıklarına saygı önemlidir."
+      4:
+        keynote: "{a}, {b:nin} ev hayatını ve köklerini derinden etkiler"
+        summary: "{a} {b:nin} aile geçmişine ve duygusal temellerine dokunur; ev hayatında köklü dönüşümler yaşanabilir. Evde güç ve kontrol konularını açıkça konuşmak bu yoğunluğu dengeler."
+      5:
+        keynote: "{a}, {b:nin} aşk hayatına yoğun bir tutku getirir"
+        summary: "Aranızda güçlü, neredeyse takıntılı bir romantik çekim vardır; aşk derin ve dönüştürücüdür. Kıskançlık ve sahiplenme konularını konuşmak bu tutkuyu sağlıklı tutar."
+      6:
+        keynote: "{a}, {b:nin} günlük düzenini ve alışkanlıklarını dönüştürür"
+        summary: "{a} {b:i} sağlık, iş ve rutinler konusunda köklü değişikliklere yöneltebilir; ama günlük hayatta kontrol isteği sürtünme yaratabilir. Değişikliği dayatmak yerine birlikte karar vermek önemlidir."
+      7:
+        keynote: "{a}, {b:nin} ortaklık alanına yoğunluk ve dönüşüm getirir"
+        summary: "{a} {b} için güçlü, kaderci ve kolay bırakılmayan bir partnerdir; ilişki ikinizi de derinden dönüştürür. Güç dengesine dikkat etmek ve kontrol yerine güveni seçmek bu bağı iyileştirici kılar."
+      8:
+        keynote: "{a} ile {b} arasında son derece yoğun ve dönüştürücü bir yakınlık var"
+        summary: "Sinastrinin en derin yerleşimlerinden biri: cinsellik, güven ve ortak kaynaklar üzerinden güçlü bir bağ kurulur. Sahiplenme ve kontrol eğilimlerini fark edip konuşmak bu yoğunluğu şifaya dönüştürür."
+      9:
+        keynote: "{a}, {b:nin} inançlarını ve dünya görüşünü dönüştürür"
+        summary: "{a} {b:i} inançlarını sorgulamaya ve hayatın anlamına daha derinden bakmaya yöneltir; birlikte yapılan yolculuklar ve öğrenilenler dönüştürücü olabilir."
+      10:
+        keynote: "{a}, {b:nin} kariyerinde ve hedeflerinde güçlü bir etki bırakır"
+        summary: "{a} {b:i} hedeflerine tutkuyla yönelmeye ve toplumdaki yerini dönüştürmeye teşvik eder; ama yönlendirme isteği güç mücadelesine dönüşebilir. Desteği kontrolden ayırmak gerekir."
+      11:
+        keynote: "{a}, {b:nin} arkadaş çevresini ve gelecek hayallerini dönüştürür"
+        summary: "{a} {b:nin} sosyal hayatına ve ideallerine derin bir etki yapar; ortak amaçlar için güçlü bir ittifak kurabilirsiniz. Grup içinde kontrol konularına dikkat etmek bu bağı sağlıklı tutar."
+      12:
+        keynote: "{a}, {b:nin} bilinçaltındaki derin konulara dokunur"
+        summary: "{a} {b:nin} gizli korkularını ve bastırılmış duygularını açığa çıkarabilir; bu hem şifalı hem zorlayıcı olabilir. Güvenli ve sabırlı bir iletişim bu derin bağı iyileştirici kılar."

@@ -1,0 +1,22 @@
+{% load i18n %}
+{% comment %}c from synastry_reading.overlay_section: one person's planet in a house of the other's chart, read with both names.{% endcomment %}
+<details class="reading-card" id="o-{{ c.key }}" data-overlay-card="{{ c.key }}" data-card>
+  <summary class="reading-card__summary">
+    <span class="overlay-house" aria-hidden="true">{{ c.house }}</span>
+    <span class="flex min-w-0 flex-1 flex-col gap-1.5">
+      <span class="message__route">
+        <span class="message__side"><span class="swatch swatch-wheel-{{ c.planet.person }}" aria-hidden="true"></span><span class="astro-glyph" aria-hidden="true">{{ c.planet.symbol }}</span> {{ c.planet.owned }}</span>
+        <span class="message__aspect" aria-hidden="true">→</span>
+        <span class="message__side">{{ c.host_house }}</span>
+      </span>
+      {% if c.area %}<span class="text-xs text-muted">{{ c.area }}</span>{% endif %}
+      {% if c.keynote %}<span class="message__text">{{ c.keynote }}</span>{% endif %}
+    </span>
+    <span class="reading-card__chevron" aria-hidden="true"></span>
+  </summary>
+  {% if c.summary %}
+  <div class="reading-card__body">
+    <p class="leading-relaxed">{{ c.summary }}</p>
+  </div>
+  {% endif %}
+</details>

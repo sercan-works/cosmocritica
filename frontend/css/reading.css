@@ -377,4 +377,9 @@
   .effect--tension .effect__dot {
     background: var(--cc-wheel-aspect-hard);
   }
+
+  /* House overlays: the host's house number beside the guest's planet. */
+  .overlay-house {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-surface-2 font-display text-xl text-primary tabular-nums;
+  }
 }

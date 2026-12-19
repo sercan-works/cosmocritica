@@ -12,7 +12,13 @@ from cosmocritica.modules.astrology import kb_keys as K
 from cosmocritica.modules.astrology import named
 from cosmocritica.modules.astrology.kb_content import load_data, validate
 from cosmocritica.modules.astrology.reading import Text
-from cosmocritica.modules.astrology.synastry_reading import MessageBuilder, effect, split, standouts
+from cosmocritica.modules.astrology.synastry_reading import (
+    MessageBuilder,
+    effect,
+    overlay_section,
+    split,
+    standouts,
+)
 
 from .test_transit_synastry import COUPLE, legal, pair_post  # noqa: F401 - fixture
 
@@ -125,6 +131,46 @@ def test_standouts():
     assert (found["best"]["key"], found["hardest"]) == ("moods", None)
 
 
+# --- house overlays ----------------------------------------------------------------------
+
+
+class Natal:
+    time_certain = True
+
+
+def test_overlay_names_the_planet_owner_and_the_house_owner():
+    texts = {
+        K.syn_house_key("venus", 7): Text("{a}, {b} için uyumlu bir hayat arkadaşıdır", "{b:nin} ortaklık…"),
+        K.house_key(7): Text("Ortaklıklar ve yakın ilişkiler", "…"),
+    }
+    overlay = {"sun": 7, "venus": 7, "mars": 7, "pluto": 2, "chiron": 7, "asc": 4}
+    section = overlay_section(overlay, ("Mehmet", 2), ("Ayşe", 1, Natal()), texts)
+    assert section["title"] == "Mehmet’in gezegenleri Ayşe’nin hayatında"
+    assert [c["planet"]["key"] for c in section["main"]] == ["sun", "venus", "mars"]
+    assert [c["planet"]["key"] for c in section["more"]] == ["pluto"]  # slow planets fold away
+    venus = section["main"][1]
+    assert (venus["key"], venus["host_house"], venus["area"]) == (
+        "2-venus",
+        "Ayşe’nin 7. evi",
+        "Ortaklıklar ve yakın ilişkiler",
+    )
+    assert venus["keynote"] == "Mehmet, Ayşe için uyumlu bir hayat arkadaşıdır"
+    assert venus["summary"] == "Ayşe’nin ortaklık…"
+    assert venus["planet"]["owned"] == "Mehmet’in Venüs’ü"
+    # Chiron and the angles are not read; three planets in one house are called out.
+    assert [f["line"] for f in section["focus"]] == [
+        "Ayşe’nin 7. evi öne çıkıyor: Mehmet’in Güneş’i, Venüs’ü ve Mars’ı burada."
+    ]
+    assert section["missing"] is False
+    assert section["uncertain"] is False
+
+
+def test_overlay_without_the_hosts_birth_time():
+    section = overlay_section(None, ("Ayşe", 1), ("Mehmet", 2, Natal()), {})
+    assert section["missing"] is True
+    assert section["main"] == section["more"] == section["focus"] == []
+
+
 # --- page --------------------------------------------------------------------------------
 
 
@@ -158,3 +204,18 @@ def test_reading_page_scores_and_names_both_people(client, cities, legal):  # no
         assert f'id="{target}"' in html
     assert f'href="{chart.get_absolute_url()}?teknik"' in html
     assert "uzman incelemesinden" in html  # texts are still in review
+
+    # Both directions of the house overlays, ten planets each.
+    assert "Ayşe’nin gezegenleri Mehmet’in hayatında" in html
+    assert "Mehmet’in gezegenleri Ayşe’nin hayatında" in html
+    assert html.count("data-overlay-card=") == 20
+    assert 'href="#evler"' in html
+
+
+@pytest.mark.django_db
+def test_reading_page_without_a_birth_time_skips_that_hosts_overlay(client, cities, legal):  # noqa: F811
+    people = [COUPLE[0], {**COUPLE[1], "time_accuracy": "unknown", "birth_time": ""}]
+    client.post(SYNASTRY, pair_post(cities["izmir"], people))
+    html = client.get(Chart.objects.get().get_absolute_url()).content.decode()
+    assert "Mehmet için doğum saati bilinmediğinden evleri hesaplanamıyor" in html
+    assert html.count("data-overlay-card=") == 10  # Mehmet's planets in Ayşe's houses only
