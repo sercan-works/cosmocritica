@@ -5,7 +5,10 @@ referred to the *true ecliptic and equinox of date* — i.e. tropical longitudes
 the convention used by Human Design and Western astrology.
 
 Outer planets use their system barycenters (DE440s carries no planet-centre
-segments for Mars…Pluto); the offset is well under an arcsecond.
+segments for Mars…Pluto); the offset is well under an arcsecond. Chiron comes from a
+JPL Horizons table (see :mod:`.chiron`) and is observed through the same pipeline.
+Analytic points (mean node, mean Lilith) get nutation in longitude added so that they
+share the planets' true equinox of date.
 """
 
 from __future__ import annotations
@@ -17,9 +20,13 @@ from pathlib import Path
 
 import numpy as np
 from skyfield.api import Loader, load_file
+from skyfield.constants import ASEC2RAD
 from skyfield.framelib import ecliptic_frame
+from skyfield.nutationlib import iau2000a_radians, mean_obliquity
 
 from .bodies import DERIVED_OPPOSITES, Body
+from .chiron import DATA_FILE as CHIRON_DATA_FILE
+from .chiron import ChironTable, ChironVector
 from .provider import NodeMode, OutOfRangeError, normalize, opposite
 
 KERNEL_FILENAME = "de440s.bsp"
@@ -51,17 +58,37 @@ def mean_node_longitude(jd_tt: float | np.ndarray) -> float | np.ndarray:
     return normalize(omega)
 
 
+#: Mean inclination of the lunar orbit to the ecliptic (degrees).
+MOON_MEAN_INCLINATION = 5.1453964
+
+
+def mean_lilith_longitude(jd_tt: float | np.ndarray) -> float | np.ndarray:
+    """Black Moon Lilith: the mean lunar apogee, projected onto the ecliptic (mean equinox of date).
+
+    The apogee is 180° from the mean perigee (ELP-2000/82 polynomial). It lies on the
+    Moon's orbit, ~5.15° off the ecliptic, so it is projected through the mean node;
+    skipping the projection would be off by up to ~7′.
+    """
+    t = (np.asarray(jd_tt) - _J2000) / 36525.0
+    perigee = 83.3532465 + 4069.0137287 * t - 0.0103200 * t**2 - t**3 / 80053.0 + t**4 / 18999000.0
+    node = mean_node_longitude(jd_tt)
+    u = np.radians(perigee + 180.0 - node)
+    inclination = np.radians(MOON_MEAN_INCLINATION)
+    return normalize(node + np.degrees(np.arctan2(np.sin(u) * np.cos(inclination), np.cos(u))))
+
+
 class SkyfieldProvider:
     """Thread-safe, lazily loaded provider. One instance per process is enough."""
 
     id = "skyfield-de440s"
 
-    def __init__(self, kernel_path: Path | str):
+    def __init__(self, kernel_path: Path | str, chiron_path: Path | str = CHIRON_DATA_FILE):
         self._path = Path(kernel_path)
         self._lock = threading.Lock()
         self._eph = None
         self._ts = None
         self._range: tuple[float, float] | None = None
+        self._chiron = ChironVector(ChironTable(chiron_path))
 
     # -- loading -----------------------------------------------------------------
     def _ensure_loaded(self) -> None:
@@ -146,19 +173,23 @@ class SkyfieldProvider:
         lookup = {DERIVED_OPPOSITES.get(b, b) for b in wanted}
         out: dict[Body, float | np.ndarray] = {}
 
-        planets = [b for b in lookup if b in _KERNEL_TARGETS]
-        if planets:
+        observed = [b for b in lookup if b in _KERNEL_TARGETS or b is Body.CHIRON]
+        if observed:
             observer = eph["earth"].at(t)
-            for body in planets:
-                _lat, lon, _dist = (
-                    observer.observe(eph[_KERNEL_TARGETS[body]]).apparent().frame_latlon(ecliptic_frame)
-                )
+            for body in observed:
+                target = self._chiron if body is Body.CHIRON else eph[_KERNEL_TARGETS[body]]
+                _lat, lon, _dist = observer.observe(target).apparent().frame_latlon(ecliptic_frame)
                 out[body] = lon.degrees
 
-        if Body.NORTH_NODE in lookup:
-            out[Body.NORTH_NODE] = (
-                self._true_node(t) if node_mode == NodeMode.TRUE else mean_node_longitude(t.tt)
-            )
+        mean_node = Body.NORTH_NODE in lookup and node_mode == NodeMode.MEAN
+        if mean_node or Body.LILITH in lookup:
+            d_psi = np.degrees(iau2000a_radians(t)[0])
+            if mean_node:
+                out[Body.NORTH_NODE] = normalize(mean_node_longitude(t.tt) + d_psi)
+            if Body.LILITH in lookup:
+                out[Body.LILITH] = normalize(mean_lilith_longitude(t.tt) + d_psi)
+        if Body.NORTH_NODE in lookup and not mean_node:
+            out[Body.NORTH_NODE] = self._true_node(t)
 
         for derived, source in DERIVED_OPPOSITES.items():
             if derived in wanted:
@@ -171,6 +202,20 @@ class SkyfieldProvider:
 
     def sun_longitude(self, jd_tt: float | np.ndarray) -> float | np.ndarray:
         return self.longitudes(jd_tt, [Body.SUN])[Body.SUN]
+
+    # -- Earth orientation (for houses and angles) --------------------------------
+    def true_obliquity(self, jd_tt: float | np.ndarray) -> float | np.ndarray:
+        self._ensure_loaded()
+        t = self._ts.tt_jd(jd_tt)
+        _d_psi, d_eps = iau2000a_radians(t)
+        eps = np.degrees(mean_obliquity(t.tdb) * ASEC2RAD + d_eps)
+        return float(eps) if np.ndim(jd_tt) == 0 else eps
+
+    def sidereal_time(self, jd_tt: float | np.ndarray) -> float | np.ndarray:
+        """GAST from UT1, which Skyfield derives from TT with its ΔT model."""
+        self._ensure_loaded()
+        gast = normalize(self._ts.tt_jd(jd_tt).gast * 15.0)
+        return float(gast) if np.ndim(jd_tt) == 0 else gast
 
     def _true_node(self, t) -> float | np.ndarray:
         """Osculating ascending node of the Moon's geocentric orbit.

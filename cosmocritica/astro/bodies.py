@@ -17,6 +17,9 @@ class Body(StrEnum):
     URANUS = "uranus"
     NEPTUNE = "neptune"
     PLUTO = "pluto"
+    CHIRON = "chiron"
+    #: Black Moon Lilith: the *mean* lunar apogee, projected onto the ecliptic.
+    LILITH = "lilith"
 
 
 #: Human Design's 13 activations, in the conventional display order.
@@ -34,6 +37,24 @@ HD_BODIES: tuple[Body, ...] = (
     Body.URANUS,
     Body.NEPTUNE,
     Body.PLUTO,
+)
+
+#: Western astrology chart points, in the conventional display order.
+WESTERN_BODIES: tuple[Body, ...] = (
+    Body.SUN,
+    Body.MOON,
+    Body.MERCURY,
+    Body.VENUS,
+    Body.MARS,
+    Body.JUPITER,
+    Body.SATURN,
+    Body.URANUS,
+    Body.NEPTUNE,
+    Body.PLUTO,
+    Body.NORTH_NODE,
+    Body.SOUTH_NODE,
+    Body.CHIRON,
+    Body.LILITH,
 )
 
 #: Bodies that are *derived* (opposite points) rather than looked up in an ephemeris.

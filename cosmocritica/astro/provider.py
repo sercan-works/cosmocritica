@@ -14,7 +14,7 @@ from .bodies import Body
 
 class NodeMode(StrEnum):
     TRUE = "true"  # osculating lunar node (Human Design convention)
-    MEAN = "mean"
+    MEAN = "mean"  # mean node, referred like every other body to the true equinox of date
 
 
 class OutOfRangeError(ValueError):
@@ -46,6 +46,14 @@ class EphemerisProvider(Protocol):
     ) -> dict[Body, float | np.ndarray]: ...
 
     def sun_longitude(self, jd_tt: float | np.ndarray) -> float | np.ndarray: ...
+
+    def true_obliquity(self, jd_tt: float | np.ndarray) -> float | np.ndarray:
+        """Obliquity of the true ecliptic of date (degrees), nutation included."""
+        ...
+
+    def sidereal_time(self, jd_tt: float | np.ndarray) -> float | np.ndarray:
+        """Greenwich apparent sidereal time (degrees, 0–360)."""
+        ...
 
 
 def normalize(deg: float | np.ndarray) -> float | np.ndarray:

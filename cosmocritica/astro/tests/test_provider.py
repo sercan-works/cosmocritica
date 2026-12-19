@@ -5,7 +5,7 @@ import pytest
 
 from cosmocritica.astro.bodies import HD_BODIES, Body
 from cosmocritica.astro.provider import NodeMode, OutOfRangeError, wrap180
-from cosmocritica.astro.skyfield_provider import mean_node_longitude
+from cosmocritica.astro.skyfield_provider import mean_lilith_longitude, mean_node_longitude
 from cosmocritica.astro.solver import solve_longitude
 
 
@@ -36,10 +36,45 @@ def test_true_node_oscillates_around_mean_node(provider):
     assert diff.max() > 0.5  # it really is the osculating node, not the mean one
 
 
-def test_mean_node_mode(provider):
+def test_mean_node_mode_uses_true_equinox(provider):
+    # Mean node + nutation in longitude (|Δψ| < 18″), the equinox the planets use.
     jd = provider.to_tt(datetime(2010, 1, 1, tzinfo=UTC))
     lons = provider.longitudes(jd, [Body.NORTH_NODE], node_mode=NodeMode.MEAN)
-    assert lons[Body.NORTH_NODE] == pytest.approx(float(mean_node_longitude(jd)))
+    nutation = abs(wrap180(lons[Body.NORTH_NODE] - mean_node_longitude(jd))) * 3600
+    assert 1.0 < nutation < 18.0
+
+
+def test_chiron_and_lilith(provider):
+    # 2024-01-01: Chiron stationary at ~15°28′ Aries, mean Lilith at ~10° Virgo.
+    jd = provider.to_tt(datetime(2024, 1, 1, 12, tzinfo=UTC))
+    lons = provider.longitudes(jd, [Body.CHIRON, Body.LILITH])
+    assert lons[Body.CHIRON] == pytest.approx(15.46, abs=0.02)
+    assert lons[Body.LILITH] == pytest.approx(160.0, abs=0.1)
+
+
+def test_mean_lilith_stays_near_mean_apogee():
+    # Projection onto the ecliptic moves the apogee by at most ~7′.
+    jds = 2451545.0 + np.arange(0, 3300, 7.0)
+    t = (jds - 2451545.0) / 36525.0
+    unprojected = 83.3532465 + 4069.0137287 * t + 180.0
+    diff = np.abs(wrap180(mean_lilith_longitude(jds) - unprojected))
+    assert diff.max() < 7.5 / 60
+    assert diff.max() > 6.0 / 60
+
+
+def test_chiron_vectorised_matches_scalar(provider):
+    jds = provider.to_tt(datetime(1990, 5, 5, tzinfo=UTC)) + np.array([0.0, 40.0, 400.0])
+    many = provider.longitudes(jds, [Body.CHIRON])[Body.CHIRON]
+    for i, jd in enumerate(jds):
+        assert many[i] == pytest.approx(provider.longitudes(float(jd), [Body.CHIRON])[Body.CHIRON], abs=1e-9)
+
+
+def test_true_obliquity_and_sidereal_time(provider):
+    # 2000-01-01 12:00 UT1: mean obliquity 84381.406″, nutation Δψ = −13.93″, Δε = −5.77″,
+    # GMST 280.46062°; GAST adds the equation of the equinoxes Δψ·cos ε = −12.78″.
+    jd = 2451545.0 + 63.83 / 86400  # that instant in TT (ΔT ≈ 63.83 s)
+    assert provider.true_obliquity(jd) == pytest.approx((84381.406 - 5.77) / 3600, abs=0.5 / 3600)
+    assert provider.sidereal_time(jd) == pytest.approx(280.46062 - 12.78 / 3600, abs=0.0005)
 
 
 def test_vectorised_matches_scalar(provider):

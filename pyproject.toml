@@ -21,7 +21,7 @@ DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
 addopts = "-ra --strict-markers --reuse-db -p no:cacheprovider -m \"not e2e\""
 markers = [
-    "reference: compares engine output against the Swiss Ephemeris reference fixture",
+    "reference: compares engine output against independent reference fixtures (Swiss Ephemeris, JPL Horizons)",
     "e2e: browser end-to-end tests (playwright)",
     "slow: slow tests",
 ]
