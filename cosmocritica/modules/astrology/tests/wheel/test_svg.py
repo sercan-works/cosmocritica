@@ -1,3 +1,4 @@
+import math
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 
@@ -105,3 +106,59 @@ def test_without_birth_time_there_are_no_houses_or_axes(chart_no_time):
 def test_invalid_prefix_is_rejected(chart):
     with pytest.raises(ValueError, match="prefix"):
         render_wheel(chart, prefix='x" onload="alert(1)')
+
+
+# --- bi-wheel ----------------------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def transits(provider, chart):
+    from cosmocritica.modules.astrology.engine.transits import compute_transits
+
+    return compute_transits(provider, chart, datetime(2026, 12, 19, 12, tzinfo=UTC))
+
+
+def test_bi_wheel_draws_two_rings(chart, transits):
+    svg = render_wheel(chart, outer=transits, aspects=transits["aspects"], a_side="outer", prefix="bi")
+    root = parse(svg)
+    assert "wheel--bi" in root.get("class")
+    assert "style=" not in svg
+    inner = [b for b in by_class(root, "wh-body") if b.get("data-ring") == "inner"]
+    outer = [b for b in by_class(root, "wh-body") if b.get("data-ring") == "outer"]
+    assert len(inner) == len(outer) == 14
+    assert len(by_class(root, "wh-ring--separator")) == 1
+    glyph_radius = {
+        ring: math.dist(
+            (G.CENTER, G.CENTER),
+            next(
+                (float(t.get("x")), float(t.get("y")))
+                for t in bodies[0]
+                if "wh-glyph" in (t.get("class") or "")
+            ),
+        )
+        for ring, bodies in (("inner", inner), ("outer", outer))
+    }
+    assert glyph_radius["inner"] == pytest.approx(G.BI.rings[0].glyph, abs=0.05)
+    assert glyph_radius["outer"] == pytest.approx(G.BI.rings[1].glyph, abs=0.05)
+
+
+def test_bi_wheel_aspect_ends_follow_their_rings(chart, transits):
+    root = parse(render_wheel(chart, outer=transits, aspects=transits["aspects"], a_side="outer"))
+    lines = by_class(root, "wh-aspect")
+    drawn = [a for a in transits["aspects"] if a["aspect"] != "conjunction"]
+    assert len(lines) == len(drawn)
+    natal_lon = {
+        **{k: b["lon"] for k, b in chart["bodies"].items()},
+        **{k: v["lon"] for k, v in chart["angles"].items()},
+    }
+    ref = chart["angles"]["asc"]["lon"]
+    for line, aspect in zip(lines, drawn, strict=True):
+        a_xy = G.point(G.BI.inner, transits["bodies"][aspect["a"]]["lon"], ref)
+        b_xy = G.point(G.BI.inner, natal_lon[aspect["b"]], ref)
+        assert (float(line.get("x1")), float(line.get("y1"))) == pytest.approx(a_xy, abs=0.01)
+        assert (float(line.get("x2")), float(line.get("y2"))) == pytest.approx(b_xy, abs=0.01)
+
+
+def test_a_side_is_validated(chart, transits):
+    with pytest.raises(ValueError, match="a_side"):
+        render_wheel(chart, outer=transits, a_side="left")

@@ -1,22 +1,24 @@
 {% load i18n %}
+{% comment %}rows from presenters.aspect_rows; optional a_title / b_title column headings; a row's
+a/b may carry "owner" (synastry) and "motion" may be empty (synastry has no applying/separating).{% endcomment %}
 <table class="data-table" data-aspects>
   <thead>
     <tr>
-      <th scope="col">{% translate "Gök cismi" %}</th>
+      <th scope="col">{{ a_title|default:_("Gök cismi") }}</th>
       <th scope="col">{% translate "Açı" %}</th>
-      <th scope="col">{% translate "Gök cismi" %}</th>
+      <th scope="col">{{ b_title|default:_("Gök cismi") }}</th>
       <th scope="col">{% translate "Orb" %}</th>
-      <th scope="col">{% translate "Hareket" %}</th>
+      {% if rows.0.motion %}<th scope="col">{% translate "Hareket" %}</th>{% endif %}
     </tr>
   </thead>
   <tbody>
     {% for row in rows %}
     <tr data-aspect="{{ row.key }}">
-      <td><span class="astro-glyph" aria-hidden="true">{{ row.a.symbol }}</span> {{ row.a.label }}</td>
-      <td><span class="astro-glyph" aria-hidden="true">{{ row.symbol }}</span> {{ row.label }}{% if row.out_of_sign %} <span class="text-muted text-xs" title="{% translate 'Açı burç sınırını aşıyor' %}">{% translate "(burç dışı)" %}</span>{% endif %}</td>
-      <td><span class="astro-glyph" aria-hidden="true">{{ row.b.symbol }}</span> {{ row.b.label }}</td>
+      <td class="whitespace-nowrap"><span class="astro-glyph" aria-hidden="true">{{ row.a.symbol }}</span> {{ row.a.label }}</td>
+      <td class="whitespace-nowrap"><span class="tone-mark{% if row.tone %} tone-mark--{{ row.tone }}{% endif %}" aria-hidden="true"></span> <span class="astro-glyph" aria-hidden="true">{{ row.symbol }}</span> {{ row.label }}{% if row.out_of_sign %} <span class="text-muted text-xs" title="{% translate 'Açı burç sınırını aşıyor' %}">{% translate "(burç dışı)" %}</span>{% endif %}</td>
+      <td class="whitespace-nowrap"><span class="astro-glyph" aria-hidden="true">{{ row.b.symbol }}</span> {{ row.b.label }}</td>
       <td class="tabular-nums">{{ row.orb }}</td>
-      <td class="text-sm text-muted">{{ row.motion }}</td>
+      {% if rows.0.motion %}<td class="text-sm text-muted">{{ row.motion }}</td>{% endif %}
     </tr>
     {% endfor %}
   </tbody>

@@ -105,6 +105,11 @@ HOUSE_SYSTEMS: dict[str, Term] = {
     "equal": Term(_("Eşit ev")),
     "whole_sign": Term(_("Tam burç")),
 }
+TONES: dict[str, Term] = {
+    "soft": Term(_("Uyumlu")),
+    "hard": Term(_("Gergin")),
+    "blend": Term(_("Kavuşum")),
+}
 HEMISPHERES: dict[str, Term] = {
     "above": Term(_("Ufkun üstü")),
     "below": Term(_("Ufkun altı")),

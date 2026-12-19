@@ -1,6 +1,7 @@
-"""Astrology pages: the landing page, the natal chart form and the natal chart page.
+"""Astrology pages: landing page, the chart forms and the chart pages.
 
-* valid POST → 302 to ``/harita/<uuid>/`` (works without JavaScript)
+* valid POST → 302 to ``/harita/<uuid>/`` (works without JavaScript); the transit
+  entry lands on the natal chart's transit view (``?transit=``)
 * invalid → 422 with the form re-rendered
 * access policy denial → 403/429
 """
@@ -16,43 +17,89 @@ from cosmocritica.charts.models import Person
 from cosmocritica.charts.services import get_kind
 from cosmocritica.core.policy import PolicyDenied, denied_response
 from cosmocritica.core.registry import registry
+from cosmocritica.legal.models import DocumentKind
+from cosmocritica.legal.services import current_document
 
 from . import presenters, services
-from .forms import NatalChartForm
+from .forms import NatalChartForm, SynastryChartForm, SynastryFormSet
 
-CREATE_TEMPLATE = "astrology/create_natal.html"
+PERSON_TEMPLATE = "astrology/create_natal.html"
+GROUP_TEMPLATE = "astrology/create_synastry.html"
 
 
 def index(request):
     return render(request, "astrology/index.html", {"module": registry.get(services.MODULE)})
 
 
-def _invalid(request, form, context):
-    fields = sorted(form.errors)
-    bot = getattr(form, "bot_reason", None)
+def _saved_people(request) -> list[Person]:
+    return list(Person.objects.owned_by(request).order_by("name", "birth_date")[:200])
+
+
+def _error_fields(form) -> set[str]:
+    if hasattr(form, "forms"):  # formset
+        names = {name for f in form.forms for name in f.errors}
+        return names | ({"members"} if form.non_form_errors() else set())
+    return set(form.errors)
+
+
+def _invalid(request, kind: str, template: str, context: dict, forms: list):
+    bot = next((f.bot_reason for f in forms if getattr(f, "bot_reason", None)), None)
+    fields = sorted({name for f in forms for name in _error_fields(f)})
     # Field names only: the submitted values are personal data and never go into the log.
     log_event(
         request,
         EventType.FORM_INVALID,
-        object_type=f"{services.MODULE}.{services.NATAL}",
+        object_type=f"{services.MODULE}.{kind}",
         metadata={"fields": fields, **({"bot": bot} if bot else {})},
         meaningful=False,
     )
     request.activity_logged = True
-    return render(request, CREATE_TEMPLATE, context, status=422)
+    return render(request, template, context, status=422)
+
+
+def _person_chart(request, kind: str, create, *, suffix: str = ""):
+    form = NatalChartForm(request.POST or None, people=_saved_people(request))
+    context = {"chart_kind": get_kind(services.MODULE, kind), "form": form}
+    if request.method != "POST":
+        return render(request, PERSON_TEMPLATE, context)
+    if not form.is_valid():
+        return _invalid(request, kind, PERSON_TEMPLATE, context, [form])
+    try:
+        chart = create(request, form.entry())
+    except PolicyDenied as exc:
+        return denied_response(request, exc.decision)
+    return redirect(chart.get_absolute_url() + suffix)
 
 
 @require_http_methods(["GET", "POST"])
 def natal_create(request):
-    people = list(Person.objects.owned_by(request).order_by("name", "birth_date")[:200])
-    form = NatalChartForm(request.POST or None, people=people)
-    context = {"chart_kind": get_kind(services.MODULE, services.NATAL), "form": form}
+    return _person_chart(request, services.NATAL, services.create_natal)
+
+
+@require_http_methods(["GET", "POST"])
+def transit_create(request):
+    return _person_chart(request, services.TRANSIT, services.open_transits, suffix="?transit=")
+
+
+@require_http_methods(["GET", "POST"])
+def synastry_create(request):
+    kind = services.SYNASTRY
+    data = request.POST if request.method == "POST" else None
+    form = SynastryChartForm(data)
+    formset = SynastryFormSet(data, prefix="members", people=_saved_people(request))
+    context = {
+        "chart_kind": get_kind(services.MODULE, kind),
+        "third_party_document": current_document(DocumentKind.THIRD_PARTY),
+        "form": form,
+        "formset": formset,
+    }
     if request.method != "POST":
-        return render(request, CREATE_TEMPLATE, context)
-    if not form.is_valid():
-        return _invalid(request, form, context)
+        return render(request, GROUP_TEMPLATE, context)
+    form_ok, formset_ok = form.is_valid(), formset.is_valid()
+    if not (form_ok and formset_ok):
+        return _invalid(request, kind, GROUP_TEMPLATE, context, [form, formset])
     try:
-        chart = services.create_natal(request, form.entry())
+        chart = services.create_synastry(request, formset.entries())
     except PolicyDenied as exc:
         return denied_response(request, exc.decision)
     return redirect(chart)
@@ -60,10 +107,21 @@ def natal_create(request):
 
 def chart_detail(request, chart):
     """Registry hook: render one astrology chart (ownership was checked by the dispatcher)."""
+    base = {"chart": chart, "is_own": getattr(request, "chart_is_own", False)}
+    if chart.kind == services.SYNASTRY:
+        pairs = services.chart_natals(chart)
+        context = {**base, **presenters.synastry_context(pairs, chart.result)}
+        return render(request, "astrology/chart_synastry.html", context)
     member, natal = services.chart_natal(chart)
-    context = {
-        "chart": chart,
-        "is_own": getattr(request, "chart_is_own", False),
-        **presenters.natal_context(member, natal),
-    }
-    return render(request, f"astrology/chart_{chart.kind}.html", context)
+    if "transit" in request.GET:
+        raw = request.GET.get("transit", "")
+        day = services.parse_transit_day(raw)
+        data = services.transits_for(natal, services.transit_moment(day))
+        context = {
+            **base,
+            **presenters.transit_context(member, natal, data, day.isoformat() if day else ""),
+            "transit_day_invalid": bool(raw.strip()) and day is None,
+            "transit_range": services.TRANSIT_RANGE,
+        }
+        return render(request, "astrology/chart_transit.html", context)
+    return render(request, "astrology/chart_natal.html", {**base, **presenters.natal_context(member, natal)})

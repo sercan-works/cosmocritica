@@ -9,13 +9,13 @@
       <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
       <p class="text-muted">{{ chart_kind.description }}</p>
     </header>
-    <form method="post" action="{% url 'astrology:natal-create' %}" class="card flex flex-col gap-6" data-chart-form novalidate>
+    <form method="post" action="{{ chart_kind.create_url }}" class="card flex flex-col gap-6" data-chart-form novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       {% include "partials/forms/birth_fields.html" with pf=form show_is_self=True %}
       {% include "charts/partials/antibot.html" %}
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritamı hesapla" %}</button>
+        <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% if chart_kind.key == "transit" %}{% translate "Transitleri göster" %}{% else %}{% translate "Haritamı hesapla" %}{% endif %}</button>
         {% include "charts/partials/privacy_note.html" %}
       </div>
     </form>
@@ -28,6 +28,12 @@
         <li>{% translate "Doğum saati: yükselen burç ve evler saate bağlıdır, yükselen yaklaşık her iki saatte bir değişir. Saati bilmiyorsanız gezegenlerin burçlarını yine hesaplarız; gün içinde Ay'ın burç değiştirip değiştirmediğini de gösteririz." %}</li>
       </ul>
     </div>
+    {% if chart_kind.key == "transit" %}
+    <div class="card flex flex-col gap-2">
+      <h2 class="text-lg">{% translate "Transit nedir?" %}</h2>
+      <p class="text-muted">{% translate "Gezegenlerin bugünkü konumlarının doğum haritanızdaki noktalarla yaptığı açılardır. Daha önce bu kişi için doğum haritası oluşturduysanız aynı harita açılır." %}</p>
+    </div>
+    {% endif %}
   </aside>
 </section>
 {% endblock %}

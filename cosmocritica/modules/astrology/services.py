@@ -1,16 +1,20 @@
 """Western astrology on top of the platform's people & charts.
 
 * :func:`ensure_natal` — compute (or reuse) a person's stored natal chart.
-* :func:`create_natal` — the natal chart kind; runs the platform order
-  (policy → person → compute → save).
+* :func:`create_natal` / :func:`create_synastry` — the chart kinds; each runs the
+  platform order (policy → people → compute → save).
+* :func:`open_transits` — the "transits" entry: the person's natal chart (reused
+  when the owner already has one), whose page has a transit view.
+* :func:`transits_for` — transits at a moment and the slow-planet timeline.
 * :func:`refresh_chart` / :func:`refresh_person` / :func:`person_summaries` /
   :func:`export_person` — hooks the registry calls.
 """
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import date, datetime, time
 
 from django.db import transaction
 from django.utils import timezone
@@ -20,21 +24,29 @@ from cosmocritica.astro.provider import NodeMode
 from cosmocritica.charts.models import Chart, Person, Role, TimeAccuracy
 from cosmocritica.charts.services import (
     MemberSpec,
+    Owner,
     PersonEntry,
     begin_chart,
     birth_window,
     person_from_entry,
+    record_group_consent,
     save_chart,
 )
 from cosmocritica.core.ephemeris import get_provider
 
 from . import engine
 from . import labels as L
+from .engine.synastry import compute_synastry
+from .engine.transits import compute_transits, transit_timeline
 from .engine.uncertainty import scan_window
 from .models import PersonNatal
 
 MODULE = "astrology"
-NATAL = "natal"
+NATAL, SYNASTRY = "natal", "synastry"
+#: A chooser entry, not a stored kind: it opens a natal chart's transit view.
+TRANSIT = "transit"
+#: Transit dates we accept (the timeline runs a year past the chosen day).
+TRANSIT_RANGE = (date(1900, 1, 1), date(2099, 12, 31))
 NODE_MODE = NodeMode.TRUE
 HOUSE_SYSTEM = DEFAULT_SYSTEM
 #: Attributes that make a chart "certain" when they do not change across the birth window.
@@ -147,43 +159,138 @@ def ensure_natal(person: Person, *, force: bool = False) -> tuple[PersonNatal, b
 # --- charts ----------------------------------------------------------------------
 
 
+def _save_natal(request, owner: Owner, person: Person, role: str = "") -> Chart:
+    natal, _ = ensure_natal(person)
+    return save_chart(
+        request,
+        owner,
+        module=MODULE,
+        kind=NATAL,
+        title=person.name,
+        members=[MemberSpec(person, role or (Role.SELF if person.is_self else Role.OTHER))],
+        engine_version=natal.engine_version,
+        input_hash=natal.input_hash,
+    )
+
+
+# begin_chart() runs *outside* the transaction so a policy denial's log entry is not rolled back.
+
+
 def create_natal(request, entry: PersonEntry) -> Chart:
-    # begin_chart() runs *outside* the transaction so a policy denial's log entry is not rolled back.
+    owner = begin_chart(request, MODULE, NATAL)
+    with transaction.atomic():
+        return _save_natal(request, owner, person_from_entry(owner, entry, request), entry.role)
+
+
+def open_transits(request, entry: PersonEntry) -> Chart:
+    """The owner's natal chart for this person (new only if there is none) — its page shows transits."""
     owner = begin_chart(request, MODULE, NATAL)
     with transaction.atomic():
         person = person_from_entry(owner, entry, request)
-        natal, _ = ensure_natal(person)
-        role = entry.role or (Role.SELF if person.is_self else Role.OTHER)
-        return save_chart(
+        existing = (
+            owner.scope(Chart.objects.alive())
+            .filter(module=MODULE, kind=NATAL, members__person=person)
+            .order_by("-created_at")
+            .first()
+        )
+        return existing or _save_natal(request, owner, person, entry.role)
+
+
+def synastry_hash(natals: Sequence[PersonNatal]) -> str:
+    payload = "|".join(n.input_hash for n in natals) + f"|{engine.ENGINE_VERSION.rsplit('.', 1)[0]}"
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def compute_synastry_result(natals: Sequence[PersonNatal]) -> dict:
+    return compute_synastry(natals[0].result, natals[1].result)
+
+
+def create_synastry(request, entries: Sequence[PersonEntry]) -> Chart:
+    owner = begin_chart(request, MODULE, SYNASTRY)
+    with transaction.atomic():
+        people = [person_from_entry(owner, e, request) for e in entries]
+        natals = [ensure_natal(p)[0] for p in people]
+        result = compute_synastry_result(natals)
+        chart = save_chart(
             request,
             owner,
             module=MODULE,
-            kind=NATAL,
-            title=person.name,
-            members=[MemberSpec(person, role)],
-            engine_version=natal.engine_version,
-            input_hash=natal.input_hash,
+            kind=SYNASTRY,
+            title=" & ".join(p.name.strip() for p in people),
+            members=[
+                MemberSpec(p, e.role or Role.PARTNER, e.label) for p, e in zip(people, entries, strict=True)
+            ],
+            result=result,
+            engine_version=result["engine_version"],
+            input_hash=synastry_hash(natals),
         )
+        record_group_consent(request, chart, len(people))
+        return chart
+
+
+def chart_natals(chart: Chart) -> list[tuple[object, PersonNatal]]:
+    """``[(member, natal), …]`` in member order, computing any missing natal chart."""
+    members = list(chart.members.select_related("person").order_by("order"))
+    return [(m, ensure_natal(m.person)[0]) for m in members]
 
 
 def chart_natal(chart: Chart):
     """``(member, natal)`` for a natal chart, computing the natal chart if it is missing."""
-    member = chart.members.select_related("person").order_by("order").first()
-    return member, ensure_natal(member.person)[0]
+    return chart_natals(chart)[0]
 
 
 def refresh_chart(chart: Chart) -> bool:
     """Registry hook: bring a chart made by an older engine (or from edited birth data) up to date."""
-    member = chart.members.select_related("person").order_by("order").first()
-    if member is None:
+    members = list(chart.members.select_related("person").order_by("order"))
+    if not members:
         return False
-    natal, person_changed = ensure_natal(member.person)
+    results = [ensure_natal(m.person) for m in members]
+    natals = [natal for natal, _changed in results]
+    person_changed = any(changed for _natal, changed in results)
+    if chart.kind == SYNASTRY:
+        expected = synastry_hash(natals)
+        if chart.input_hash == expected and chart.result and not person_changed:
+            return False
+        chart.result = compute_synastry_result(natals)
+        chart.input_hash, chart.engine_version = expected, chart.result["engine_version"]
+        chart.computed_at = timezone.now()
+        chart.save(update_fields=["result", "input_hash", "engine_version", "computed_at", "updated_at"])
+        return True
+    natal = natals[0]
     if chart.input_hash == natal.input_hash:
         return person_changed
     chart.input_hash, chart.engine_version = natal.input_hash, natal.engine_version
     chart.computed_at = timezone.now()
     chart.save(update_fields=["input_hash", "engine_version", "computed_at", "updated_at"])
     return True
+
+
+# --- transits --------------------------------------------------------------------
+
+
+def parse_transit_day(value: str | None) -> date | None:
+    """``YYYY-MM-DD`` within :data:`TRANSIT_RANGE`, else None (meaning: today)."""
+    try:
+        day = date.fromisoformat((value or "").strip())
+    except ValueError:
+        return None
+    return day if TRANSIT_RANGE[0] <= day <= TRANSIT_RANGE[1] else None
+
+
+def transit_moment(day: date | None) -> datetime:
+    """Now for today (to the minute), else noon of that day in the site's time zone."""
+    if day is None or day == timezone.localdate():
+        return timezone.now().replace(second=0, microsecond=0)
+    return datetime.combine(day, time(12), tzinfo=timezone.get_current_timezone())
+
+
+def transits_for(natal: PersonNatal, at: datetime) -> dict:
+    provider = get_provider()
+    return {
+        "at": at,
+        "transits": compute_transits(provider, natal.result, at, node_mode=NODE_MODE),
+        "timeline": transit_timeline(provider, natal.result, at, node_mode=NODE_MODE),
+    }
 
 
 def refresh_person(person: Person, reason: str = "edit") -> bool:

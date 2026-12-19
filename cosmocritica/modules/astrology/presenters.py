@@ -1,10 +1,12 @@
-"""Turn a stored natal chart into what the chart page shows (labels, rows, the wheel's names)."""
+"""Turn stored charts into what the chart pages show: natal, transits and synastry."""
 
 from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import datetime
 
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 
@@ -13,11 +15,20 @@ from cosmocritica.charts.models import ChartMember
 from cosmocritica.charts.presenters import Attr, birth_facts
 
 from . import labels as L
+from .engine.data.aspects import TONE
 from .engine.data.signs import PLANETS
 from .models import PersonNatal
 
 BODY_ORDER = [str(b) for b in WESTERN_BODIES]
 PLANET_KEYS = frozenset(str(p) for p in PLANETS)
+#: Planets and angles: aspects between these lead; the nodes, Chiron and Lilith fold away.
+CORE_KEYS = PLANET_KEYS | {"asc", "mc"}
+#: Synastry's classic contacts: the lights, the love planets and the Ascendant.
+PERSONAL_KEYS = frozenset({"sun", "moon", "venus", "mars", "asc"})
+#: Synastry wheels draw only the tightest planet/angle contacts; the tables list them all.
+WHEEL_SYNASTRY_LINES = 15
+#: Table marks follow the wheel's line colours; conjunctions and minors stay neutral.
+TONE_CLASS = {k: v for k, v in TONE.items() if v != "blend"}
 
 
 @dataclass
@@ -199,8 +210,9 @@ def aspect_rows(aspects: list[dict]) -> list[dict]:
                 "key": a["aspect"],
                 "label": L.label(L.ASPECTS, a["aspect"]),
                 "symbol": L.ASPECTS[a["aspect"]].symbol,
+                "tone": TONE_CLASS.get(a["aspect"], ""),
                 "orb": dms(a["orb"]),
-                "motion": _("yaklaşan") if a["applying"] else _("ayrılan"),
+                "motion": "" if "applying" not in a else _("yaklaşan") if a["applying"] else _("ayrılan"),
                 "out_of_sign": a["out_of_sign"],
             }
         )
@@ -342,4 +354,159 @@ def natal_context(member: ChartMember, natal: PersonNatal) -> dict:
         "time_certain": natal.time_certain,
         "wheel_names": L.wheel_names(),
         "wheel_titles": body_titles(result),
+    }
+
+
+# --- transits --------------------------------------------------------------------------
+
+
+def _local(iso: str) -> datetime:
+    return timezone.localtime(datetime.fromisoformat(iso))
+
+
+def transit_body_rows(transits: dict) -> list[dict]:
+    rows = []
+    for key in BODY_ORDER:
+        body = transits["bodies"].get(key)
+        if body is None:
+            continue
+        rows.append(
+            {
+                "key": key,
+                "symbol": L.BODIES[key].symbol,
+                "label": L.name_of(key),
+                "sign": L.label(L.SIGNS, body["sign"]),
+                "sign_symbol": L.SIGNS[body["sign"]].symbol,
+                "degree": dms(body["degree"]),
+                "retrograde": body["retrograde"],
+                "house": body["house"],
+            }
+        )
+    return rows
+
+
+def transit_aspect_groups(aspects: list[dict]) -> dict[str, list[dict]]:
+    """Transiting planets to natal planets and angles first; the rest folds away."""
+    core = [a for a in aspects if a["a"] in PLANET_KEYS and a["b"] in CORE_KEYS]
+    return {
+        "core": aspect_rows(core),
+        "other": aspect_rows([a for a in aspects if a not in core]),
+    }
+
+
+def timeline_rows(timeline: list[dict]) -> list[dict]:
+    rows = []
+    for e in timeline:
+        rows.append(
+            {
+                "body": _point_cell(e["body"]),
+                "target": _point_cell(e["target"]),
+                "key": e["aspect"],
+                "label": L.label(L.ASPECTS, e["aspect"]),
+                "symbol": L.ASPECTS[e["aspect"]].symbol,
+                "tone": TONE_CLASS.get(e["aspect"], ""),
+                "start": _local(e["start"]),
+                "end": _local(e["end"]),
+                "starts_before": e["starts_before"],
+                "ends_after": e["ends_after"],
+                "exact": [_local(x) for x in e["exact"]],
+                "closest": "" if e["exact"] else dms(e["min_orb"]),
+                "miss": e.get("miss") or "",
+            }
+        )
+    return rows
+
+
+def transit_titles(transits: dict) -> dict[str, str]:
+    titles = {}
+    for key, body in transits["bodies"].items():
+        parts = [_("Transit %(body)s") % {"body": L.name_of(key)}, position(body)]
+        if body["house"]:
+            parts.append(_("doğum haritanızın %(n)s. evinde") % {"n": body["house"]})
+        if body["retrograde"]:
+            parts.append(_("geri hareket"))
+        titles[key] = " · ".join(parts)
+    return titles
+
+
+def transit_context(member: ChartMember, natal: PersonNatal, data: dict, day_value: str) -> dict:
+    transits = data["transits"]
+    return {
+        "person": member.person,
+        "natal": natal,
+        "result": natal.result,
+        "transits": transits,
+        "transit_at": timezone.localtime(data["at"]),
+        "transit_day": day_value,
+        "is_now": day_value == "",
+        "transit_bodies": transit_body_rows(transits),
+        "transit_aspects": transit_aspect_groups(transits["aspects"]),
+        "timeline": timeline_rows(data["timeline"]),
+        "time_known": natal.time_known,
+        "wheel_names": L.wheel_names(),
+        "wheel_titles": body_titles(natal.result),
+        "outer_titles": transit_titles(transits),
+    }
+
+
+# --- synastry --------------------------------------------------------------------------
+
+
+def _synastry_rows(aspects: list[dict], names: tuple[str, str]) -> list[dict]:
+    rows = aspect_rows(aspects)
+    for row in rows:
+        row["a"]["owner"], row["b"]["owner"] = names
+    return rows
+
+
+def synastry_groups(aspects: list[dict], names: tuple[str, str]) -> dict[str, list[dict]]:
+    personal = [a for a in aspects if a["a"] in PERSONAL_KEYS and a["b"] in PERSONAL_KEYS]
+    core = [a for a in aspects if a["a"] in CORE_KEYS and a["b"] in CORE_KEYS and a not in personal]
+    other = [a for a in aspects if a not in personal and a not in core]
+    return {
+        "personal": _synastry_rows(personal, names),
+        "core": _synastry_rows(core, names),
+        "other": _synastry_rows(other, names),
+    }
+
+
+def overlay_rows(overlay: dict[str, int] | None) -> list[dict]:
+    """``[{number, bodies: [...]}]`` for the twelve houses of the host, or [] without a birth time."""
+    if overlay is None:
+        return []
+    by_house: dict[int, list[str]] = {}
+    for key in [*BODY_ORDER, "asc", "mc"]:
+        if key in overlay:
+            by_house.setdefault(overlay[key], []).append(key)
+    return [{"number": n, "bodies": [_point_cell(k) for k in by_house.get(n, [])]} for n in range(1, 13)]
+
+
+def synastry_context(pairs: list[tuple[ChartMember, PersonNatal]], result: dict) -> dict:
+    (ma, na), (mb, nb) = pairs
+    names = (ma.person.name, mb.person.name)
+    tones = result["tones"]
+    return {
+        "people": [
+            {"member": m, "natal": n, "headline": headline(n.result)[:3], "ring": ring}
+            for (m, n), ring in zip(pairs, ("inner", "outer"), strict=True)
+        ],
+        "names": names,
+        "aspects": synastry_groups(result["aspects"], names),
+        "wheel_aspects": sorted(
+            (a for a in result["aspects"] if a["a"] in CORE_KEYS and a["b"] in CORE_KEYS),
+            key=lambda a: a["orb"],
+        )[:WHEEL_SYNASTRY_LINES],
+        "wheel_lines": WHEEL_SYNASTRY_LINES,
+        "tones": [
+            {"key": k, "label": L.label(L.TONES, k), "count": tones.get(k, 0)}
+            for k in ("soft", "hard", "blend")
+        ],
+        "overlay_a_in_b": overlay_rows(result["overlays"]["a_in_b"]),
+        "overlay_b_in_a": overlay_rows(result["overlays"]["b_in_a"]),
+        "result_a": na.result,
+        "result_b": nb.result,
+        "time_certain": na.time_certain and nb.time_certain,
+        "wheel_names": L.wheel_names(),
+        "wheel_titles": body_titles(na.result),
+        "outer_titles": body_titles(nb.result),
     }

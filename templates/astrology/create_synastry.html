@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ chart_kind.title }} · {% translate "Astroloji" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col gap-6 py-10">
+  <header class="flex max-w-3xl flex-col gap-2">
+    <p class="eyebrow">{% translate "Astroloji" %}</p>
+    <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
+    <p class="text-muted">{{ chart_kind.description }}</p>
+  </header>
+  {% include "charts/partials/group_form.html" with member_swatch="swatch-wheel-" %}
+</section>
+{% endblock %}

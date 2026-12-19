@@ -13,6 +13,7 @@ and :attr:`Houses.system` says which system was actually used.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -39,6 +40,15 @@ class PolarLatitudeError(ValueError):
     """The requested house system is undefined at this latitude."""
 
 
+def house_of(cusps: Sequence[float], longitude: float) -> int:
+    """House number (1–12) that contains an ecliptic longitude, given the twelve cusps."""
+    for i, start in enumerate(cusps):
+        width = (cusps[(i + 1) % 12] - start) % 360.0
+        if (longitude - start) % 360.0 < width:
+            return i + 1
+    raise AssertionError("house cusps do not cover the circle")  # pragma: no cover
+
+
 @dataclass(frozen=True)
 class Houses:
     requested: HouseSystem
@@ -55,11 +65,7 @@ class Houses:
 
     def house_of(self, longitude: float) -> int:
         """House number (1–12) that contains an ecliptic longitude."""
-        for i, start in enumerate(self.cusps):
-            width = (self.cusps[(i + 1) % 12] - start) % 360.0
-            if (longitude - start) % 360.0 < width:
-                return i + 1
-        raise AssertionError("house cusps do not cover the circle")  # pragma: no cover
+        return house_of(self.cusps, longitude)
 
     def to_dict(self) -> dict:
         return {

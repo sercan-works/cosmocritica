@@ -36,7 +36,7 @@ def natal_post(city, **overrides) -> dict:
 
 def test_module_registers_natal_kind(client, db):
     descriptor = registry.get("astrology")
-    assert [k.key for k in descriptor.chart_kinds] == ["natal"]
+    assert descriptor.kind("natal").create_url() == NATAL
     html = client.get(reverse("charts:new")).content.decode()
     assert f'href="{NATAL}"' in html
 

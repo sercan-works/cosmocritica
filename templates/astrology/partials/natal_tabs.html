@@ -1,0 +1,5 @@
+{% load i18n %}
+<nav class="tabs" aria-label="{% translate 'Harita görünümleri' %}">
+  <a class="tab{% if active == 'natal' %} is-active{% endif %}" href="{{ chart.get_absolute_url }}"{% if active == 'natal' %} aria-current="page"{% endif %}>{% translate "Doğum haritası" %}</a>
+  <a class="tab{% if active == 'transit' %} is-active{% endif %}" href="{{ chart.get_absolute_url }}?transit="{% if active == 'transit' %} aria-current="page"{% endif %}>{% translate "Transitler" %}</a>
+</nav>

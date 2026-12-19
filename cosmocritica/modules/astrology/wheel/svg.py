@@ -12,6 +12,7 @@ import re
 from collections.abc import Mapping
 from html import escape
 
+from ..engine.data.aspects import TONE
 from ..engine.data.signs import ELEMENT, SIGNS
 from . import geometry as G
 
@@ -38,7 +39,8 @@ BODY_GLYPHS = {
         "lilith": "⚸",
     }.items()
 }
-ASPECT_TONE = {"trine": "soft", "sextile": "soft", "square": "hard", "opposition": "hard"}
+#: Line colour per aspect; the conjunction is not drawn and minors fall back to "minor".
+ASPECT_TONE = {key: tone for key, tone in TONE.items() if tone != "blend"}
 AXES = (("asc", "ASC"), ("dsc", "DSC"), ("mc", "MC"), ("ic", "IC"))
 
 
@@ -69,30 +71,39 @@ def _line(css: str, r1: float, r2: float, lon: float, reference: float, attrs: s
 def render_wheel(
     chart: dict,
     *,
+    outer: dict | None = None,
+    aspects: list[dict] | None = None,
+    a_side: str = "inner",
     prefix: str = "wheel",
     title: str = "",
     names: Mapping[str, str] | None = None,
     body_titles: Mapping[str, str] | None = None,
+    outer_titles: Mapping[str, str] | None = None,
     show_minor: bool = False,
     css_class: str = "",
 ) -> str:
-    """SVG markup for a natal chart.
+    """SVG markup for a natal chart, or a bi-wheel when ``outer`` is given.
 
-    ``names`` maps keys (bodies, signs, aspects) to display names, ``body_titles``
-    gives each planet's tooltip; both fall back to the keys.
+    ``chart`` supplies the houses, angles and the inner ring of bodies. ``outer`` is any
+    dict with ``bodies`` (transits, a second person's chart) drawn in an outer ring.
+    ``aspects`` defaults to the chart's own; for a bi-wheel pass the cross aspects and
+    say which ring their ``a`` points belong to (``a_side``). ``names`` maps keys to
+    display names, ``body_titles`` / ``outer_titles`` give each body's tooltip.
     """
     if not _PREFIX.match(prefix):
         raise ValueError(f"Invalid SVG id prefix: {prefix!r}")
+    if a_side not in ("inner", "outer"):
+        raise ValueError(f"a_side must be 'inner' or 'outer', not {a_side!r}")
     names = names or {}
-    body_titles = body_titles or {}
+    layout = G.BI if outer else G.SINGLE
     angles = chart.get("angles")
     houses = chart.get("houses")
-    bodies: dict[str, dict] = chart["bodies"]
     ref = angles["asc"]["lon"] if angles else 0.0
+    variant = " wheel--bi" if outer else ""
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str, G.VIEWBOX))}" '
-        f'class="wheel {escape(css_class)}" role="img" aria-labelledby="{prefix}-title" '
+        f'class="wheel{variant} {escape(css_class)}" role="img" aria-labelledby="{prefix}-title" '
         f'data-wheel="" id="{prefix}">',
         f'<title id="{prefix}-title">{escape(title or "Natal chart")}</title>',
         '<g class="wh-zodiac">',
@@ -110,10 +121,9 @@ def render_wheel(
             f'aria-hidden="true">{SIGN_GLYPHS[sign]}</text>'
         )
     out.append("</g>")
-    out.append(
-        f'<circle class="wh-ring" cx="{G.fmt(G.CENTER)}" cy="{G.fmt(G.CENTER)}" r="{G.R_INNER}"/>'
-        f'<g class="wh-ticks">{"".join(_ticks(ref))}</g>'
-    )
+    out.append(_circle("wh-ring", layout.inner) + f'<g class="wh-ticks">{"".join(_ticks(ref))}</g>')
+    if layout.separator:
+        out.append(_circle("wh-ring wh-ring--separator", layout.separator))
 
     if houses:
         cusps = [c["lon"] for c in houses["cusps"]]
@@ -121,23 +131,26 @@ def render_wheel(
         for i, cusp in enumerate(cusps):
             nxt = cusps[(i + 1) % 12]
             middle = cusp + ((nxt - cusp) % 360.0) / 2
-            x, y = G.point(G.R_HOUSE_NUMBER, middle, ref)
+            x, y = G.point(layout.house_number, middle, ref)
             out.append(
-                _line("wh-cusp", G.R_INNER, G.R_ZODIAC, cusp, ref, f' data-house="{i + 1}"')
+                _line("wh-cusp", layout.inner, G.R_ZODIAC, cusp, ref, f' data-house="{i + 1}"')
                 + f'<text class="wh-house-number" x="{G.fmt(x)}" y="{G.fmt(y)}" dy="0.35em">{i + 1}</text>'
             )
         out.append("</g>")
 
+    rings = {"inner": chart, "outer": outer or chart}
+    b_side = "outer" if outer and a_side == "inner" else "inner" if outer else a_side
     out.append('<g class="wh-aspects">')
-    for aspect in chart.get("aspects", []):
+    for aspect in chart.get("aspects", []) if aspects is None else aspects:
         if aspect["aspect"] == "conjunction" or not (aspect["major"] or show_minor):
             continue
-        a, b = (_aspect_lon(chart, k) for k in (aspect["a"], aspect["b"]))
+        a = _aspect_lon(rings[a_side], aspect["a"])
+        b = _aspect_lon(rings[b_side], aspect["b"])
         if a is None or b is None:
             continue
         tone = ASPECT_TONE.get(aspect["aspect"], "minor")
-        x1, y1 = G.point(G.R_INNER, a, ref)
-        x2, y2 = G.point(G.R_INNER, b, ref)
+        x1, y1 = G.point(layout.inner, a, ref)
+        x2, y2 = G.point(layout.inner, b, ref)
         label = (
             f"{names.get(aspect['a'], aspect['a'])} – {names.get(aspect['b'], aspect['b'])}: "
             f"{names.get(aspect['aspect'], aspect['aspect'])}"
@@ -156,31 +169,52 @@ def render_wheel(
             lon = angles[key]["lon"]
             lx, ly = G.point(G.R_AXIS_LABEL, lon, ref)
             out.append(
-                _line("wh-axis", G.R_INNER, G.R_OUTER, lon, ref, f' data-angle="{key}"')
+                _line("wh-axis", layout.inner, G.R_OUTER, lon, ref, f' data-angle="{key}"')
                 + f'<text class="wh-axis-label" x="{G.fmt(lx)}" y="{G.fmt(ly)}" dy="0.35em">{label}</text>'
             )
         out.append("</g>")
 
+    out += _bodies(chart["bodies"], layout.rings[0], ref, names, body_titles or {}, "inner" if outer else "")
+    if outer:
+        out += _bodies(outer["bodies"], layout.rings[1], ref, names, outer_titles or {}, "outer")
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _circle(css: str, radius: float) -> str:
+    return f'<circle class="{css}" cx="{G.fmt(G.CENTER)}" cy="{G.fmt(G.CENTER)}" r="{G.fmt(radius)}"/>'
+
+
+def _bodies(
+    bodies: dict[str, dict],
+    ring: G.Ring,
+    ref: float,
+    names: Mapping[str, str],
+    titles: Mapping[str, str],
+    side: str,
+) -> list[str]:
     display = G.spread({key: body["lon"] for key, body in bodies.items()})
-    out.append('<g class="wh-bodies">')
+    modifier = f" wh-body--{side}" if side else ""
+    ring_attr = f' data-ring="{side}"' if side else ""
+    out = [f'<g class="wh-bodies{modifier}">']
     for key, body in bodies.items():
         lon, shown = body["lon"], display[key]
-        marker_end = G.R_ZODIAC - G.TICK_LENGTH[10] - 2
+        marker_end = ring.edge - ring.marker
         mx, my = G.point(marker_end, lon, ref)
-        lx, ly = G.point(G.R_PLANET + 13, shown, ref)
-        gx, gy = G.point(G.R_PLANET, shown, ref)
-        dx, dy = G.point(G.R_DEGREE, shown, ref)
+        lx, ly = G.point(ring.glyph + 12, shown, ref)
+        gx, gy = G.point(ring.glyph, shown, ref)
+        dx, dy = G.point(ring.degree, shown, ref)
         degree = f"{int(body['degree'])}°" + ("℞" if body.get("retrograde") else "")
-        tooltip = escape(body_titles.get(key, names.get(key, key)))
+        tooltip = escape(titles.get(key, names.get(key, key)))
         out.append(
-            f'<g class="wh-body" data-body="{key}"><title>{tooltip}</title>'
-            + _line("wh-marker", G.R_ZODIAC, marker_end, lon, ref)
+            f'<g class="wh-body{modifier}" data-body="{key}"{ring_attr}><title>{tooltip}</title>'
+            + _line("wh-marker", ring.edge, marker_end, lon, ref)
             + f'<line class="wh-leader" x1="{G.fmt(mx)}" y1="{G.fmt(my)}" x2="{G.fmt(lx)}" y2="{G.fmt(ly)}"/>'
             f'<text class="wh-glyph" x="{G.fmt(gx)}" y="{G.fmt(gy)}" dy="0.35em">{BODY_GLYPHS.get(key, key[:2])}</text>'
             f'<text class="wh-degree" x="{G.fmt(dx)}" y="{G.fmt(dy)}" dy="0.35em">{degree}</text></g>'
         )
-    out.append("</g></svg>")
-    return "".join(out)
+    out.append("</g>")
+    return out
 
 
 def _aspect_lon(chart: dict, key: str) -> float | None:

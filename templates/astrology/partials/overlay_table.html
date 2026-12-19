@@ -1,0 +1,18 @@
+{% load i18n %}
+<div class="card flex flex-col gap-3" data-overlay>
+  <h3 class="text-lg">{% blocktranslate %}{{ guest }} → {{ host }} evleri{% endblocktranslate %}</h3>
+  {% if rows %}
+  <table class="data-table">
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <th scope="row" class="whitespace-nowrap tabular-nums">{% blocktranslate with n=row.number %}{{ n }}. ev{% endblocktranslate %}</th>
+        <td>{% for b in row.bodies %}<span class="whitespace-nowrap"><span class="astro-glyph" aria-hidden="true">{{ b.symbol }}</span> {{ b.label }}</span>{% if not forloop.last %}, {% endif %}{% empty %}<span class="text-muted">—</span>{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="text-muted">{% blocktranslate %}{{ host }} için doğum saati bilinmediğinden evler hesaplanamıyor.{% endblocktranslate %}</p>
+  {% endif %}
+</div>

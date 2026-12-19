@@ -29,6 +29,8 @@ from cosmocritica.core.ip import get_client_ip
 from cosmocritica.core.modules import is_enabled
 from cosmocritica.core.policy import Decision, PolicyDenied, enforce
 from cosmocritica.core.registry import ChartKind, registry
+from cosmocritica.legal.models import ConsentSource, DocumentKind
+from cosmocritica.legal.services import record_consent
 
 from .models import Chart, ChartMember, Person, Role, TimeAccuracy, Visibility
 
@@ -476,3 +478,13 @@ def rotate_identity(request) -> None:
     """After logout the browser gets a new, anonymous identity."""
     if not getattr(request, "is_bot", False):
         issue(request)
+
+
+def record_group_consent(request, chart: Chart, people: int) -> None:
+    """The submitter declared they may enter these people's data (KVKK); keep proof per chart."""
+    record_consent(
+        request,
+        DocumentKind.THIRD_PARTY,
+        source=ConsentSource.CHART_FORM,
+        metadata={"chart": str(chart.public_id), "kind": f"{chart.module}.{chart.kind}", "people": people},
+    )

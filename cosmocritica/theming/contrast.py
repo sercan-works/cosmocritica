@@ -20,6 +20,7 @@ PAIRS: tuple[tuple[str, str, float, str], ...] = (
     ("hd-personality", "bg", 3.0, "Kişilik çizgisi / arka plan"),
     ("hd-design", "bg", 3.0, "Tasarım çizgisi / arka plan"),
     ("wheel-planet", "surface", 4.5, "Gezegen simgesi / kart"),
+    ("wheel-planet-outer", "surface", 4.5, "Dış çember simgesi / kart"),
     ("wheel-angle", "surface", 3.0, "ASC / MC ekseni / kart"),
     ("wheel-aspect-soft", "surface", 3.0, "Uyumlu açı / kart"),
     ("wheel-aspect-hard", "surface", 3.0, "Gergin açı / kart"),

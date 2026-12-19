@@ -59,3 +59,26 @@ ORB_FACTOR: dict[str, float] = {
 
 #: The south node mirrors the north node, so it would only repeat its aspects.
 EXCLUDED_FROM_ASPECTS: frozenset[str] = frozenset({Body.SOUTH_NODE})
+
+MAJOR_ASPECTS: tuple[AspectDef, ...] = tuple(a for a in ASPECTS if a.major)
+
+#: How an aspect is usually read: flowing (soft), tense (hard); the conjunction blends.
+TONE: dict[str, str] = {
+    "trine": "soft",
+    "sextile": "soft",
+    "square": "hard",
+    "opposition": "hard",
+    "conjunction": "blend",
+}
+
+
+def scaled(aspects: tuple[AspectDef, ...], factor: float) -> tuple[AspectDef, ...]:
+    return tuple(AspectDef(a.key, a.angle, a.orb * factor, a.major) for a in aspects)
+
+
+#: Transits use a quarter of the natal orbs: Saturn conjunct the Sun 2.5°, Jupiter trine Venus 1.75°.
+TRANSIT_ORB_SCALE = 0.25
+#: Synastry uses three quarters: Sun conjunct Moon 7.5°, Venus square Mars 5.25°.
+SYNASTRY_ORB_SCALE = 0.75
+TRANSIT_ASPECTS = scaled(MAJOR_ASPECTS, TRANSIT_ORB_SCALE)
+SYNASTRY_ASPECTS = scaled(MAJOR_ASPECTS, SYNASTRY_ORB_SCALE)

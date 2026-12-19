@@ -33,6 +33,27 @@ class AstrologyConfig(AppConfig):
                         "astrology:natal-create",
                         order=1,
                     ),
+                    ChartKind(
+                        "transit",
+                        _("Transitler"),
+                        _(
+                            "Bugünün (ya da seçtiğiniz günün) gökyüzü doğum haritanıza nasıl dokunuyor; "
+                            "önümüzdeki 12 ayın önemli geçişleri."
+                        ),
+                        "astrology:transit-create",
+                        order=2,
+                    ),
+                    ChartKind(
+                        "synastry",
+                        _("Sinastri"),
+                        _(
+                            "İki kişinin haritası karşılıklı: aralarındaki açılar ve birbirinin evlerine düşen gezegenler."
+                        ),
+                        "astrology:synastry-create",
+                        min_people=2,
+                        max_people=2,
+                        order=3,
+                    ),
                 ),
             )
         )

@@ -26,11 +26,10 @@ from cosmocritica.charts.services import (
     begin_chart,
     birth_window,
     person_from_entry,
+    record_group_consent,
     save_chart,
 )
 from cosmocritica.core.ephemeris import get_provider
-from cosmocritica.legal.models import ConsentSource, DocumentKind
-from cosmocritica.legal.services import record_consent
 
 from . import engine
 from . import labels as L
@@ -182,13 +181,7 @@ def _save_group(request, owner: Owner, kind: str, entries: Sequence[PersonEntry]
         engine_version=result["engine_version"],
         input_hash=group_hash(designs),
     )
-    # The submitter declared they may enter these people's data (KVKK); keep proof per chart.
-    record_consent(
-        request,
-        DocumentKind.THIRD_PARTY,
-        source=ConsentSource.CHART_FORM,
-        metadata={"chart": str(chart.public_id), "kind": f"{MODULE}.{kind}", "people": len(people)},
-    )
+    record_group_consent(request, chart, len(people))
     return chart
 
 

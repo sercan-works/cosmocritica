@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping
+from dataclasses import dataclass
 
 SIZE = 600
 CENTER = SIZE / 2
@@ -25,6 +26,39 @@ R_INNER = 128  # aspect circle
 
 #: Smallest angular distance between two planet glyphs (degrees).
 GLYPH_GAP = 7.0
+MARKER_LENGTH = TICK_LENGTH[10] + 2
+
+
+@dataclass(frozen=True)
+class Ring:
+    """Where one chart's bodies go: a marker at the true longitude, then glyph and degree."""
+
+    edge: float  # the marker hangs inwards from here
+    marker: float  # marker length
+    glyph: float
+    degree: float
+
+
+@dataclass(frozen=True)
+class Layout:
+    rings: tuple[Ring, ...]  # the chart whose houses are drawn first, then an outer one
+    house_number: float
+    inner: float  # aspect circle
+    separator: float | None = None  # circle between two rings
+
+
+SINGLE = Layout(
+    rings=(Ring(R_ZODIAC, MARKER_LENGTH, R_PLANET, R_DEGREE),),
+    house_number=R_HOUSE_NUMBER,
+    inner=R_INNER,
+)
+#: Bi-wheel: natal (or person A) inside, transits (or person B) in an outer ring.
+BI = Layout(
+    rings=(Ring(178, 7, 158, 141), Ring(R_ZODIAC, MARKER_LENGTH, 206, 189)),
+    house_number=123,
+    inner=110,
+    separator=178,
+)
 
 
 def screen_angle(longitude: float, reference: float) -> float:
