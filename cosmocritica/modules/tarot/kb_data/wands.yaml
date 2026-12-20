@@ -1,0 +1,535 @@
+# Asalar (ateş). Cosmo Critica için özgün Türkçe metin.
+status: review
+
+cards:
+  wands-01:
+    keynote: Yaratıcı bir kıvılcım
+    summary: Asa Ası, içinizde yeni bir isteğin, bir fikrin ya da bir tutkunun parladığı anı anlatır. Ham ama güçlü bir enerji, yönlendirilmeyi bekliyor.
+    body: |
+      ## Kartta ne görülür
+      Bir buluttan uzanan el, filizlenmiş bir asayı sıkıca tutuyor. Asanın üzerinden taze yapraklar dökülüyor. Aşağıda bir nehir, yeşil tepeler ve uzakta bir kale görülüyor.
+
+      ## Düz geldiğinde
+      Asa Ası, yeni bir başlangıç için gereken coşkuyu ve cesareti getirir. Bir proje, bir hobi, bir yolculuk ya da kendinizi ifade etmenin yeni bir yolu kapıda olabilir. Kart, bu kıvılcımı sönmeden harekete geçirmenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Ası, motivasyonun düştüğünü, bir fikrin başlamadan söndüğünü ya da gecikmeleri gösterebilir. Enerjinizi neyin tükettiğine bakmak ve küçük bir adımla yeniden başlamak iyi gelir.
+    seo_description: Asa Ası kartının anlamı. İlham, yeni enerji ve yaratıcı kıvılcım. Düz ve ters Asa Ası kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [İlham, Yeni enerji, Coşku, Potansiyel, Yaratıcılık]
+    reversed_keywords: [Gecikme, Motivasyon eksikliği, Yaratıcı tıkanıklık, Yanlış başlangıç]
+    readings:
+      general:
+        upright:
+          keynote: Yeni bir heves doğuyor
+          summary: İçinizde güçlü bir istek ya da yeni bir fikir parlıyor. Bu enerjiyi bir projeye dönüştürmek için uygun bir dönem; ilk adımı ertelemeyin.
+        reversed:
+          keynote: Kıvılcımı yeniden yakın
+          summary: Heyecanınız sönmüş ya da başlamak istediğiniz bir şey gecikiyor olabilir. Kendinizi zorlamak yerine sizi gerçekten neyin heyecanlandırdığını hatırlamak iyi gelir.
+      love:
+        upright:
+          keynote: Tutkulu bir başlangıç
+          summary: Aşkta yeni bir çekim ya da ilişkinizde canlanan bir tutku gündemde olabilir. İlginizi göstermekten çekinmeyin.
+        reversed:
+          keynote: Sönen heyecan
+          summary: İlişkide tutkunun azaldığını ya da birinin isteksiz olduğunu hissedebilirsiniz. Birlikte yeni şeyler denemek kıvılcımı yeniden yakabilir.
+      career:
+        upright:
+          keynote: Yeni bir proje
+          summary: İş hayatında yeni bir girişim, proje ya da fırsat belirebilir. Yaratıcı fikirlerinizi öne çıkarmak için cesaret verici bir kart.
+        reversed:
+          keynote: Başlangıçta takılmak
+          summary: Bir projeyi başlatmakta zorlanıyor ya da ilk heyecanı kaybetmiş olabilirsiniz. Hedefi küçük parçalara bölmek ilerlemeyi kolaylaştırır.
+
+  wands-02:
+    keynote: Ufka bakıp plan yapmak
+    summary: Asa İkilisi, bulunduğunuz yerden daha büyük bir dünyaya bakıp geleceği planlamayı anlatır. Güvenli alanın ötesine geçme kararı yaklaşıyor.
+    body: |
+      ## Kartta ne görülür
+      Kırmızı şapkalı bir adam, bir kalenin surlarında duruyor. Bir elinde küçük bir dünya küresi, diğerinde bir asa tutuyor; ikinci asa duvara sabitlenmiş. Önünde denize ve uzak topraklara uzanan geniş bir manzara var.
+
+      ## Düz geldiğinde
+      Asa İkilisi, planlamayı, vizyonu ve seçimleri anlatır. Elinizdekiyle yetinmek ile daha büyük bir hedefe yönelmek arasında bir karar verme aşamasında olabilirsiniz. Kart, geleceğe cesaretle bakıp somut bir plan yapmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Asa İkilisi, bilinmeyenden korkmayı, planların belirsiz kalmasını ya da güvenli alanda takılıp kalmayı gösterebilir. Küçük bir deneme adımı, büyük kararın korkusunu azaltabilir.
+    seo_description: Asa İkilisi kartının anlamı. Planlama, vizyon ve karar. Düz ve ters Asa İkilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Planlama, Vizyon, Karar, Keşif, Gelecek]
+    reversed_keywords: [Bilinmeyen korkusu, Plansızlık, Güvenli alanda kalma, Kararsızlık]
+    readings:
+      general:
+        upright:
+          keynote: Geleceği planlayın
+          summary: Daha büyük bir hedef için plan yapma zamanı. Seçeneklerinizi gözden geçirip hangi yöne gitmek istediğinizi netleştirmek size güç verir.
+        reversed:
+          keynote: Güvenli alanın ötesi
+          summary: Bilinmeyene adım atmaktan çekiniyor olabilirsiniz. Her şeyi bir anda değiştirmek yerine küçük bir deneme yapmak cesaretinizi artırır.
+      love:
+        upright:
+          keynote: Ortak bir gelecek
+          summary: İlişkide geleceğe dair planlar ya da önemli bir karar gündemde olabilir. Birlikte neyi istediğinizi konuşmak için uygun bir dönem.
+        reversed:
+          keynote: Kararsız bir bekleyiş
+          summary: İlişkide ne istediğinizden emin değilsiniz ya da biriniz geleceği konuşmaktan kaçıyor olabilir. Beklentileri açıkça konuşmak iyi gelir.
+      career:
+        upright:
+          keynote: Büyüme planı
+          summary: İş hayatında yeni pazarlar, yeni alanlar ya da uzun vadeli bir strateji düşünme zamanı. Vizyonunuzu somut adımlara dökmek size kazandırır.
+        reversed:
+          keynote: Planı netleştirin
+          summary: Kariyerinizde bir yol ayrımında kararsız kalmış olabilirsiniz. Artıları ve eksileri yazıya dökmek ve bir danışmanla konuşmak netlik kazandırır.
+
+  wands-03:
+    keynote: Ufuktaki gemiler
+    summary: Asa Üçlüsü, ilk adımları atmış ve sonuçlarını beklemeye başlamış birini anlatır. Emekleriniz yavaş yavaş genişliyor, ufuk açılıyor.
+    body: |
+      ## Kartta ne görülür
+      Arkası dönük bir adam, bir tepenin üzerinde üç asanın yanında duruyor. Aşağıda uzanan denizde gemiler yol alıyor. Gönderdiği şeylerin dönmesini bekliyor gibidir.
+
+      ## Düz geldiğinde
+      Asa Üçlüsü, genişlemeyi, ilerlemeyi ve öngörüyü anlatır. Başlattığınız bir iş meyvelerini vermeye başlıyor ya da yeni fırsatlar, belki de uzaklarla bağlantılı gelişmeler beliriyor olabilir. Kart, daha geniş düşünmenizi ve sabırla beklemenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Üçlüsü, gecikmeleri, beklenmedik engelleri ya da planların istenen ölçüde genişlememesini gösterebilir. Hayal kırıklığına kapılmak yerine planınızı gözden geçirmek iyi gelir.
+    seo_description: Asa Üçlüsü kartının anlamı. Genişleme, ilerleme ve öngörü. Düz ve ters Asa Üçlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Genişleme, İlerleme, Öngörü, Fırsat, Bekleyiş]
+    reversed_keywords: [Gecikme, Engel, Hayal kırıklığı, Dar bakış]
+    readings:
+      general:
+        upright:
+          keynote: Ufkunuz genişliyor
+          summary: Attığınız adımların karşılığını görmeye başlıyorsunuz. Daha geniş düşünmek ve yeni fırsatlara açık olmak bu ilerlemeyi hızlandırabilir.
+        reversed:
+          keynote: Beklenenden yavaş
+          summary: İşler planladığınız hızda ilerlemiyor olabilir. Sabırlı olmak ve planınızı küçük güncellemelerle yeniden düzenlemek iyi gelir.
+      love:
+        upright:
+          keynote: Büyüyen bir ilişki
+          summary: İlişkinizde birlikte yeni deneyimlere açılmak öne çıkıyor. Uzak mesafeli bir bağ ya da birlikte yapılacak bir yolculuk gündemde olabilir.
+        reversed:
+          keynote: Beklentiler ve gerçek
+          summary: İlişkiden beklediğiniz gelişme gecikiyor olabilir. Neyi beklediğinizi açıkça paylaşmak hayal kırıklığını önler.
+      career:
+        upright:
+          keynote: Genişleyen fırsatlar
+          summary: İş hayatında yeni pazarlar, yurt dışı bağlantıları ya da büyüyen projeler gündemde olabilir. Uzun vadeli düşünmeniz size kazandırır.
+        reversed:
+          keynote: Engelleri hesaba katın
+          summary: Bir projede gecikmeler ya da lojistik sorunlar yaşanabilir. Yedek planlar hazırlamak ve gerçekçi bir takvim kurmak işinizi kolaylaştırır.
+
+  wands-04:
+    keynote: Kutlama ve sağlam bir yuva
+    summary: Asa Dörtlüsü, bir aşamanın tamamlanmasını sevdiklerinizle kutlamayı anlatır. Huzur, aidiyet ve evde mutluluk öne çıkar.
+    body: |
+      ## Kartta ne görülür
+      Dört asanın üzerine çiçek ve meyvelerden bir çelenk asılmış. Arkada iki kişi ellerindeki çiçekleri neşeyle havaya kaldırıyor. Daha geride bir kale ve kutlamaya katılan insanlar görülüyor.
+
+      ## Düz geldiğinde
+      Asa Dörtlüsü, kutlamayı, uyumu ve ev ortamındaki mutluluğu anlatır. Bir dönüm noktası, bir taşınma, bir düğün ya da ailece kutlanacak bir olay gündemde olabilir. Kart, ulaştığınız noktanın tadını çıkarmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Dörtlüsü, evde ya da yakın çevrede bir huzursuzluğu, bir geçiş dönemini ya da ertelenen bir kutlamayı gösterebilir. Ait olduğunuz yerle bağınızı güçlendirecek küçük adımlar atmak iyi gelir.
+    seo_description: Asa Dörtlüsü kartının anlamı. Kutlama, uyum ve yuva. Düz ve ters Asa Dörtlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Kutlama, Uyum, Yuva, Dönüm noktası, Topluluk]
+    reversed_keywords: [Geçiş dönemi, Evde huzursuzluk, Destek eksikliği, Ertelenen kutlama]
+    readings:
+      general:
+        upright:
+          keynote: Kutlanacak bir şey var
+          summary: Bir aşamayı tamamlamış ya da önemli bir hedefe ulaşmış olabilirsiniz. Bu anı sevdiklerinizle paylaşmak size güç verir.
+        reversed:
+          keynote: Huzuru yeniden kurun
+          summary: Evde ya da yakın çevrenizde bir gerginlik ya da geçiş dönemi yaşanıyor olabilir. Açık iletişim ve küçük birlikte vakit geçirme anları huzuru geri getirir.
+      love:
+        upright:
+          keynote: Mutlu bir birliktelik
+          summary: İlişkide uyum ve sevinç öne çıkıyor. Birlikte yaşamak, nişan ya da ailelerin tanışması gibi kutlanacak gelişmeler gündemde olabilir.
+        reversed:
+          keynote: Ortak zemini aramak
+          summary: İlişkide ev, aile ya da gelecek planları konusunda uyumsuzluk yaşanıyor olabilir. Birlikte neyi kutlamak istediğinizi hatırlamak iyi gelir.
+      career:
+        upright:
+          keynote: Başarıyı paylaşmak
+          summary: İş hayatında bir projenin başarıyla tamamlanması ya da ekipçe kutlanacak bir gelişme olabilir. Uyumlu bir çalışma ortamı öne çıkıyor.
+        reversed:
+          keynote: Ekip uyumu
+          summary: İş yerinde aidiyet eksikliği ya da ekip içinde küçük gerginlikler hissedebilirsiniz. Ortak hedefleri hatırlatmak uyumu güçlendirir.
+
+  wands-05:
+    keynote: Rekabet ve çatışan fikirler
+    summary: Asa Beşlisi, farklı isteklerin ve fikirlerin çarpıştığı hareketli bir ortamı anlatır. Bu çekişme yıkıcı olmak zorunda değil; doğru yönetilirse büyütür.
+    body: |
+      ## Kartta ne görülür
+      Beş genç, ellerindeki asalarla birbirine karşı savruluyor. Kimin kime karşı olduğu belli değil; bir kavga mı, bir oyun mu, bir antrenman mı olduğu da açık değil. Herkes kendi yönünde çekiyor.
+
+      ## Düz geldiğinde
+      Asa Beşlisi, rekabeti, anlaşmazlıkları ve gerginliği anlatır. Bir ekipte fikir ayrılıkları, kalabalık bir ortamda kendinizi kabul ettirme çabası ya da sağlıklı bir yarış gündemde olabilir. Kart, çatışmayı kişisel almadan yaratıcı bir enerjiye dönüştürmenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Beşlisi, çatışmadan kaçmayı, gerginliğin yatışmasını ya da içsel bir çekişmeyi gösterebilir. Bastırılan anlaşmazlıklar sonra büyüyebilir; sakin bir konuşma ortamı yaratmak iyi gelir.
+    seo_description: Asa Beşlisi kartının anlamı. Rekabet, çatışma ve gerginlik. Düz ve ters Asa Beşlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Rekabet, Anlaşmazlık, Gerginlik, Çekişme, Fikir ayrılığı]
+    reversed_keywords: [Çatışmadan kaçma, Uzlaşma, İç çatışma, Yatışan gerginlik]
+    readings:
+      general:
+        upright:
+          keynote: Farklı sesler
+          summary: Çevrenizde fikir ayrılıkları ya da küçük çekişmeler olabilir. Kendi görüşünüzü savunurken başkalarını da dinlemek bu enerjiyi verimli kılar.
+        reversed:
+          keynote: Gerginlik azalıyor
+          summary: Bir anlaşmazlık yatışıyor ya da çatışmadan kaçıyor olabilirsiniz. Sorunları sakin bir dille konuşmak kalıcı bir huzur getirir.
+      love:
+        upright:
+          keynote: Küçük atışmalar
+          summary: İlişkide fikir ayrılıkları ya da sürtüşmeler yaşanabilir. Kazanmaya değil anlaşmaya odaklanmak bağınızı korur.
+        reversed:
+          keynote: Konuşulmayan sorunlar
+          summary: Huzuru bozmamak için anlaşmazlıkları bastırıyor olabilirsiniz. Nazikçe ama açıkça konuşmak ilişkiyi rahatlatır.
+      career:
+        upright:
+          keynote: Rekabetçi bir ortam
+          summary: İş hayatında rekabet ya da ekip içinde fikir çatışmaları öne çıkabilir. Bu durum sizi daha iyiye zorlayabilir; yeter ki kişisel kırgınlıklara dönüşmesin.
+        reversed:
+          keynote: Uzlaşma zamanı
+          summary: İş yerindeki bir gerginlik çözülmeye başlıyor olabilir. Ortak bir zemin bulmak ve rolleri netleştirmek işinizi kolaylaştırır.
+
+  wands-06:
+    keynote: Zafer ve takdir
+    summary: Asa Altılısı, emeklerin görüldüğü, başarının kutlandığı ve başınızın dik olduğu bir anı anlatır. Kendinize güven artar.
+    body: |
+      ## Kartta ne görülür
+      Başında defne çelengi olan bir adam, beyaz bir atın üstünde kalabalığın arasından geçiyor. Elindeki asanın ucunda da bir çelenk var. Çevresindeki insanlar asalarını kaldırmış, onu alkışlıyor.
+
+      ## Düz geldiğinde
+      Asa Altılısı, başarıyı, tanınmayı ve özgüveni anlatır. Bir sınavı geçmek, bir projeyi tamamlamak ya da emeklerinizin başkalarınca takdir edilmesi gündemde olabilir. Kart, başarınızın tadını çıkarmanızı ve kendinizi göstermekten çekinmemenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Altılısı, takdir görmemeyi, özgüvenin sarsılmasını ya da başarının gölgede kalmasını gösterebilir. Bazen de başarının egoyu büyütmesine karşı bir uyarıdır. Değerinizi başkalarının alkışına bağlamamak iyi gelir.
+    seo_description: Asa Altılısı kartının anlamı. Zafer, takdir ve özgüven. Düz ve ters Asa Altılısı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Zafer, Takdir, Başarı, Özgüven, Tanınma]
+    reversed_keywords: [Takdir görmeme, Özgüven kaybı, Kibir, Gölgede kalma]
+    readings:
+      general:
+        upright:
+          keynote: Başarınız görülüyor
+          summary: Emeklerinizin karşılığını alıp takdir gördüğünüz bir dönem olabilir. Bu başarıyı kutlamak ve kendinize güvenmek sizi daha da ileri taşır.
+        reversed:
+          keynote: Kendi değerinizi bilin
+          summary: Hak ettiğiniz takdiri görmediğinizi hissedebilirsiniz. Başkalarının onayından bağımsız olarak kendi başarılarınızı fark etmek iyi gelir.
+      love:
+        upright:
+          keynote: Gurur duyulan bir ilişki
+          summary: İlişkinizde karşılıklı takdir ve gurur öne çıkıyor. Aşkta istediğiniz kişinin ilgisini kazanmak da gündemde olabilir.
+        reversed:
+          keynote: Görülmek istemek
+          summary: İlişkide yeterince takdir edilmediğinizi hissediyor olabilirsiniz. Bunu sitem etmeden, ihtiyaç olarak dile getirmek iyi gelir.
+      career:
+        upright:
+          keynote: Terfi ve tanınma
+          summary: İş hayatında başarılarınızın fark edildiği, terfi ya da ödül gibi gelişmelerin yaşanabileceği bir dönem. Görünür olmaktan çekinmeyin.
+        reversed:
+          keynote: Emeğiniz gölgede
+          summary: İşte katkılarınızın görülmediğini hissedebilirsiniz. Yaptıklarınızı somut biçimde paylaşmak ve kendinizi savunmak iyi olur.
+
+  wands-07:
+    keynote: Yerinizi korumak
+    summary: Asa Yedilisi, zorluklara rağmen duruşunuzu ve inandığınız şeyi savunmayı anlatır. Yüksekte duruyorsunuz ama bu yer emek istiyor.
+    body: |
+      ## Kartta ne görülür
+      Bir adam bir tepenin üstünde, aşağıdan yükselen altı asaya karşı elindeki asayla kendini savunuyor. Ayakkabılarının birbirini tutmaması, savunmaya hazırlıksız yakalandığını düşündürür. Yine de yerini bırakmıyor.
+
+      ## Düz geldiğinde
+      Asa Yedilisi, kararlılığı, cesareti ve sınır koymayı anlatır. Fikirlerinizi savunmak, eleştirilere karşı durmak ya da kazandığınız konumu korumak gündemde olabilir. Kart, inandığınız şey için ayakta durmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Yedilisi, bunalmışlığı, pes etme isteğini ya da her şeye karşı savunmaya geçmeyi gösterebilir. Her mücadelenin size ait olmadığını hatırlamak ve enerjinizi seçerek kullanmak iyi gelir.
+    seo_description: Asa Yedilisi kartının anlamı. Kararlılık, savunma ve cesaret. Düz ve ters Asa Yedilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Kararlılık, Savunma, Cesaret, Sınır koyma, Direnç]
+    reversed_keywords: [Bunalmışlık, Pes etme, Aşırı savunma, Yorgunluk]
+    readings:
+      general:
+        upright:
+          keynote: Duruşunuzu koruyun
+          summary: İnandığınız bir şeyi savunmanız gerekebilir. Kararlı ve sakin kalmak, baskılara rağmen yerinizi korumanızı sağlar.
+        reversed:
+          keynote: Savaşlarınızı seçin
+          summary: Her şeye karşı mücadele etmekten yorulmuş olabilirsiniz. Hangi konunun gerçekten önemli olduğunu belirleyip diğerlerini bırakmak iyi gelir.
+      love:
+        upright:
+          keynote: İlişkinizi korumak
+          summary: İlişkinizi dış etkilere ya da başkalarının görüşlerine karşı savunmanız gerekebilir. Kendi sınırlarınızı korumak bağınızı güçlendirir.
+        reversed:
+          keynote: Sürekli savunmada
+          summary: İlişkide kendinizi sürekli açıklamak ya da savunmak zorunda hissediyor olabilirsiniz. Bu yorgunluğu açıkça konuşmak iyi gelir.
+      career:
+        upright:
+          keynote: Rekabette güçlü durmak
+          summary: İş hayatında konumunuzu ya da fikirlerinizi savunmanız gerekebilir. Bilginize ve deneyiminize güvenerek kararlı durmak size kazandırır.
+        reversed:
+          keynote: Yükü paylaşın
+          summary: İşte her şeye tek başınıza göğüs germeye çalışıyor olabilirsiniz. Destek istemek ve öncelik belirlemek tükenmenizi önler.
+
+  wands-08:
+    keynote: Hız ve hareket
+    summary: Asa Sekizlisi, işlerin aniden hızlandığı, haberlerin geldiği ve olayların ardı ardına aktığı bir dönemi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Sekiz asa, açık bir gökyüzünde aynı yöne doğru uçuyor. Aşağıda bir nehir ve sakin bir kır manzarası var. Asalar yere inmek üzere; hareket hedefine yaklaşıyor.
+
+      ## Düz geldiğinde
+      Asa Sekizlisi, hızı, ani gelişmeleri ve iletişimi anlatır. Uzun süredir beklenen haberler gelebilir, bir yolculuk gündeme girebilir ya da işler bir anda hızlanabilir. Kart, fırsatı yakalamak için çabuk ve odaklı davranmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Sekizlisi, gecikmeleri, aksayan iletişimi ya da aceleyle yapılan hataları gösterebilir. İşler istediğiniz hızda gitmiyorsa sabırlı olmak, çok hızlıysa da bir adım geri çekilmek iyi gelir.
+    seo_description: Asa Sekizlisi kartının anlamı. Hız, hareket ve haberler. Düz ve ters Asa Sekizlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Hız, Hareket, Haber, Yolculuk, Hızlı gelişme]
+    reversed_keywords: [Gecikme, Aksayan iletişim, Acelecilik, Bekleme]
+    readings:
+      general:
+        upright:
+          keynote: İşler hızlanıyor
+          summary: Beklediğiniz haberler gelebilir ya da olaylar hızla gelişebilir. Hazırlıklı olmak ve fırsatları anında değerlendirmek için iyi bir dönem.
+        reversed:
+          keynote: Biraz sabır
+          summary: İşler beklediğiniz hızda ilerlemiyor olabilir. Acele etmek yerine bu bekleyişi hazırlık için kullanmak iyi gelir.
+      love:
+        upright:
+          keynote: Hızla gelişen bir ilişki
+          summary: Aşkta işler hızla ilerleyebilir; bir mesaj, bir davet ya da ani bir yakınlaşma gündemde olabilir. Akışa kapılırken kalbinizi dinleyin.
+        reversed:
+          keynote: Karışan mesajlar
+          summary: İlişkide iletişim aksıyor ya da beklenen adım gecikiyor olabilir. Varsayımlarda bulunmak yerine doğrudan sormak iyi gelir.
+      career:
+        upright:
+          keynote: Hızlı ilerleme
+          summary: İş hayatında projeler hızlanabilir, iş seyahatleri ya da önemli yazışmalar gündeme gelebilir. Çabuk karar vermeniz size avantaj sağlar.
+        reversed:
+          keynote: Gecikmelere hazırlıklı olun
+          summary: Bir projede gecikmeler ya da iletişim sorunları yaşanabilir. Takvimi esnek tutmak ve yazışmaları netleştirmek işinizi kolaylaştırır.
+
+  wands-09:
+    keynote: Son düzlükte direnç
+    summary: Asa Dokuzlusu, zorlu bir yolun sonuna yaklaşmış ama yorulmuş birini anlatır. Yaralı ama hâlâ ayakta; bir adım daha gücü var.
+    body: |
+      ## Kartta ne görülür
+      Başı sargılı bir adam bir asaya yaslanmış, temkinli bir bakışla çevreyi kolluyor. Arkasında sekiz asa bir çit gibi dizilmiş. Yorgun ama tetikte.
+
+      ## Düz geldiğinde
+      Asa Dokuzlusu, dayanıklılığı, sebatı ve son aşamadaki direnci anlatır. Bir hedefe ulaşmaya çok yakınsınız ama geçmişte yaşadıklarınız sizi temkinli yapmış olabilir. Kart, gücünüzü toplayıp son adımı atmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Dokuzlusu, tükenmişliği, aşırı savunmacılığı ya da pes etme isteğini gösterebilir. Herkesi tehdit olarak görmek yerine güvendiğiniz insanlardan destek almak iyi gelir.
+    seo_description: Asa Dokuzlusu kartının anlamı. Dayanıklılık, sebat ve son aşama. Düz ve ters Asa Dokuzlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Dayanıklılık, Sebat, Son aşama, Temkin, Sınırlar]
+    reversed_keywords: [Tükenmişlik, Aşırı savunma, Pes etme, Kuşku]
+    readings:
+      general:
+        upright:
+          keynote: Bir adım daha
+          summary: Zorlu bir süreçten geçmiş olsanız da hedefe çok yakınsınız. Gücünüzü toplayıp biraz daha sabretmek sizi sonuca ulaştırabilir.
+        reversed:
+          keynote: Dinlenmeye izin verin
+          summary: Çok yorulmuş ve savunmaya geçmiş olabilirsiniz. Mola vermek ve destek istemek, mücadeleye devam etmek için güç kazandırır.
+      love:
+        upright:
+          keynote: Temkinli bir kalp
+          summary: Geçmişte yaşanan kırgınlıklar sizi aşkta temkinli yapmış olabilir. Kendinizi korurken yeni bir bağa da yavaşça yer açmak iyi gelir.
+        reversed:
+          keynote: Duvarları indirmek
+          summary: İlişkide sürekli tetikte olmak sizi ve karşınızdakini yoruyor olabilir. Güveni küçük adımlarla yeniden kurmak rahatlatır.
+      career:
+        upright:
+          keynote: Pes etmeyin
+          summary: İş hayatında zorlu bir projenin son aşamasında olabilirsiniz. Kararlılığınız ve deneyiminiz sizi bitiş çizgisine taşıyacaktır.
+        reversed:
+          keynote: Tükenmeden önce durun
+          summary: İşte uzun süredir zorlanıyor ve yoruluyor olabilirsiniz. Sınırlarınızı korumak ve yükü paylaşmak sağlığınızı ve verimliliğinizi korur.
+
+  wands-10:
+    keynote: Ağır bir yük
+    summary: Asa Onlusu, çok fazla sorumluluğu tek başına taşımaya çalışmayı anlatır. Hedef yakın, ama yükü hafifletmeden yol uzun gelecek.
+    body: |
+      ## Kartta ne görülür
+      Bir adam, kollarına doladığı on asayı zorlukla taşıyarak uzaktaki bir kasabaya doğru yürüyor. Yükün ağırlığından öne eğilmiş; önünü bile göremiyor.
+
+      ## Düz geldiğinde
+      Asa Onlusu, aşırı yükü, sorumluluğu ve yoğun çalışmayı anlatır. Başarıya yakın olsanız da çok fazla şeyi tek başınıza üstlenmiş olabilirsiniz. Kart, neyi taşımanız gerektiğini, neyi bırakabileceğinizi gözden geçirmenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Asa Onlusu, yükü bırakmayı, görev dağıtmayı ya da tükenmişliğin sınırına gelmeyi gösterebilir. Her şeyi sizin yapmanız gerekmediğini kabul etmek büyük bir rahatlama getirebilir.
+    seo_description: Asa Onlusu kartının anlamı. Aşırı yük, sorumluluk ve yoğun çalışma. Düz ve ters Asa Onlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Yük, Sorumluluk, Aşırı çalışma, Zorluk, Son aşama]
+    reversed_keywords: [Yükü bırakma, Görev dağıtma, Tükenmişlik, Rahatlama]
+    readings:
+      general:
+        upright:
+          keynote: Yükünüzü hafifletin
+          summary: Çok fazla sorumluluğu tek başınıza taşıyor olabilirsiniz. Önceliklerinizi belirleyip bazı yükleri paylaşmak yolunuzu kolaylaştırır.
+        reversed:
+          keynote: Bırakma zamanı
+          summary: Artık taşıyamayacağınız bir yükün farkına varıyorsunuz. Hayır demeyi ve yardım istemeyi öğrenmek size nefes aldırır.
+      love:
+        upright:
+          keynote: Tek taraflı çaba
+          summary: İlişkide sorumlulukların çoğunu sizin üstlendiğinizi hissedebilirsiniz. Bu yükü paylaşmayı konuşmak ilişkiyi dengeler.
+        reversed:
+          keynote: Hafifleyen bir ilişki
+          summary: İlişkide sizi yoran bir yükü bırakmaya ya da sorumlulukları yeniden paylaşmaya başlıyorsunuz. Bu, ilişkiye yeni bir nefes getirebilir.
+      career:
+        upright:
+          keynote: Aşırı iş yükü
+          summary: İş hayatında çok fazla görev üstlenmiş olabilirsiniz. Görev dağıtmak ve önceliklendirmek hem verimliliğinizi hem de sağlığınızı korur.
+        reversed:
+          keynote: Görev dağıtın
+          summary: İşte tükenme noktasına yaklaşmış olabilirsiniz. Bazı sorumlulukları devretmek ya da hayır demek kariyerinizi uzun vadede korur.
+
+  wands-11:
+    keynote: Merak dolu bir keşif
+    summary: Asa Prensi, yeni bir fikre ya da maceraya çocuksu bir heyecanla yaklaşan genç bir ruhu anlatır. Bir haber, bir davet ya da yeni bir ilgi alanı kapıda olabilir.
+    body: |
+      ## Kartta ne görülür
+      Genç bir figür, çorak bir arazide uzun bir asayı tutmuş, merakla ona bakıyor. Giysisinde semenderler işlenmiş; uzakta piramidi andıran tepeler var. Asanın ucundaki filizler, yeni bir fikrin doğduğunu gösterir.
+
+      ## Düz geldiğinde
+      Asa Prensi, keşfetme isteğini, coşkuyu ve özgür ruhu anlatır. Yeni bir şey öğrenmek, bir hobiye başlamak ya da heyecan verici bir haber almak gündemde olabilir. Bu kart hayatınızdaki enerjik, meraklı genç birini ya da sizin bu yanınızı da temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Asa Prensi, dağınıklığı, ertelemeyi ya da başlayıp yarım bırakılan fikirleri gösterebilir. Heyecanınızı tek bir konuya yöneltmek ve başladığınızı bitirmek iyi gelir.
+    seo_description: Asa Prensi kartının anlamı. Merak, keşif ve coşku. Düz ve ters Asa Prensi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Merak, Keşif, Coşku, Özgür ruh, Haber]
+    reversed_keywords: [Dağınıklık, Erteleme, Yarım kalan işler, Acelecilik]
+    readings:
+      general:
+        upright:
+          keynote: Yeni bir şey keşfedin
+          summary: Merakınızın sizi yeni bir alana çektiği bir dönem. Öğrenmeye ve denemeye açık olmak size heyecan verici kapılar açabilir.
+        reversed:
+          keynote: Odağı toplayın
+          summary: Çok şeye birden heves edip hiçbirini bitirememiş olabilirsiniz. Bir konu seçip ona zaman ayırmak tatmin edici sonuçlar getirir.
+      love:
+        upright:
+          keynote: Flörtöz ve heyecanlı
+          summary: Aşkta oyuncu ve heyecan dolu bir enerji var. Yeni biriyle tanışmak ya da ilişkinize taze bir merak katmak gündemde olabilir.
+        reversed:
+          keynote: Kararsız bir ilgi
+          summary: İlişkide ilginin çabuk sönmesi ya da kararsızlık söz konusu olabilir. Ne istediğinizi netleştirmek ve sözlerinizi tutmak güven verir.
+      career:
+        upright:
+          keynote: Öğrenme ve fırsat
+          summary: İş hayatında yeni bir beceri öğrenmek, staja ya da yeni bir role başlamak için uygun bir dönem. Merakınız ve isteğiniz fark edilebilir.
+        reversed:
+          keynote: Yarım bırakmayın
+          summary: İşte fikirleriniz bol ama uygulamada zorlanıyor olabilirsiniz. Küçük ama tamamlanmış adımlar sizi daha ileri götürür.
+
+  wands-12:
+    keynote: Tutkuyla atılmak
+    summary: Asa Şövalyesi, cesur, enerjik ve maceracı bir ruhu anlatır. Harekete geçme isteği güçlü; yeter ki aceleye dönüşmesin.
+    body: |
+      ## Kartta ne görülür
+      Zırhlı bir şövalye, şaha kalkmış bir atın üstünde elindeki asayı ileri doğru tutuyor. Giysisinde semenderler var, arkada çöl tepeleri uzanıyor. Hız ve atılganlık her yerinden okunuyor.
+
+      ## Düz geldiğinde
+      Asa Şövalyesi, enerjiyi, tutkuyu ve macerayı anlatır. Bir yolculuk, cesur bir girişim ya da ani bir değişiklik gündemde olabilir. Bu kart hayatınızdaki ateşli, hızlı ve heyecanlı birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Asa Şövalyesi, düşüncesizce atılmayı, sabırsızlığı ya da dağılan enerjiyi gösterebilir. Hızlı başlayıp çabuk sönmek yerine temponuzu ayarlamak iyi gelir.
+    seo_description: Asa Şövalyesi kartının anlamı. Tutku, macera ve enerji. Düz ve ters Asa Şövalyesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Enerji, Tutku, Macera, Cesaret, Hareket]
+    reversed_keywords: [Acelecilik, Düşüncesizlik, Sabırsızlık, Dağılan enerji]
+    readings:
+      general:
+        upright:
+          keynote: Harekete geçin
+          summary: Cesaretiniz ve enerjiniz yüksek. Uzun süredir ertelediğiniz bir şeye atılmak ya da yeni bir maceraya çıkmak için uygun bir dönem.
+        reversed:
+          keynote: Aceleye dikkat
+          summary: Sabırsızlıkla düşünmeden hareket ediyor olabilirsiniz. Atılmadan önce kısa bir plan yapmak enerjinizi boşa harcamamanızı sağlar.
+      love:
+        upright:
+          keynote: Ateşli bir çekim
+          summary: Aşkta tutkulu ve heyecanlı bir dönem. Biri hayatınıza hızla girebilir ya da ilişkinizde macera dolu anlar yaşanabilir.
+        reversed:
+          keynote: Ani ve kararsız
+          summary: İlişkide tutku var ama süreklilik eksik olabilir. Hızla yakınlaşıp uzaklaşmak yerine istikrarlı bir tempo bulmak iyi gelir.
+      career:
+        upright:
+          keynote: Cesur bir hamle
+          summary: İş hayatında atılgan bir adım atmak, yeni bir girişime başlamak ya da iş seyahatine çıkmak gündemde olabilir. Enerjiniz sizi öne çıkarır.
+        reversed:
+          keynote: Planla ilerleyin
+          summary: İşte aceleyle karar vermek ya da sık sık yön değiştirmek ilerlemenizi yavaşlatabilir. Önce planlayıp sonra hareket etmek daha verimli olur.
+
+  wands-13:
+    keynote: Sıcak, cesur ve kendinden emin
+    summary: Asa Kraliçesi, karizması, cesareti ve sıcaklığıyla çevresini aydınlatan birini anlatır. Kendinize güvenle parlamanın zamanı.
+    body: |
+      ## Kartta ne görülür
+      Bir kraliçe, aslanlarla süslü bir tahtta oturuyor. Bir elinde asa, diğerinde ayçiçeği tutuyor. Ayaklarının dibinde siyah bir kedi oturuyor; sezgi ve bağımsızlığın simgesi.
+
+      ## Düz geldiğinde
+      Asa Kraliçesi, özgüveni, sıcaklığı ve kararlılığı anlatır. Kendinizi ifade etmek, liderlik etmek ve başkalarına ilham vermek için güçlü bir dönem olabilir. Bu kart hayatınızdaki enerjik, cömert ve bağımsız birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Asa Kraliçesi, özgüven kaybını, kıskançlığı ya da tükenmişliği gösterebilir. Herkese yetişmeye çalışırken kendinizi ihmal ediyor olabilirsiniz; kendi ateşinizi beslemek iyi gelir.
+    seo_description: Asa Kraliçesi kartının anlamı. Özgüven, sıcaklık ve karizma. Düz ve ters Asa Kraliçesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Özgüven, Sıcaklık, Kararlılık, Karizma, Bağımsızlık]
+    reversed_keywords: [Özgüven kaybı, Kıskançlık, Talepkârlık, Tükenmişlik]
+    readings:
+      general:
+        upright:
+          keynote: Işığınızla parlayın
+          summary: Özgüveniniz ve enerjiniz yüksek. Kendinizi göstermekten çekinmeyin; sıcaklığınız ve cesaretiniz çevrenize de ilham verir.
+        reversed:
+          keynote: Kendi ateşinizi besleyin
+          summary: Kendinizden şüphe ettiğiniz ya da yorgun hissettiğiniz bir dönem olabilir. Sizi mutlu eden şeylere zaman ayırmak enerjinizi geri getirir.
+      love:
+        upright:
+          keynote: Çekici ve kendinden emin
+          summary: Aşkta özgüveniniz ve sıcaklığınız sizi çekici kılıyor. İlişkinizde tutku ve cömertlik öne çıkabilir.
+        reversed:
+          keynote: Kıskançlığa dikkat
+          summary: İlişkide güvensizlik ya da kıskançlık hissedebilirsiniz. Bu duyguların altındaki ihtiyacı anlamak ve dile getirmek iyi gelir.
+      career:
+        upright:
+          keynote: İlham veren lider
+          summary: İş hayatında liderlik becerileriniz ve enerjiniz öne çıkıyor. Bir projeyi sahiplenmek ve ekibi motive etmek için uygun bir dönem.
+        reversed:
+          keynote: Fazla yüklenmeyin
+          summary: İşte her şeyi kontrol etmeye çalışmak sizi yoruyor olabilir. Başkalarına güvenmek ve dinlenmeye zaman ayırmak verimliliğinizi artırır.
+
+  wands-14:
+    keynote: Vizyoner bir lider
+    summary: Asa Kralı, büyük düşünen, cesur kararlar alan ve başkalarını peşinden sürükleyen bir lideri anlatır. Vizyonunuzu hayata geçirme gücü sizde.
+    body: |
+      ## Kartta ne görülür
+      Bir kral, aslanlar ve semenderlerle süslü bir tahtta oturuyor, elinde filizlenmiş bir asa tutuyor. Ayaklarının dibinde küçük bir semender duruyor. İleriye bakışı, aklında büyük bir plan olduğunu düşündürür.
+
+      ## Düz geldiğinde
+      Asa Kralı, liderliği, vizyonu ve girişimciliği anlatır. Büyük bir hedef için harekete geçmek, inisiyatif almak ya da başkalarına yol göstermek gündemde olabilir. Bu kart hayatınızdaki karizmatik, cesur ve ileri görüşlü birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Asa Kralı, aceleci kararları, kibri ya da gerçekçi olmayan beklentileri gösterebilir. Gücü baskıyla değil ilhamla kullanmak, başkalarını da dinlemek iyi gelir.
+    seo_description: Asa Kralı kartının anlamı. Liderlik, vizyon ve girişimcilik. Düz ve ters Asa Kralı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Liderlik, Vizyon, Girişimcilik, Cesaret, İlham]
+    reversed_keywords: [Acelecilik, Kibir, Baskıcılık, Gerçekçi olmayan beklenti]
+    readings:
+      general:
+        upright:
+          keynote: Büyük düşünün
+          summary: Vizyonunuzu gerçeğe dönüştürmek için güçlü bir dönem. İnisiyatif almak ve cesur kararlar vermek sizi hedefinize yaklaştırabilir.
+        reversed:
+          keynote: Dinlemeyi unutmayın
+          summary: Kendi fikirlerinizi başkalarına dayatıyor ya da aceleci kararlar veriyor olabilirsiniz. Başkalarının görüşlerine yer açmak planınızı güçlendirir.
+      love:
+        upright:
+          keynote: Tutkulu ve sadık
+          summary: Aşkta cesur, açık sözlü ve tutkulu bir enerji öne çıkıyor. İlişkide inisiyatif almak ve geleceğe dair büyük planlar yapmak gündemde olabilir.
+        reversed:
+          keynote: Kontrol değil ortaklık
+          summary: İlişkide birinin baskın olduğu ya da sabırsız davrandığı bir durum olabilir. Kararları birlikte almak ilişkiyi dengeler.
+      career:
+        upright:
+          keynote: Girişimci ruh
+          summary: İş hayatında liderlik, girişimcilik ya da büyük bir projeyi yönetmek gündemde olabilir. Vizyonunuz ve kararlılığınız başkalarına ilham verir.
+        reversed:
+          keynote: Gerçekçi hedefler
+          summary: İşte fazla iddialı hedefler ya da aceleci kararlar sizi zorlayabilir. Hayallerinizi gerçekçi adımlara bölmek ve ekibinizi dinlemek iyi gelir.

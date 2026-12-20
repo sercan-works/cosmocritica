@@ -1,0 +1,535 @@
+# Kupalar (su). Cosmo Critica için özgün Türkçe metin.
+status: review
+
+cards:
+  cups-01:
+    keynote: Taşan bir kalp
+    summary: Kupa Ası, yeni bir duygunun, bir sevginin ya da içten bir bağın başlangıcını anlatır. Kalbiniz açılıyor ve verdiğinizden fazlası size geri dönebilir.
+    body: |
+      ## Kartta ne görülür
+      Bir buluttan uzanan el, ağzından beş su akan bir kupayı tutuyor. Yukarıdan bir güvercin, gagasında küçük bir ekmekle kupaya iniyor. Aşağıdaki gölde nilüferler açmış.
+
+      ## Düz geldiğinde
+      Kupa Ası, sevginin, şefkatin ve duygusal yenilenmenin kartıdır. Yeni bir aşk, derin bir dostluk, yaratıcı bir ilham ya da kendinizle barışma gündemde olabilir. Kart, duygularınıza alan açmanızı ve kalbinizi korkmadan açmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa Ası, bastırılan duyguları, içsel bir boşluk hissini ya da sevgiyi kabul etmekte zorlanmayı gösterebilir. Başkalarına vermeden önce kendinize şefkat göstermek iyi gelir.
+    seo_description: Kupa Ası kartının anlamı. Yeni sevgi, şefkat ve duygusal başlangıç. Düz ve ters Kupa Ası kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Yeni sevgi, Şefkat, Duygusal başlangıç, Sezgi, Bolluk]
+    reversed_keywords: [Bastırılan duygular, İçsel boşluk, Kapalılık, Öz sevgi eksikliği]
+    readings:
+      general:
+        upright:
+          keynote: Kalbiniz açılıyor
+          summary: Duygusal olarak yenilendiğiniz, sevgi ve şefkatin hayatınıza aktığı bir dönem olabilir. Hislerinize alan açmak size huzur getirir.
+        reversed:
+          keynote: Önce kendinize şefkat
+          summary: Duygularınızı bastırıyor ya da içinizde bir boşluk hissediyor olabilirsiniz. Kendinize nazik davranmak ve hislerinizi kabul etmek iyi gelir.
+      love:
+        upright:
+          keynote: Yeni bir aşk
+          summary: Aşkta yeni ve içten bir başlangıç gündemde olabilir. Mevcut ilişkinizde de duygusal yakınlık ve sevgi derinleşebilir.
+        reversed:
+          keynote: Kapanan bir kalp
+          summary: Geçmiş kırgınlıklar sevgiyi kabul etmenizi zorlaştırıyor olabilir. Hislerinizi paylaşmaya küçük adımlarla başlamak iyi gelir.
+      career:
+        upright:
+          keynote: Gönülden bir iş
+          summary: İş hayatında içinize sinen, yaratıcı ya da insanlara dokunan bir fırsat belirebilir. Severek yaptığınız işler size enerji verir.
+        reversed:
+          keynote: Duygusal yorgunluk
+          summary: İşinizde duygusal olarak tükenmiş ya da isteksiz hissedebilirsiniz. Sizi besleyen şeylere zaman ayırmak motivasyonunuzu geri getirir.
+
+  cups-02:
+    keynote: Karşılıklı bir bağ
+    summary: Kupa İkilisi, iki kişi arasındaki eşit, içten ve karşılıklı bağı anlatır. Bu bir aşk, bir dostluk ya da uyumlu bir ortaklık olabilir.
+    body: |
+      ## Kartta ne görülür
+      Genç bir kadın ve bir erkek, birbirlerine kupalarını uzatıyor. Aralarında, iki yılanın sarıldığı bir asa ve onun üstünde kanatlı bir aslan başı yükseliyor. Arkada sakin bir köy manzarası var.
+
+      ## Düz geldiğinde
+      Kupa İkilisi, uyumu, karşılıklı çekimi ve ortaklığı anlatır. Yeni bir aşk, bir barışma, güçlü bir dostluk ya da iş birliği gündemde olabilir. Kart, verilen ile alınanın dengede olduğu ilişkileri önemsemenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa İkilisi, ilişkide dengenin bozulduğunu, iletişimin koptuğunu ya da bir uzaklaşmayı gösterebilir. Kırgınlıkları açıkça konuşmak ve karşı tarafı dinlemek bağı onarabilir.
+    seo_description: Kupa İkilisi kartının anlamı. Ortaklık, karşılıklı sevgi ve uyum. Düz ve ters Kupa İkilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Ortaklık, Karşılıklılık, Uyum, Çekim, Barışma]
+    reversed_keywords: [Dengesizlik, İletişim kopukluğu, Uzaklaşma, Uyumsuzluk]
+    readings:
+      general:
+        upright:
+          keynote: Uyumlu bir birliktelik
+          summary: Biriyle içten ve karşılıklı bir bağ kurabileceğiniz bir dönem. Dürüstlük ve eşitlik üzerine kurulan ilişkiler size güç verir.
+        reversed:
+          keynote: Dengeyi yeniden kurun
+          summary: Bir ilişkide dengenin bozulduğunu hissedebilirsiniz. Beklentileri açıkça konuşmak ve iki tarafı da dinlemek uyumu geri getirir.
+      love:
+        upright:
+          keynote: Karşılıklı aşk
+          summary: Aşkta karşılıklı çekim ve derin bir uyum öne çıkıyor. Yeni bir ilişki başlayabilir ya da mevcut ilişkiniz daha güçlü bir bağa dönüşebilir.
+        reversed:
+          keynote: Aradaki mesafe
+          summary: İlişkide bir uzaklaşma ya da yanlış anlaşılma olabilir. Suçlamadan, hislerinizi paylaşarak konuşmak bağı onarır.
+      career:
+        upright:
+          keynote: Verimli bir ortaklık
+          summary: İş hayatında uyumlu bir iş birliği ya da güvenilir bir ortaklık gündemde olabilir. Ortak değerler üzerine kurulan anlaşmalar size kazandırır.
+        reversed:
+          keynote: Ortaklıkta sürtüşme
+          summary: Bir iş ortağı ya da meslektaşla uyumsuzluk yaşanabilir. Rolleri ve beklentileri netleştirmek ilişkiyi rahatlatır.
+
+  cups-03:
+    keynote: Dostluk ve kutlama
+    summary: Kupa Üçlüsü, sevdiklerinizle bir araya gelmenin, paylaşmanın ve birlikte sevinmenin kartıdır.
+    body: |
+      ## Kartta ne görülür
+      Üç kadın, kupalarını havaya kaldırmış, bir daire içinde dans ediyor. Ayaklarının dibinde olgun meyveler ve kabaklar var. Bu, bolluğun ve dostluğun birlikte kutlandığı bir hasat şenliğidir.
+
+      ## Düz geldiğinde
+      Kupa Üçlüsü, dostluğu, topluluğu ve neşeyi anlatır. Bir kutlama, bir buluşma, bir düğün ya da arkadaşlarla paylaşılan güzel anlar gündemde olabilir. Kart, sevdiklerinizin desteğine açılmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa Üçlüsü, aşırılığı, dedikoduyu, yalnız kalma hissini ya da bir ilişkiye üçüncü bir kişinin karışmasını gösterebilir. Gerçekten size iyi gelen insanlarla bağınızı güçlendirmek iyi olur.
+    seo_description: Kupa Üçlüsü kartının anlamı. Dostluk, kutlama ve topluluk. Düz ve ters Kupa Üçlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Dostluk, Kutlama, Topluluk, Neşe, Paylaşım]
+    reversed_keywords: [Aşırılık, Dedikodu, Yalnızlık, Üçüncü kişi]
+    readings:
+      general:
+        upright:
+          keynote: Sevinci paylaşın
+          summary: Arkadaşlarınızla ve sevdiklerinizle bir araya gelmek için güzel bir dönem. Paylaşılan sevinç büyür; desteğe açık olun.
+        reversed:
+          keynote: Doğru insanları seçin
+          summary: Kalabalık içinde yalnız hissediyor ya da bazı ilişkilerin size iyi gelmediğini fark ediyor olabilirsiniz. Size gerçekten iyi gelenlerle vakit geçirmek önemli.
+      love:
+        upright:
+          keynote: Neşeli bir ilişki
+          summary: Aşkta eğlence, flört ve sosyal ortamlarda yakınlaşmalar öne çıkıyor. İlişkinizi arkadaş çevrenizle paylaşmak size iyi gelebilir.
+        reversed:
+          keynote: Araya girenler
+          summary: İlişkiye üçüncü kişilerin ya da çevrenin fazla karıştığı bir durum olabilir. Sınırlarınızı birlikte belirlemek ilişkinizi korur.
+      career:
+        upright:
+          keynote: Ekip ruhu
+          summary: İş hayatında uyumlu bir ekip çalışması ya da kutlanacak bir başarı gündemde olabilir. İş birliği ve ağ kurmak size kapılar açar.
+        reversed:
+          keynote: İş yerinde dedikodu
+          summary: İş ortamında dedikodu ya da gruplaşmalar sizi rahatsız ediyor olabilir. Profesyonel sınırlarınızı korumak iyi gelir.
+
+  cups-04:
+    keynote: Doygunluk ve içe çekilme
+    summary: Kupa Dörtlüsü, elinizdekilerden tatmin olmadığınız ve önünüze çıkan yeni fırsatları göremediğiniz bir isteksizlik hâlini anlatır.
+    body: |
+      ## Kartta ne görülür
+      Genç bir adam bir ağacın altında kollarını kavuşturmuş oturuyor ve önündeki üç kupaya bakıyor. Bir buluttan uzanan el ona dördüncü bir kupa uzatıyor, ama o bunu fark etmiyor gibi.
+
+      ## Düz geldiğinde
+      Kupa Dörtlüsü, isteksizliği, iç gözlemi ve kaçırılan fırsatları anlatır. Hayatınızda bir durgunluk ya da tatminsizlik hissi olabilir; bir süre içe çekilmek size iyi gelebilir. Ama kart, önünüze uzatılan yeni şeyleri görmezden gelmemenizi de hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Kupa Dörtlüsü, durgunluktan çıkmayı, yeni bir fırsatı fark etmeyi ve yeniden harekete geçme isteğini gösterebilir. Uzun süredir içinizde biriken isteksizlik dağılıyor olabilir.
+    seo_description: Kupa Dörtlüsü kartının anlamı. İsteksizlik, iç gözlem ve kaçırılan fırsatlar. Düz ve ters Kupa Dörtlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [İsteksizlik, İç gözlem, Tatminsizlik, Kaçırılan fırsat, Durgunluk]
+    reversed_keywords: [Farkındalık, Yeni fırsat, Durgunluktan çıkış, Harekete geçme]
+    readings:
+      general:
+        upright:
+          keynote: Önünüzdekini görün
+          summary: Bir isteksizlik ya da tatminsizlik içinde olabilirsiniz. Kendinize dinlenme izni verin; ama size uzatılan yeni fırsatları da gözden kaçırmayın.
+        reversed:
+          keynote: Yeniden canlanma
+          summary: Uzun süren bir durgunluktan çıkıyorsunuz. Yeni fırsatlara ve deneyimlere açılmak için içinizde yeniden istek doğuyor.
+      love:
+        upright:
+          keynote: Duygusal mesafe
+          summary: İlişkide bir sıkılma ya da ilgisizlik hissi olabilir. Neyin eksik olduğunu kendinize sormak ve bunu paylaşmak ilişkiye yeni bir soluk getirir.
+        reversed:
+          keynote: Yeniden ilgi
+          summary: Aşka ve yakınlığa karşı içinizde yeniden bir istek beliriyor. Size gösterilen ilgiyi fark etmek ve karşılık vermek için uygun bir dönem.
+      career:
+        upright:
+          keynote: İşte isteksizlik
+          summary: İşinizde sıkılmış ya da motivasyonunuzu kaybetmiş olabilirsiniz. Çevrenizdeki yeni fırsatlara açık gözle bakmak size yeni bir yön gösterebilir.
+        reversed:
+          keynote: Yeni bir fırsatı kabul etmek
+          summary: İş hayatında durgun bir dönemin ardından yeni bir teklif ya da projeye açılmaya hazırsınız. Harekete geçme isteğinizi değerlendirin.
+
+  cups-05:
+    keynote: Kayıp ve yas
+    summary: Kupa Beşlisi, bir kaybın ya da hayal kırıklığının ardından yaşanan üzüntüyü anlatır. Devrilen kupalara bakarken ayakta duranları görmek de mümkün.
+    body: |
+      ## Kartta ne görülür
+      Siyah pelerinli bir figür başını eğmiş, önünde devrilmiş üç kupaya bakıyor. Arkasında hâlâ ayakta duran iki kupa var, ama o onları görmüyor. Uzakta bir nehir, bir köprü ve bir ev görülüyor.
+
+      ## Düz geldiğinde
+      Kupa Beşlisi, kaybı, pişmanlığı ve hayal kırıklığını anlatır. Bir şeyin istediğiniz gibi gitmemesi sizi üzmüş olabilir ve bu üzüntüye alan açmak doğaldır. Kart, zamanla geride kalanlara, yani hâlâ elinizde olanlara dönmeyi önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa Beşlisi, kabullenmeyi, affetmeyi ve iyileşmeye doğru ilerlemeyi gösterebilir. Geçmişin acısı hafiflemeye başlıyor; köprüyü geçip yeniden eve dönme zamanı geliyor olabilir.
+    seo_description: Kupa Beşlisi kartının anlamı. Kayıp, yas ve hayal kırıklığı. Düz ve ters Kupa Beşlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Kayıp, Yas, Pişmanlık, Hayal kırıklığı, Üzüntü]
+    reversed_keywords: [Kabullenme, Affetme, İyileşme, İlerleme]
+    readings:
+      general:
+        upright:
+          keynote: Üzüntüye alan açın
+          summary: Bir kayıp ya da hayal kırıklığı sizi üzmüş olabilir. Bu duyguyu yaşamak doğal; zamanla hâlâ elinizde olan değerli şeyleri de görebileceksiniz.
+        reversed:
+          keynote: Yavaş yavaş iyileşme
+          summary: Geçmişteki bir acı hafiflemeye başlıyor. Kabullenmek ve kendinizi affetmek ilerlemenin yolunu açar.
+      love:
+        upright:
+          keynote: Kırgın bir kalp
+          summary: Aşkta bir hayal kırıklığı ya da ayrılığın üzüntüsü gündemde olabilir. Kendinize zaman tanımak ve sizi sevenlerin desteğine açılmak iyi gelir.
+        reversed:
+          keynote: Geçmişi bırakmak
+          summary: Eski bir kırgınlığı ya da ayrılığı geride bırakmaya başlıyorsunuz. Kalbiniz yeniden sevgiye açılmaya hazırlanıyor olabilir.
+      career:
+        upright:
+          keynote: Beklenmeyen bir sonuç
+          summary: İş hayatında bir hayal kırıklığı ya da kaçan bir fırsat sizi üzmüş olabilir. Neyin işe yaradığını görmek ve dersinizi almak sizi güçlendirir.
+        reversed:
+          keynote: Yeniden toparlanmak
+          summary: İş hayatındaki bir aksiliğin ardından toparlanıyorsunuz. Geçmişe takılmadan yeni planlara yönelmek için uygun bir dönem.
+
+  cups-06:
+    keynote: Tatlı anılar
+    summary: Kupa Altılısı, geçmişin sıcak anılarını, çocukluğun masumiyetini ve karşılık beklemeden verilen iyiliği anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir köy avlusunda bir çocuk, küçük bir kıza beyaz çiçeklerle dolu bir kupa uzatıyor. Çevrede çiçeklerle dolu başka kupalar da duruyor. Sahne huzurlu, güvenli ve tanıdık bir geçmişi andırır.
+
+      ## Düz geldiğinde
+      Kupa Altılısı, nostaljiyi, masumiyeti ve iyiliği anlatır. Eski bir dostla karşılaşmak, çocukluk anılarına dönmek ya da memleketle ilgili bir gelişme gündemde olabilir. Kart, geçmişten gelen güzel duyguları bugüne taşımanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa Altılısı, geçmişe takılı kalmayı ya da anıları olduğundan daha güzel hatırlamayı gösterebilir. Geçmişe saygı duyarken bugünü yaşamaya odaklanmak iyi gelir.
+    seo_description: Kupa Altılısı kartının anlamı. Nostalji, anılar ve masumiyet. Düz ve ters Kupa Altılısı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Nostalji, Anılar, Masumiyet, İyilik, Yeniden buluşma]
+    reversed_keywords: [Geçmişe takılma, İdealize edilen anılar, Büyümeye direnç, İlerleme]
+    readings:
+      general:
+        upright:
+          keynote: Geçmişten gelen sıcaklık
+          summary: Güzel anılar ya da eski bir dost hayatınıza geri dönebilir. Çocukluğunuzdaki merakı ve sadeliği hatırlamak size iyi gelir.
+        reversed:
+          keynote: Bugüne dönün
+          summary: Geçmişe fazla takılmış olabilirsiniz. Anılarınızı sevgiyle anarken bugünün sunduğu fırsatlara da yer açmak iyi gelir.
+      love:
+        upright:
+          keynote: Masum bir sevgi
+          summary: Aşkta tatlı, saf ve içten bir duygu öne çıkıyor. Eski bir sevgiliyle karşılaşmak ya da tanıdık birine yeni gözle bakmak gündemde olabilir.
+        reversed:
+          keynote: Eskiyi bırakmak
+          summary: Geçmiş bir ilişkiyi idealize etmek bugünkü ilişkinizi gölgeliyor olabilir. Geçmişi geçmişte bırakmak yeni bir sevgiye alan açar.
+      career:
+        upright:
+          keynote: Eski bağlantılar
+          summary: İş hayatında eski bir meslektaş ya da geçmişteki bir proje yeniden gündeme gelebilir. Eski becerilerinizi yeni bir alanda kullanmak size değer katar.
+        reversed:
+          keynote: Eski yöntemleri güncelleyin
+          summary: İşte "eskiden böyle yapardık" düşüncesi ilerlemenizi yavaşlatıyor olabilir. Yeni yöntemlere açık olmak işinizi kolaylaştırır.
+
+  cups-07:
+    keynote: Hayaller ve seçenekler
+    summary: Kupa Yedilisi, birçok seçenek arasında bocalamayı ve hayal ile gerçeği ayırt etme ihtiyacını anlatır.
+    body: |
+      ## Kartta ne görülür
+      Arkası dönük bir figür, bulutların arasında süzülen yedi kupaya bakıyor. Her kupadan farklı bir görüntü yükseliyor: bir yüz, örtülü bir figür, bir yılan, bir kale, mücevherler, bir çelenk ve bir ejderha. Hangisinin gerçek olduğu belli değil.
+
+      ## Düz geldiğinde
+      Kupa Yedilisi, seçenekleri, hayalleri ve yanılsamaları anlatır. Önünüzde birçok olasılık olabilir ama hepsi göründüğü kadar parlak olmayabilir. Kart, hayal kurmanın değerini kabul ederken somut bir seçim yapmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa Yedilisi, sisin dağıldığını, netlik kazandığınızı ve bir karara yaklaştığınızı gösterebilir. Gerçekçi bir bakış açısı, sizi asıl istediğiniz şeye götürür.
+    seo_description: Kupa Yedilisi kartının anlamı. Seçenekler, hayaller ve yanılsamalar. Düz ve ters Kupa Yedilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Seçenekler, Hayal, Yanılsama, Kararsızlık, Fantezi]
+    reversed_keywords: [Netlik, Karar, Gerçekçilik, Odaklanma]
+    readings:
+      general:
+        upright:
+          keynote: Hayal ile gerçek
+          summary: Önünüzde birçok seçenek var ve hepsi cazip görünüyor olabilir. Hangisinin gerçekten size uygun olduğunu anlamak için sakin bir değerlendirme yapın.
+        reversed:
+          keynote: Netlik geliyor
+          summary: Seçenekler arasındaki kafa karışıklığı azalıyor. Ne istediğinizi daha net görmeye ve bir karar vermeye hazırsınız.
+      love:
+        upright:
+          keynote: İdealize edilen aşk
+          summary: Aşkta hayallerin gerçeğin önüne geçtiği bir dönem olabilir. Karşınızdakini olduğu gibi görmek sağlıklı bir bağ için önemli.
+        reversed:
+          keynote: Gerçekçi bir bakış
+          summary: İlişkiye dair hayallerinizle gerçekler arasındaki farkı görmeye başlıyorsunuz. Bu netlik doğru kararı vermenize yardım eder.
+      career:
+        upright:
+          keynote: Çok fazla seçenek
+          summary: İş hayatında birden fazla seçenek ya da fikir arasında kalmış olabilirsiniz. Her birini somut ölçütlerle değerlendirmek kararınızı kolaylaştırır.
+        reversed:
+          keynote: Odaklanma zamanı
+          summary: Kariyerinizde neye odaklanacağınızı netleştiriyorsunuz. Hayallerinizi uygulanabilir bir plana dönüştürmek için iyi bir dönem.
+
+  cups-08:
+    keynote: Geride bırakıp yola çıkmak
+    summary: Kupa Sekizlisi, artık sizi tatmin etmeyen bir durumdan, daha derin bir anlam aramak için uzaklaşmayı anlatır.
+    body: |
+      ## Kartta ne görülür
+      Elinde bir asa olan bir figür, üst üste dizilmiş sekiz kupayı arkasında bırakıp dağlara doğru yürüyor. Gökyüzünde yüzü olan bir ay, hem dolunay hem hilal gibi görünüyor. Gece yolculuğu, içsel bir arayışı simgeler.
+
+      ## Düz geldiğinde
+      Kupa Sekizlisi, vazgeçmeyi, uzaklaşmayı ve anlam arayışını anlatır. Bir ilişki, bir iş ya da bir yaşam biçimi dışarıdan iyi görünse de içten içe sizi doyurmuyor olabilir. Kart, gerçekten ne aradığınızı bulmak için gerekirse yola çıkmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa Sekizlisi, gitmek gerektiğini bildiğiniz hâlde kalmayı ya da amaçsızca bir yerden bir yere savrulmayı gösterebilir. Neden kaldığınızı ya da neden gittiğinizi dürüstçe sorgulamak iyi gelir.
+    seo_description: Kupa Sekizlisi kartının anlamı. Vazgeçmek, uzaklaşmak ve anlam arayışı. Düz ve ters Kupa Sekizlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Vazgeçme, Uzaklaşma, Anlam arayışı, Geride bırakma, İçsel yolculuk]
+    reversed_keywords: [Gitmekten korkma, Takılıp kalma, Amaçsızlık, Kararsızlık]
+    readings:
+      general:
+        upright:
+          keynote: Daha fazlasını arayın
+          summary: Size artık iyi gelmeyen bir durumdan uzaklaşma zamanı gelmiş olabilir. Bu zor bir karar olsa da daha anlamlı bir yola kapı açar.
+        reversed:
+          keynote: Kalmak mı, gitmek mi?
+          summary: Bir durumdan ayrılmanız gerektiğini hissettiğiniz hâlde korkudan kalıyor olabilirsiniz. Gerçek ihtiyaçlarınızı netleştirmek kararınızı kolaylaştırır.
+      love:
+        upright:
+          keynote: Duygusal bir vedalaşma
+          summary: Sizi duygusal olarak doyurmayan bir ilişkiden uzaklaşma isteği gündemde olabilir. Kendi ihtiyaçlarınıza saygı duymak önemli.
+        reversed:
+          keynote: Yarım kalmış bir ayrılık
+          summary: Bitmesi gereken bir ilişkide kalmaya devam ediyor ya da gidip gelmeler yaşıyor olabilirsiniz. Ne istediğinizi kendinize dürüstçe sormak iyi gelir.
+      career:
+        upright:
+          keynote: Anlam arayışı
+          summary: İşinizde başarılı olsanız da tatmin olmadığınızı hissediyor olabilirsiniz. Daha anlamlı bir yöne geçmeyi düşünmek için uygun bir dönem.
+        reversed:
+          keynote: Değişimi ertelemek
+          summary: Sizi mutsuz eden bir işten ayrılmayı erteliyor olabilirsiniz. Küçük adımlarla bir geçiş planı yapmak korkunuzu azaltır.
+
+  cups-09:
+    keynote: Dilek kartı
+    summary: Kupa Dokuzlusu, dileklerin gerçekleştiği, içten bir memnuniyetin ve duygusal doygunluğun kartıdır.
+    body: |
+      ## Kartta ne görülür
+      Memnun görünen bir adam, kollarını kavuşturmuş bir tabureye oturmuş. Arkasındaki kavisli masada, mavi bir örtünün üstünde dokuz kupa sıralanmış. Yüzündeki ifade, elde ettikleriyle gurur duyduğunu gösteriyor.
+
+      ## Düz geldiğinde
+      Kupa Dokuzlusu, tatmini, mutluluğu ve dileklerin gerçekleşmesini anlatır. İstediğiniz bir şeye kavuşmak, hayatın keyfini çıkarmak ve şükran duymak gündemde olabilir. Geleneksel olarak "dilek kartı" diye bilinir.
+
+      ## Ters geldiğinde
+      Ters Kupa Dokuzlusu, dışarıdan her şey yolunda görünse de içten içe tatminsizliği ya da gerçekleşmeyen bir dileği gösterebilir. Mutluluğu maddi şeylerde değil, anlamlı bağlarda aramak iyi gelir.
+    seo_description: Kupa Dokuzlusu kartının anlamı. Dileklerin gerçekleşmesi, memnuniyet ve tatmin. Düz ve ters Kupa Dokuzlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Dilek, Memnuniyet, Tatmin, Mutluluk, Şükran]
+    reversed_keywords: [Gerçekleşmeyen dilek, İçsel tatminsizlik, Kibir, Maddiyatçılık]
+    readings:
+      general:
+        upright:
+          keynote: Dileğiniz yakın
+          summary: İstediğiniz bir şeyin gerçekleştiği ya da hayattan memnun olduğunuz bir dönem olabilir. Elinizdekilerin tadını çıkarın ve şükran duyun.
+        reversed:
+          keynote: Gerçek mutluluk nerede?
+          summary: Her şey yolunda görünse de içten içe bir eksiklik hissediyor olabilirsiniz. Sizi gerçekten neyin mutlu ettiğini sorgulamak iyi gelir.
+      love:
+        upright:
+          keynote: Mutlu bir ilişki
+          summary: Aşkta memnuniyet ve duygusal doygunluk öne çıkıyor. İlişkinizden beklediğiniz şeyleri almaya başlamış olabilirsiniz.
+        reversed:
+          keynote: Beklentiler ve gerçek
+          summary: İlişkiden beklediğiniz mutluluk tam olarak gerçekleşmiyor olabilir. Beklentilerinizi açıkça paylaşmak ve gerçekçi tutmak iyi gelir.
+      career:
+        upright:
+          keynote: Hedefe ulaşmak
+          summary: İş hayatında istediğiniz bir sonuca ulaşabilir ya da emeklerinizin keyfini sürebilirsiniz. Başarınızı kutlamak için güzel bir dönem.
+        reversed:
+          keynote: Tatminsiz bir başarı
+          summary: İşte başarılı olsanız da içten içe tatmin olmadığınızı hissedebilirsiniz. Değerlerinize uygun hedefler koymak yeni bir motivasyon getirir.
+
+  cups-10:
+    keynote: Duygusal bütünlük ve aile mutluluğu
+    summary: Kupa Onlusu, sevgi dolu bir yuvayı, uyumlu ilişkileri ve kalıcı duygusal mutluluğu anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir çift, birbirine sarılmış, kollarını gökyüzündeki on kupadan oluşan gökkuşağına doğru açmış. Yanlarında iki çocuk neşeyle dans ediyor. Uzakta, yeşil tepelerin arasında bir ev görülüyor.
+
+      ## Düz geldiğinde
+      Kupa Onlusu, aile uyumunu, duygusal doyumu ve mutluluğu anlatır. Sevdiklerinizle huzurlu bir dönem, bir aile kutlaması ya da uzun süredir hayalini kurduğunuz bir yuva gündemde olabilir. Kart, sahip olduğunuz sevgi bağlarının değerini bilmenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Kupa Onlusu, aile içinde gerginlikleri, gerçekleşmeyen beklentileri ya da değerlerin uyuşmamasını gösterebilir. Mükemmel bir tablo yerine gerçek ve içten bir bağ kurmaya odaklanmak iyi gelir.
+    seo_description: Kupa Onlusu kartının anlamı. Aile mutluluğu, uyum ve duygusal doyum. Düz ve ters Kupa Onlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Aile mutluluğu, Uyum, Duygusal doyum, Kalıcı sevgi, Yuva]
+    reversed_keywords: [Aile içi gerginlik, Kırılan hayaller, Uyumsuz değerler, Kopukluk]
+    readings:
+      general:
+        upright:
+          keynote: Huzurlu bir yuva
+          summary: Sevdiklerinizle uyum ve mutluluk içinde olduğunuz bir dönem. Aile ve yakın bağlar size güç ve huzur verir.
+        reversed:
+          keynote: Ailede uyum arayışı
+          summary: Aile içinde ya da yakın çevrenizde bir gerginlik olabilir. Mükemmellik beklemek yerine açık ve sevgi dolu bir iletişim kurmak iyi gelir.
+      love:
+        upright:
+          keynote: Kalıcı bir mutluluk
+          summary: Aşkta derin bir uyum ve uzun vadeli bir mutluluk öne çıkıyor. Birlikte bir yuva kurmak ya da aile olmak gündemde olabilir.
+        reversed:
+          keynote: Ortak hayaller
+          summary: İlişkide gelecek ya da aile konusunda farklı beklentiler olabilir. Ortak hayallerinizi yeniden konuşmak bağınızı güçlendirir.
+      career:
+        upright:
+          keynote: İş ve yaşam dengesi
+          summary: İş hayatınızın özel hayatınızla uyum içinde olduğu bir dönem. Ekibinizde aile sıcaklığına benzer bir bağ ve destek hissedebilirsiniz.
+        reversed:
+          keynote: İş özel hayatı gölgeliyor
+          summary: İşiniz ailenize ya da özel hayatınıza ayırdığınız zamanı azaltıyor olabilir. Önceliklerinizi yeniden dengelemek iyi gelir.
+
+  cups-11:
+    keynote: Duygusal bir haber, yaratıcı bir merak
+    summary: Kupa Prensi, kalbinizin sesine kulak veren, hayal gücü güçlü ve duygusal olarak açık bir enerjiyi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Çiçek desenli giysiler içindeki genç bir figür, deniz kıyısında elindeki kupaya bakıyor. Kupanın içinden küçük bir balık başını uzatmış. Bu beklenmedik görüntü, hayal gücünün ve sezginin sürprizlerini simgeler.
+
+      ## Düz geldiğinde
+      Kupa Prensi, yaratıcı bir başlangıcı, sezgisel mesajları ve duygusal açıklığı anlatır. Tatlı bir haber, romantik bir davet ya da yaratıcı bir fikir gündemde olabilir. Bu kart hayatınızdaki hassas, hayalperest ve sevecen birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kupa Prensi, duygusal olgunlaşmamışlığı, kırılganlığı ya da hayallere kaçmayı gösterebilir. Duygularınızı kabul ederken onları gerçekçi bir dille ifade etmek iyi gelir.
+    seo_description: Kupa Prensi kartının anlamı. Yaratıcılık, sezgi ve duygusal açıklık. Düz ve ters Kupa Prensi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Yaratıcılık, Sezgi, Duygusal açıklık, Tatlı haber, Merak]
+    reversed_keywords: [Olgunlaşmamışlık, Kırılganlık, Hayallere kaçış, Yaratıcı tıkanıklık]
+    readings:
+      general:
+        upright:
+          keynote: Kalbinizi dinleyin
+          summary: Sezgilerinizin ve hayal gücünüzün güçlü olduğu bir dönem. Tatlı bir haber ya da yaratıcı bir fikir size neşe getirebilir.
+        reversed:
+          keynote: Duygular ve gerçek
+          summary: Duygularınız sizi kolayca etkiliyor ya da hayallere kaçıyor olabilirsiniz. Hislerinizi kabul edip ayaklarınızı yere basmak iyi gelir.
+      love:
+        upright:
+          keynote: Romantik bir davet
+          summary: Aşkta tatlı bir sürpriz, bir itiraf ya da romantik bir davet gündemde olabilir. Duygularınızı ifade etmekten çekinmeyin.
+        reversed:
+          keynote: Kırılgan duygular
+          summary: İlişkide alınganlık ya da duygusal dalgalanmalar yaşanabilir. Hislerinizi sitem etmeden paylaşmak ilişkiyi rahatlatır.
+      career:
+        upright:
+          keynote: Yaratıcı bir başlangıç
+          summary: İş hayatında yaratıcı bir proje ya da sanatsal bir fırsat belirebilir. Sezgilerinizi işinize katmak size fark kazandırır.
+        reversed:
+          keynote: Hayalden uygulamaya
+          summary: İşte fikirleriniz güzel ama uygulamaya geçmekte zorlanıyor olabilirsiniz. Küçük ve somut adımlar hayallerinizi gerçeğe yaklaştırır.
+
+  cups-12:
+    keynote: Kalbinin peşinden giden
+    summary: Kupa Şövalyesi, romantik, idealist ve duygularının peşinden giden birini anlatır. Bir teklif ya da davet yolda olabilir.
+    body: |
+      ## Kartta ne görülür
+      Kanatlı bir miğfer takan şövalye, ağır adımlarla yürüyen beyaz bir atın üstünde elindeki kupayı önüne doğru uzatıyor. Önünde sakin bir dere akıyor. Acelesi yok; kalbinden gelen bir teklifi taşıyor.
+
+      ## Düz geldiğinde
+      Kupa Şövalyesi, romantizmi, nezaketi ve kalbin sesini izlemeyi anlatır. Bir aşk teklifi, bir davet ya da yaratıcı bir fırsat gündemde olabilir. Bu kart hayatınızdaki romantik, kibar ve idealist birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kupa Şövalyesi, gerçekçi olmayan beklentileri, ruh hâli değişkenliğini ya da tutulmayan sözleri gösterebilir. Güzel sözlerin ardından tutarlı davranışlar gelip gelmediğine bakmak iyi olur.
+    seo_description: Kupa Şövalyesi kartının anlamı. Romantizm, teklif ve idealizm. Düz ve ters Kupa Şövalyesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Romantizm, Teklif, Nezaket, İdealizm, Kalbin sesi]
+    reversed_keywords: [Gerçekçi olmayan beklenti, Ruh hâli değişkenliği, Tutulmayan söz, Hayal kırıklığı]
+    readings:
+      general:
+        upright:
+          keynote: Kalbinizi izleyin
+          summary: Duygularınızın sizi yönlendirdiği, güzel bir davet ya da teklifin gelebileceği bir dönem. Kalbinizin sesine güvenin.
+        reversed:
+          keynote: Ayakları yere basmak
+          summary: Hayallerinizle gerçekler arasında bir uçurum olabilir. Duygularınıza saygı duyarken gerçekçi kararlar vermek iyi gelir.
+      love:
+        upright:
+          keynote: Romantik bir teklif
+          summary: Aşkta romantik bir jest, bir teklif ya da kalbinizi çalan biri gündemde olabilir. Duygularınızı açıkça ifade etmek için uygun bir dönem.
+        reversed:
+          keynote: Sözler ve davranışlar
+          summary: İlişkide etkileyici sözler var ama süreklilik eksik olabilir. Tutarlılığı gözlemlemek ve beklentilerinizi gerçekçi tutmak iyi gelir.
+      career:
+        upright:
+          keynote: Gönüllü bir teklif
+          summary: İş hayatında içinize sinen bir teklif ya da yaratıcı bir fırsat gelebilir. Tutkuyla bağlandığınız işlerde parlıyorsunuz.
+        reversed:
+          keynote: Gerçekçi değerlendirin
+          summary: İşte çok cazip görünen bir teklif ya da fikir beklentileri karşılamayabilir. Ayrıntıları incelemeden karar vermemek iyi olur.
+
+  cups-13:
+    keynote: Şefkatli ve sezgisel
+    summary: Kupa Kraliçesi, derin empatisi, sezgisi ve sakin şefkatiyle çevresine güven veren birini anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kraliçe, deniz kıyısındaki tahtında, elindeki süslü ve kapalı bir kupaya dalgın bakıyor. Tahtı küçük deniz perileri ve deniz kabuklarıyla süslü. Ayaklarının dibine dalgalar vuruyor; duygular onun doğal ortamı.
+
+      ## Düz geldiğinde
+      Kupa Kraliçesi, şefkati, duygusal güvenliği ve sezgiyi anlatır. Başkalarına destek olmak, duygularınızı sakin bir şekilde yönetmek ve sezgilerinize güvenmek gündemde olabilir. Bu kart hayatınızdaki şefkatli, anlayışlı ve sezgisel birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kupa Kraliçesi, başkalarının duygularını fazla üstlenmeyi, duygusal bağımlılığı ya da kendini ihmal etmeyi gösterebilir. Başkalarına şefkat gösterirken kendinize de aynı özeni göstermek iyi gelir.
+    seo_description: Kupa Kraliçesi kartının anlamı. Şefkat, sezgi ve duygusal güven. Düz ve ters Kupa Kraliçesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Şefkat, Sezgi, Duygusal güven, Empati, Destek]
+    reversed_keywords: [Duygusal bağımlılık, Bunalmışlık, Kendini ihmal, Sınırsızlık]
+    readings:
+      general:
+        upright:
+          keynote: Şefkatinizle iyileştirin
+          summary: Empati ve sezgilerinizin güçlü olduğu bir dönem. Başkalarına destek olurken duygusal dengenizi korumak size huzur verir.
+        reversed:
+          keynote: Kendi kupanızı doldurun
+          summary: Başkalarının duygularını fazla üstlenmiş olabilirsiniz. Sınır koymak ve kendinize zaman ayırmak enerjinizi korur.
+      love:
+        upright:
+          keynote: Derin bir duygusal bağ
+          summary: Aşkta anlayış, şefkat ve duygusal yakınlık öne çıkıyor. Karşınızdakini gerçekten duyduğunuz ve onun da sizi duyduğu bir dönem.
+        reversed:
+          keynote: Sınırları korumak
+          summary: İlişkide fazla fedakârlık yapıyor ya da duygusal olarak bağımlı hissediyor olabilirsiniz. Kendi ihtiyaçlarınızı da dile getirmek önemli.
+      career:
+        upright:
+          keynote: Anlayışlı bir destek
+          summary: İş hayatında insanlarla çalışma, danışmanlık ya da bakım verme becerileriniz öne çıkıyor. Ekibinizde güven veren biri olabilirsiniz.
+        reversed:
+          keynote: Duygusal yorgunluk
+          summary: İşte başkalarının sorunlarını üstlenmek sizi yoruyor olabilir. Profesyonel sınırlar koymak hem sizi hem işinizi korur.
+
+  cups-14:
+    keynote: Dalgalar arasında sakinlik
+    summary: Kupa Kralı, duygularını tanıyan ve onları dengeyle yöneten, zor anlarda bile sakin kalabilen olgun birini anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kral, dalgalı bir denizin ortasında yüzen taş bir tahtta oturuyor. Bir elinde kupa, diğerinde asa tutuyor; boynunda balık biçiminde bir kolye var. Arkada bir gemi yol alıyor ve bir balık sudan sıçrıyor; çevresi hareketli, ama o sakin.
+
+      ## Düz geldiğinde
+      Kupa Kralı, duygusal dengeyi, diplomasiyi ve bilgece tavsiyeyi anlatır. Zor bir durumda sakin kalmak, başkalarına anlayışla yol göstermek ya da duygularla mantığı birleştirmek gündemde olabilir. Bu kart hayatınızdaki olgun, güvenilir ve şefkatli birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kupa Kralı, bastırılan duyguları, ruh hâli dalgalanmalarını ya da duyguların başkalarını etkilemek için kullanılmasını gösterebilir. Hislerinizi bastırmak yerine sağlıklı yollarla ifade etmek iyi gelir.
+    seo_description: Kupa Kralı kartının anlamı. Duygusal denge, diplomasi ve bilgelik. Düz ve ters Kupa Kralı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Duygusal denge, Diplomasi, Sakinlik, Bilgelik, Şefkat]
+    reversed_keywords: [Bastırılan duygular, Ruh hâli dalgalanması, Manipülasyon, Soğukluk]
+    readings:
+      general:
+        upright:
+          keynote: Sakin ve dengeli
+          summary: Duygularınızı olgunlukla yönetebildiğiniz bir dönem. Zor durumlarda sakin kalmanız hem size hem çevrenize güven verir.
+        reversed:
+          keynote: Duygulara alan açın
+          summary: Hislerinizi bastırıyor ya da ani dalgalanmalar yaşıyor olabilirsiniz. Duygularınızı güvendiğiniz biriyle paylaşmak iyi gelir.
+      love:
+        upright:
+          keynote: Olgun bir sevgi
+          summary: Aşkta güven, anlayış ve duygusal olgunluk öne çıkıyor. Destekleyici ve dengeli bir ilişki kurmak için uygun bir dönem.
+        reversed:
+          keynote: Söylenmeyen duygular
+          summary: İlişkide birinin duygularını sakladığı ya da kontrol etmeye çalıştığı bir durum olabilir. Açık ve dürüst bir iletişim ilişkiyi rahatlatır.
+      career:
+        upright:
+          keynote: Diplomatik liderlik
+          summary: İş hayatında çatışmaları sakinlikle çözmek ve insanlara anlayışla liderlik etmek öne çıkıyor. Arabuluculuk becerileriniz takdir görebilir.
+        reversed:
+          keynote: Duygusal kararlar
+          summary: İşte duygularınız kararlarınızı fazla etkiliyor olabilir. Önemli konularda bir süre bekleyip sonra karar vermek iyi olur.

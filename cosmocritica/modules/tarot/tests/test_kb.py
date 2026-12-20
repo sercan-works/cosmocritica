@@ -177,7 +177,7 @@ def test_coverage_counts_written_entries(data_dir):
     assert result["pattern"] == (1, 18)
 
 
-def test_shipped_texts_are_valid_and_cover_the_major_arcana():
+def test_shipped_texts_are_valid_and_complete():
     data = load_data()
     assert data.errors == []
     for key, values in data.cards.items():
@@ -185,13 +185,20 @@ def test_shipped_texts_are_valid_and_cover_the_major_arcana():
         assert values["body"].count("## ") == 3, key
     for key, values in data.texts.items():
         assert validate(key, values, set(K.text_keys()), TEXT_YAML_FIELDS) == []
-    majors = [key for key in K.card_keys() if key.startswith("major-")]
-    assert set(majors) <= set(data.cards)
-    expected = {k for k in K.text_keys() if not k.startswith("reading:") or k.split(":")[1] in majors}
-    assert expected <= set(data.texts)
-    result = coverage()
-    for kind in ("spread", "position", "pattern"):
-        assert result[kind][0] == result[kind][1]
+    assert coverage() == {
+        "card": (78, 78),
+        "reading": (READINGS, READINGS),
+        "spread": (4, 4),
+        "position": (19, 19),
+        "pattern": (18, 18),
+    }
+
+
+def test_shipped_texts_seed_every_row():
+    assert seed_content().errors == []
+    assert TarotCard.objects.exclude(keynote="").count() == 78
+    assert TarotText.objects.exclude(keynote="").count() == len(K.text_keys())
+    assert seed_content().updated == 0
 
 
 def test_seed_command_runs(data_dir, capsys):

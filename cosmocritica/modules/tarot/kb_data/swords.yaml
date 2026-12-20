@@ -1,0 +1,535 @@
+# Kılıçlar (hava). Cosmo Critica için özgün Türkçe metin.
+status: review
+
+cards:
+  swords-01:
+    keynote: Zihinsel bir açılım
+    summary: Kılıç Ası, sisi yaran bir netlik anını, yeni bir fikri ya da gerçeğin açıkça görülmesini anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir buluttan uzanan el, ucunda bir taç bulunan dik bir kılıcı tutuyor. Tacın iki yanından zeytin ve palmiye dalları sarkıyor. Aşağıda sarp, çıplak dağlar uzanıyor.
+
+      ## Düz geldiğinde
+      Kılıç Ası, netliği, gerçeği ve zihinsel gücü anlatır. Uzun süredir kafanızı karıştıran bir konuda aydınlanma yaşayabilir, yeni bir fikir bulabilir ya da önemli bir kararı açıkça verebilirsiniz. Kart, düşüncelerinizi net ve dürüst bir şekilde ifade etmenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Ası, kafa karışıklığını, yanlış anlaşılmaları ya da bulanık bir yargıyı gösterebilir. Karar vermeden önce bilgileri toplamak ve düşüncelerinizi sadeleştirmek iyi gelir.
+    seo_description: Kılıç Ası kartının anlamı. Netlik, gerçek ve yeni fikir. Düz ve ters Kılıç Ası kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Netlik, Gerçek, Yeni fikir, Zihinsel güç, Kararlılık]
+    reversed_keywords: [Kafa karışıklığı, Yanlış anlaşılma, Bulanık yargı, Kararsızlık]
+    readings:
+      general:
+        upright:
+          keynote: Her şey netleşiyor
+          summary: Bir konuda açık bir netlik ya da yeni bir fikir belirebilir. Düşüncelerinizi dürüstçe ifade etmek ve kararlı adımlar atmak için güçlü bir dönem.
+        reversed:
+          keynote: Sisin içinde
+          summary: Düşünceleriniz karışık ya da iletişim aksıyor olabilir. Acele karar vermek yerine bilgileri toplayıp sakin kafayla düşünmek iyi gelir.
+      love:
+        upright:
+          keynote: Dürüst bir konuşma
+          summary: İlişkide açık ve dürüst bir iletişim öne çıkıyor. Duygularınızı ya da beklentilerinizi net bir şekilde söylemek bağınızı güçlendirebilir.
+        reversed:
+          keynote: Yanlış anlaşılmalar
+          summary: İlişkide sözler yanlış anlaşılıyor ya da niyetler bulanık kalıyor olabilir. Varsayım yerine soru sormak iletişimi düzeltir.
+      career:
+        upright:
+          keynote: Parlak bir fikir
+          summary: İş hayatında yeni bir fikir, net bir strateji ya da önemli bir karar gündemde olabilir. Analitik düşünme beceriniz öne çıkıyor.
+        reversed:
+          keynote: Netlik eksik
+          summary: İşte hedefler ya da talimatlar belirsiz olabilir. Soru sormak ve yazılı netlik istemek hataları önler.
+
+  swords-02:
+    keynote: Ertelenen bir karar
+    summary: Kılıç İkilisi, iki seçenek arasında sıkışıp kalmayı ve zor bir kararı görmezden gelmeyi anlatır. Gözler bağlı, ama çözüm içeride.
+    body: |
+      ## Kartta ne görülür
+      Gözleri bağlı bir kadın, taş bir bankta oturmuş, kollarını göğsünde çaprazlayarak iki kılıç tutuyor. Arkasında kayalıklarla dolu bir deniz ve gökyüzünde ince bir hilal var.
+
+      ## Düz geldiğinde
+      Kılıç İkilisi, zor bir kararı, bir çıkmazı ve duyguları bastırmayı anlatır. İki seçenek arasında kalmış ya da bir gerçekle yüzleşmekten kaçıyor olabilirsiniz. Kart, göz bağını çıkarıp durumu olduğu gibi görmenizi ve kalbinizi de dinlemenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Kılıç İkilisi, çıkmazın sona erdiğini ya da tam tersine bilgilerin bunaltıcı hâle geldiğini gösterebilir. Gizlenen bir gerçek ortaya çıkabilir; bu netlik karar vermenizi kolaylaştırır.
+    seo_description: Kılıç İkilisi kartının anlamı. Zor karar, çıkmaz ve kaçınma. Düz ve ters Kılıç İkilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Zor karar, Çıkmaz, Kaçınma, Bastırılan duygular, Denge arayışı]
+    reversed_keywords: [Bilgi yükü, Çıkmazın sonu, Açığa çıkan gerçek, Kararsızlığın bitişi]
+    readings:
+      general:
+        upright:
+          keynote: Gözlerinizi açın
+          summary: Bir karar vermekten kaçıyor olabilirsiniz. Seçenekleri dürüstçe gözden geçirmek ve kalbinizin ne dediğini dinlemek çıkmazdan çıkarır.
+        reversed:
+          keynote: Çıkmaz açılıyor
+          summary: Uzun süredir ertelediğiniz bir karar netleşmeye başlıyor. Ortaya çıkan bilgiler size hangi yöne gideceğinizi gösterebilir.
+      love:
+        upright:
+          keynote: Duygusal çıkmaz
+          summary: İlişkide bir karar vermekte zorlanıyor ya da duygularınızı bastırıyor olabilirsiniz. Kendinize ve karşınızdakine dürüst olmak yol gösterir.
+        reversed:
+          keynote: Gerçekle yüzleşmek
+          summary: İlişkideki belirsizlik sona eriyor olabilir. Saklanan duygular ortaya çıkıyor; bu zor ama özgürleştirici bir netlik getirir.
+      career:
+        upright:
+          keynote: İki yol arasında
+          summary: İş hayatında iki seçenek arasında kalmış olabilirsiniz. Artı ve eksileri yazıya dökmek ve güvendiğiniz birine danışmak kararınızı kolaylaştırır.
+        reversed:
+          keynote: Karar zamanı
+          summary: İşte ertelenen bir karar artık verilmeyi bekliyor. Mükemmel seçeneği beklemek yerine en makul olanı seçip ilerlemek iyi gelir.
+
+  swords-03:
+    keynote: Kalp kırıklığı
+    summary: Kılıç Üçlüsü, acı veren bir gerçeği, kırgınlığı ya da kederi anlatır. Yağmur dindiğinde iyileşme başlar.
+    body: |
+      ## Kartta ne görülür
+      Kırmızı bir kalbi üç kılıç delip geçiyor. Arkada gri bulutlar ve yağan yağmur var. Tarotun en yalın ve en tanınan imgelerinden biridir.
+
+      ## Düz geldiğinde
+      Kılıç Üçlüsü, kalp kırıklığını, üzüntüyü ve acı bir gerçekle yüzleşmeyi anlatır. Bir ayrılık, bir hayal kırıklığı ya da incitici bir söz gündemde olabilir. Kart, acıyı inkâr etmek yerine onu yaşamanın ve dile getirmenin iyileşmenin parçası olduğunu hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Kılıç Üçlüsü, iyileşmenin başladığını, acının hafiflediğini ve affetmeye doğru bir adım atıldığını gösterebilir. Bazen de bastırılan bir kederin hâlâ çözülmeyi beklediğine işaret eder.
+    seo_description: Kılıç Üçlüsü kartının anlamı. Kalp kırıklığı, üzüntü ve acı gerçekler. Düz ve ters Kılıç Üçlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Kalp kırıklığı, Üzüntü, Keder, Acı gerçek, Kırgınlık]
+    reversed_keywords: [İyileşme, Acının hafiflemesi, Affetme, Bastırılan keder]
+    readings:
+      general:
+        upright:
+          keynote: Acıya alan açın
+          summary: Sizi inciten bir olay ya da söz yaşanmış olabilir. Üzüntünüzü kabul etmek ve paylaşmak, iyileşmenin ilk adımıdır.
+        reversed:
+          keynote: İyileşme başlıyor
+          summary: Geçmişteki bir kırgınlığın acısı hafifliyor. Kendinize ve başkalarına karşı affedici olmak bu süreci hızlandırır.
+      love:
+        upright:
+          keynote: Kırılan bir kalp
+          summary: Aşkta bir hayal kırıklığı, kırıcı bir söz ya da ayrılık acısı gündemde olabilir. Kendinize şefkat göstermek ve destek almak iyi gelir.
+        reversed:
+          keynote: Kırgınlığı bırakmak
+          summary: İlişkideki bir yaranın iyileşmeye başladığı bir dönem. Konuşmak ve affetmek, yeniden güven kurmanın yolunu açabilir.
+      career:
+        upright:
+          keynote: Kırıcı bir gelişme
+          summary: İş hayatında bir hayal kırıklığı, sert bir eleştiri ya da kayıp sizi üzmüş olabilir. Duygularınızı kabul edip sonra durumu değerlendirmek iyi gelir.
+        reversed:
+          keynote: Toparlanma
+          summary: İş hayatındaki bir aksiliğin etkisi azalıyor. Yaşananlardan ders çıkarıp yeni bir başlangıca odaklanmak için uygun bir dönem.
+
+  swords-04:
+    keynote: Dinlenme ve toparlanma
+    summary: Kılıç Dörtlüsü, yorucu bir dönemin ardından geri çekilip dinlenmenin ve zihni sakinleştirmenin kartıdır.
+    body: |
+      ## Kartta ne görülür
+      Bir şövalye heykeli, bir kilisenin içinde, ellerini dua eder gibi birleştirmiş, bir mezar taşının üstünde uzanıyor. Duvarda üç kılıç asılı, dördüncüsü altında yatıyor. Renkli bir vitray pencereden hafif bir ışık süzülüyor.
+
+      ## Düz geldiğinde
+      Kılıç Dörtlüsü, dinlenmeyi, iyileşmeyi ve sessiz bir iç gözlemi anlatır. Zihinsel ya da duygusal olarak yorulmuş olabilirsiniz; bu kart mola vermenin bir lüks değil, bir ihtiyaç olduğunu hatırlatır. Sessizlik, bir sonraki adım için güç toplamanızı sağlar.
+
+      ## Ters geldiğinde
+      Ters Kılıç Dörtlüsü, dinlenmeye direnmeyi, tükenmişliğe yaklaşmayı ya da uzun bir aradan sonra yeniden harekete geçmeyi gösterebilir. Kendinizi zorlamadan, yavaş yavaş temponuzu artırmak iyi gelir.
+    seo_description: Kılıç Dörtlüsü kartının anlamı. Dinlenme, toparlanma ve iç gözlem. Düz ve ters Kılıç Dörtlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Dinlenme, Toparlanma, Sessizlik, İç gözlem, Mola]
+    reversed_keywords: [Huzursuzluk, Tükenmişlik, Dinlenmeye direnç, Yeniden başlama]
+    readings:
+      general:
+        upright:
+          keynote: Mola verin
+          summary: Yorucu bir dönemin ardından dinlenmeye ihtiyacınız olabilir. Kendinize sessiz bir alan açmak ve zihninizi sakinleştirmek size güç kazandırır.
+        reversed:
+          keynote: Kendinizi zorlamayın
+          summary: Dinlenmeniz gerekirken durmadan çalışıyor ya da huzursuz hissediyor olabilirsiniz. Küçük molalar bile enerjinizi yenileyebilir.
+      love:
+        upright:
+          keynote: İlişkide sakin bir dönem
+          summary: İlişkide bir süre geri çekilmek, düşünmek ve dinlenmek gerekebilir. Bu mesafe, birbirinizi yeniden anlamak için alan yaratır.
+        reversed:
+          keynote: Yeniden yakınlaşma
+          summary: İlişkide bir sessizlik ya da ara döneminin ardından yeniden iletişim kuruluyor olabilir. Acele etmeden yakınlaşmak iyi gelir.
+      career:
+        upright:
+          keynote: Güç toplamak
+          summary: İş hayatında yoğun bir dönemin ardından dinlenmek ya da planlarınızı sessizce gözden geçirmek için uygun bir zaman. İzin almak iyi gelebilir.
+        reversed:
+          keynote: Tükenmişliğe dikkat
+          summary: İşte molasız çalışmak sizi tüketiyor olabilir. Sınırlarınızı korumak ve dinlenmeye zaman ayırmak verimliliğinizi geri getirir.
+
+  swords-05:
+    keynote: Bedeli ağır bir zafer
+    summary: Kılıç Beşlisi, kazanmak uğruna ilişkilerin zedelendiği bir çatışmayı anlatır. Kazanılan savaş, kaybedilen bağlara değer mi?
+    body: |
+      ## Kartta ne görülür
+      Yüzünde alaycı bir ifade olan bir adam, yerdeki kılıçları topluyor. Arkasında iki kişi başlarını eğmiş, uzaklaşıyor. Gökyüzünde rüzgârın dağıttığı bulutlar var; ortam gergin.
+
+      ## Düz geldiğinde
+      Kılıç Beşlisi, çatışmayı, kazanmak için her yolu denemeyi ve boş bir zaferi anlatır. Bir tartışmada haklı çıkmak, ilişkilerinize zarar verebilir. Kart, hangi mücadelenin gerçekten önemli olduğunu sorgulamanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Beşlisi, barışmayı, özür dilemeyi ve çatışmayı geride bırakma isteğini gösterebilir. Gururu bir kenara bırakıp köprüleri onarmak için uygun bir dönem olabilir.
+    seo_description: Kılıç Beşlisi kartının anlamı. Çatışma, boş zafer ve gerginlik. Düz ve ters Kılıç Beşlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Çatışma, Boş zafer, Gerginlik, Ne pahasına olursa olsun kazanma, Kırgınlık]
+    reversed_keywords: [Barışma, Özür, Çatışmayı bırakma, Telafi]
+    readings:
+      general:
+        upright:
+          keynote: Haklı olmak mı, huzurlu olmak mı?
+          summary: Bir anlaşmazlıkta kazanmaya odaklanmak ilişkilerinize zarar veriyor olabilir. Hangi mücadelenin gerçekten önemli olduğunu düşünmek iyi gelir.
+        reversed:
+          keynote: Köprüleri onarın
+          summary: Bir çatışmanın ardından barışma ve telafi zamanı gelmiş olabilir. Gururu bir kenara bırakmak size huzur getirir.
+      love:
+        upright:
+          keynote: Kırıcı tartışmalar
+          summary: İlişkide kazananı olmayan tartışmalar yaşanıyor olabilir. Haklı çıkmak yerine birbirinizi anlamaya odaklanmak bağınızı korur.
+        reversed:
+          keynote: Barış adımı
+          summary: Bir tartışmanın ardından özür dilemek ya da ilk adımı atmak için uygun bir dönem. Açık ve sakin bir konuşma ilişkiyi rahatlatır.
+      career:
+        upright:
+          keynote: Sert rekabet
+          summary: İş hayatında rekabetçi ya da gergin bir ortam olabilir. Kısa vadeli kazanç için uzun vadeli ilişkileri feda etmemeye dikkat edin.
+        reversed:
+          keynote: Çatışmayı çözmek
+          summary: İş yerindeki bir gerginlik yatışıyor olabilir. Ortak bir zemin bulmak ve geçmişi geride bırakmak çalışma ortamını iyileştirir.
+
+  swords-06:
+    keynote: Sakin sulara geçiş
+    summary: Kılıç Altılısı, zor bir dönemi geride bırakıp daha huzurlu bir yere doğru ilerlemeyi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kayıkçı, kayığını sırığıyla ilerletiyor. Kayıkta başını örtmüş bir kadın ve bir çocuk oturuyor; önlerinde altı kılıç dikili duruyor. Kayığın bir yanındaki su dalgalı, ilerideki kıyıda ise su durgun.
+
+      ## Düz geldiğinde
+      Kılıç Altılısı, geçişi, ilerlemeyi ve geride bırakmayı anlatır. Zor bir durumdan çıkıyor, daha sakin bir döneme doğru yol alıyor olabilirsiniz. Yanınızda bazı yükleri taşısanız da yön doğru. Bazen fiziksel bir taşınmayı ya da yolculuğu da gösterir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Altılısı, geçişe direnmeyi, çözülmemiş yükleri ya da yerinde saymayı gösterebilir. Geride bırakmanız gereken şeyi bırakmak, yolculuğu hafifletir.
+    seo_description: Kılıç Altılısı kartının anlamı. Geçiş, ilerleme ve geride bırakma. Düz ve ters Kılıç Altılısı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Geçiş, İlerleme, Geride bırakma, Toparlanma, Yolculuk]
+    reversed_keywords: [Geçişe direnç, Çözülmemiş yükler, Takılıp kalma, Geri dönüş]
+    readings:
+      general:
+        upright:
+          keynote: Daha sakin bir döneme
+          summary: Zor bir dönemi geride bırakıp daha huzurlu bir yere doğru ilerliyorsunuz. Yavaş da olsa yön doğru; kendinize zaman tanıyın.
+        reversed:
+          keynote: Yükleri bırakın
+          summary: İlerlemek istediğiniz hâlde geçmişin yükleri sizi tutuyor olabilir. Neyi taşımaya devam edeceğinizi seçmek yolunuzu hafifletir.
+      love:
+        upright:
+          keynote: Zor günlerin ardından
+          summary: İlişkide sıkıntılı bir dönem geride kalıyor ya da bir ayrılığın ardından toparlanıyorsunuz. Daha sakin ve sağlıklı bir döneme geçiş başlıyor.
+        reversed:
+          keynote: Geçmişin gölgesi
+          summary: Eski sorunlar ya da geçmiş ilişkiler bugünkü ilişkinizi etkiliyor olabilir. Bunları konuşmak ve bırakmak ilerlemenizi sağlar.
+      career:
+        upright:
+          keynote: Olumlu bir geçiş
+          summary: İş hayatında daha uygun bir pozisyona, ekibe ya da şehre geçiş gündemde olabilir. Zorlu bir dönemin ardından işler yatışıyor.
+        reversed:
+          keynote: Geçişte zorluk
+          summary: İşte bir değişikliğe uyum sağlamakta zorlanıyor ya da bir geçiş gecikiyor olabilir. Sabırlı olmak ve planı esnek tutmak iyi gelir.
+
+  swords-07:
+    keynote: Strateji ve gizlilik
+    summary: Kılıç Yedilisi, tek başına hareket etmeyi, gizli planları ya da dürüstlüğün sınandığı durumları anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir adam, bir kamptan elinde beş kılıçla sessizce uzaklaşıyor, arkasına bakıyor. Geride iki kılıç bırakmış. Yüzündeki ifade, işini gizlice hallettiğini düşündürür.
+
+      ## Düz geldiğinde
+      Kılıç Yedilisi, stratejiyi, kurnazlığı ve gizliliği anlatır. Bir durumu akıllıca yönetmek, planlarınızı herkesle paylaşmamak ya da tek başınıza hareket etmek gündemde olabilir. Ama kart, birinin dürüst davranmadığına ya da sizin kestirme bir yola saptığınıza dair bir uyarı da olabilir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Yedilisi, gerçeğin ortaya çıkmasını, vicdanın sesini dinlemeyi ya da yaklaşımınızı yeniden düşünmeyi gösterebilir. Açık ve dürüst davranmak uzun vadede en sağlam yoldur.
+    seo_description: Kılıç Yedilisi kartının anlamı. Strateji, gizlilik ve dürüstlük. Düz ve ters Kılıç Yedilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Strateji, Gizlilik, Kurnazlık, Tek başına hareket, Kestirme yol]
+    reversed_keywords: [Gerçeğin ortaya çıkması, Vicdan, İtiraf, Yaklaşımı değiştirme]
+    readings:
+      general:
+        upright:
+          keynote: Akıllıca ama dürüstçe
+          summary: Bir durumu stratejik olarak yönetmeniz gerekebilir. Planlarınızı korurken dürüstlükten ödün vermemek ve çevrenizdeki niyetlere dikkat etmek iyi olur.
+        reversed:
+          keynote: Açık olun
+          summary: Saklanan bir gerçek ortaya çıkıyor ya da vicdanınız sizi rahatsız ediyor olabilir. Dürüst ve açık davranmak size huzur getirir.
+      love:
+        upright:
+          keynote: Söylenmeyenler
+          summary: İlişkide gizlenen bir şey ya da tam olarak açık olmayan bir durum olabilir. Güveni korumak için açık iletişim önemli.
+        reversed:
+          keynote: Gerçeği konuşmak
+          summary: İlişkide saklanan bir konu açığa çıkabilir ya da bir itiraf gündeme gelebilir. Dürüstlük zor olsa da ilişkiyi sağlam bir zemine taşır.
+      career:
+        upright:
+          keynote: Stratejik davranın
+          summary: İş hayatında planlarınızı herkesle paylaşmamak ve dikkatli hareket etmek size avantaj sağlayabilir. Belgeleri ve anlaşmaları dikkatle okuyun.
+        reversed:
+          keynote: Şeffaflık kazandırır
+          summary: İşte bir durumun gerçek yüzü ortaya çıkıyor olabilir. Açık ve kurallara uygun davranmak itibarınızı korur.
+
+  swords-08:
+    keynote: Kendi kurduğunuz kafes
+    summary: Kılıç Sekizlisi, sıkışmış hissetmeyi anlatır; ama bu sınırların çoğu zihnin kurduğu, gevşek bağlardır.
+    body: |
+      ## Kartta ne görülür
+      Gözleri bağlı ve gevşekçe bağlanmış bir kadın, çamurlu bir zeminde sekiz kılıcın arasında duruyor. Kılıçlar onu tam olarak çevrelemiyor; bir yönde açık bir yol var. Uzakta, bir kayalığın üstünde bir kale görülüyor.
+
+      ## Düz geldiğinde
+      Kılıç Sekizlisi, kısıtlanmışlık hissini, çaresizliği ve kendi koyduğumuz sınırları anlatır. Bir durumda seçeneğiniz yokmuş gibi hissedebilirsiniz; ama kart, bağların düşündüğünüzden gevşek olduğunu hatırlatır. Düşüncelerinizi sorgulamak çıkış yolunu görmenizi sağlar.
+
+      ## Ters geldiğinde
+      Ters Kılıç Sekizlisi, özgürleşmeyi, yeni bir bakış açısını ve kendinizi kabul etmeyi gösterebilir. Sizi tutan korkuların farkına varıp ilk adımı atıyorsunuz.
+    seo_description: Kılıç Sekizlisi kartının anlamı. Kısıtlanmışlık, çaresizlik hissi ve zihinsel sınırlar. Düz ve ters Kılıç Sekizlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Kısıtlanma, Sıkışmışlık, Çaresizlik hissi, Kendi koyduğu sınırlar, Korku]
+    reversed_keywords: [Özgürleşme, Yeni bakış açısı, Kendini kabul, Çıkış yolu]
+    readings:
+      general:
+        upright:
+          keynote: Bağlar sandığınızdan gevşek
+          summary: Bir durumda sıkışmış ve seçeneksiz hissediyor olabilirsiniz. Korkularınızı sorgulamak, aslında açık olan yolları görmenizi sağlar.
+        reversed:
+          keynote: Özgürlüğe adım
+          summary: Sizi kısıtlayan düşüncelerden kurtulmaya başlıyorsunuz. Küçük bir adım bile size ne kadar özgür olduğunuzu hatırlatabilir.
+      love:
+        upright:
+          keynote: Sıkışmış hissetmek
+          summary: İlişkide kısıtlanmış ya da kendinizi ifade edemiyormuş gibi hissedebilirsiniz. Korkularınızı ve ihtiyaçlarınızı dile getirmek ilk adımdır.
+        reversed:
+          keynote: Kendinizi bulmak
+          summary: İlişkide sizi tutan korkulardan sıyrılıyor ve kendi sesinizi yeniden buluyorsunuz. Bu, daha sağlıklı bir bağın kapısını açar.
+      career:
+        upright:
+          keynote: Seçenekleriniz var
+          summary: İşinizde sıkışmış hissediyor olabilirsiniz. Kendinizi sınırlayan düşünceleri bir kenara koyup seçeneklerinizi listelemek yeni yollar gösterir.
+        reversed:
+          keynote: Kısıtlamalardan çıkış
+          summary: İş hayatında sizi tutan bir durumdan çıkmanın yolunu buluyorsunuz. Yeteneklerinize güvenerek yeni bir adım atmak için uygun bir dönem.
+
+  swords-09:
+    keynote: Gecenin kaygıları
+    summary: Kılıç Dokuzlusu, zihni meşgul eden kaygıları ve uykusuz geceleri anlatır. Korkular çoğu zaman gerçekte olduğundan büyük görünür.
+    body: |
+      ## Kartta ne görülür
+      Bir kadın yatağında doğrulmuş, yüzünü elleriyle kapatmış oturuyor. Arkasındaki karanlık duvarda dokuz kılıç yatay olarak sıralanmış. Yorganında güller ve burç sembolleri işlenmiş.
+
+      ## Düz geldiğinde
+      Kılıç Dokuzlusu, kaygıyı, endişeyi ve zihinsel yorgunluğu anlatır. Bir konu kafanızda büyüyor ve sizi rahatsız ediyor olabilir. Kart, korkuların gece karanlığında daha büyük göründüğünü hatırlatır; düşüncelerinizi güvendiğiniz biriyle paylaşmak ve gerekirse bir uzmandan destek almak yükünüzü hafifletir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Dokuzlusu, kaygıların hafiflemeye başladığını, yardım istemeyi ve umudun geri döndüğünü gösterebilir. Bazen de bastırılan bir endişenin dile getirilmeyi beklediğine işaret eder.
+    seo_description: Kılıç Dokuzlusu kartının anlamı. Kaygı, endişe ve zihinsel yorgunluk. Düz ve ters Kılıç Dokuzlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Kaygı, Endişe, Uykusuzluk, Zihinsel yorgunluk, Korku]
+    reversed_keywords: [Kaygının hafiflemesi, Yardım isteme, Umut, Bastırılan endişe]
+    readings:
+      general:
+        upright:
+          keynote: Korkular büyüyor
+          summary: Kaygılarınız zihninizi meşgul ediyor olabilir. Düşüncelerinizi yazıya dökmek ve güvendiğiniz biriyle konuşmak onları daha gerçekçi görmenizi sağlar.
+        reversed:
+          keynote: Şafak yaklaşıyor
+          summary: Sizi yoran kaygılar yavaş yavaş hafifliyor. Destek istemek ve kendinize nazik davranmak bu iyileşmeyi hızlandırır.
+      love:
+        upright:
+          keynote: İlişki kaygısı
+          summary: İlişkide kuşkular ya da endişeler sizi rahatsız ediyor olabilir. Varsayımlarınızı karşınızdakiyle açıkça konuşmak kaygıyı azaltır.
+        reversed:
+          keynote: Kuşkular dağılıyor
+          summary: İlişkiye dair endişeleriniz azalıyor ya da bir konuşmayla rahatlıyorsunuz. Güven yeniden kuruluyor.
+      career:
+        upright:
+          keynote: İş stresi
+          summary: İş hayatındaki baskılar ya da belirsizlikler kaygınızı artırıyor olabilir. Sorunları küçük parçalara bölmek ve destek istemek yükü hafifletir.
+        reversed:
+          keynote: Rahatlama
+          summary: İşle ilgili bir endişe çözülmeye başlıyor. Gerçekçi bir bakışla durumun korktuğunuz kadar kötü olmadığını görebilirsiniz.
+
+  swords-10:
+    keynote: Dibe vuruş ve yeni şafak
+    summary: Kılıç Onlusu, acı bir sonu ve bir döngünün kapanışını anlatır. Ama ufukta şafak sökmektedir; daha kötüsü geride kaldı.
+    body: |
+      ## Kartta ne görülür
+      Bir adam yüzüstü yere uzanmış, sırtında on kılıç var. Üstündeki gökyüzü kapkara; ama ufukta, sakin bir suyun üzerinde sarı bir şafak ışığı beliriyor. İmge dramatik olsa da bitişin ardından gelen yeni günü de gösterir.
+
+      ## Düz geldiğinde
+      Kılıç Onlusu, acı bir bitişi, bir dönemin kapanmasını ya da dibe vurma hissini anlatır. Artık daha kötüye gidemeyeceğini fark etmek, bir tür rahatlama da getirir. Kart, bu sonu kabul edip yeni bir başlangıca hazırlanmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Onlusu, toparlanmayı, yeniden ayağa kalkmayı ya da kaçınılmaz bir sona direnmeyi gösterebilir. En zor kısım geride kalmış olabilir; yavaş adımlarla iyileşme başlıyor.
+    seo_description: Kılıç Onlusu kartının anlamı. Acı bir son, dibe vuruş ve yeni şafak. Düz ve ters Kılıç Onlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Acı son, Dibe vuruş, Döngünün kapanması, Tükenmişlik, Bırakma]
+    reversed_keywords: [Toparlanma, Yeniden doğuş, Sona direnç, İyileşme]
+    readings:
+      general:
+        upright:
+          keynote: En zor an geride
+          summary: Bir dönem acı bir şekilde kapanıyor olabilir. Bu son, aynı zamanda daha kötüsünün geride kaldığı ve yeni bir şafağın yaklaştığı anlamına gelir.
+        reversed:
+          keynote: Yeniden ayağa kalkmak
+          summary: Zor bir dönemin ardından toparlanmaya başlıyorsunuz. Yavaş ama kararlı adımlarla iyileşmek için kendinize zaman tanıyın.
+      love:
+        upright:
+          keynote: Bir ilişkinin sonu
+          summary: Aşkta acı bir bitiş ya da kesin bir kapanış gündemde olabilir. Bu son, sizin için daha sağlıklı bir başlangıca yer açar.
+        reversed:
+          keynote: Kalbin iyileşmesi
+          summary: Bir ayrılığın ya da kırgınlığın ardından kalbiniz iyileşmeye başlıyor. Geçmişe tutunmak yerine kendinize odaklanmak iyi gelir.
+      career:
+        upright:
+          keynote: Kapanan bir sayfa
+          summary: İş hayatında bir proje, pozisyon ya da düzen sona eriyor olabilir. Zor olsa da bu bitiş yeni bir yön bulmanız için alan açar.
+        reversed:
+          keynote: Toparlanma dönemi
+          summary: İşteki zor bir dönemin ardından yeniden güç kazanıyorsunuz. Dersleri alıp yeni planlara odaklanmak için uygun bir zaman.
+
+  swords-11:
+    keynote: Meraklı ve uyanık bir zihin
+    summary: Kılıç Prensi, öğrenmeye hevesli, soru soran ve her şeyi fark eden genç bir zihni anlatır.
+    body: |
+      ## Kartta ne görülür
+      Genç bir figür, rüzgârlı bir tepede kılıcını iki eliyle havaya kaldırmış duruyor. Saçları ve bulutlar rüzgârla savruluyor, gökyüzünde kuşlar uçuşuyor. Tetikte ve meraklı bir şekilde çevresini kolluyor.
+
+      ## Düz geldiğinde
+      Kılıç Prensi, merakı, yeni fikirleri ve zihinsel enerjiyi anlatır. Yeni bir şey öğrenmek, araştırmak, sorular sormak ya da bir haber almak gündemde olabilir. Bu kart hayatınızdaki zeki, konuşkan ve meraklı genç birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Prensi, dedikoduyu, düşünmeden söylenen sözleri ya da çok konuşup az eyleme geçmeyi gösterebilir. Sözlerinizi seçerken dikkatli olmak iyi gelir.
+    seo_description: Kılıç Prensi kartının anlamı. Merak, yeni fikirler ve zihinsel enerji. Düz ve ters Kılıç Prensi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Merak, Yeni fikir, Zihinsel enerji, Uyanıklık, İletişim]
+    reversed_keywords: [Dedikodu, Düşüncesiz söz, Laf kalabalığı, Savunmacılık]
+    readings:
+      general:
+        upright:
+          keynote: Soru sorun, öğrenin
+          summary: Merakınız ve zihinsel enerjiniz yüksek. Yeni bilgiler edinmek, araştırmak ve fikirlerinizi paylaşmak için uygun bir dönem.
+        reversed:
+          keynote: Sözlerinize dikkat
+          summary: Aceleyle söylenen sözler ya da dedikodu sorun yaratabilir. Konuşmadan önce düşünmek ve sözlerinizi eyleme dökmek iyi gelir.
+      love:
+        upright:
+          keynote: Zihinsel uyum
+          summary: Aşkta sohbetin ve fikir alışverişinin öne çıktığı bir dönem. Meraklı ve esprili bir yaklaşım ilişkinize canlılık katar.
+        reversed:
+          keynote: Kırıcı sözler
+          summary: İlişkide düşünmeden söylenen sözler incitici olabilir. Eleştirmek yerine merak ederek sormak iletişimi düzeltir.
+      career:
+        upright:
+          keynote: Araştırma ve öğrenme
+          summary: İş hayatında yeni bir konu öğrenmek, araştırma yapmak ya da fikirlerinizi sunmak için uygun bir dönem. Dikkatli gözleminiz fark yaratır.
+        reversed:
+          keynote: Önce plan, sonra söz
+          summary: İşte fikirleriniz çok ama uygulama zayıf kalıyor olabilir. Ayrıca iş yerindeki dedikodulardan uzak durmak itibarınızı korur.
+
+  swords-12:
+    keynote: Hızla hedefe
+    summary: Kılıç Şövalyesi, kararlı, hırslı ve hızla harekete geçen bir enerjiyi anlatır. Hız güç verir; ama dikkatsizlik bedelini ödetebilir.
+    body: |
+      ## Kartta ne görülür
+      Zırhlı bir şövalye, dörtnala koşan beyaz bir atın üstünde kılıcını havaya kaldırmış, ileri atılıyor. Arkasındaki ağaçlar rüzgârla eğilmiş, bulutlar dağılmış. Hiçbir şey onu durduramayacak gibi görünüyor.
+
+      ## Düz geldiğinde
+      Kılıç Şövalyesi, hırsı, hızı ve kararlılığı anlatır. Bir hedefe doğru hızla ilerlemek, fikirlerinizi cesurca savunmak ya da ani bir karar vermek gündemde olabilir. Bu kart hayatınızdaki hızlı düşünen, doğrudan ve iddialı birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Şövalyesi, düşüncesizliği, sabırsızlığı ya da kaba bir tutumu gösterebilir. Hızınızı biraz azaltıp başkalarının duygularını da hesaba katmak iyi gelir.
+    seo_description: Kılıç Şövalyesi kartının anlamı. Hırs, hız ve kararlılık. Düz ve ters Kılıç Şövalyesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Hırs, Hız, Kararlılık, Cesaret, Doğrudanlık]
+    reversed_keywords: [Düşüncesizlik, Sabırsızlık, Kabalık, Acelecilik]
+    readings:
+      general:
+        upright:
+          keynote: Kararlılıkla ilerleyin
+          summary: Hedefinize doğru hızla ilerlemek için güçlü bir enerjiniz var. Cesaretinizi korurken yolunuzdaki ayrıntıları gözden kaçırmamaya dikkat edin.
+        reversed:
+          keynote: Yavaşlayın
+          summary: Aceleyle hareket etmek ya da sert bir dil kullanmak sorun yaratabilir. Bir an durup düşünmek ve başkalarını dinlemek iyi gelir.
+      love:
+        upright:
+          keynote: Doğrudan bir yaklaşım
+          summary: Aşkta açık sözlü ve hızlı gelişen bir dönem olabilir. Ne istediğinizi söylemek iyi; ama karşınızdakinin temposuna da saygı gösterin.
+        reversed:
+          keynote: Kırıcı açık sözlülük
+          summary: İlişkide sabırsızlık ya da kırıcı sözler gerginlik yaratabilir. Dürüst olurken nazik kalmak bağınızı korur.
+      career:
+        upright:
+          keynote: Hırslı bir atılım
+          summary: İş hayatında hızlı karar vermek ve iddialı hedeflere yönelmek size kazandırabilir. Fikirlerinizi savunma cesaretiniz fark edilir.
+        reversed:
+          keynote: Aceleci kararlar
+          summary: İşte düşünmeden atılan adımlar hatalara yol açabilir. Planınızı gözden geçirip ekibinizi de sürece katmak iyi olur.
+
+  swords-13:
+    keynote: Net, bağımsız ve dürüst
+    summary: Kılıç Kraliçesi, deneyimle keskinleşmiş bir sezgiyi, net sınırları ve dürüst sözleri anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kraliçe, profilden görünen tahtında oturuyor. Sağ elinde dik tuttuğu bir kılıç var, sol elini sanki birini davet eder gibi kaldırmış. Gökyüzünde bulutlar ve tek bir kuş uçuyor.
+
+      ## Düz geldiğinde
+      Kılıç Kraliçesi, netliği, bağımsızlığı ve dürüstlüğü anlatır. Duygulara kapılmadan durumu objektif biçimde değerlendirmek, açık sınırlar koymak ve doğruyu söylemek gündemde olabilir. Bu kart hayatınızdaki zeki, açık sözlü ve bağımsız birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Kraliçesi, soğukluğu, kırgınlıktan doğan sertliği ya da duyguları tamamen bastırmayı gösterebilir. Netliğinizi korurken şefkate de yer açmak iyi gelir.
+    seo_description: Kılıç Kraliçesi kartının anlamı. Netlik, bağımsızlık ve dürüstlük. Düz ve ters Kılıç Kraliçesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Netlik, Bağımsızlık, Dürüstlük, Net sınırlar, Algı]
+    reversed_keywords: [Soğukluk, Sertlik, Kırgınlık, Duyguları bastırma]
+    readings:
+      general:
+        upright:
+          keynote: Açık ve net olun
+          summary: Durumu duygulara kapılmadan görebildiğiniz bir dönem. Net sınırlar koymak ve doğruyu söylemek size güç verir.
+        reversed:
+          keynote: Netlik ve şefkat
+          summary: Geçmiş kırgınlıklar sizi sertleştirmiş olabilir. Dürüstlüğünüzü korurken kendinize ve başkalarına şefkatle yaklaşmak iyi gelir.
+      love:
+        upright:
+          keynote: Dürüst bir ilişki
+          summary: Aşkta açık iletişim ve net sınırlar öne çıkıyor. Ne istediğinizi ve neyi istemediğinizi bilmek sağlıklı bir bağ kurmanızı sağlar.
+        reversed:
+          keynote: Duygusal mesafe
+          summary: İlişkide soğukluk ya da sert eleştiriler mesafe yaratıyor olabilir. Kendinizi korurken kalbinizi tamamen kapatmamak önemli.
+      career:
+        upright:
+          keynote: Keskin bir zihin
+          summary: İş hayatında analitik düşünme, objektif değerlendirme ve net iletişim becerileriniz öne çıkıyor. Bağımsız çalışmak size uygun olabilir.
+        reversed:
+          keynote: Sertliğe dikkat
+          summary: İşte fazla eleştirel ya da mesafeli bir tutum ekip ilişkilerini zorlayabilir. Geri bildirimi yapıcı bir dille vermek iyi olur.
+
+  swords-14:
+    keynote: Akıl ve adaletin otoritesi
+    summary: Kılıç Kralı, net düşünen, ilkeli ve adil kararlar veren bir otoriteyi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kral, tam karşıdan görünecek biçimde tahtında oturuyor ve kılıcını hafifçe eğik ama dik tutuyor. Tahtının arkası kelebeklerle süslü. Gökyüzünde bulutlar ve uzakta birkaç kuş var.
+
+      ## Düz geldiğinde
+      Kılıç Kralı, aklı, adaleti ve otoriteyi anlatır. Mantığa dayalı kararlar vermek, ilkelere bağlı kalmak ya da uzman bir görüşe başvurmak gündemde olabilir. Bu kart hayatınızdaki bilgili, adil ve otoriter birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Kılıç Kralı, gücün kötüye kullanılmasını, katı ya da manipülatif bir tutumu gösterebilir. Akıl ile vicdanı birlikte kullanmak, kararlarınızı daha adil kılar.
+    seo_description: Kılıç Kralı kartının anlamı. Akıl, adalet ve otorite. Düz ve ters Kılıç Kralı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Akıl, Adalet, Otorite, Net düşünce, İlke]
+    reversed_keywords: [Güç istismarı, Katılık, Manipülasyon, Soğuk mantık]
+    readings:
+      general:
+        upright:
+          keynote: Akılla karar verin
+          summary: Duygulardan çok mantığa ve ilkelere dayanarak karar vermeniz gereken bir dönem. Adil ve net tutumunuz size saygı kazandırır.
+        reversed:
+          keynote: Mantık ve vicdan
+          summary: Katı bir tutum ya da başkalarının gücü sizi zorluyor olabilir. Kararlarınızda insanları ve duyguları da hesaba katmak iyi gelir.
+      love:
+        upright:
+          keynote: Olgun ve dürüst
+          summary: Aşkta dürüstlük, saygı ve net beklentiler öne çıkıyor. Sorunları sakin ve mantıklı bir şekilde konuşmak ilişkinizi güçlendirir.
+        reversed:
+          keynote: Kontrol değil anlayış
+          summary: İlişkide birinin fazla kontrolcü ya da duygusuz davrandığı bir durum olabilir. Haklı çıkmak yerine anlamaya çalışmak iyi gelir.
+      career:
+        upright:
+          keynote: Uzman bakışı
+          summary: İş hayatında uzmanlığınız, analitik yeteneğiniz ve adil liderliğiniz öne çıkıyor. Hukuki ya da teknik konularda net kararlar verebilirsiniz.
+        reversed:
+          keynote: Güç dengesi
+          summary: İşte katı kurallar ya da otoriter bir yönetici sizi zorluyor olabilir. Haklarınızı sakin ve belgeli bir şekilde savunmak iyi olur.

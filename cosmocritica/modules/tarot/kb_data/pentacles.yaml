@@ -1,0 +1,535 @@
+# Tılsımlar (toprak). Cosmo Critica için özgün Türkçe metin.
+status: review
+
+cards:
+  pentacles-01:
+    keynote: Somut bir fırsatın tohumu
+    summary: Tılsım Ası, elle tutulur yeni bir başlangıcı anlatır. Bir iş, bir kazanç ya da sağlam bir temel kurma fırsatı önünüze geliyor olabilir.
+    body: |
+      ## Kartta ne görülür
+      Bir buluttan uzanan el, avucunda büyük, altın bir tılsım tutuyor. Aşağıda zambaklarla dolu bir bahçe ve dağlara açılan çit kemerli bir yol var. Bahçeden dış dünyaya açılan bu kapı, fırsatın somutlaşmasını simgeler.
+
+      ## Düz geldiğinde
+      Tılsım Ası, yeni maddi fırsatları, bolluğu ve sağlam bir başlangıcı anlatır. Bir iş teklifi, yeni bir gelir kaynağı ya da bir fikri somut bir projeye dönüştürme şansı gündemde olabilir. Kart, bu tohumu sabırla ekip büyütmenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Ası, kaçırılan bir fırsatı, plansızlığı ya da kıtlık korkusunu gösterebilir. Gerçekçi bir plan yapmak ve küçük ama sağlam adımlar atmak iyi gelir.
+    seo_description: Tılsım Ası kartının anlamı. Yeni fırsat, bolluk ve sağlam başlangıç. Düz ve ters Tılsım Ası kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Yeni fırsat, Bolluk, Sağlam başlangıç, Kazanç, Somutlaşma]
+    reversed_keywords: [Kaçırılan fırsat, Plansızlık, Kıtlık korkusu, Dengesiz harcama]
+    readings:
+      general:
+        upright:
+          keynote: Sağlam bir başlangıç
+          summary: Elle tutulur bir fırsat ya da yeni bir başlangıç kapıda olabilir. Bu tohumu sabır ve düzenle büyütmek uzun vadede karşılığını verir.
+        reversed:
+          keynote: Planı sağlamlaştırın
+          summary: Bir fırsatı kaçırdığınızı ya da maddi konularda belirsizlik yaşadığınızı hissedebilirsiniz. Gerçekçi bir plan size güven verir.
+      love:
+        upright:
+          keynote: Güven veren bir başlangıç
+          summary: Aşkta sağlam ve güvenilir bir ilişkinin başlangıcı gündemde olabilir. Mevcut ilişkinizde de somut adımlar atmak bağınızı güçlendirir.
+        reversed:
+          keynote: Somut adımlar eksik
+          summary: İlişkide sözler var ama somut adımlar eksik kalıyor olabilir. Beklentilerinizi gerçekçi biçimde konuşmak iyi gelir.
+      career:
+        upright:
+          keynote: Yeni bir iş fırsatı
+          summary: İş hayatında yeni bir pozisyon, proje ya da gelir fırsatı belirebilir. Bu fırsatı ciddiyetle değerlendirmek size sağlam bir temel kazandırır.
+        reversed:
+          keynote: Fırsatı değerlendirin
+          summary: İşte bir fırsatı gözden kaçırmış ya da yeterince hazırlanmamış olabilirsiniz. Bundan sonraki fırsatlar için hazırlık yapmak iyi olur.
+
+  pentacles-02:
+    keynote: Dengede kalmak
+    summary: Tılsım İkilisi, birden fazla sorumluluğu aynı anda idare etmeyi ve değişen koşullara uyum sağlamayı anlatır.
+    body: |
+      ## Kartta ne görülür
+      Genç bir adam, sonsuzluk işareti biçimindeki bir kurdeleyle birbirine bağlı iki tılsımı hokkabaz gibi çeviriyor. Arkasında dalgalı bir denizde gemiler inip çıkıyor. Hareket hiç durmuyor, ama o dengesini koruyor.
+
+      ## Düz geldiğinde
+      Tılsım İkilisi, dengeyi, esnekliği ve öncelikleri yönetmeyi anlatır. İş ile özel hayat, gelir ile gider ya da farklı görevler arasında denge kurmaya çalışıyor olabilirsiniz. Kart, esnek kalarak ve zamanınızı akıllıca kullanarak bu dengeyi koruyabileceğinizi gösterir.
+
+      ## Ters geldiğinde
+      Ters Tılsım İkilisi, bunalmışlığı, dağınıklığı ya da fazla sorumluluk üstlenmeyi gösterebilir. Bazı topları bırakmak ve önceliklerinizi netleştirmek iyi gelir.
+    seo_description: Tılsım İkilisi kartının anlamı. Denge, esneklik ve öncelikleri yönetme. Düz ve ters Tılsım İkilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Denge, Esneklik, Öncelikler, Uyum, Zaman yönetimi]
+    reversed_keywords: [Bunalmışlık, Dağınıklık, Aşırı yük, Dengesizlik]
+    readings:
+      general:
+        upright:
+          keynote: Esnek kalın
+          summary: Birden fazla işi bir arada yürütüyor olabilirsiniz. Esnek ve planlı davranmak, bu yoğun dönemde dengenizi korumanızı sağlar.
+        reversed:
+          keynote: Bazı topları bırakın
+          summary: Çok fazla sorumluluk sizi bunaltıyor olabilir. Önceliklerinizi belirleyip bazı işleri ertelemek ya da devretmek iyi gelir.
+      love:
+        upright:
+          keynote: Hayatla ilişki arasında denge
+          summary: Yoğun bir dönemde ilişkinize de zaman ayırmaya çalışıyor olabilirsiniz. Küçük ama düzenli ilgi göstergeleri bağınızı korur.
+        reversed:
+          keynote: İlişkiye zaman ayırın
+          summary: Yoğunluk nedeniyle ilişkiniz ihmal ediliyor olabilir. Birlikte geçirdiğiniz zamanı önceliklendirmek iyi gelir.
+      career:
+        upright:
+          keynote: Çoklu görev
+          summary: İş hayatında birden fazla projeyi ya da sorumluluğu başarıyla idare edebilirsiniz. Uyum sağlama yeteneğiniz size avantaj sağlar.
+        reversed:
+          keynote: Organizasyon gerekli
+          summary: İşte çok fazla görev ve dağınıklık verimliliğinizi düşürüyor olabilir. Bir planlama sistemi kurmak ve hayır demeyi öğrenmek iyi olur.
+
+  pentacles-03:
+    keynote: Birlikte inşa etmek
+    summary: Tılsım Üçlüsü, ustalığın ve iş birliğinin bir araya gelerek kalıcı bir eser ortaya çıkardığını anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir taş ustası, bir katedralin içinde bir bankın üstünde çalışıyor. Aşağıda bir keşiş ve elinde plan tutan bir kişi onunla konuşuyor. Kemerin üstünde üç tılsım oyulmuş; her biri esere kendi katkısını yapıyor.
+
+      ## Düz geldiğinde
+      Tılsım Üçlüsü, ekip çalışmasını, ustalığı ve öğrenmeyi anlatır. Bir projede farklı becerilerin bir araya gelmesi, emeğinizin takdir görmesi ya da bir alanda ustalaşmak gündemde olabilir. Kart, iş birliğinin değerini ve işinize özen göstermenin önemini hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Tılsım Üçlüsü, ekip uyumsuzluğunu, iletişim eksikliğini ya da özensiz işi gösterebilir. Rolleri netleştirmek ve herkesin katkısını görmek işi rayına sokar.
+    seo_description: Tılsım Üçlüsü kartının anlamı. Ekip çalışması, ustalık ve öğrenme. Düz ve ters Tılsım Üçlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Ekip çalışması, Ustalık, İş birliği, Öğrenme, Takdir]
+    reversed_keywords: [Uyumsuzluk, İletişim eksikliği, Özensizlik, Tek başına çalışma]
+    readings:
+      general:
+        upright:
+          keynote: Birlikte daha güçlü
+          summary: Başkalarıyla iş birliği yaparak kalıcı bir şey inşa edebileceğiniz bir dönem. Becerilerinizi paylaşmak ve başkalarından öğrenmek size değer katar.
+        reversed:
+          keynote: Uyumu yeniden kurun
+          summary: Ortak bir işte uyumsuzluk ya da iletişim sorunları yaşanıyor olabilir. Rolleri ve beklentileri netleştirmek işleri kolaylaştırır.
+      love:
+        upright:
+          keynote: Birlikte emek vermek
+          summary: İlişkide ortak hedefler için birlikte çalışmak öne çıkıyor. Birbirinizin güçlü yanlarını takdir etmek bağınızı güçlendirir.
+        reversed:
+          keynote: Ortak çaba eksik
+          summary: İlişkide emeğin dengesiz paylaşıldığı ya da ortak hedeflerin kaybolduğu bir durum olabilir. Birlikte neyi inşa etmek istediğinizi konuşun.
+      career:
+        upright:
+          keynote: Takdir edilen emek
+          summary: İş hayatında ekip çalışması ve ustalığınız öne çıkıyor. Kaliteli işiniz fark edilebilir; bir eğitim ya da mentorluk da gündemde olabilir.
+        reversed:
+          keynote: Ekipte sürtüşme
+          summary: İşte ekip içinde uyumsuzluk ya da kalite sorunları yaşanabilir. Açık iletişim ve ortak standartlar belirlemek iyi gelir.
+
+  pentacles-04:
+    keynote: Sıkı tutmak
+    summary: Tılsım Dörtlüsü, güvenlik arayışını ve elinizdekini korumayı anlatır. Ama fazla sıkı tutmak, yeni olanın gelmesini engelleyebilir.
+    body: |
+      ## Kartta ne görülür
+      Bir adam oturmuş, bir tılsımı göğsüne bastırıyor. Başının üstünde bir tılsım, ayaklarının altında iki tılsım daha var. Arkasında bir şehir uzanıyor; ama o elindekini bırakmaya hiç niyetli görünmüyor.
+
+      ## Düz geldiğinde
+      Tılsım Dörtlüsü, güvenliği, birikimi ve kontrolü anlatır. Maddi ya da duygusal güvence arayışı, birikim yapmak ve sahip olduklarınızı korumak gündemde olabilir. Kart, istikrarın değerini kabul ederken fazla kontrolün sizi kısıtlayabileceğini hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Tılsım Dörtlüsü, kontrolü bırakmayı, cömertliği ya da tam tersine dengesiz harcamaları gösterebilir. Güvenlik ile esneklik arasında bir orta yol bulmak iyi gelir.
+    seo_description: Tılsım Dörtlüsü kartının anlamı. Güvenlik, birikim ve kontrol. Düz ve ters Tılsım Dörtlüsü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Güvenlik, Birikim, Kontrol, Koruma, İstikrar]
+    reversed_keywords: [Kontrolü bırakma, Dengesiz harcama, Cimrilik, Güvensizlik]
+    readings:
+      general:
+        upright:
+          keynote: Güvenliği koruyun
+          summary: Sahip olduklarınızı korumak ve istikrarı sürdürmek öne çıkıyor. Ama fazla sıkı tutmanın yeni fırsatları engelleyebileceğini unutmayın.
+        reversed:
+          keynote: Biraz gevşeyin
+          summary: Kontrol ihtiyacınızı bırakmaya başlıyor ya da maddi konularda dengeyi kaybediyor olabilirsiniz. Orta yolu bulmak size huzur getirir.
+      love:
+        upright:
+          keynote: Kontrol ve sahiplenme
+          summary: İlişkide güvende hissetmek isterken fazla sahiplenici olabilirsiniz. Güveni kontrolle değil açıklıkla kurmak bağınızı güçlendirir.
+        reversed:
+          keynote: Açılmak
+          summary: İlişkide kendinizi korumak için kurduğunuz duvarları indirmeye başlıyorsunuz. Bu açıklık daha derin bir yakınlık getirir.
+      career:
+        upright:
+          keynote: İstikrarı koruyun
+          summary: İş hayatında konumunuzu ve kaynaklarınızı korumak öne çıkıyor. Temkinli olmak iyi; ama yeniliğe tamamen kapanmamaya dikkat edin.
+        reversed:
+          keynote: Esneklik kazandırır
+          summary: İşte kontrolü bırakmak ya da kaynakları paylaşmak yeni fırsatlar getirebilir. Harcamalarınızı da gözden geçirmek iyi olur.
+
+  pentacles-05:
+    keynote: Zor günler ve dayanışma
+    summary: Tılsım Beşlisi, maddi ya da duygusal bir sıkıntıyı ve dışarıda kalma hissini anlatır. Yardım, çoğu zaman sandığınızdan yakındır.
+    body: |
+      ## Kartta ne görülür
+      İki yoksul figür, karla kaplı bir yolda yürüyor; biri koltuk değnekleriyle ilerliyor. Arkalarında beş tılsımın işlendiği, ışıklı bir vitray pencere var. Sıcak bir sığınak hemen yanlarında, ama onlar fark etmeden geçiyor.
+
+      ## Düz geldiğinde
+      Tılsım Beşlisi, zorluğu, kaybı ve yalnızlık hissini anlatır. Maddi kaygılar, bir kayıp ya da dışlanmışlık duygusu gündemde olabilir. Kart, yardım istemenin bir zayıflık olmadığını ve destek kaynaklarının düşündüğünüzden yakın olabileceğini hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Tılsım Beşlisi, zor dönemin sona ermeye başladığını, yardımın geldiğini ve toparlanmayı gösterebilir. Işık yeniden görünmeye başlıyor.
+    seo_description: Tılsım Beşlisi kartının anlamı. Zorluk, kayıp ve dayanışma. Düz ve ters Tılsım Beşlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Zorluk, Kayıp, Yalnızlık hissi, Maddi kaygı, Dışlanmışlık]
+    reversed_keywords: [Toparlanma, Gelen yardım, Zor dönemin sonu, Umut]
+    readings:
+      general:
+        upright:
+          keynote: Destek isteyin
+          summary: Zorlu bir dönemden geçiyor olabilirsiniz. Yardım istemek ve çevrenizdeki destek kaynaklarını fark etmek yükünüzü hafifletir.
+        reversed:
+          keynote: Işık görünüyor
+          summary: Zor bir dönemin ardından toparlanmaya başlıyorsunuz. Gelen desteği kabul etmek ve küçük adımlarla ilerlemek iyi gelir.
+      love:
+        upright:
+          keynote: Dışarıda kalmış hissetmek
+          summary: İlişkide yalnız ya da ihmal edilmiş hissedebilirsiniz. İhtiyaçlarınızı açıkça dile getirmek ve birlikte çözüm aramak iyi gelir.
+        reversed:
+          keynote: Birlikte toparlanmak
+          summary: İlişkide zorlu bir dönem geride kalıyor. Birbirinize destek olmanız bağınızı daha da güçlendirir.
+      career:
+        upright:
+          keynote: Zorlu bir dönem
+          summary: İş hayatında belirsizlik ya da maddi kaygılar yaşıyor olabilirsiniz. Destek istemek, ağınızı kullanmak ve gerekirse bir uzmana danışmak iyi olur.
+        reversed:
+          keynote: Durum düzeliyor
+          summary: İş ve para konularındaki zorluklar hafiflemeye başlıyor. Yeni fırsatlara açık olmak toparlanmanızı hızlandırır.
+
+  pentacles-06:
+    keynote: Vermek ve almak
+    summary: Tılsım Altılısı, cömertliği, paylaşmayı ve verilen ile alınan arasındaki dengeyi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Varlıklı görünen bir adam, bir elinde terazi tutarken diğer eliyle önünde diz çökmüş iki kişiye para veriyor. Terazi, paylaşımın adil ve ölçülü olduğunu simgeler.
+
+      ## Düz geldiğinde
+      Tılsım Altılısı, cömertliği, yardımlaşmayı ve dengeyi anlatır. Destek vermek ya da almak, emeğinizin karşılığını görmek ya da adil bir paylaşım gündemde olabilir. Kart, verirken ve alırken dengenin korunmasını önerir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Altılısı, tek taraflı cömertliği, karşılık beklenen yardımları ya da güç dengesizliğini gösterebilir. Paylaşımın gerçekten adil olup olmadığına bakmak iyi gelir.
+    seo_description: Tılsım Altılısı kartının anlamı. Cömertlik, paylaşım ve denge. Düz ve ters Tılsım Altılısı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Cömertlik, Paylaşım, Yardımlaşma, Denge, Adalet]
+    reversed_keywords: [Tek taraflı cömertlik, Karşılık beklenen yardım, Borç, Güç dengesizliği]
+    readings:
+      general:
+        upright:
+          keynote: Paylaşmanın bereketi
+          summary: Vermek ve almak arasında güzel bir denge kurabileceğiniz bir dönem. Destek verdiğiniz kadar destek almaya da açık olun.
+        reversed:
+          keynote: Dengeyi gözden geçirin
+          summary: Bir ilişkide ya da durumda verilen ile alınan arasında dengesizlik olabilir. Sınırlarınızı korumak ve adil bir paylaşım istemek iyi gelir.
+      love:
+        upright:
+          keynote: Karşılıklı destek
+          summary: İlişkide cömertlik ve karşılıklı destek öne çıkıyor. Birbirinize sevgi ve ilgi göstermek bağınızı besler.
+        reversed:
+          keynote: Tek taraflı ilişki
+          summary: İlişkide birinin sürekli verdiği, diğerinin aldığı bir durum olabilir. Bu dengeyi açıkça konuşmak ilişkiyi sağlıklı kılar.
+      career:
+        upright:
+          keynote: Emeğin karşılığı
+          summary: İş hayatında emeğinizin karşılığını alabilir, destek ya da kaynak bulabilirsiniz. Bilginizi başkalarıyla paylaşmak da size kazandırır.
+        reversed:
+          keynote: Adil olmayan koşullar
+          summary: İşte emeğinizin karşılığını tam alamadığınızı hissedebilirsiniz. Koşulları ve anlaşmaları gözden geçirip hakkınızı savunmak iyi olur.
+
+  pentacles-07:
+    keynote: Sabır ve değerlendirme
+    summary: Tılsım Yedilisi, emek verilen bir şeyin büyümesini sabırla beklemeyi ve ara bir değerlendirme yapmayı anlatır.
+    body: |
+      ## Kartta ne görülür
+      Genç bir çiftçi, çapasına yaslanmış, asmada büyüyen yedi tılsıma bakıyor. Yüzünde biraz yorgunluk, biraz da düşünceli bir bekleyiş var. Emek verilmiş, ama hasat zamanı henüz gelmemiş.
+
+      ## Düz geldiğinde
+      Tılsım Yedilisi, sabrı, uzun vadeli düşünmeyi ve değerlendirmeyi anlatır. Bir projeye, bir ilişkiye ya da kendinize uzun süredir emek veriyor olabilirsiniz. Kart, bugüne kadarki ilerlemeyi değerlendirmenizi ve sonuçlar için sabırlı olmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Yedilisi, sabırsızlığı, emeğin karşılığını alamama hissini ya da emeğin yanlış yere harcanmasını gösterebilir. Neyin işe yaradığını, neyin yaramadığını dürüstçe değerlendirmek iyi gelir.
+    seo_description: Tılsım Yedilisi kartının anlamı. Sabır, uzun vadeli düşünme ve değerlendirme. Düz ve ters Tılsım Yedilisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Sabır, Uzun vade, Değerlendirme, Emek, Bekleyiş]
+    reversed_keywords: [Sabırsızlık, Karşılıksız emek, Boşa giden çaba, Yanlış yöne harcanan emek]
+    readings:
+      general:
+        upright:
+          keynote: Ektiğiniz büyüyor
+          summary: Emek verdiğiniz şeyler yavaş ama emin adımlarla büyüyor. Sabırlı olmak ve ilerlemenizi değerlendirmek için uygun bir dönem.
+        reversed:
+          keynote: Yönünüzü değerlendirin
+          summary: Emeklerinizin karşılığını alamadığınızı hissedebilirsiniz. Stratejinizi gözden geçirmek ve gerekirse yön değiştirmek iyi gelir.
+      love:
+        upright:
+          keynote: Sabırla büyüyen sevgi
+          summary: İlişkiniz zamanla ve emekle derinleşiyor. Hızlı sonuçlar beklemek yerine ilişkinin doğal temposuna güvenmek iyi gelir.
+        reversed:
+          keynote: Emek karşılıksız mı?
+          summary: İlişkiye verdiğiniz emeğin karşılığını alamadığınızı hissedebilirsiniz. Beklentilerinizi açıkça konuşmak ve ilişkiyi değerlendirmek önemli.
+      career:
+        upright:
+          keynote: Uzun soluklu bir emek
+          summary: İş hayatında uzun vadeli bir projenin ara değerlendirmesini yapma zamanı. Emekleriniz zamanla karşılığını verecektir.
+        reversed:
+          keynote: Stratejiyi güncelleyin
+          summary: İşte çok emek verip az sonuç aldığınızı hissedebilirsiniz. Neyin işe yaradığını analiz etmek ve enerjinizi doğru yere yönlendirmek iyi olur.
+
+  pentacles-08:
+    keynote: Ustalaşma yolunda
+    summary: Tılsım Sekizlisi, bir beceriyi sabırla, tekrar ederek ve özenle geliştirmeyi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir zanaatkâr, tezgâhının başında oturmuş, büyük bir dikkatle bir tılsım oyuyor. Bitirdiği diğer tılsımlar yanındaki direğe asılı duruyor. Uzakta bir kasaba var, ama o tamamen işine odaklanmış.
+
+      ## Düz geldiğinde
+      Tılsım Sekizlisi, emeği, ustalığı ve kendini geliştirmeyi anlatır. Bir beceriyi öğrenmek, işinizde derinleşmek ya da ayrıntılara özen göstermek gündemde olabilir. Kart, istikrarlı çalışmanın zamanla ustalığa dönüştüğünü hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Tılsım Sekizlisi, mükemmeliyetçiliği, odak eksikliğini ya da işe karşı isteksizliği gösterebilir. Kendinizi aşırı zorlamadan ama özeninizi de kaybetmeden çalışmak iyi gelir.
+    seo_description: Tılsım Sekizlisi kartının anlamı. Emek, ustalık ve kendini geliştirme. Düz ve ters Tılsım Sekizlisi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Emek, Ustalık, Kendini geliştirme, Özen, Odak]
+    reversed_keywords: [Mükemmeliyetçilik, Odak eksikliği, Özensizlik, İsteksizlik]
+    readings:
+      general:
+        upright:
+          keynote: Kendinizi geliştirin
+          summary: Bir beceriyi geliştirmek ya da bir işte derinleşmek için uygun bir dönem. Özenli ve düzenli çalışmanız zamanla ustalığa dönüşür.
+        reversed:
+          keynote: Mükemmel değil, yeterince iyi
+          summary: Mükemmeliyetçilik ya da odak eksikliği ilerlemenizi yavaşlatıyor olabilir. Küçük ama tamamlanmış adımlar sizi daha ileri taşır.
+      love:
+        upright:
+          keynote: İlişkiye emek vermek
+          summary: İlişkinizi geliştirmek için bilinçli çaba gösterdiğiniz bir dönem. Küçük ama düzenli ilgi göstergeleri bağınızı güçlendirir.
+        reversed:
+          keynote: Denge arayışı
+          summary: İşe fazla odaklanmak ilişkinizi ihmal etmenize neden olabilir. Sevdiklerinize de zaman ayırmak önemli.
+      career:
+        upright:
+          keynote: Uzmanlaşma
+          summary: İş hayatında bir alanda uzmanlaşmak, eğitim almak ya da işinizde ustalaşmak öne çıkıyor. Emeğiniz ve özeniniz fark edilir.
+        reversed:
+          keynote: Tekdüzelik
+          summary: İşte tekrar eden görevler sizi sıkıyor ya da kaliteyi düşürüyor olabilir. Yeni bir şey öğrenmek motivasyonunuzu tazeler.
+
+  pentacles-09:
+    keynote: Kendi emeğiyle gelen bolluk
+    summary: Tılsım Dokuzlusu, emeklerinin meyvesini toplayan, kendine yeten ve hayatın keyfini çıkaran birini anlatır.
+    body: |
+      ## Kartta ne görülür
+      Zarif giyimli bir kadın, olgun üzümlerle dolu bir bağda duruyor. Eldivenli elinde bir şahin taşıyor, çevresinde dokuz tılsım var. Arkada bir malikâne görülüyor; bu bolluğu kendi emeğiyle kurmuş.
+
+      ## Düz geldiğinde
+      Tılsım Dokuzlusu, bağımsızlığı, bolluğu ve emeğin karşılığını almayı anlatır. Kendi ayaklarınızın üzerinde durmak, kazandıklarınızın keyfini çıkarmak ve kendinizi ödüllendirmek gündemde olabilir. Kart, ulaştığınız noktadan gurur duymanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Dokuzlusu, aşırı çalışmayı, maddi bağımlılığı ya da dışarıdan iyi görünüp içeride boşluk hissetmeyi gösterebilir. Gerçek bağımsızlığın neye dayandığını sorgulamak iyi gelir.
+    seo_description: Tılsım Dokuzlusu kartının anlamı. Bağımsızlık, bolluk ve emeğin karşılığı. Düz ve ters Tılsım Dokuzlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Bağımsızlık, Bolluk, Kendine yetme, Keyif, Emeğin karşılığı]
+    reversed_keywords: [Aşırı çalışma, Maddi bağımlılık, Yüzeysellik, İçsel boşluk]
+    readings:
+      general:
+        upright:
+          keynote: Emeğinizin tadını çıkarın
+          summary: Kendi emeğinizle ulaştığınız bir rahatlık ve bolluk öne çıkıyor. Kendinizi ödüllendirmek ve bu anın keyfini çıkarmak için güzel bir dönem.
+        reversed:
+          keynote: Gerçek bağımsızlık
+          summary: Çok çalışıp hayatın keyfini çıkaramıyor ya da başkalarına bağımlı hissediyor olabilirsiniz. Dengeyi yeniden kurmak iyi gelir.
+      love:
+        upright:
+          keynote: Kendine yeten bir sevgi
+          summary: Aşkta kendi ayakları üzerinde duran iki kişinin ilişkisi öne çıkıyor. Tek başınıza da mutlu olabildiğinizde ilişki daha sağlıklı olur.
+        reversed:
+          keynote: Paylaşmaya yer açın
+          summary: Bağımsızlığınız ilişkiye yer bırakmıyor ya da ilişkide maddi bir dengesizlik olabilir. Paylaşmaya ve yakınlığa alan açmak iyi gelir.
+      career:
+        upright:
+          keynote: Başarının meyveleri
+          summary: İş hayatında emeklerinizin karşılığını aldığınız, maddi rahatlık kazandığınız bir dönem olabilir. Bağımsız çalışmak size uygun olabilir.
+        reversed:
+          keynote: İş ve yaşam dengesi
+          summary: Başarı için çok fazla şeyi feda ediyor olabilirsiniz. Kazancın yanında huzurunuzu da korumak iyi olur.
+
+  pentacles-10:
+    keynote: Kalıcı bir miras
+    summary: Tılsım Onlusu, nesiller boyu süren bolluğu, aile bağlarını ve kalıcı başarıyı anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kemerin altında yaşlı bir adam iki köpeğiyle oturuyor; yanında bir çift ve küçük bir çocuk var. On tılsım, sahnenin üzerine belirli bir düzende yerleştirilmiş. Arkada bir şato ve kasaba görülüyor; burada birkaç kuşak bir arada.
+
+      ## Düz geldiğinde
+      Tılsım Onlusu, mirası, aile bolluğunu ve uzun vadeli başarıyı anlatır. Kalıcı bir güvence kurmak, aileyle ilgili önemli gelişmeler ya da köklerinizle bağ kurmak gündemde olabilir. Kart, bugünkü emeğinizin gelecek kuşaklara da uzanabileceğini hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Tılsım Onlusu, aile içinde anlaşmazlıkları, maddi istikrarsızlığı ya da miras konularında gerginliği gösterebilir. Uzun vadeli planları gözden geçirmek ve aileyle açık konuşmak iyi gelir.
+    seo_description: Tılsım Onlusu kartının anlamı. Miras, aile ve kalıcı başarı. Düz ve ters Tılsım Onlusu kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Miras, Aile, Kalıcı başarı, Kökler, Güvence]
+    reversed_keywords: [Aile anlaşmazlığı, Maddi istikrarsızlık, Miras gerginliği, Kopukluk]
+    readings:
+      general:
+        upright:
+          keynote: Kalıcı bir temel
+          summary: Uzun vadeli güvence ve aile bağlarının öne çıktığı bir dönem. Bugün attığınız sağlam adımlar gelecekte de karşılığını verir.
+        reversed:
+          keynote: Aileyle açık konuşun
+          summary: Aile içinde ya da maddi konularda bir gerginlik olabilir. Açık iletişim ve uzun vadeli bir bakış açısı durumu rahatlatır.
+      love:
+        upright:
+          keynote: Kalıcı bir birliktelik
+          summary: Aşkta uzun vadeli bağlılık, aile kurmak ya da ailelerin kaynaşması gündemde olabilir. İlişkiniz sağlam bir temele oturuyor.
+        reversed:
+          keynote: Aile baskısı
+          summary: Aileler ya da maddi konular ilişkinizde gerginlik yaratıyor olabilir. Birlikte ortak bir tutum belirlemek bağınızı korur.
+      career:
+        upright:
+          keynote: Uzun vadeli başarı
+          summary: İş hayatında kalıcı bir başarı, köklü bir kurumda ilerleme ya da aile işiyle ilgili gelişmeler gündemde olabilir. Uzun vadeli planlarınız karşılık bulur.
+        reversed:
+          keynote: Temelleri güçlendirin
+          summary: İşte ya da maddi konularda istikrarsızlık hissedebilirsiniz. Uzun vadeli planlarınızı gözden geçirmek ve gerekirse bir uzmana danışmak iyi olur.
+
+  pentacles-11:
+    keynote: Öğrenmeye hevesli bir başlangıç
+    summary: Tılsım Prensi, yeni bir şeyi ciddiyetle öğrenmeye başlayan, ayakları yere basan ve hevesli bir öğrenciyi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Genç bir figür, sürülmüş bir tarlada durmuş, elindeki tılsımı havaya kaldırıp dikkatle inceliyor. Çevresinde ağaçlar ve yeşil bir kır manzarası var. Elindeki şeyin değerini anlamaya çalışıyor.
+
+      ## Düz geldiğinde
+      Tılsım Prensi, yeni bir eğitimi, somut bir fırsatı ve çalışkanlığı anlatır. Bir kursa başlamak, yeni bir iş öğrenmek ya da bir fikri adım adım hayata geçirmek gündemde olabilir. Bu kart hayatınızdaki çalışkan, güvenilir ve hevesli genç birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Prensi, ilerleme eksikliğini, ertelemeyi ya da gerçekçi olmayan hedefleri gösterebilir. Hayallerinizi küçük ve uygulanabilir adımlara bölmek iyi gelir.
+    seo_description: Tılsım Prensi kartının anlamı. Öğrenme, somut fırsat ve çalışkanlık. Düz ve ters Tılsım Prensi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Öğrenme, Somut fırsat, Çalışkanlık, Hevesli başlangıç, Güvenilirlik]
+    reversed_keywords: [İlerleme eksikliği, Erteleme, Gerçekçi olmayan hedef, Odaksızlık]
+    readings:
+      general:
+        upright:
+          keynote: Adım adım öğrenin
+          summary: Yeni bir şey öğrenmek ya da bir hedefe doğru ilk somut adımları atmak için uygun bir dönem. Sabır ve düzenli çalışma size kazandırır.
+        reversed:
+          keynote: Ertelemeyi bırakın
+          summary: Bir hedefe ulaşmak istediğiniz hâlde adım atmayı erteliyor olabilirsiniz. Küçük ama somut bir başlangıç yapmak iyi gelir.
+      love:
+        upright:
+          keynote: Ciddi bir başlangıç
+          summary: Aşkta yavaş ama sağlam ilerleyen, güvenilir bir ilişki gündemde olabilir. Sözlerinizi davranışlarla göstermek önemli.
+        reversed:
+          keynote: Somut adım eksik
+          summary: İlişkide ilgi var ama adım atmakta tereddüt ediliyor olabilir. Niyetinizi açıkça göstermek iyi gelir.
+      career:
+        upright:
+          keynote: Yeni bir eğitim
+          summary: İş hayatında bir eğitim, staj ya da yeni bir beceri öğrenmek için uygun bir dönem. Çalışkanlığınız ve özeniniz fark edilir.
+        reversed:
+          keynote: Gerçekçi hedefler
+          summary: İşte hedefleriniz büyük ama ilerleme yavaş olabilir. Planınızı gerçekçi adımlara bölmek ve düzenli çalışmak iyi olur.
+
+  pentacles-12:
+    keynote: Yavaş ama emin adımlarla
+    summary: Tılsım Şövalyesi, çalışkanlığı, sabrı ve güvenilirliği anlatır. Hızlı değil, ama yolu sonuna kadar yürür.
+    body: |
+      ## Kartta ne görülür
+      Zırhlı bir şövalye, hareketsiz duran ağır, siyah bir atın üstünde elindeki tılsıma bakıyor. Arkasında sürülmüş tarlalar uzanıyor. Acele etmiyor; her adımı hesaplı.
+
+      ## Düz geldiğinde
+      Tılsım Şövalyesi, sıkı çalışmayı, düzeni ve sorumluluğu anlatır. Bir işi sabırla sonuna kadar götürmek, rutinlere bağlı kalmak ve güvenilir olmak gündemde olabilir. Bu kart hayatınızdaki çalışkan, sadık ve istikrarlı birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Şövalyesi, durağanlığı, can sıkıntısını ya da aşırı temkinliliği gösterebilir. Rutinlerinize küçük bir yenilik katmak enerjinizi tazeler.
+    seo_description: Tılsım Şövalyesi kartının anlamı. Çalışkanlık, sabır ve güvenilirlik. Düz ve ters Tılsım Şövalyesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Çalışkanlık, Sabır, Güvenilirlik, Düzen, Sorumluluk]
+    reversed_keywords: [Durağanlık, Can sıkıntısı, Aşırı temkin, Tembellik]
+    readings:
+      general:
+        upright:
+          keynote: İstikrarla ilerleyin
+          summary: Sabırlı ve düzenli çalışmanın karşılık bulduğu bir dönem. Yavaş ama emin adımlarla ilerlemek sizi hedefinize ulaştırır.
+        reversed:
+          keynote: Rutini canlandırın
+          summary: Tekdüze bir düzen sizi durağanlaştırıyor olabilir. Küçük değişiklikler ve yeni hedefler enerjinizi geri getirir.
+      love:
+        upright:
+          keynote: Sadık ve güvenilir
+          summary: Aşkta güven veren, istikrarlı ve sadık bir ilişki öne çıkıyor. Heyecandan çok güvenin ön planda olduğu bir dönem.
+        reversed:
+          keynote: Monotonluk
+          summary: İlişkide rutin ve monotonluk hissedilebilir. Birlikte yeni deneyimler planlamak ilişkinize canlılık katar.
+      career:
+        upright:
+          keynote: Güvenilir çalışan
+          summary: İş hayatında sorumluluk sahibi ve düzenli çalışmanız takdir görebilir. Uzun soluklu projelerde başarılı olabilirsiniz.
+        reversed:
+          keynote: Durağan bir dönem
+          summary: İşte ilerleme yavaşlamış ya da işiniz sizi sıkmaya başlamış olabilir. Yeni bir sorumluluk ya da beceri edinmek motivasyonunuzu artırır.
+
+  pentacles-13:
+    keynote: Besleyen ve pratik
+    summary: Tılsım Kraliçesi, hem sevdiklerine özen gösteren hem de pratik işleri ustalıkla yöneten, ayakları yere basan birini anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kraliçe, meyvelerle ve keçi başlarıyla süslü bir tahtta, kucağındaki tılsıma şefkatle bakıyor. Çevresi güllerle ve yeşilliklerle sarılmış; sağ alt köşede bir tavşan duruyor. Doğanın bereketi onun etrafında toplanmış.
+
+      ## Düz geldiğinde
+      Tılsım Kraliçesi, özeni, pratikliği ve maddi güvenliği anlatır. Evinize, bedeninize ve sevdiklerinize özen göstermek, işlerinizi akıllıca yönetmek ve sıcak bir ortam yaratmak gündemde olabilir. Bu kart hayatınızdaki şefkatli, becerikli ve güvenilir birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Kraliçesi, kendini ihmal etmeyi, iş ve ev arasındaki dengesizliği ya da başkalarına fazla yüklenmeyi gösterebilir. Başkalarına gösterdiğiniz özeni kendinize de göstermek iyi gelir.
+    seo_description: Tılsım Kraliçesi kartının anlamı. Özen, pratiklik ve maddi güvenlik. Düz ve ters Tılsım Kraliçesi kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Özen, Pratiklik, Maddi güvenlik, Sıcaklık, Becerikli]
+    reversed_keywords: [Kendini ihmal, İş ve ev dengesizliği, Aşırı koruyuculuk, Yorgunluk]
+    readings:
+      general:
+        upright:
+          keynote: Kendinize ve evinize özen
+          summary: Hem pratik işlerinizi hem de sevdiklerinizi iyi yönettiğiniz bir dönem. Kendinize ve yaşadığınız ortama özen göstermek size huzur verir.
+        reversed:
+          keynote: Kendinizi de düşünün
+          summary: Başkalarına ve işlere yetişmeye çalışırken kendinizi ihmal ediyor olabilirsiniz. Dinlenmeye ve kendinize zaman ayırmaya öncelik verin.
+      love:
+        upright:
+          keynote: Sıcak ve güven veren bir ilişki
+          summary: Aşkta özen, sadakat ve güven öne çıkıyor. Birlikte huzurlu bir yuva kurmak ya da ilişkinizi beslemek için uygun bir dönem.
+        reversed:
+          keynote: Dengeyi bulmak
+          summary: İlişkide fazla fedakârlık yapıyor ya da yoğunluk nedeniyle ilişkiyi ihmal ediyor olabilirsiniz. Dengeyi yeniden kurmak iyi gelir.
+      career:
+        upright:
+          keynote: Becerikli yönetim
+          summary: İş hayatında pratik zekânız ve kaynakları iyi yönetme beceriniz öne çıkıyor. Hem işinizi hem özel hayatınızı dengeli yürütebilirsiniz.
+        reversed:
+          keynote: İş ve özel hayat
+          summary: İşe fazla yüklenmek özel hayatınızı ve enerjinizi zorluyor olabilir. Sınırlar koymak ve görev paylaşmak iyi olur.
+
+  pentacles-14:
+    keynote: Bolluğun ve istikrarın efendisi
+    summary: Tılsım Kralı, emek ve sabırla kurulmuş başarıyı, maddi güvenliği ve güvenilir bir liderliği anlatır.
+    body: |
+      ## Kartta ne görülür
+      Bir kral, boğa başlarıyla süslü tahtında oturuyor. Giysisi üzüm salkımları ve asma yapraklarıyla kaplı; bir elinde asa, diğerinde tılsım tutuyor. Arkasında bir şato yükseliyor. Bolluk, onun hem çevresinde hem üzerinde.
+
+      ## Düz geldiğinde
+      Tılsım Kralı, bolluğu, güvenliği ve disiplinli başarıyı anlatır. İşlerinizi sağlam bir zemine oturtmak, kaynakları akıllıca yönetmek ve başkalarına güven veren bir lider olmak gündemde olabilir. Bu kart hayatınızdaki başarılı, cömert ve güvenilir birini ya da sizin bu yanınızı temsil edebilir.
+
+      ## Ters geldiğinde
+      Ters Tılsım Kralı, maddiyatçılığı, inatçılığı ya da başarıyı her şeyin üstünde tutmayı gösterebilir. Kazancın yanında değerlerinizi ve ilişkilerinizi de gözetmek iyi gelir.
+    seo_description: Tılsım Kralı kartının anlamı. Bolluk, güvenlik ve disiplinli başarı. Düz ve ters Tılsım Kralı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Bolluk, Güvenlik, Disiplin, Başarı, Güvenilir liderlik]
+    reversed_keywords: [Maddiyatçılık, İnatçılık, Açgözlülük, Statü takıntısı]
+    readings:
+      general:
+        upright:
+          keynote: Sağlam bir başarı
+          summary: Emek ve disiplinle kurduğunuz düzen meyvelerini veriyor. İstikrarlı ve güvenilir tutumunuz size ve çevrenize güven verir.
+        reversed:
+          keynote: Değerlerinizi hatırlayın
+          summary: Maddi kaygılar ya da başarı hırsı başka değerlerin önüne geçiyor olabilir. Hayatınızdaki dengeyi gözden geçirmek iyi gelir.
+      love:
+        upright:
+          keynote: Güvenli bir liman
+          summary: Aşkta istikrar, sadakat ve korumacı bir sevgi öne çıkıyor. Uzun vadeli ve güven veren bir ilişki kurmak için uygun bir dönem.
+        reversed:
+          keynote: Duygular da önemli
+          summary: İlişkide maddi konular ya da inatçı tutumlar duygusal yakınlığın önüne geçiyor olabilir. Sevginizi sözle ve ilgiyle de göstermek iyi gelir.
+      career:
+        upright:
+          keynote: Güvenilir bir lider
+          summary: İş hayatında liderlik, kaynak yönetimi ve uzun vadeli başarı öne çıkıyor. İş kurmak ya da sorumluluk almak için güçlü bir dönem.
+        reversed:
+          keynote: Esnek olun
+          summary: İşte katı tutumlar ya da sadece kazanca odaklanmak ilişkileri zorlayabilir. Ekibinizi dinlemek ve yeniliklere açık olmak iyi olur.
