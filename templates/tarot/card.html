@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load i18n static kb %}
+{% block title %}{% blocktranslate with name=entry.title %}{{ name }} kartının anlamı{% endblocktranslate %} · {% translate "Tarot" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}{% if is_draft %}<meta name="robots" content="noindex">{% elif entry.seo_description %}<meta name="description" content="{{ entry.seo_description }}">{% endif %}{% endblock %}
+{% block content %}
+<article class="container-page flex flex-col gap-10 py-10" data-tarot-card="{{ entry.key }}">
+  <nav class="text-sm text-muted" aria-label="{% translate 'Konum' %}">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <li><a class="hover:text-primary" href="{% url 'tarot:index' %}">{% translate "Tarot" %}</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a class="hover:text-primary" href="{% url 'tarot:cards' %}">{% translate "Kartlar" %}</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a class="hover:text-primary" href="{{ group_url }}">{{ group_title }}</a></li>
+    </ol>
+  </nav>
+
+  <div class="tarot-entry">
+    <figure class="tarot-entry__figure">
+      <span class="tarot-card tarot-card--entry">
+        <span class="tarot-card__inner"><span class="tarot-card__front"><img class="tarot-card__img" src="{% static image %}" alt="{{ entry.title }}" width="480" height="828" decoding="async"></span></span>
+      </span>
+      <figcaption class="text-xs text-muted">{% translate "Pamela Colman Smith, 1909" %}</figcaption>
+    </figure>
+    <div class="flex min-w-0 flex-col gap-6">
+      <header class="flex flex-col gap-2">
+        <p class="eyebrow">{{ eyebrow }}</p>
+        <h1 class="text-3xl sm:text-5xl">{{ entry.title }}</h1>
+        {% if show_text and entry.keynote %}<p class="text-lg text-muted">{{ entry.keynote }}</p>{% endif %}
+      </header>
+      <section class="card">{% include "charts/partials/attr_list.html" with attrs=facts %}</section>
+      {% if show_text %}
+      {% if entry.upright_keyword_list or entry.reversed_keyword_list %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% if entry.upright_keyword_list %}
+        <div class="flex flex-col gap-2" data-keywords="upright">
+          <h2 class="text-sm font-medium">{% translate "Anahtar kelimeler · düz" %}</h2>
+          <ul class="flex flex-wrap gap-2 text-xs">{% for word in entry.upright_keyword_list %}<li class="rounded-full border border-border px-2.5 py-1">{{ word }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if entry.reversed_keyword_list %}
+        <div class="flex flex-col gap-2" data-keywords="reversed">
+          <h2 class="text-sm font-medium">{% translate "Anahtar kelimeler · ters" %}</h2>
+          <ul class="flex flex-wrap gap-2 text-xs">{% for word in entry.reversed_keyword_list %}<li class="rounded-full border border-border px-2.5 py-1">{{ word }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% if entry.summary %}<div class="prose-cc text-lg">{{ entry.summary|markdown }}</div>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  {% if show_text and entry.body_md %}<div class="prose-cc">{{ entry.body_md|markdown }}</div>{% endif %}
+  {% if not show_text or not entry.has_text %}
+  <p class="notice max-w-3xl" role="note">{% translate "Bu kartın açıklaması hazırlanıyor." %}</p>
+  {% elif in_review %}
+  <p class="notice max-w-3xl" role="note">{% translate "Bu metin uzman incelemesinden geçiyor; yayımlanana kadar değişebilir." %}</p>
+  {% endif %}
+
+  {% if readings %}
+  <section class="flex flex-col gap-4" aria-labelledby="tarot-topics-heading">
+    <h2 class="text-2xl" id="tarot-topics-heading">{% blocktranslate with name=entry.title %}{{ name }} konulara göre{% endblocktranslate %}</h2>
+    <div class="grid gap-4 lg:grid-cols-3">
+      {% for r in readings %}
+      <section class="card flex flex-col gap-4" data-topic="{{ r.topic }}">
+        <h3 class="text-xl">{{ r.title }}</h3>
+        {% if r.upright %}
+        <div class="flex flex-col gap-1">
+          <p class="eyebrow">{% translate "Düz" %}{% if r.upright.keynote %} · <span class="normal-case tracking-normal">{{ r.upright.keynote }}</span>{% endif %}</p>
+          <p>{{ r.upright.summary }}</p>
+        </div>
+        {% endif %}
+        {% if r.reversed %}
+        <div class="flex flex-col gap-1">
+          <p class="eyebrow">{% translate "Ters" %}{% if r.reversed.keynote %} · <span class="normal-case tracking-normal">{{ r.reversed.keynote }}</span>{% endif %}</p>
+          <p>{{ r.reversed.summary }}</p>
+        </div>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <nav class="flex flex-wrap justify-between gap-3 border-t border-border/60 pt-6 text-sm" aria-label="{% translate 'Diğer kartlar' %}">
+    {% if previous %}<a class="btn btn-ghost !px-3 !py-1.5" href="{{ previous.url }}" rel="prev">← {{ previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="btn btn-ghost !px-3 !py-1.5" href="{{ next.url }}" rel="next">{{ next.title }} →</a>{% endif %}
+  </nav>
+  <aside class="card flex flex-col items-start gap-3">
+    <h2 class="text-2xl">{% translate "Bu kart sizin için ne söylüyor?" %}</h2>
+    <p class="max-w-prose text-muted">{% translate "Kartlarınızı kendiniz seçin; her kart, açılımdaki yeri ve sorduğunuz konuyla birlikte yorumlanır." %}</p>
+    <a class="btn btn-primary" href="{% url 'tarot:index' %}">{% translate "Bir açılım yapın" %}</a>
+  </aside>
+</article>
+{% endblock %}

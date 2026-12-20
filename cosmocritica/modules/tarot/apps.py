@@ -29,6 +29,8 @@ class TarotConfig(AppConfig):
                 index_url_name="tarot:index",
                 order=30,
                 chart_detail_view=f"{prefix}.views.chart_detail",
+                sitemaps=f"{prefix}.sitemaps.sitemaps",
+                admin_dashboard=f"{prefix}.admin_hooks.dashboard_panels",
                 chart_kinds=(
                     ChartKind(
                         "daily",

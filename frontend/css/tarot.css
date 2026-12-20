@@ -274,3 +274,106 @@ a.tarot-card:hover .tarot-card__front {
     animation: none;
   }
 }
+
+/* --- card library ------------------------------------------------------------------- */
+.tarot-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.tarot-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  border-radius: var(--cc-radius);
+  outline-offset: 4px;
+}
+
+.tarot-thumb__frame {
+  display: block;
+  aspect-ratio: var(--tarot-ratio);
+  padding: 4%;
+  margin-bottom: 0.25rem;
+  overflow: hidden;
+  border-radius: calc(var(--cc-radius) * 0.6);
+  background: var(--cc-surface);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--cc-primary) 40%, transparent),
+    0 8px 18px -12px rgb(0 0 0 / 0.55);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tarot-thumb__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--cc-radius) * 0.35);
+}
+
+.tarot-thumb:hover .tarot-thumb__frame,
+.tarot-thumb:focus-visible .tarot-thumb__frame {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px var(--cc-primary),
+    0 14px 24px -14px rgb(0 0 0 / 0.6);
+}
+
+.tarot-thumb__name {
+  font-family: var(--cc-font-display);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.tarot-thumb:hover .tarot-thumb__name {
+  color: var(--cc-primary);
+}
+
+.tarot-thumb__keynote {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--cc-text-muted);
+}
+
+/* One card's page: the card beside its facts, then the texts below. */
+.tarot-entry {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.tarot-entry__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tarot-card--entry {
+  --tarot-w: min(16rem, 70vw);
+}
+
+@media (min-width: 768px) {
+  .tarot-entry {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .tarot-entry__figure {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarot-thumb__frame {
+    transition: none;
+  }
+
+  .tarot-thumb:hover .tarot-thumb__frame,
+  .tarot-thumb:focus-visible .tarot-thumb__frame {
+    transform: none;
+  }
+}

@@ -40,7 +40,7 @@ class DrawnCard:
     reversed: bool
     text: Text | None
     keywords: tuple[str, ...]
-    #: The card's own page, once it is published.
+    #: The card's own page (once its text is out of draft, like the reading texts).
     url: str = ""
 
     @property
@@ -116,6 +116,7 @@ def reading_context(chart, *, is_own: bool) -> dict:
                 reversed=reversed_,
                 text=texts.get(K.reading_key(key, topic, orientation[reversed_])),
                 keywords=_keywords(row, reversed_),
+                url=row.get_absolute_url() if row and row.status != KBStatus.DRAFT else "",
             )
         )
     patterns = [

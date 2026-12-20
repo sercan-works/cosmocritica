@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Tarot kartları ve anlamları" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="description" content="{% translate '78 tarot kartının anlamı: Büyük Arkana ve Asalar, Kupalar, Kılıçlar, Tılsımlar. Her kartın düz ve ters yorumu; genel, aşk ve kariyer için.' %}">{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col gap-10 py-10">
+  <header class="flex max-w-3xl flex-col gap-3">
+    <nav class="text-sm text-muted" aria-label="{% translate 'Konum' %}">
+      <a class="hover:text-primary" href="{% url 'tarot:index' %}">{% translate "Tarot" %}</a>
+    </nav>
+    <h1 class="text-3xl sm:text-5xl">{% translate "Tarot kartları ve anlamları" %}</h1>
+    <p class="text-lg text-muted">{% translate "1909 Smith–Waite destesinin 78 kartı. Her kartın sayfasında kartta ne görüldüğünü, düz ve ters geldiğinde ne anlattığını ve genel, aşk ve kariyer yorumlarını bulabilirsiniz." %}</p>
+    <nav class="flex flex-wrap gap-2 pt-2 text-sm" aria-label="{% translate 'Gruplar' %}">
+      {% for group in groups %}<a class="btn btn-ghost !px-3 !py-1.5" href="#{{ group.anchor }}">{{ group.title }}</a>{% endfor %}
+    </nav>
+  </header>
+  {% for group in groups %}
+  <section class="flex flex-col gap-4 scroll-mt-24" id="{{ group.anchor }}" aria-labelledby="{{ group.anchor }}-heading">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-2xl" id="{{ group.anchor }}-heading">{{ group.title }} <span class="font-sans text-base text-muted">({{ group.cards|length }})</span></h2>
+      {% if group.note %}<p class="text-sm text-muted">{{ group.note }}</p>{% endif %}
+    </div>
+    <ul class="tarot-library">
+      {% for card in group.cards %}
+      <li>
+        <a class="tarot-thumb" href="{{ card.get_absolute_url }}" data-card="{{ card.key }}">
+          <span class="tarot-thumb__frame"><img src="{% static 'img/tarot/'|add:card.key|add:'.webp' %}" alt="" width="480" height="828" loading="lazy" decoding="async"></span>
+          <span class="tarot-thumb__name">{{ card.title }}</span>
+          {% if card.status != "draft" and card.keynote %}<span class="tarot-thumb__keynote">{{ card.keynote }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <aside class="card flex flex-col items-start gap-3">
+    <h2 class="text-2xl">{% translate "Kartlarınızı çekin" %}</h2>
+    <p class="max-w-prose text-muted">{% translate "Günün kartıyla başlayın ya da bir soru için üç kart, Kelt Haçı veya ilişki açılımı yapın." %}</p>
+    <a class="btn btn-primary" href="{% url 'tarot:index' %}">{% translate "Açılım seçin" %}</a>
+  </aside>
+</section>
+{% endblock %}

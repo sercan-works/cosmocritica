@@ -1,4 +1,4 @@
-"""Tarot pages: landing page, the four reading forms and the reading page.
+"""Tarot pages: landing page, the four reading forms, the reading page and the card library.
 
 * valid POST → 302 to ``/harita/<uuid>/`` (works without JavaScript)
 * the card of the day is drawn once a day: the form opens today's reading if it exists
@@ -16,7 +16,7 @@ import json
 
 from django.contrib import messages
 from django.http import Http404, JsonResponse, StreamingHttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -26,14 +26,16 @@ from cosmocritica.charts.access import get_owned_chart
 from cosmocritica.charts.services import get_kind
 from cosmocritica.core.policy import PolicyDenied, denied_response, enforce
 from cosmocritica.core.registry import registry
+from cosmocritica.kb.models import KBStatus
 from cosmocritica.legal.models import ConsentSource, DocumentKind
 from cosmocritica.legal.services import record_consent
 
-from . import ai, presenters, services
+from . import ai, library, presenters, services
 from . import labels as L
 from .engine import spread
 from .engine.spreads import CELTIC, DAILY, RELATIONSHIP, THREE
 from .forms import ReadingForm
+from .models import TarotCard
 
 CREATE_TEMPLATE = "tarot/create.html"
 
@@ -81,6 +83,26 @@ def _create(request, kind: str):
     except PolicyDenied as exc:
         return denied_response(request, exc.decision)
     return redirect(chart)
+
+
+# --- card library ------------------------------------------------------------------------
+
+
+def card_list(request):
+    return render(request, "tarot/cards.html", {"groups": library.groups()})
+
+
+def card_detail(request, slug: str):
+    card = get_object_or_404(TarotCard, slug=slug)
+    log_event(request, EventType.KB_VIEWED, object_type="tarot.card", object_key=card.key, meaningful=False)
+    request.activity_logged = True
+    response = render(request, "tarot/card.html", library.card_page(card))
+    if card.status != KBStatus.PUBLISHED:
+        response["X-Robots-Tag"] = "noindex"
+    return response
+
+
+# --- reading forms -------------------------------------------------------------------------
 
 
 @require_http_methods(["GET", "POST"])

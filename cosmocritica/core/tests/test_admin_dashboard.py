@@ -51,7 +51,8 @@ def test_dashboard_shows_people_activity_and_distributions(owner, charts):
 
 def test_dashboard_query_budget_and_cache(charts, django_assert_max_num_queries, django_assert_num_queries):
     cache.delete(CACHE_KEY)
-    with django_assert_max_num_queries(15):
+    # Budget: 15 for core and the HD/astrology panels, plus 3 for tarot's (spreads, cards, AI).
+    with django_assert_max_num_queries(18):
         data = build_dashboard()
     assert data["kpis"][0]["value"] == 2
     request = RequestFactory().get("/")

@@ -108,6 +108,44 @@ ELEMENTS: dict[str, Term] = {
     "earth": Term(_("Toprak")),
 }
 
+#: Golden Dawn correspondences of the major cards (``deck.Card.astro``). The tarot module keeps
+#: its own words so it runs without the astrology module; the keys are the same.
+SIGNS: dict[str, Term] = {
+    "aries": Term(_("Koç")),
+    "taurus": Term(_("Boğa")),
+    "gemini": Term(_("İkizler")),
+    "cancer": Term(_("Yengeç")),
+    "leo": Term(_("Aslan")),
+    "virgo": Term(_("Başak")),
+    "libra": Term(_("Terazi")),
+    "scorpio": Term(_("Akrep")),
+    "sagittarius": Term(_("Yay")),
+    "capricorn": Term(_("Oğlak")),
+    "aquarius": Term(_("Kova")),
+    "pisces": Term(_("Balık")),
+}
+PLANETS: dict[str, Term] = {
+    "sun": Term(_("Güneş")),
+    "moon": Term(_("Ay")),
+    "mercury": Term(_("Merkür")),
+    "venus": Term(_("Venüs")),
+    "mars": Term(_("Mars")),
+    "jupiter": Term(_("Jüpiter")),
+    "saturn": Term(_("Satürn")),
+}
+
+
+def astro_label(value: str) -> str:
+    """``sign:aries`` → "Koç (burç)", ``planet:moon`` → "Ay (gezegen)", ``element:air`` → "Hava (element)"."""
+    kind, _sep, key = value.partition(":")
+    if kind == "sign":
+        return _("%(name)s (burç)") % {"name": label(SIGNS, key)}
+    if kind == "planet":
+        return _("%(name)s (gezegen)") % {"name": label(PLANETS, key)}
+    if kind == "element":
+        return _("%(name)s (element)") % {"name": label(ELEMENTS, key)}
+    return value
+
 
 def card_name(key: str) -> str:
     c = D.card(key)

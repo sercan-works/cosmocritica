@@ -27,5 +27,12 @@
     </li>
     {% endif %}{% endwith %}{% endfor %}
   </ul>
+  <a class="card flex flex-col gap-2 transition-colors hover:border-primary sm:flex-row sm:items-center sm:justify-between" href="{% url 'tarot:cards' %}" data-library-link>
+    <span class="flex flex-col gap-1">
+      <strong class="font-display text-xl">{% translate "Kartlar ve anlamları" %}</strong>
+      <span class="text-sm text-muted">{% translate "78 kartın her birinin düz ve ters anlamı; genel, aşk ve kariyer yorumları." %}</span>
+    </span>
+    <span class="text-sm text-primary">{% translate "Kartlara göz atın →" %}</span>
+  </a>
 </section>
 {% endblock %}

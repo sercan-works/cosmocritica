@@ -46,6 +46,7 @@ def test_titles_and_slugs():
     assert (fool.title, fool.slug, fool.arcana, fool.astro) == ("Deli", "deli", "major", "element:air")
     ace = TarotCard.objects.get(key="cups-01")
     assert (ace.title, ace.slug, ace.suit, ace.number) == ("Kupa Ası", "kupa-asi", "cups", 1)
+    assert fool.get_absolute_url() == "/tarot/kartlar/deli/"
     assert TarotCard.objects.get(key="pentacles-14").title == "Tılsım Kralı"
     slugs = list(TarotCard.objects.values_list("slug", flat=True))
     assert len(slugs) == len(set(slugs))
