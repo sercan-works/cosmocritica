@@ -11,11 +11,19 @@
   <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
     <li>
+      {% if kind.key == "daily" and daily %}
+      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ daily.get_absolute_url }}" data-daily-drawn>
+        <strong class="font-display text-xl">{{ kind.title }}</strong>
+        <span class="text-sm text-muted">{% translate "Bugünün kartını çektiniz. Yarın yeni bir kart sizi bekliyor." %}</span>
+        <span class="mt-auto text-sm text-primary">{% translate "Bugünün kartını aç →" %}</span>
+      </a>
+      {% else %}
       <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ url }}">
         <strong class="font-display text-xl">{{ kind.title }}</strong>
         <span class="text-sm text-muted">{{ kind.description }}</span>
-        <span class="mt-auto text-sm text-primary">{% translate "Oluştur →" %}</span>
+        <span class="mt-auto text-sm text-primary">{% if kind.key == "daily" %}{% translate "Kartını çek →" %}{% else %}{% translate "Açılımı başlat →" %}{% endif %}</span>
       </a>
+      {% endif %}
     </li>
     {% endif %}{% endwith %}{% endfor %}
   </ul>

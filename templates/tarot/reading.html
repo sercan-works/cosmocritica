@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ chart.title }} · {% translate "Tarot" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<article class="container-page flex flex-col gap-10 py-10" data-tarot-reading>
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <p class="eyebrow">{% translate "Tarot" %} · {{ spread_name }}</p>
+      <h1 class="text-3xl sm:text-5xl">{{ chart.title }}</h1>
+      <p class="text-sm text-muted">{{ topic_name }} · <time datetime="{{ chart.created_at|date:'c' }}">{{ chart.created_at|date:"j E Y" }}</time>{% for fact in tally %} · {{ fact }}{% endfor %}</p>
+      {% if question %}<p class="tarot-question" data-question><span class="sr-only">{% translate "Sorunuz:" %} </span>“{{ question }}”</p>{% endif %}
+    </div>
+    {% include "charts/partials/chart_actions.html" %}
+  </header>
+  {% if spread_text %}<p class="max-w-prose text-muted">{{ spread_text.summary }}</p>{% endif %}
+
+  <ol class="tarot-spread tarot-spread--{{ spread_key }}" aria-label="{% translate 'Açılım' %}">
+    {% for c in cards %}
+    <li class="tarot-slot tarot-slot--{{ c.position }}">
+      <a class="tarot-card{% if c.reversed %} is-reversed{% endif %}{% if c.crossing %} is-crossing{% endif %}" href="#k-{{ c.index }}" data-card="{{ c.key }}">
+        <span class="tarot-card__face">
+          {% if c.numeral %}<span class="tarot-card__numeral">{{ c.numeral }}</span>{% endif %}
+          <span class="tarot-card__name">{{ c.name }}</span>
+        </span>
+        <span class="sr-only">{% if c.reversed %} ({% translate "ters" %}){% endif %}</span>
+      </a>
+      <span class="tarot-slot__label">{{ c.index }}. {{ c.position_name }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <section class="flex flex-col gap-4" aria-labelledby="tarot-cards-heading">
+    <h2 class="sr-only" id="tarot-cards-heading">{% translate "Kartlar" %}</h2>
+    {% for c in cards %}
+    <article class="card flex flex-col gap-3" id="k-{{ c.index }}" data-reading-card="{{ c.position }}">
+      <header class="flex flex-col gap-1">
+        <p class="eyebrow">{{ c.index }}. {{ c.position_name }}{% if c.position_text %} · <span class="normal-case tracking-normal">{{ c.position_text.keynote }}</span>{% endif %}</p>
+        <h3 class="text-2xl">{{ c.name }}{% if c.reversed %} <span class="badge">{% translate "Ters" %}</span>{% endif %}</h3>
+      </header>
+      {% if c.keywords %}<ul class="flex flex-wrap gap-2 text-xs" aria-label="{% translate 'Anahtar kelimeler' %}">{% for word in c.keywords %}<li class="rounded-full border border-border px-2.5 py-1">{{ word }}</li>{% endfor %}</ul>{% endif %}
+      {% if c.text %}
+      {% if c.text.keynote %}<p class="font-medium">{{ c.text.keynote }}</p>{% endif %}
+      {% if c.text.summary %}<p class="max-w-prose">{{ c.text.summary }}</p>{% endif %}
+      {% else %}
+      <p class="text-muted">{% translate "Bu kartın yorumu henüz yazılmadı." %}</p>
+      {% endif %}
+      {% if c.url %}<a class="text-sm text-primary underline underline-offset-4" href="{{ c.url }}">{% blocktranslate with name=c.name %}{{ name }} kartının anlamı{% endblocktranslate %}</a>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if patterns %}
+  <section class="card flex flex-col gap-4" aria-labelledby="tarot-patterns-heading" data-patterns>
+    <h2 class="text-2xl" id="tarot-patterns-heading">{% translate "Açılımın bütünü" %}</h2>
+    {% for p in patterns %}
+    <div class="flex flex-col gap-1" data-pattern="{{ p.key }}">
+      <h3 class="text-lg">{{ p.title }}</h3>
+      {% if p.text %}<p class="font-medium">{{ p.text.keynote }}</p><p class="max-w-prose text-muted">{{ p.text.summary }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <footer class="flex max-w-3xl flex-col gap-2 border-t border-border pt-6 text-sm text-muted">
+    <p>{% translate "Tarot geleceği kesin olarak söylemez. Kartlar bir durumu farklı açılardan düşünmeniz için bir aynadır; kararlar sizindir." %}</p>
+    {% if in_review %}<p>{% translate "Yorum metinleri uzman incelemesinden geçiyor; yayımlanana kadar değişebilir." %}</p>{% endif %}
+    <p><a class="text-primary underline underline-offset-4" href="{% url 'tarot:index' %}">{% translate "Yeni bir açılım yapın" %}</a></p>
+  </footer>
+</article>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ chart_kind.title }} · {% translate "Tarot" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+  <div class="flex flex-col gap-6">
+    <header class="flex flex-col gap-2">
+      <p class="eyebrow">{% translate "Tarot" %}</p>
+      <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
+      <p class="text-muted">{{ chart_kind.description }}</p>
+    </header>
+    <form method="post" action="{{ chart_kind.create_url }}" class="card flex flex-col gap-6" data-tarot-form novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% if form.topic %}{% include "partials/forms/choices.html" with field=form.topic %}{% endif %}
+      {% if form.question %}{% include "partials/forms/field.html" with field=form.question %}{% endif %}
+      <div class="flex flex-col gap-1">
+        <label class="choice w-fit" for="{{ form.reversals.id_for_label }}">{{ form.reversals }}<span>{{ form.reversals.label }}</span></label>
+        <p class="help">{{ form.reversals.help_text }}</p>
+      </div>
+      <div class="tarot-deck" data-tarot-deck data-count="{{ spread_size }}" hidden></div>
+      {{ form.picks }}
+      {% include "charts/partials/antibot.html" %}
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Kartlar çekiliyor…' %}">{% blocktranslate count n=spread_size %}Kartımı çek{% plural %}{{ n }} kart çek{% endblocktranslate %}</button>
+        {% if form.question %}<p class="help max-w-prose">{% translate "Sorunuz yalnızca bu açılımla birlikte saklanır ve aktivite kaydına yazılmaz." %}</p>{% endif %}
+      </div>
+    </form>
+  </div>
+  <aside class="flex flex-col gap-4 text-sm">
+    <div class="card flex flex-col gap-3">
+      <h2 class="text-lg">{% translate "Nasıl çalışır?" %}</h2>
+      <p class="text-muted">{% translate "Deste her açılımda yeniden karıştırılır. Kartları ters yüz duran desteden siz seçersiniz; her kart açılımda bir yere düşer ve oradaki soruya cevap verir." %}</p>
+    </div>
+    {% if positions|length > 1 %}
+    <div class="card flex flex-col gap-2">
+      <h2 class="text-lg">{% translate "Kartların yerleri" %}</h2>
+      <ol class="flex list-decimal flex-col gap-1 pl-5 text-muted">
+        {% for name in positions %}<li>{{ name }}</li>{% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}
