@@ -1,0 +1,135 @@
+# Açılımlar, pozisyonlar ve açılım desenleri. Cosmo Critica için özgün Türkçe metin.
+status: review
+
+spreads:
+  daily:
+    keynote: Güne tek bir kartla bakmak
+    summary: Günün kartı, bugün öne çıkabilecek temayı tek bir imgeyle gösterir. Bir kehanet değil, gün boyunca aklınızda tutabileceğiniz bir sorudur. Akşam dönüp kartın gününüzde nerede belirdiğine bakmak, kartları tanımanın en kolay yoludur.
+  three:
+    keynote: Dünden yarına uzanan bir çizgi
+    summary: Üç kart açılımı, sorunuzu bir hikâye gibi okur. İlk kart sizi bugüne getiren etkileri, ikincisi şu anki durumu, üçüncüsü de her şey bu yönde sürerse belirebilecek eğilimi gösterir. Sonuç kartı kesin bir gelecek değildir; bugün yapacağınız seçimlerle değişebilir.
+  celtic:
+    keynote: On kartla derinlemesine bir bakış
+    summary: Kelt Haçı, tarotun en bilinen açılımlarından biridir. Ortadaki haç durumun kendisini ve onu zorlayanı, çevresindeki kartlar kökleri, yakın geçmişi, olası yönü ve bilinçli hedefleri, sağdaki sütun da sizi, çevrenizi, umut ve kaygılarınızı ve olası sonucu anlatır. Kartları tek tek okuduktan sonra aralarındaki bağlara bakmak açılımı canlandırır.
+  relationship:
+    keynote: İki kişi ve aralarındaki bağ
+    summary: İlişki açılımı, bir ilişkiye iki tarafın gözünden bakar. Kartlar sizin ve karşınızdakinin tutumunu, aranızdaki bağı, zorlanılan noktayı ve ilişkinin taşıdığı olasılığı gösterir. Karşınızdakinin kartı onun ne düşündüğünü kesin olarak söylemez; sizin ona dair sezginizi yansıtır.
+
+positions:
+  daily:
+    card:
+      keynote: Bugünün teması
+      summary: Gün boyunca dikkatinizi çekebilecek enerji, fırsat ya da ders.
+  three:
+    past:
+      keynote: Sizi bugüne getiren
+      summary: Durumun kökleri, geride bırakılan ama etkisi süren olaylar ve tutumlar.
+    present:
+      keynote: Şu an olan
+      summary: Durumun bugünkü hâli ve şu anda en çok öne çıkan etki.
+    future:
+      keynote: Olası yön
+      summary: Her şey bu yönde sürerse belirebilecek eğilim. Seçimlerinizle değişebilir.
+  celtic:
+    present:
+      keynote: Durumun kalbi
+      summary: Sorunun merkezinde duran enerji, şu anki koşullar.
+    challenge:
+      keynote: Önünüze çıkan
+      summary: Durumu zorlayan, karşı duran ya da çözülmesi gereken etki. Olumlu bir kart gelse de burada bir sınav olarak okunur.
+    foundation:
+      keynote: Kökler
+      summary: Durumun altında yatan temel, çoğu zaman fark edilmeyen nedenler.
+    past:
+      keynote: Geride kalan
+      summary: Yakın geçmişte yaşanan ve etkisi yavaş yavaş çekilen olaylar.
+    crown:
+      keynote: Bilinçli hedef
+      summary: Aklınızdaki ideal, ulaşmak istediğiniz ya da en iyi ihtimalle olabilecek olan.
+    near_future:
+      keynote: Yakında
+      summary: Önümüzdeki dönemde belirmeye başlayabilecek gelişme.
+    self:
+      keynote: Siz
+      summary: Bu durumda kendinizi nasıl konumladığınız, tutumunuz ve iç sesiniz.
+    environment:
+      keynote: Çevreniz
+      summary: Etrafınızdaki insanların, koşulların ve dış etkilerin durumu nasıl etkilediği.
+    hopes_fears:
+      keynote: Umutlar ve kaygılar
+      summary: İçten içe beklediğiniz ya da çekindiğiniz şey. Çoğu zaman ikisi aynı kartta buluşur.
+    outcome:
+      keynote: Olası sonuç
+      summary: Diğer kartların gösterdiği yol izlenirse varılabilecek nokta. Kesin bir hüküm değil, bir eğilimdir.
+  relationship:
+    you:
+      keynote: Siz
+      summary: Bu ilişkide sizin duygularınız, beklentileriniz ve tutumunuz.
+    partner:
+      keynote: Karşınızdaki
+      summary: Karşınızdaki kişinin ilişkiye yaklaşımı, sizin gözünüzden ve sezginizle görüldüğü kadarıyla.
+    bond:
+      keynote: Aranızdaki bağ
+      summary: İkinizi bir arada tutan şey, ilişkinin bugünkü dokusu.
+    challenge:
+      keynote: Zorlanılan nokta
+      summary: İlişkide sürtünme yaratan, konuşulması ya da dönüştürülmesi gereken konu.
+    potential:
+      keynote: İlişkinin olasılığı
+      summary: İkiniz de bu yönde emek verirseniz ilişkinin büyüyebileceği yön.
+
+patterns:
+  "majors:many":
+    keynote: Hayatınızda büyük bir tema işliyor
+    summary: Açılımdaki kartların en az yarısı Büyük Arkana'dan. Bu, sorunuzun gündelik bir konudan çok, hayatınızın daha büyük bir dönemine ve iç gelişiminize dokunduğunu düşündürür. Olaylar sizin kontrolünüzün biraz dışında akıyormuş gibi gelebilir; burada önemli olan, dersin ne olduğunu fark etmektir.
+  "majors:none":
+    keynote: Her şey sizin elinizde
+    summary: Açılımda hiç Büyük Arkana yok. Bu durum, konunun gündelik hayatın içinde, sizin seçimlerinizle şekillenebilecek bir mesele olduğunu düşündürür. Kader gibi görünen bir baskı yok; küçük adımlar büyük fark yaratabilir.
+  "suit:wands":
+    keynote: Ateş öne çıkıyor
+    summary: Asalar baskın. Açılım enerji, istek, cesaret ve harekete geçmekle ilgili. Bir proje, bir tutku ya da kendinizi ifade etme isteği konunun merkezinde olabilir. Hızınızı korurken tükenmemeye dikkat etmek iyi olur.
+  "suit:cups":
+    keynote: Duygular öne çıkıyor
+    summary: Kupalar baskın. Açılım duygular, ilişkiler, sezgi ve iç dünyanızla ilgili. Mantıktan çok kalbin sesi belirleyici olabilir. Ne hissettiğinizi kendinize dürüstçe sormak yol gösterir.
+  "suit:swords":
+    keynote: Zihin öne çıkıyor
+    summary: Kılıçlar baskın. Açılım düşünceler, kararlar, konuşmalar ve zihinsel gerginliklerle ilgili. Netlik kazanmak için bir şeyi açıkça söylemek ya da bir kararı vermek gerekebilir. Kaygıların düşüncelerinizi büyütmesine izin vermemeye çalışın.
+  "suit:pentacles":
+    keynote: Somut dünya öne çıkıyor
+    summary: Tılsımlar baskın. Açılım iş, para, beden, ev ve günlük düzenle ilgili. Konu, elle tutulur adımlar ve sabırla büyüyen sonuçlar istiyor. Bugünden atılan küçük ama düzenli adımlar uzun vadede karşılığını verebilir.
+  "court:many":
+    keynote: İnsanlar ve roller
+    summary: Açılımda çok sayıda saray kartı var. Bu kartlar ya hayatınızdaki belirli kişileri ya da sizin farklı rollerinizi temsil edebilir. Durumda başkalarının etkisi büyük olabilir; hangi kartın kimi hatırlattığına bakmak açılımı netleştirir.
+  "rank:01":
+    keynote: Yeni bir başlangıç tohumu
+    summary: Birden fazla As var. Aslar yeni bir başlangıcın, ham bir fırsatın ya da taze bir enerjinin işaretidir. Önünüzde birden çok kapı açılıyor olabilir; hangisine adım atacağınız sizin seçiminiz.
+  "rank:02":
+    keynote: Seçimler ve ortaklıklar
+    summary: İkililer tekrar ediyor. Bu, bir denge arayışını, bir karar anını ya da bir ortaklığı vurgular. İki seçenek, iki kişi ya da iki ihtiyaç arasında bir uyum bulmanız gerekebilir.
+  "rank:03":
+    keynote: Büyüme ve iş birliği
+    summary: Üçlüler tekrar ediyor. İlk adımlar atılmış ve konu büyümeye başlamış olabilir. Başkalarıyla birlikte çalışmak, paylaşmak ve emeğin ilk meyvelerini görmek öne çıkıyor.
+  "rank:04":
+    keynote: Sağlam bir zemin
+    summary: Dörtlüler tekrar ediyor. Bu, istikrar, düzen ve durup nefes alma ihtiyacını vurgular. Kurulan yapıyı korumak önemli; ama fazla güvenlik arayışının sizi durağanlaştırmamasına dikkat edin.
+  "rank:05":
+    keynote: Sarsıntı ve değişim
+    summary: Beşliler tekrar ediyor. Bir dengenin bozulduğu, bir çatışmanın ya da kaybın gündemde olduğu bir dönem olabilir. Bu sarsıntı, eskisinin yerine daha uygun olanın kurulmasına alan açabilir.
+  "rank:06":
+    keynote: Uyum ve toparlanma
+    summary: Altılılar tekrar ediyor. Bir zorluktan sonra dengenin yeniden kurulduğu, yardımlaşmanın ve uyumun öne çıktığı bir dönemi düşündürür. Verilen ve alınan arasındaki dengeye bakmak iyi olur.
+  "rank:07":
+    keynote: Sınama ve değerlendirme
+    summary: Yedililer tekrar ediyor. Bir durup değerlendirme, tercihlerinizi gözden geçirme ve kararlılığınızı sınama zamanı olabilir. Her şeyin göründüğü gibi olmadığı durumlarda sezginiz önemli bir rehberdir.
+  "rank:08":
+    keynote: Hareket ve ustalaşma
+    summary: Sekizliler tekrar ediyor. İşler hızlanıyor ya da emek ve tekrar yoluyla ustalaşma gündemde. Sizi tutan bir kalıptan çıkmak ya da bir beceriye odaklanmak öne çıkabilir.
+  "rank:09":
+    keynote: Sona yaklaşırken
+    summary: Dokuzlular tekrar ediyor. Bir döngünün tamamlanmasına yaklaşıyor olabilirsiniz. Elde edilenlerin tadını çıkarmak kadar, son engeli aşmak için gücünüzü toplamak da önemli.
+  "rank:10":
+    keynote: Bir döngünün tamamlanması
+    summary: Onlular tekrar ediyor. Bir dönem doruğuna ulaşmış ya da kapanmak üzere olabilir. Bu bitiş, yerini yeni bir başlangıca bırakacaktır; neyi taşıyıp neyi bırakacağınızı seçmek size kalmış.
+  "reversed:many":
+    keynote: Enerji içe dönük ya da tıkalı
+    summary: Kartların çoğu ters geldi. Bu, konudaki enerjinin henüz dışa yansımadığını, bir şeylerin ertelendiğini ya da içsel bir çalışma gerektiğini düşündürebilir. Acele etmek yerine neyin sizi tuttuğunu anlamaya çalışmak iyi olur.

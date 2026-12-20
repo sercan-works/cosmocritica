@@ -1,0 +1,421 @@
+# Büyük Arkana, 0–10. Cosmo Critica için özgün Türkçe metin.
+status: review
+
+cards:
+  major-00:
+    keynote: Bilinmeyene atılan ilk adım
+    summary: Deli, yolculuğun başındaki saf merakı ve cesareti anlatır. Ne olacağını bilmeden, yalnızca içinizdeki çağrıya güvenerek yeni bir şeye adım atma isteğidir.
+    body: |
+      ## Kartta ne görülür
+      Genç bir yolcu, uçurumun kenarında, başını göğe kaldırmış yürüyor. Elinde beyaz bir gül, omzunda küçük bir bohça var. Ayağının dibindeki köpek onu ya uyarıyor ya da neşeyle eşlik ediyor. Arkasındaki beyaz güneş ve uzaktaki karlı dağlar, yolun daha yeni başladığını hatırlatır.
+
+      ## Düz geldiğinde
+      Deli, sıfır numaralı karttır: henüz yazılmamış bir sayfa. Yeni bir iş, bir yolculuk, bir ilişki ya da hayata yeni bir bakış kapıda olabilir. Kart, her şeyi önceden planlamak yerine merakla yola çıkmayı, hata yapmaktan korkmamayı ve anın tadını çıkarmayı önerir.
+
+      ## Ters geldiğinde
+      Ters Deli, aynı cesaretin dikkatsizliğe dönüşebileceğini hatırlatır. Riskleri görmezden gelmek, sonuçlarını düşünmeden karar vermek ya da tam tersine korkudan hiç adım atamamak gündemde olabilir. Atlamadan önce bir kez aşağı bakmak yeterli olabilir.
+    seo_description: Deli kartının anlamı. Yeni başlangıçlar, cesaret ve özgürlük. Düz ve ters Deli kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Yeni başlangıç, Merak, Cesaret, Özgürlük, Kendiliğindenlik]
+    reversed_keywords: [Düşüncesizlik, Saflık, Risk almaktan korkma, Dağınıklık]
+    readings:
+      general:
+        upright:
+          keynote: Yeni bir sayfa açılıyor
+          summary: Önünüzde taze bir başlangıç olabilir. Her şeyi bilmeden yola çıkmaktan çekinmeyin; merakınız ve açıklığınız size yol gösterecektir.
+        reversed:
+          keynote: Atlamadan önce bakın
+          summary: Heyecanla aceleci bir karar vermek ya da korkudan hiç adım atmamak arasında sıkışmış olabilirsiniz. Riskleri tartıp sonra hafif adımlarla ilerlemek iyi gelebilir.
+      love:
+        upright:
+          keynote: Hafif ve heyecanlı bir başlangıç
+          summary: Aşkta yeni bir sayfa ya da beklenmedik bir karşılaşma gündemde olabilir. İlişkinize oyunculuk ve kendiliğindenlik katmak, sizi de karşınızdakini de rahatlatır.
+        reversed:
+          keynote: Bağlanmaktan kaçış
+          summary: Biriniz ilişkinin sorumluluğundan kaçıyor ya da işi fazla hafife alıyor olabilir. Özgürlük isteği ile yakınlık ihtiyacı arasında dürüst bir konuşma iyi gelebilir.
+      career:
+        upright:
+          keynote: Yeni bir yola çıkış
+          summary: Yeni bir iş, alan değişikliği ya da cesur bir proje için uygun bir dönem olabilir. Deneyiminiz az da olsa öğrenmeye açık olmanız en büyük avantajınızdır.
+        reversed:
+          keynote: Plansız adımlara dikkat
+          summary: Hazırlık yapmadan büyük bir değişikliğe atlamak ya da fırsatı korkuyla kaçırmak gündemde olabilir. Hayalinizi küçük, denenebilir adımlara bölmek işinizi kolaylaştırır.
+
+  major-01:
+    keynote: Niyeti eyleme dönüştürmek
+    summary: Büyücü, elinizdeki araçları bilinçle kullanarak bir fikri gerçeğe dönüştürme gücünü anlatır. İhtiyacınız olan her şey aslında önünüzde duruyor.
+    body: |
+      ## Kartta ne görülür
+      Bir figür, önünde masa, bir elindeki asayı göğe kaldırmış, diğer eliyle yeri gösteriyor. Masada dört takımın sembolleri duruyor: asa, kupa, kılıç ve tılsım. Başının üstünde sonsuzluk işareti, çevresinde güller ve zambaklar var. Yukarıdan alınanı aşağıya, düşünceyi maddeye taşıyan bir köprü gibidir.
+
+      ## Düz geldiğinde
+      Büyücü, beceri, odak ve irade kartıdır. Bir işi başlatmak, kendinizi ifade etmek, ikna etmek ya da yaratıcı bir fikri hayata geçirmek için uygun bir dönemi düşündürür. Kart, dağınık kaynaklarınızı bir araya getirip tek bir hedefe yöneltmenizi önerir.
+
+      ## Ters geldiğinde
+      Ters Büyücü, kullanılmayan bir yeteneği, dağılan dikkati ya da kendinize güvensizliği gösterebilir. Bazen de sözlerin eylemlerden büyük olduğu, gerçeğin süslendiği durumlara işaret eder. Niyetinizi sadeleştirip dürüstçe ilerlemek iyi gelir.
+    seo_description: Büyücü kartının anlamı. İrade, beceri ve yaratma gücü. Düz ve ters Büyücü kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [İrade, Beceri, Odak, Yaratıcılık, Kaynakları kullanma]
+    reversed_keywords: [Dağınıklık, Kullanılmayan yetenek, Manipülasyon, Özgüven eksikliği]
+    readings:
+      general:
+        upright:
+          keynote: Gerekli her şey elinizde
+          summary: Bir fikri hayata geçirmek için güçlü bir dönemdesiniz. Niyetinizi netleştirip becerilerinizi tek bir hedefe yönelttiğinizde sonuç almanız kolaylaşabilir.
+        reversed:
+          keynote: Enerji dağılıyor
+          summary: Çok şeye birden yetişmeye çalışırken asıl hedefi gözden kaçırıyor olabilirsiniz. Kendinize ve yeteneklerinize güvenip bir işe odaklanmak iyi gelir.
+      love:
+        upright:
+          keynote: Çekim ve açık iletişim
+          summary: İlgi duyduğunuz kişiye kendinizi ifade etmek için uygun bir dönem olabilir. Sözlerinizle ve davranışlarınızla ilişkinin yönünü belirleme gücü sizde.
+        reversed:
+          keynote: Sözler ve gerçekler
+          summary: İlişkide söylenenle yapılan arasında bir fark olabilir. Etkileyici sözler yerine tutarlı davranışlara bakmak, sizin de dürüstçe ifade etmeniz önemli.
+      career:
+        upright:
+          keynote: Becerilerinizi sergileme zamanı
+          summary: Yeni bir proje başlatmak, bir sunum yapmak ya da kendinizi göstermek için güçlü bir kart. Bildiklerinizi yaratıcı biçimde birleştirmek size kapı açabilir.
+        reversed:
+          keynote: Potansiyeliniz bekliyor
+          summary: Yeteneklerinizi tam kullanmadığınızı ya da enerjinizi çok yöne dağıttığınızı hissedebilirsiniz. Abartılı vaatlerden uzak durup somut bir hedef belirlemek işinizi kolaylaştırır.
+
+  major-02:
+    keynote: İç sesin sessiz bilgisi
+    summary: Azize, sezginin ve sessizlikte duyulan iç bilginin kartıdır. Cevap dışarıda değil, içinizde ve sabırla dinlemeyi bekliyor.
+    body: |
+      ## Kartta ne görülür
+      Mavi giysili bir kadın, biri siyah biri beyaz iki sütunun arasında oturuyor. Arkasında narlarla süslü bir perde, kucağında yarı açık bir parşömen, ayaklarının dibinde hilal var. Perde, bilinenle bilinmeyen arasındaki sınırı simgeler; kadın bu eşiğin bekçisidir.
+
+      ## Düz geldiğinde
+      Azize, hemen harekete geçmek yerine durup içinizi dinlemeyi önerir. Rüyalar, önseziler ve ince işaretler bu dönemde önem kazanabilir. Her şeyin henüz açığa çıkmadığını, bazı bilgilerin zamanı gelince ortaya çıkacağını hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Azize, sezginizi bastırdığınızı ya da iç sesinizi başkalarının görüşleriyle susturduğunuzu düşündürebilir. Saklanan bilgiler, söylenmeyen sözler ya da kendinizden uzaklaşma hissi gündemde olabilir. Kendinize sessiz bir alan açmak iyi gelir.
+    seo_description: Azize kartının anlamı. Sezgi, iç bilgi ve sır. Düz ve ters Azize kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Sezgi, İç bilgi, Sır, Sabır, Sessizlik]
+    reversed_keywords: [Sezgiyi bastırma, Saklanan bilgi, Kopukluk, Yüzeysellik]
+    readings:
+      general:
+        upright:
+          keynote: İçinizi dinleyin
+          summary: Bu dönemde sezgileriniz mantığınız kadar değerli olabilir. Acele etmeden gözlemlemek ve iç sesinize kulak vermek size doğru yolu gösterebilir.
+        reversed:
+          keynote: Bastırılan bir önsezi
+          summary: İçinizden gelen bir uyarıyı görmezden geliyor olabilirsiniz. Gürültüden uzak bir an yaratıp neyi bildiğinizi kendinize sormak iyi gelir.
+      love:
+        upright:
+          keynote: Derin ve sessiz bir bağ
+          summary: İlişkide sözlerden çok hislerin konuştuğu bir dönem olabilir. Karşınızdakinin anlatmadıklarını sezebilirsiniz; acele etmeden yakınlaşmak bu bağı güçlendirir.
+        reversed:
+          keynote: Söylenmeyenler
+          summary: İlişkide gizli kalan duygular ya da açıkça konuşulmayan konular olabilir. Önce kendi hislerinizi netleştirip sonra nazikçe dile getirmek iyi gelir.
+      career:
+        upright:
+          keynote: Gözlem ve sabır
+          summary: İş hayatında hemen harekete geçmek yerine durumu gözlemlemek size avantaj sağlayabilir. Henüz bilinmeyen bilgiler var; sezgileriniz doğru zamanı gösterecektir.
+        reversed:
+          keynote: Eksik bilgiyle karar vermeyin
+          summary: Önemli bir bilginin gözden kaçtığı ya da saklandığı bir durum olabilir. Kararlarınızı netleştirmeden önce sorular sormak ve içgüdünüze kulak vermek iyi olur.
+
+  major-03:
+    keynote: Bereket, şefkat ve yaratıcılık
+    summary: İmparatoriçe, büyüten ve besleyen enerjinin kartıdır. Ektiğiniz tohumların filizlendiği, hayatın bolluğunu ve güzelliğini hissettiğiniz bir dönemi anlatır.
+    body: |
+      ## Kartta ne görülür
+      Yıldızlardan bir taç takmış bir kadın, olgun başakların ve ağaçların arasında yumuşak minderlere yaslanmış oturuyor. Yanındaki kalkanın üzerinde Venüs sembolü var, arkasından bir dere akıyor. Doğanın cömertliği ve sakin bir bolluk her yere yayılmış.
+
+      ## Düz geldiğinde
+      İmparatoriçe, yaratıcılığın, bakım vermenin ve keyif almanın kartıdır. Bir projenin büyümesi, evle ve yuvayla ilgili güzel gelişmeler, bedeninize ve duygularınıza özen göstermek gündemde olabilir. Kart, kendinize de başkalarına gösterdiğiniz şefkati göstermenizi önerir.
+
+      ## Ters geldiğinde
+      Ters İmparatoriçe, yaratıcı bir tıkanıklığı, kendini ihmal etmeyi ya da başkalarına fazla yüklenip boğmayı gösterebilir. Verdiğiniz ile aldığınız arasındaki dengeyi gözden geçirmek, kendinize dinlenme ve keyif alanı açmak iyi gelir.
+    seo_description: İmparatoriçe kartının anlamı. Bereket, yaratıcılık ve şefkat. Düz ve ters İmparatoriçe kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Bereket, Yaratıcılık, Şefkat, Doğa, Keyif]
+    reversed_keywords: [Yaratıcı tıkanıklık, Kendini ihmal, Aşırı koruma, Bağımlılık]
+    readings:
+      general:
+        upright:
+          keynote: Emeğiniz filizleniyor
+          summary: Bolluk ve büyüme enerjisi güçlü. Yaratıcı işlere, sevdiklerinize ve kendinize özen göstermek bu dönemi daha da verimli hâle getirebilir.
+        reversed:
+          keynote: Kendinizi de besleyin
+          summary: Başkalarına çok şey verirken kendinizi ihmal etmiş olabilirsiniz. Dinlenmek, doğada vakit geçirmek ya da sevdiğiniz bir şeyle uğraşmak enerjinizi yeniler.
+      love:
+        upright:
+          keynote: Sıcak ve besleyici bir ilişki
+          summary: Sevgi, şefkat ve yakınlık güçleniyor. İlişkinize özen göstermek, birlikte keyifli anlar yaratmak bağınızı derinleştirebilir.
+        reversed:
+          keynote: Boğan ya da eksik ilgi
+          summary: İlişkide birinin fazla kontrol ettiği ya da ilginin dengesiz dağıldığı bir durum olabilir. Sevgiyi gösterirken karşınızdakine de nefes alanı bırakmak iyi gelir.
+      career:
+        upright:
+          keynote: Verimli ve yaratıcı bir dönem
+          summary: Projelerinizin büyüdüğü, yaratıcılığınızın karşılık bulduğu bir dönem olabilir. Ekip içinde destekleyici bir rol üstlenmek de size değer kazandırır.
+        reversed:
+          keynote: Tıkanan yaratıcılık
+          summary: İşlerin yavaşladığını ya da ilhamın azaldığını hissedebilirsiniz. Kendinize zaman tanımak ve işi zorlamak yerine dinlenmek yaratıcılığınızı geri getirebilir.
+
+  major-04:
+    keynote: Düzen, yapı ve sorumluluk
+    summary: İmparator, sağlam temeller kurmanın ve hayatınızın sorumluluğunu üstlenmenin kartıdır. Kurallar, planlar ve kararlılık bu dönemde size güç verir.
+    body: |
+      ## Kartta ne görülür
+      Uzun sakallı bir hükümdar, koç başlarıyla süslü taş bir tahtta oturuyor. Bir elinde küre, diğerinde asa tutuyor; kırmızı giysisinin altından zırhı görünüyor. Arkasındaki çıplak, sert dağlar, onun düzeni zorlu koşullarda bile kurabildiğini anlatır.
+
+      ## Düz geldiğinde
+      İmparator, liderlik, disiplin ve istikrar kartıdır. Bir plan yapmak, sınırlar koymak, işleri düzene sokmak ya da bir konuda inisiyatif almak gündemde olabilir. Bazen de hayatınızdaki koruyucu ve otoriter bir figürü temsil eder.
+
+      ## Ters geldiğinde
+      Ters İmparator, düzenin katılığa, liderliğin kontrol takıntısına dönüştüğünü gösterebilir. Ya da tam tersine, disiplin ve yapı eksikliği nedeniyle işlerin dağıldığını düşündürür. Esneklik ile sorumluluk arasında bir orta yol bulmak iyi gelir.
+    seo_description: İmparator kartının anlamı. Düzen, otorite ve istikrar. Düz ve ters İmparator kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Düzen, Liderlik, İstikrar, Disiplin, Koruma]
+    reversed_keywords: [Katılık, Kontrol, Otorite çatışması, Disiplinsizlik]
+    readings:
+      general:
+        upright:
+          keynote: Sağlam bir temel kurun
+          summary: Hayatınızda düzen ve yapı kurmak için güçlü bir dönem. Net hedefler koymak ve sorumluluk almak, istediğiniz istikrarı getirebilir.
+        reversed:
+          keynote: Katılık ya da dağınıklık
+          summary: Ya her şeyi kontrol etmeye çalışıyor ya da düzeni tamamen bırakmış olabilirsiniz. Kurallarınızı gözden geçirip gerçekten işe yarayanları tutmak iyi gelir.
+      love:
+        upright:
+          keynote: Güven veren bir bağ
+          summary: İlişkide istikrar, sadakat ve koruyuculuk öne çıkıyor. Ortak planlar yapmak ve sorumluluk paylaşmak bağınızı sağlamlaştırabilir.
+        reversed:
+          keynote: Kontrol ve güç dengesi
+          summary: İlişkide birinin fazla baskın olduğu ya da kararların tek taraflı alındığı bir durum olabilir. Eşit bir ortaklık için güç dengesini konuşmak iyi gelir.
+      career:
+        upright:
+          keynote: Liderlik ve plan
+          summary: İş hayatında sorumluluk almak, bir ekibi yönetmek ya da uzun vadeli bir plan kurmak için uygun bir dönem. Disiplinli çalışmanız takdir görebilir.
+        reversed:
+          keynote: Otoriteyle sürtüşme
+          summary: Bir yöneticiyle ya da katı kurallarla sorun yaşıyor olabilirsiniz. Kendi düzeninizi kurarken esnek kalmak ve iletişimi açık tutmak işinizi kolaylaştırır.
+
+  major-05:
+    keynote: Gelenek, öğreti ve ortak değerler
+    summary: Aziz, bir geleneğin, bir öğretinin ya da bir topluluğun bilgeliğini anlatır. Öğrenmek, bir rehbere başvurmak ve ortak değerlere bağlanmak öne çıkar.
+    body: |
+      ## Kartta ne görülür
+      Üçlü taç takmış bir din adamı, iki sütun arasındaki tahtında oturuyor. Bir elini kutsama işaretiyle kaldırmış, ayaklarının dibinde iki çapraz anahtar duruyor. Önünde iki kişi diz çökmüş, ondan bir öğreti alıyor.
+
+      ## Düz geldiğinde
+      Aziz, eğitimi, kurumları, gelenekleri ve bir ustadan öğrenmeyi temsil eder. Bir okula başlamak, bir sisteme katılmak, deneyimli birinden tavsiye almak ya da ortak değerler etrafında bir araya gelmek gündemde olabilir. Kanıtlanmış yolları izlemek bu dönemde size güven verebilir.
+
+      ## Ters geldiğinde
+      Ters Aziz, kurallara ve kalıplara sorgulayıcı bir bakışı gösterir. Size dar gelen bir gelenekten ya da bir otoriteden uzaklaşma, kendi yolunuzu arama isteği olabilir. Sorgulamak değerlidir; yalnızca her şeyi körü körüne reddetmemek iyi olur.
+    seo_description: Aziz kartının anlamı. Gelenek, öğreti ve rehberlik. Düz ve ters Aziz kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Gelenek, Eğitim, Rehberlik, Kurumlar, Ortak değerler]
+    reversed_keywords: [Kalıpları sorgulama, Kendi yolu, Dogmatizm, Başkaldırı]
+    readings:
+      general:
+        upright:
+          keynote: Bir rehberden öğrenin
+          summary: Deneyimli birinden tavsiye almak ya da kanıtlanmış bir yöntemi izlemek size yol gösterebilir. Öğrenmeye ve bir topluluğa katılmaya açık bir dönem.
+        reversed:
+          keynote: Kendi yolunuzu arıyorsunuz
+          summary: Size dayatılan kurallar artık dar gelebilir. Neyin gerçekten size uyduğunu sorgulamak iyi; ama eski bilgilerin değerli yanlarını atmamaya özen gösterin.
+      love:
+        upright:
+          keynote: Ortak değerler ve bağlılık
+          summary: İlişkide aynı değerleri paylaşmak, aile ve gelenekler önem kazanıyor. Birlikte bir gelecek kurma ya da ilişkiyi resmileştirme konuşmaları gündeme gelebilir.
+        reversed:
+          keynote: Kalıpların dışında bir ilişki
+          summary: Toplumun ya da ailenin beklentileri ilişkinize baskı yapıyor olabilir. Sizin için neyin doğru olduğunu birlikte konuşup kendi kurallarınızı koymak iyi gelir.
+      career:
+        upright:
+          keynote: Eğitim ve kurumsal yol
+          summary: Bir eğitim almak, sertifika edinmek ya da bir kurumda ilerlemek için uygun bir dönem. Bir akıl hocasının desteği işinizi kolaylaştırabilir.
+        reversed:
+          keynote: Kuralların dışına çıkmak
+          summary: Kurumsal yapı ya da katı prosedürler sizi sıkıyor olabilir. Yenilikçi fikirlerinizi dile getirirken mevcut düzenle köprü kurmak daha etkili olur.
+
+  major-06:
+    keynote: Sevgi ve değerlerle yapılan seçim
+    summary: Âşıklar, derin bir bağı ve kalbinizle aklınızın aynı yönü gösterdiği bir seçimi anlatır. Kart yalnızca aşk değil, değerlerinizle uyumlu yaşamakla da ilgilidir.
+    body: |
+      ## Kartta ne görülür
+      Bir kadın ve bir erkek, bir meleğin altında karşı karşıya duruyor. Kadının arkasında meyve veren bir ağaç ve ona dolanan bir yılan, erkeğin arkasında alevlerden yapraklı bir ağaç var. İkisinin arasında yükselen dağ, bu birlikteliğin bir yolculuk ve bir seçim olduğunu hatırlatır.
+
+      ## Düz geldiğinde
+      Âşıklar, sevgi, uyum ve bütünleşme kartıdır. Güçlü bir romantik bağ, bir ortaklık ya da kalbinizin sesine göre vereceğiniz önemli bir karar gündemde olabilir. Kart, seçimlerinizi gerçekten değer verdiğiniz şeylere göre yapmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Âşıklar, uyumsuzluğu, değerlerle çelişen seçimleri ya da kararsızlığı gösterebilir. İlişkide ya da kendi içinizde iki yön arasında bölünmüş hissedebilirsiniz. Neye gerçekten değer verdiğinizi netleştirmek yol gösterir.
+    seo_description: Âşıklar kartının anlamı. Sevgi, uyum ve değerlere dayalı seçim. Düz ve ters Âşıklar kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Sevgi, Uyum, Birliktelik, Seçim, Değerler]
+    reversed_keywords: [Uyumsuzluk, Kararsızlık, Çelişen değerler, Dengesizlik]
+    readings:
+      general:
+        upright:
+          keynote: Kalbinizle seçin
+          summary: Önemli bir seçim önünüzde olabilir. Hem mantığınızı hem kalbinizi dinleyip değerlerinizle uyumlu yolu seçtiğinizde iç huzurunuz artar.
+        reversed:
+          keynote: İç çatışma
+          summary: İki yön arasında bölünmüş hissedebilirsiniz. Başkalarının beklentileri yerine sizin için gerçekten önemli olanı hatırlamak kararınızı kolaylaştırır.
+      love:
+        upright:
+          keynote: Derin bir bağ
+          summary: Aşkta güçlü bir çekim ve ruhsal bir uyum öne çıkıyor. İlişkinizde daha derin bir bağlılığa ya da önemli bir karara doğru ilerliyor olabilirsiniz.
+        reversed:
+          keynote: Uyum arayışı
+          summary: İlişkide değerler ya da beklentiler arasında bir uyumsuzluk hissedilebilir. Neyin sizi bir arada tuttuğunu ve neyin ayırdığını açıkça konuşmak iyi gelir.
+      career:
+        upright:
+          keynote: Değerlerinize uyan bir yol
+          summary: İş hayatında önemli bir seçim ya da uyumlu bir ortaklık gündemde olabilir. İnandığınız bir işe yönelmek size hem huzur hem motivasyon getirebilir.
+        reversed:
+          keynote: Değerlerle çelişen bir iş
+          summary: Yaptığınız iş ile değer verdiğiniz şeyler arasında bir çatışma hissedebilirsiniz. Bu gerilimi görmezden gelmek yerine küçük adımlarla uyumu artırmanın yollarını arayın.
+
+  major-07:
+    keynote: İradeyle kazanılan ilerleme
+    summary: Savaş Arabası, kararlılıkla zıt güçleri dengeleyip tek bir yöne ilerlemenin kartıdır. Hedefinize odaklandığınızda engelleri aşabilirsiniz.
+    body: |
+      ## Kartta ne görülür
+      Zırhlı bir savaşçı, yıldızlı bir gölgeliğin altında arabasında dimdik duruyor. Arabayı biri siyah biri beyaz iki sfenks çekiyor, ama dizgin yok; savaşçı onları iradesiyle yönlendiriyor. Arkasında bıraktığı şehir, yola çıkmak için güvenli alanından ayrıldığını anlatır.
+
+      ## Düz geldiğinde
+      Savaş Arabası, kararlılık, öz disiplin ve zafer kartıdır. Bir hedefe doğru hızla ilerlemek, zorlukları iradeyle aşmak ya da bir yolculuğa çıkmak gündemde olabilir. Kart, içinizdeki çelişen istekleri tek bir amaç etrafında toplamanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Savaş Arabası, yön kaybını, dağılan enerjiyi ya da kontrolü elden kaçırma hissini gösterebilir. Zorla ilerlemeye çalışmak yerine durup rotanızı yeniden belirlemek iyi gelir.
+    seo_description: Savaş Arabası kartının anlamı. Kararlılık, irade ve zafer. Düz ve ters Savaş Arabası kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Kararlılık, İrade, Zafer, Odak, Yolculuk]
+    reversed_keywords: [Yön kaybı, Dağılma, Kontrolsüzlük, Engeller]
+    readings:
+      general:
+        upright:
+          keynote: Hedefe doğru ilerleyin
+          summary: Kararlılığınız sizi ileri taşıyabilir. Dikkatinizi dağıtan şeyleri bir kenara bırakıp tek bir hedefe odaklandığınızda başarı yakın olabilir.
+        reversed:
+          keynote: Rotayı yeniden belirleyin
+          summary: Çok yöne birden çekiliyor ya da kontrolü kaybettiğinizi hissediyor olabilirsiniz. Kısa bir mola verip asıl hedefinizi hatırlamak yönünüzü bulmanızı sağlar.
+      love:
+        upright:
+          keynote: Birlikte ilerlemek
+          summary: İlişkide ortak bir hedef etrafında birleşmek ve engelleri birlikte aşmak öne çıkıyor. Ne istediğinizi bilmek ilişkiyi ileriye taşıyabilir.
+        reversed:
+          keynote: Farklı yönlere çekilmek
+          summary: Siz ve karşınızdaki farklı hedeflere doğru çekiliyor olabilirsiniz. Kimin neyi istediğini açıkça konuşmak ilişkide ortak bir rota bulmanızı sağlar.
+      career:
+        upright:
+          keynote: Başarıya giden yol
+          summary: İş hayatında kararlı adımlarla ilerlemek için güçlü bir dönem. Rekabetçi bir ortamda bile odaklanmanız sizi öne çıkarabilir.
+        reversed:
+          keynote: Zorla değil, akıllıca
+          summary: İşlerin istediğiniz hızda ilerlemediğini hissedebilirsiniz. Engellerle güç savaşı vermek yerine stratejinizi gözden geçirmek daha verimli olur.
+
+  major-08:
+    keynote: Şefkatle gelen güç
+    summary: Güç, kaba kuvvetin değil sabrın, cesaretin ve şefkatin kartıdır. İçinizdeki vahşi duyguları bastırmadan, nazikçe yönlendirme becerisini anlatır.
+    body: |
+      ## Kartta ne görülür
+      Beyazlar içinde bir kadın, bir aslanın çenesini yumuşak bir dokunuşla kapatıyor. Aslan direnmiyor, ona boyun eğmiş görünüyor. Kadının başının üstünde sonsuzluk işareti, belinde çiçeklerden bir kuşak var.
+
+      ## Düz geldiğinde
+      Güç, iç cesaretin ve öz denetimin kartıdır. Zor bir durumu sabır ve sakinlikle yönetmek, korkularınızla yüzleşmek ya da başkalarına şefkatle yaklaşmak gündemde olabilir. Gerçek gücün sesinizi yükseltmekte değil, dengenizi korumakta olduğunu hatırlatır.
+
+      ## Ters geldiğinde
+      Ters Güç, özgüven eksikliğini, kontrol edilemeyen duyguları ya da kendinizden şüphe etmeyi gösterebilir. Kendinize karşı da şefkatli olmak, küçük cesaret adımlarıyla güveninizi yeniden kurmak iyi gelir.
+    seo_description: Güç kartının anlamı. İç güç, cesaret ve şefkat. Düz ve ters Güç kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [İç güç, Cesaret, Sabır, Şefkat, Öz denetim]
+    reversed_keywords: [Özgüven eksikliği, Şüphe, Kontrolsüz duygular, Güçsüzlük hissi]
+    readings:
+      general:
+        upright:
+          keynote: Sakin bir cesaret
+          summary: Zorluklarla başa çıkacak güç içinizde var. Sabırlı ve şefkatli bir tutum, bu dönemde zorlamaktan çok daha etkili olabilir.
+        reversed:
+          keynote: Kendinize güvenin
+          summary: Kendinizden şüphe ettiğiniz ya da duygularınızın sizi yönettiği bir dönem olabilir. Kendinize nazik davranmak ve küçük adımlarla güveninizi büyütmek iyi gelir.
+      love:
+        upright:
+          keynote: Sabırlı ve güçlü bir sevgi
+          summary: İlişkide anlayış, sabır ve şefkat öne çıkıyor. Zor anlarda sakin kalmanız ilişkinize güven ve derinlik katabilir.
+        reversed:
+          keynote: Duygusal dalgalanmalar
+          summary: Kıskançlık, öfke ya da güvensizlik ilişkiyi zorluyor olabilir. Önce kendi duygularınızı anlamak, sonra sakin bir dille paylaşmak iyi gelir.
+      career:
+        upright:
+          keynote: Kararlı ve sakin
+          summary: İş hayatında zor bir durumu sabır ve özgüvenle yönetebilirsiniz. İnsanları baskıyla değil, ikna ve anlayışla etkilemek size kazandırır.
+        reversed:
+          keynote: Kendinizi küçümsemeyin
+          summary: Yeteneklerinizden şüphe ettiğiniz ya da stresin sizi zorladığı bir dönem olabilir. Güçlü yanlarınızı hatırlamak ve gerektiğinde destek istemek iyi gelir.
+
+  major-09:
+    keynote: İçe dönüş ve bilgelik arayışı
+    summary: Ermiş, kalabalıktan çekilip kendi iç ışığınızla yolu aydınlatmanın kartıdır. Yalnızlık burada bir kaçış değil, anlam aramak için seçilmiş bir sessizliktir.
+    body: |
+      ## Kartta ne görülür
+      Gri cüppeli yaşlı bir adam, karlı bir tepenin üstünde tek başına duruyor. Bir elinde içinde altı köşeli bir yıldız parlayan fener, diğerinde bir asa tutuyor. Feneri, hem kendi yolunu hem de arkasından gelenlerin yolunu aydınlatmak için kaldırmış.
+
+      ## Düz geldiğinde
+      Ermiş, iç gözlem, yalnızlık ve bilgelik kartıdır. Bir süre kendinizle baş başa kalmak, hayatınızın anlamı üzerine düşünmek ya da bir rehberden derin bir bilgi almak gündemde olabilir. Cevaplar dışarıdaki gürültüde değil, sessizlikte bulunabilir.
+
+      ## Ters geldiğinde
+      Ters Ermiş, içe dönüşün yalnızlaşmaya dönüştüğünü, insanlardan fazla uzaklaştığınızı gösterebilir. Ya da tam tersine, kendinizle yüzleşmekten kaçmak için kendinizi meşgul tuttuğunuzu düşündürür. Dengeyi bulmak için sevdiklerinizle bağı korumak iyi gelir.
+    seo_description: Ermiş kartının anlamı. İçe dönüş, yalnızlık ve bilgelik. Düz ve ters Ermiş kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [İç gözlem, Yalnızlık, Bilgelik, Anlam arayışı, Rehberlik]
+    reversed_keywords: [Yalnızlaşma, İçe kapanma, Kaçış, Tavsiyeye kapalılık]
+    readings:
+      general:
+        upright:
+          keynote: Kendinize zaman ayırın
+          summary: Bir süre geri çekilip düşünmek size iyi gelebilir. Sessiz bir alanda kendi iç sesinizi dinlediğinizde aradığınız cevaba yaklaşabilirsiniz.
+        reversed:
+          keynote: Fazla uzaklaşmayın
+          summary: Kendinizi insanlardan fazla soyutlamış olabilirsiniz. İç gözlem değerlidir; ama güvendiğiniz birine açılmak da yükünüzü hafifletebilir.
+      love:
+        upright:
+          keynote: Kendini tanıma zamanı
+          summary: Aşkta bir süre kendinize dönmek, gerçekten ne istediğinizi anlamak öne çıkıyor. İlişkideyseniz, birbirinize kişisel alan tanımak bağınızı derinleştirebilir.
+        reversed:
+          keynote: Duvarları indirmek
+          summary: Yakınlıktan kaçmak ya da kendinizi kapatmak ilişkiyi zorluyor olabilir. Hislerinizi küçük de olsa paylaşmak karşınızdakine bir kapı açar.
+      career:
+        upright:
+          keynote: Derinleşme ve uzmanlık
+          summary: İş hayatında tek başınıza odaklanarak çalışmak, bir konuda derinleşmek için uygun bir dönem. Kariyerinizin anlamını sorgulamak da yeni bir yön gösterebilir.
+        reversed:
+          keynote: Ekipten kopmayın
+          summary: Fazla yalnız çalışmak ya da geri bildirime kapalı olmak işinizi zorlaştırabilir. Fikirlerinizi paylaşmak ve destek almak size yeni bir bakış kazandırır.
+
+  major-10:
+    keynote: Dönen çark, değişen talih
+    summary: Kader Çarkı, hayatın döngülerini ve beklenmedik dönüm noktalarını anlatır. Hiçbir şey olduğu gibi kalmaz; değişime uyum sağlamak bu kartın temel dersidir.
+    body: |
+      ## Kartta ne görülür
+      Gökyüzünde, üzerinde harfler ve semboller yazılı büyük bir çark dönüyor. Tepesinde kılıçlı bir sfenks oturuyor, bir yanından yılan iniyor, diğer yanından çakal başlı bir figür yükseliyor. Dört köşede bulutların üstünde kitap okuyan kanatlı varlıklar var: değişimin ortasında sabit kalan bilgelik.
+
+      ## Düz geldiğinde
+      Kader Çarkı, şansın döndüğünü, yeni bir dönemin başladığını gösterir. Beklenmedik fırsatlar, sürpriz gelişmeler ya da hayatınızda bir dönüm noktası gündemde olabilir. Kart, akışa güvenip fırsatları yakalamaya hazır olmanızı önerir.
+
+      ## Ters geldiğinde
+      Ters Kader Çarkı, değişime direnmeyi, işlerin bir süre istediğiniz gibi gitmemesini ya da aynı döngüleri tekrar yaşamayı gösterebilir. Kontrol edemediğiniz şeyleri bırakıp kontrol edebileceklerinize odaklanmak iyi gelir.
+    seo_description: Kader Çarkı kartının anlamı. Döngüler, şans ve dönüm noktaları. Düz ve ters Kader Çarkı kartının genel, aşk ve kariyer yorumları.
+    upright_keywords: [Döngü, Şans, Dönüm noktası, Değişim, Fırsat]
+    reversed_keywords: [Değişime direnç, Aksilik, Tekrarlanan döngü, Kontrol dışı etkiler]
+    readings:
+      general:
+        upright:
+          keynote: Çark sizin için dönüyor
+          summary: Hayatınızda olumlu bir değişim ya da beklenmedik bir fırsat belirebilir. Akışa açık olmak ve fırsatı fark ettiğinizde harekete geçmek iyi gelir.
+        reversed:
+          keynote: Değişime direnmeyin
+          summary: İşlerin bir süredir istediğiniz gibi gitmediğini hissedebilirsiniz. Bu dönem de geçecek; kontrol edebildiğiniz küçük şeylere odaklanmak size güç verir.
+      love:
+        upright:
+          keynote: Kaderin dokunuşu
+          summary: Aşkta beklenmedik bir karşılaşma ya da ilişkinizde yeni bir dönem başlayabilir. Değişime açık olmak ilişkinize taze bir enerji getirebilir.
+        reversed:
+          keynote: Tekrarlanan kalıplar
+          summary: İlişkilerde aynı sorunları tekrar tekrar yaşıyor olabilirsiniz. Bu döngünün size ne öğrettiğini fark etmek onu kırmanın ilk adımıdır.
+      career:
+        upright:
+          keynote: Yeni bir dönem başlıyor
+          summary: İş hayatında beklenmedik bir fırsat ya da olumlu bir değişim kapıda olabilir. Esnek ve hazırlıklı olmak bu dönemden en iyi şekilde yararlanmanızı sağlar.
+        reversed:
+          keynote: Durgun bir dönem
+          summary: İş hayatında işlerin yavaşladığı ya da dış etkenlerin planlarınızı bozduğu bir dönem olabilir. Sabırlı olmak ve bir sonraki fırsata hazırlanmak iyi gelir.

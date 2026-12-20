@@ -11,7 +11,14 @@ from django.urls import reverse
 from cosmocritica.core.registry import registry
 from cosmocritica.kb.models import KBStatus
 from cosmocritica.modules.tarot import kb_keys as K
-from cosmocritica.modules.tarot.kb_content import coverage, seed_content
+from cosmocritica.modules.tarot.kb_content import (
+    CARD_YAML_FIELDS,
+    TEXT_YAML_FIELDS,
+    coverage,
+    load_data,
+    seed_content,
+    validate,
+)
 from cosmocritica.modules.tarot.kb_structure import sync_structure
 from cosmocritica.modules.tarot.models import TarotCard, TarotText
 
@@ -168,6 +175,23 @@ def test_coverage_counts_written_entries(data_dir):
     assert result["spread"] == (1, 4)
     assert result["position"] == (1, 19)
     assert result["pattern"] == (1, 18)
+
+
+def test_shipped_texts_are_valid_and_cover_the_major_arcana():
+    data = load_data()
+    assert data.errors == []
+    for key, values in data.cards.items():
+        assert validate(key, values, set(K.card_keys()), CARD_YAML_FIELDS) == []
+        assert values["body"].count("## ") == 3, key
+    for key, values in data.texts.items():
+        assert validate(key, values, set(K.text_keys()), TEXT_YAML_FIELDS) == []
+    majors = [key for key in K.card_keys() if key.startswith("major-")]
+    assert set(majors) <= set(data.cards)
+    expected = {k for k in K.text_keys() if not k.startswith("reading:") or k.split(":")[1] in majors}
+    assert expected <= set(data.texts)
+    result = coverage()
+    for kind in ("spread", "position", "pattern"):
+        assert result[kind][0] == result[kind][1]
 
 
 def test_seed_command_runs(data_dir, capsys):
