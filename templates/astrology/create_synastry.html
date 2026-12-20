@@ -1,13 +1,17 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 {% block title %}{{ chart_kind.title }} · {% translate "Astroloji" %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="container-page flex flex-col gap-6 py-10">
-  <header class="flex max-w-3xl flex-col gap-2">
-    <p class="eyebrow">{% translate "Astroloji" %}</p>
-    <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
-    <p class="text-muted">{{ chart_kind.description }}</p>
-  </header>
+<section class="container-page page-hero page-hero--compact" aria-labelledby="page-title">
+  <div class="page-hero__copy">
+    <a class="back-link" href="{% url 'astrology:index' %}">{% icon "arrow" %}{% translate "Astroloji" %}</a>
+    <p class="eyebrow">{% translate "İki kişi" %}</p>
+    <h1 id="page-title" class="display-md">{{ chart_kind.title }}</h1>
+    <p class="lead">{{ chart_kind.description }}</p>
+  </div>
+  <div class="page-hero__art">{% include "partials/illus/twin_moons.html" %}</div>
+</section>
+<section class="container-page">
   {% include "charts/partials/group_form.html" with member_swatch="swatch-wheel-" %}
 </section>
 {% endblock %}

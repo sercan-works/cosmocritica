@@ -1,0 +1,10 @@
+{% load ui %}{% comment %}One ModuleTool as a kind-card (module index and the "new chart" chooser).{% endcomment %}{% with url=tool.url %}{% if url %}
+<li>
+  <a class="card kind-card" href="{{ url }}" data-tool="{{ tool.key }}">
+    <span class="kind-card__top">{% icon tool.icon "kind-card__icon" %}</span>
+    <strong class="kind-card__title">{{ tool.title }}</strong>
+    <span class="kind-card__text">{{ tool.description }}</span>
+    <span class="kind-card__cta link-arrow">{{ tool.cta }}{% icon "arrow" %}</span>
+  </a>
+</li>
+{% endif %}{% endwith %}

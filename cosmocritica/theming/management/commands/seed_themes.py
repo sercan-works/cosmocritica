@@ -1,4 +1,4 @@
-"""Create the three preset themes (idempotent) and activate the default if none is active."""
+"""Create the preset themes (idempotent) and activate the default if none is active."""
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -8,7 +8,7 @@ from cosmocritica.theming.tokens import DEFAULT_PRESET, PRESETS
 
 
 class Command(BaseCommand):
-    help = "Seed preset site themes (Kozmik Altın, Mor Nebula, Mistik Kâğıt)."
+    help = "Seed preset site themes (Ay Işığı, Kozmik Altın, Mor Nebula, Mistik Kâğıt)."
 
     @transaction.atomic
     def handle(self, *args, **options):

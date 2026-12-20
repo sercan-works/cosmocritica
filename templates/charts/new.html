@@ -1,25 +1,37 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static ui %}
 {% block title %}{% translate "Yeni harita" %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="container-page flex flex-col gap-8 py-10">
-  <h1 class="text-3xl sm:text-4xl">{% translate "Yeni harita oluştur" %}</h1>
+<section class="container-page page-hero page-hero--compact" aria-labelledby="page-title">
+  <div class="page-hero__copy">
+    <p class="eyebrow">{% translate "Yeni harita" %}</p>
+    <h1 id="page-title" class="display-md">{% translate "Yeni harita oluştur" %}</h1>
+    <p class="lead">{% translate "Ne öğrenmek istediğini seç; doğum bilgilerini bir kez girmen yeter, sonraki haritalarda yeniden kullanabilirsin." %}</p>
+  </div>
+  <div class="page-hero__art hidden max-w-[22rem] lg:block" aria-hidden="true">
+    <img src="{% static 'img/illus/moon-full-b.webp' %}" alt="" width="640" height="640" decoding="async">
+  </div>
+</section>
+<div class="container-page flex flex-col gap-14">
   {% for module in modules %}
-  <section class="chart-chooser__module" aria-labelledby="mod-{{ module.slug }}">
-    <h2 class="text-2xl" id="mod-{{ module.slug }}">{{ module.name }}</h2>
-    <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <section class="chart-chooser__module flex flex-col gap-6" aria-labelledby="mod-{{ module.slug }}">
+    <div class="section-head"><h2 id="mod-{{ module.slug }}">{{ module.name }}</h2></div>
+    <ul class="kind-grid{% if module.chart_kinds|length > 3 %} lg:grid-cols-4{% endif %}">
       {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
       <li>
-        <a class="card flex h-full flex-col gap-2 transition-colors hover:border-primary" href="{{ url }}">
-          <strong>{{ kind.title }}</strong>
-          <span class="text-sm text-muted">{{ kind.description }}</span>
+        <a class="card kind-card" href="{{ url }}">
+          <span class="kind-card__top">{% icon kind.icon "kind-card__icon" %}</span>
+          <strong class="kind-card__title">{{ kind.title }}</strong>
+          <span class="kind-card__text">{{ kind.description }}</span>
+          <span class="kind-card__cta link-arrow">{% translate "Başla" %}{% icon "arrow" %}</span>
         </a>
       </li>
       {% endif %}{% endwith %}{% endfor %}
+      {% for tool in module.tools %}{% include "charts/partials/tool_card.html" %}{% endfor %}
     </ul>
   </section>
   {% empty %}
   <p>{% translate "Şu anda harita oluşturma kapalı." %}</p>
   {% endfor %}
-</section>
+</div>
 {% endblock %}

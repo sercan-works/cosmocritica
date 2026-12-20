@@ -1,0 +1,92 @@
+/* Private AI assistant (/asistan/). Colours come from theme tokens only. */
+@layer components {
+  .assistant-layout {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-10;
+  }
+  .assistant-side {
+    @apply flex flex-col gap-3 self-start text-sm md:sticky md:top-6;
+  }
+  .assistant-list {
+    @apply flex max-h-48 flex-col gap-0.5 overflow-y-auto md:max-h-[60vh];
+  }
+  .assistant-list a {
+    @apply block truncate rounded-theme px-3 py-2 transition-colors hover:bg-surface-2;
+  }
+  .assistant-list a[aria-current="page"] {
+    @apply bg-surface-2 font-semibold text-primary;
+  }
+  .assistant-main {
+    @apply flex min-w-0 flex-col gap-5;
+  }
+  .assistant-log {
+    @apply flex flex-col gap-8;
+  }
+  .assistant-intro ul {
+    @apply mt-3 flex list-disc flex-col gap-1 pl-5 text-sm text-muted;
+  }
+  .assistant-turn {
+    @apply flex flex-col gap-3;
+  }
+  .assistant-prompt {
+    @apply max-w-[85%] self-end rounded-theme bg-surface-2 px-4 py-3 whitespace-pre-wrap;
+  }
+  .assistant-answer {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+  .assistant-text {
+    @apply max-w-none;
+  }
+  .assistant-text > :first-child {
+    @apply mt-0;
+  }
+  .assistant-text > :last-child {
+    @apply mb-0;
+  }
+  .assistant-live {
+    @apply whitespace-pre-wrap;
+  }
+  .assistant-live.is-streaming::after {
+    content: "▍";
+    @apply ml-0.5 animate-pulse text-muted;
+  }
+  .assistant-tool {
+    @apply inline-flex items-center gap-2 self-start rounded-full border border-border px-3 py-1 text-xs text-muted;
+  }
+  .assistant-tool::before {
+    content: "";
+    @apply size-1.5 rounded-full bg-success;
+  }
+  .assistant-tool.is-running::before {
+    @apply animate-pulse bg-warning;
+  }
+  .assistant-tool.is-failed::before {
+    @apply bg-danger;
+  }
+  .assistant-note {
+    @apply text-sm text-muted italic;
+  }
+  .assistant-form {
+    @apply flex flex-col gap-3 md:sticky md:bottom-4;
+  }
+  .assistant-form textarea {
+    @apply min-h-24 resize-y;
+  }
+  .assistant-form__options {
+    @apply flex flex-col gap-3 sm:flex-row sm:items-start;
+  }
+  .assistant-focus {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-sm;
+  }
+  .assistant-focus a {
+    @apply font-medium underline underline-offset-4;
+  }
+  .assistant-form__choice {
+    @apply sm:w-48 sm:shrink-0;
+  }
+  .assistant-form__note {
+    @apply sm:self-end sm:pb-2;
+  }
+  .assistant-form__actions {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+}

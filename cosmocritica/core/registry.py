@@ -46,12 +46,32 @@ class ChartKind:
 
 
 @dataclass(frozen=True)
+class ModuleTool:
+    """A page a module offers next to its chart kinds that creates no chart itself
+    (e.g. finding a rising sign from memories). Shown after the kinds, with its own call to action."""
+
+    key: str
+    title: str
+    description: str
+    url_name: str
+    cta: str
+    icon: str = ""
+
+    def url(self) -> str | None:
+        try:
+            return reverse(self.url_name)
+        except NoReverseMatch:
+            return None
+
+
+@dataclass(frozen=True)
 class ModuleDescriptor:
     slug: str
     name: str
     description: str
     index_url_name: str
     chart_kinds: tuple[ChartKind, ...] = ()
+    tools: tuple[ModuleTool, ...] = ()
     icon: str = ""
     order: int = 100
     # Dotted path to ``view(request, chart) -> HttpResponse`` for this module's charts.
@@ -78,6 +98,7 @@ class ModuleDescriptor:
     # Dotted path to ``preview(person) -> safe HTML``: this module's view of a person on the
     # admin's person page (e.g. a mini bodygraph). Empty string if there is nothing to show.
     person_preview: str = ""
+    # Free-form hooks. ``home_promo``: a template the home page includes as a promo band.
     extra: dict = field(default_factory=dict)
 
     def index_url(self) -> str | None:

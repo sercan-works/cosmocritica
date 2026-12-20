@@ -7,6 +7,7 @@
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
   <meta name="csrf-token" content="{{ csrf_token }}">
   <meta name="color-scheme" content="{{ theme.color_scheme }}">
+  <link rel="icon" href="{% static 'img/brand/favicon.svg' %}" type="image/svg+xml">
   {% block meta %}{% endblock %}
   <link rel="stylesheet" href="{% static 'dist/app.css' %}">
   <link rel="stylesheet" href="{% firstof theme_css_url theme.css_url %}">
@@ -14,6 +15,7 @@
   {% block head %}{% endblock %}
 </head>
 <body class="{{ theme.body_class }} font-sans text-text {% block body_class %}{% endblock %}">
+  {% include "partials/icons.html" %}
   <a class="skip-link" href="#main">{% translate "İçeriğe geç" %}</a>
   {% block body %}
   {% include "partials/header.html" %}

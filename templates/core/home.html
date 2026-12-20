@@ -1,27 +1,55 @@
 {% extends "base.html" %}
-{% load i18n %}
-{% block title %}{{ SITE_NAME }} · {% translate "Human Design, astroloji ve daha fazlası" %}{% endblock %}
-{% block meta %}<meta name="description" content="{% translate 'Doğum bilgilerinle Human Design haritanı saniyeler içinde çıkar: tip, strateji, otorite, profil, aşk uyumu ve aile pentası.' %}">{% endblock %}
+{% load i18n static ui %}
+{% block title %}{{ SITE_NAME }} · {% translate "Doğum haritası, Human Design ve tarot" %}{% endblock %}
+{% block meta %}<meta name="description" content="{% translate 'Doğum bilgilerinle doğum haritanı, Human Design bodygraph’ını ve tarot açılımlarını saniyeler içinde çıkar; sade ve anlaşılır Türkçe yorumlarla.' %}">{% endblock %}
 {% block content %}
-{% if hero_template %}
-{% include hero_template %}
-{% else %}
-<section class="container-page py-16"><h1 class="text-4xl">{{ SITE_NAME }}</h1></section>
-{% endif %}
-{% for module in nav_modules %}{% if module.chart_kinds %}
-<section class="container-page flex flex-col gap-6 py-10" aria-labelledby="kinds-{{ module.slug }}">
-  <h2 id="kinds-{{ module.slug }}" class="text-2xl sm:text-3xl">{% blocktranslate with name=module.name %}{{ name }} ile neler yapabilirsin?{% endblocktranslate %}</h2>
-  <ul class="grid gap-4 md:grid-cols-3">
-    {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
+<section class="container-page hero-ed" aria-labelledby="home-title">
+  <div class="hero-ed__copy">
+    <p class="eyebrow">{% translate "Astroloji" %} · <span lang="en">Human Design</span> · {% translate "Tarot" %}</p>
+    <h1 id="home-title" class="display"><span class="hero-ed__line">{% translate "Kendinizi farklı bir" %}</span><br><span class="hero-ed__line">{% translate "bakış açısıyla tanıyın." %}</span></h1>
+    <p class="lead">{% translate "Doğum haritası, Human Design ve tarot: doğum bilgilerinizle saniyeler içinde, sade ve anlaşılır bir dille." %}</p>
+    <div class="hero-ed__actions">
+      <a class="btn btn-primary" href="{% url 'charts:new' %}">{% translate "Haritamı oluştur" %}{% icon "arrow" %}</a>
+      <a class="link-arrow" href="#kesfet">{% translate "Neler var?" %}{% icon "arrow" %}</a>
+    </div>
+    <nav class="shortcuts" aria-label="{% translate 'Kısayollar' %}">
+      {% for module in nav_modules %}{% with url=module.index_url %}{% if url %}
+      <a href="{{ url }}"><span class="shortcuts__ring">{% icon module.icon %}</span>{{ module.name }}</a>
+      {% endif %}{% endwith %}{% endfor %}
+    </nav>
+  </div>
+  <div class="hero-ed__art">
+    {% if theme.color_scheme == "light" %}
+    {# Licensed artwork; its white ground melts into light themes (multiply). Dark themes get the line-art moon. #}
+    <img class="hero-portrait" src="{% static 'img/illus/hero-portrait.webp' %}" alt="{% translate 'Ay ve takımyıldızlarla iç içe geçmiş, gri tonlu bir kadın profili' %}" width="996" height="960" fetchpriority="high" decoding="async">
+    {% else %}
+    {% include "partials/illus/hero.html" %}
+    {% endif %}
+    <p class="hero-ed__tagline" aria-hidden="true"><span>{% translate "Doğduğun an" %}</span><span>{% translate "Şimdiki gök" %}</span><span>{% translate "Senin yolun" %}</span></p>
+  </div>
+</section>
+
+<section id="kesfet" class="container-page flex scroll-mt-24 flex-col gap-8 pt-6" aria-labelledby="discover-title">
+  <div class="section-head"><h2 id="discover-title">{% translate "Ne keşfetmek istersin?" %}</h2></div>
+  <ul class="kind-grid kind-grid--five">
+    {% for module in nav_modules %}{% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
     <li>
-      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ url }}">
-        <strong class="font-display text-xl">{{ kind.title }}</strong>
-        <span class="text-sm text-muted">{{ kind.description }}</span>
-        <span class="mt-auto text-sm text-primary">{% translate "Başla →" %}</span>
+      <a class="card kind-card" href="{{ url }}">
+        <span class="kind-card__top">{% icon kind.icon "kind-card__icon" %}<span class="kind-card__badge">{{ module.name }}</span></span>
+        <strong class="kind-card__title">{{ kind.title }}</strong>
+        <span class="kind-card__text">{{ kind.description }}</span>
+        <span class="kind-card__cta link-arrow">{% translate "Başla" %}{% icon "arrow" %}</span>
       </a>
     </li>
-    {% endif %}{% endwith %}{% endfor %}
+    {% endif %}{% endwith %}{% endfor %}{% endfor %}
   </ul>
 </section>
+
+{% if hero_template %}
+<div class="hero-band">{% include hero_template %}</div>
+{% endif %}
+
+{% for module in nav_modules %}{% if module.extra.home_promo %}
+<section class="container-page mt-20">{% include module.extra.home_promo %}</section>
 {% endif %}{% endfor %}
 {% endblock %}

@@ -34,6 +34,11 @@ SEED = {
         "Tarot açılımımın yorumlanması için kartlarımın ve sorumun yurt dışındaki yapay zekâ "
         "hizmet sağlayıcısına aktarılmasına rıza veriyorum.",
     ),
+    DocumentKind.AI_RECTIFY: (
+        "Yükselen Bulucu Yapay Zekâ Açık Rıza Metni",
+        "Doğum hikâyemin ve sonucun özetinin, yükselen bulucuda Claude ile işlenmek üzere yurt dışındaki "
+        "yapay zekâ hizmet sağlayıcısına aktarılmasına rıza veriyorum.",
+    ),
 }
 
 

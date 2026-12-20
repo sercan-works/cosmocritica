@@ -23,6 +23,7 @@ from cosmocritica.legal.models import DocumentKind
 from cosmocritica.legal.services import current_document
 
 from .. import presenters, services
+from ..bodygraph.demo import personal_state
 from ..forms import CompositeFormSet, GroupChartForm, PentaFormSet, PersonalChartForm
 
 TEMPLATES = {
@@ -124,7 +125,8 @@ def personal(request):
     kind = services.PERSONAL
     people = saved_people(request)
     form = PersonalChartForm(request.POST or None, people=people)
-    context = _page_context(kind, form=form)
+    # sample_bodygraph: a fixed sample drawn as line art beside the form.
+    context = _page_context(kind, form=form, sample_bodygraph=personal_state())
     if request.method != "POST":
         return render(request, TEMPLATES[kind], context)
     if not form.is_valid():

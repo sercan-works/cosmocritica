@@ -19,7 +19,7 @@
   .swatch-m5 { background: var(--cc-hd-member-5); }
 
   .choice {
-    @apply inline-flex cursor-pointer items-center gap-2 rounded-theme border border-border bg-bg-elevated px-3 py-2 text-sm transition-colors hover:border-primary;
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-[1.25rem] border border-text/15 bg-bg-elevated px-4 py-2 text-sm transition-colors hover:border-text/40;
   }
   .choice:has(input:checked) {
     @apply border-primary bg-surface-2;
@@ -121,11 +121,15 @@
 /* Home-page hero */
 @layer components {
   .hero-title {
-    font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+    font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
     line-height: 1.08;
   }
   .hero-lead {
-    @apply max-w-xl text-lg text-muted;
+    @apply max-w-xl text-base text-muted sm:text-lg;
+  }
+  /* On the home page the live chart is a band below the editorial hero. */
+  .hero-band {
+    @apply mt-20 border-y border-border bg-surface;
   }
   .hero-figure {
     @apply relative mx-auto flex w-full flex-col gap-4;

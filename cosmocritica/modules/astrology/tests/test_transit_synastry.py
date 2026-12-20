@@ -85,14 +85,15 @@ def test_forms_render(client, db, url):
 # --- transits --------------------------------------------------------------------------
 
 
-def test_transit_entry_creates_a_natal_chart_and_opens_its_transit_view(client, cities):
+def test_transit_entry_creates_a_natal_chart_and_opens_its_calendar(client, cities):
     response = client.post(TRANSIT, single_post(cities["izmir"]))
     assert response.status_code == 302
     chart = Chart.objects.get()
     assert (chart.module, chart.kind) == ("astrology", "natal")
-    assert response["Location"] == chart.get_absolute_url() + "?transit="
+    assert response["Location"] == chart.get_absolute_url() + "?takvim="
+    assert "data-calendar-grid" in client.get(response["Location"]).content.decode()
 
-    page = client.get(response["Location"])
+    page = client.get(chart.get_absolute_url() + "?transit=")
     assert page.status_code == 200
     html = page.content.decode()
     assert "wheel--bi" in html
@@ -107,7 +108,7 @@ def test_transit_entry_reuses_the_owners_natal_chart(client, cities):
     client.post(NATAL, single_post(cities["izmir"]))
     response = client.post(TRANSIT, single_post(cities["izmir"]))
     assert Chart.objects.count() == 1
-    assert response["Location"] == Chart.objects.get().get_absolute_url() + "?transit="
+    assert response["Location"] == Chart.objects.get().get_absolute_url() + "?takvim="
 
 
 def test_transit_entry_for_a_saved_person(client, cities):

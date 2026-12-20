@@ -1,0 +1,102 @@
+# Günlük transitler: gökteki Ay. Ay bir burçta iki buçuk gün kalır ve günün duygusal havasını verir;
+# doğum haritanıza yaptığı açılar birkaç saat sürer. Yalnızca Güneş'inize, Ay'ınıza ve yükseleninize
+# kavuşumu (blend) ve karşıtlığı (hard) okunur. Cosmo Critica için özgün Türkçe metin.
+status: review
+transits:
+  pairs:
+    moon-sun:
+      blend:
+        keynote: Kişisel küçük bir yeni ay
+        summary: Duygularınızla iradeniz aynı noktada buluşuyor; içiniz tazelenmiş gibi. Kendinize küçük bir niyet koymak ya da yeni bir şeye başlamak için güzel birkaç saat.
+      hard:
+        keynote: Kişisel küçük bir dolunay
+        summary: İstedikleriniz ile hissettikleriniz karşı karşıya geliyor; duygular yükselip görünür olabilir. Bir konuyu tamamlamak ya da dengeyi bulmak için içinizi dinleyin.
+    moon-moon:
+      blend:
+        keynote: Duygusal dönüş noktası
+        summary: Ay doğduğunuz andaki yerine geliyor; ihtiyaçlarınızı her zamankinden net hissediyorsunuz. Kendinize bakım, sevdiğiniz yemek ya da ev sıcaklığı bugün çok iyi gelir.
+      hard:
+        keynote: İhtiyaçlar ve başkaları
+        summary: Kendi duygusal ihtiyaçlarınız ile çevrenizin talepleri çekişebilir; hassasiyet artar. Hayır demekten çekinmeyin, birkaç saat kendinize ayırın.
+    moon-asc:
+      blend:
+        keynote: Duygularınız yüzünüzde
+        summary: Hisleriniz dışarıdan kolayca okunuyor; sezgileriniz ve tepkileriniz canlı. Kendinizi nasıl hissettiğinize göre plan yapın, bedeninizi dinleyin.
+      hard:
+        keynote: Başkalarının ruh hali
+        summary: Yakınlarınızın duyguları sizi daha çok etkileyebilir; ilişkiler gündemi belirler. Empati kurun ama kendi duygularınızı karşınızdakinin yükü altında kaybetmeyin.
+  moon_signs:
+    aries:
+      keynote: Hızlı, cesur ve sabırsız bir gün
+      summary: Ay Koç’tayken duygular çabuk parlar, harekete geçmek kolaylaşır. Bir işe başlamak ya da spor için enerjik bir gün; acele kararlara ve öfkeye dikkat edin.
+    taurus:
+      keynote: Huzur ve keyif arayan bir gün
+      summary: Ay Boğa’dayken yavaşlamak, güzel yemekler ve konfor iyi gelir. Para, bahçe, bedensel bakım ve kalıcı işler için uygun; değişime direnç artabilir.
+    gemini:
+      keynote: Meraklı, konuşkan ve hareketli
+      summary: Ay İkizler’deyken zihin hızlanır; sohbetler, mesajlar ve küçük işler çoğalır. Öğrenmek ve iletişim için verimli; dağınıklığa karşı liste yapın.
+    cancer:
+      keynote: Ev, aile ve duygusal yakınlık
+      summary: Ay Yengeç’teyken hassasiyet ve şefkat artar; eve ve sevdiklere çekiliriz. Yemek yapmak, aileyle vakit ve kendinize bakım için ideal bir gün.
+    leo:
+      keynote: Sıcak, cömert ve ilgi isteyen
+      summary: Ay Aslan’dayken kendimizi ifade etmek, eğlenmek ve takdir görmek isteriz. Yaratıcı işler, çocuklarla oyun ve romantik planlar için canlı bir gün.
+    virgo:
+      keynote: Düzen ve ayrıntı günü
+      summary: Ay Başak’tayken pratiklik ve titizlik öne çıkar. Temizlik, planlama, sağlık ve yarım kalmış işler için verimli; kendinizi aşırı eleştirmeyin.
+    libra:
+      keynote: Uyum ve ilişkiler günü
+      summary: Ay Terazi’deyken nezaket, güzellik ve birliktelik ararız. Buluşmalar, uzlaşmalar ve estetik işler için güzel; kararsızlık artabilir.
+    scorpio:
+      keynote: Derin ve yoğun duygular
+      summary: Ay Akrep’teyken hisler derinleşir, sezgiler keskinleşir. Araştırmak, arınmak ve samimi konuşmalar için güçlü; kıskançlık ve kuşkuya dikkat edin.
+    sagittarius:
+      keynote: İyimser ve özgür bir hava
+      summary: Ay Yay’dayken ufuk açmak, gezmek ve öğrenmek isteriz. Seyahat, felsefe ve açık hava için güzel; aşırı iyimserliğe karşı dengeli olun.
+    capricorn:
+      keynote: Ciddi ve hedef odaklı
+      summary: Ay Oğlak’tayken duygular kontrollü, sorumluluk duygusu yüksektir. Planlama, iş ve uzun vadeli kararlar için verimli; kendinize mola vermeyi unutmayın.
+    aquarius:
+      keynote: Bağımsız ve yenilikçi bir gün
+      summary: Ay Kova’dayken arkadaşlar, gruplar ve yeni fikirler öne çıkar. Sosyal etkinlikler ve farklı denemeler için uygun; duygusal mesafe artabilir.
+    pisces:
+      keynote: Sezgisel ve rüya gibi
+      summary: Ay Balık’tayken hassasiyet, empati ve hayal gücü artar. Sanat, müzik, meditasyon ve dinlenme için ideal; sınırlarınızı koruyun ve fazla yüklenmeyin.
+  houses:
+    moon:
+      1:
+        keynote: Duygularınız ön planda
+        summary: Ay birinci evinizden geçerken nasıl hissettiğiniz her şeyi renklendirir. Kendinize öncelik verin, bedeninizin ve ruh halinizin sinyallerini dinleyin.
+      2:
+        keynote: Güvende hissetme ihtiyacı
+        summary: Para, eşyalar ve konfor duygusal olarak önem kazanıyor. Bütçenize göz atın, sizi besleyen küçük keyiflere yer açın.
+      3:
+        keynote: Konuşmak iyi gelir
+        summary: Kardeşler, komşular, mesajlar ve kısa yollar gündemde. Bir sohbet, telefon ya da yazı duygularınızı rahatlatır.
+      4:
+        keynote: Yuvaya dönüş
+        summary: Eve, aileye ve iç dünyanıza çekilmek istiyorsunuz. Evde dinlenmek, ailenizle vakit geçirmek ya da geçmişi düşünmek için uygun.
+      5:
+        keynote: Neşe ve yaratıcılık
+        summary: İçinizden eğlenmek, oynamak ve kendinizi ifade etmek geliyor. Hobiler, romantizm ve çocuklarla vakit için keyifli bir dönem.
+      6:
+        keynote: Günlük düzen ve beden
+        summary: İşler, rutinler ve sağlık duygusal olarak önem kazanıyor. Düzen kurmak, sağlıklı beslenmek ve yarım işleri bitirmek iyi gelir.
+      7:
+        keynote: Yakınlık ve ilişkiler
+        summary: Eşiniz ya da yakın ortaklarınızla duygusal alışveriş artıyor. Birlikte vakit geçirmek ve karşınızdakinin ihtiyaçlarını dinlemek için uygun.
+      8:
+        keynote: Derin duygular ve paylaşım
+        summary: Mahremiyet, güven ve ortak konular gündemde; duygular yoğunlaşabilir. İçinizdekileri güvendiğiniz biriyle paylaşın ya da yalnız kalıp dinlenin.
+      9:
+        keynote: Ufuk açan bir ruh hali
+        summary: Uzaklara gitmek, öğrenmek ve anlam aramak istiyorsunuz. Bir kitap, bir sohbet ya da kısa bir kaçamak iyi gelir.
+      10:
+        keynote: İşte duygusal görünürlük
+        summary: Kariyeriniz ve toplumdaki yeriniz duygularınızı etkiliyor; insanlar sizi daha çok fark ediyor. İşte profesyonel kalın, emeğinizin takdirini isteyin.
+      11:
+        keynote: Dostlarla iç içe
+        summary: Arkadaşlar, gruplar ve ortak hayaller sizi besliyor. Bir buluşma ya da bir topluluk etkinliği ruhunuzu tazeler.
+      12:
+        keynote: İçe çekilme zamanı
+        summary: Enerjiniz düşebilir, yalnız kalma ve dinlenme ihtiyacı artar. Uyku, meditasyon ve sessizlik bu dönemin en iyi ilacıdır.

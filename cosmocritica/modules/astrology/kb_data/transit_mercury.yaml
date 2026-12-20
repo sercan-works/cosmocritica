@@ -1,0 +1,126 @@
+# Günlük transitler: gökteki Merkür doğum haritanızdaki noktalara. Merkür bir açıda bir iki gün
+# kalır (geri hareketinde daha uzun); düşünceleri, konuşmaları, haberleri ve planları hareketlendirir.
+# Cosmo Critica için özgün Türkçe metin.
+status: review
+transits:
+  pairs:
+    mercury-sun:
+      blend:
+        keynote: Kendinizi anlatma zamanı
+        summary: Zihniniz kim olduğunuza ve ne istediğinize odaklanıyor; kendinizi ifade etmek kolaylaşıyor. Bir planı paylaşmak, görüşme yapmak ya da önemli bir mesaj yazmak için uygun.
+      soft:
+        keynote: Fikirleriniz kabul görüyor
+        summary: Düşündüğünüzle söylediğiniz aynı çizgide; insanlar sizi kolayca anlıyor. Bir anlaşma, sunum ya da ikna gerektiren bir konuşma için iyi bir gün.
+      hard:
+        keynote: Tartışmaya açık bir zihin
+        summary: Söylediklerinize itiraz gelebilir ya da kendi düşüncelerinizle çelişebilirsiniz. Haklı çıkmaya çalışmak yerine dinleyin; kararları bir gün sonraya bırakmak işinize yarar.
+    mercury-moon:
+      blend:
+        keynote: Duygularınızı kelimelere dökün
+        summary: Hisleriniz düşüncelerinize karışıyor; içinizi konuşarak ya da yazarak rahatlatmak kolay. Ailenizle bir sohbet ya da günlük tutmak iyi gelir.
+      soft:
+        keynote: Sıcak ve anlayışlı sohbetler
+        summary: Yakınlarınızla anlaşmak kolay, sözleriniz yumuşak ve içten. Ev işleri, aile planları ve gönül alan bir mesaj için uygun bir gün.
+      hard:
+        keynote: Akıl ile duygu çatışıyor
+        summary: Mantığınız bir şey söylerken kalbiniz başka bir şey isteyebilir; sözler kolay kırabilir. Duygusal konuları konuşmadan önce sakinleşin, yanlış anlaşılmalara açık olun.
+    mercury-mercury:
+      blend:
+        keynote: Zihinsel yeni bir döngü
+        summary: Merkür doğduğunuz andaki yerine dönüyor; düşünme biçiminiz tazeleniyor. Yeni fikirler, notlar ve planlar için verimli bir zaman; aklınıza gelenleri yazın.
+      soft:
+        keynote: Hızlı ve berrak düşünce
+        summary: Öğrenmek, yazmak ve konuşmak kolaylaşıyor; zihniniz pratik çözümler buluyor. Yazışmaları toparlamak ya da yeni bir bilgi edinmek için ideal.
+      hard:
+        keynote: Dağınık düşünceler
+        summary: Zihniniz aynı anda pek çok şeye yetişmeye çalışıyor; dikkat dağınıklığı ve yanlış anlaşılmalar artabilir. Listeler yapın, önemli işleri sırayla halledin.
+    mercury-venus:
+      blend:
+        keynote: Tatlı sözler, güzel fikirler
+        summary: Sözleriniz yumuşak ve çekici; gönül alan konuşmalar kolaylaşıyor. Bir iltifat, bir davet ya da estetik bir iş için güzel bir gün.
+      soft:
+        keynote: Uzlaşma ve nezaket
+        summary: Anlaşmazlıkları tatlıya bağlamak, ilişkileri konuşmak ve sosyal planlar yapmak kolay. Alışveriş ya da para konusunda dengeli kararlar verebilirsiniz.
+      hard:
+        keynote: Söylenmeyenler ve kırgınlıklar
+        summary: Hoş görünmek için gerçek düşüncenizi saklayabilir ya da bir sözü yanlış yorumlayabilirsiniz. Nazik ama açık olun; harcamalarda kendinizi aceleye getirmeyin.
+    mercury-mars:
+      blend:
+        keynote: Keskin ve hızlı bir zihin
+        summary: Düşünceleriniz hızlanıyor, sözünüz doğrudan; kararlar çabuk alınıyor. Zor bir konuyu açmak ya da bir işi hızla bitirmek için güçlü, yalnızca sert çıkışlara dikkat edin.
+      soft:
+        keynote: Cesur ve ikna edici sözler
+        summary: Fikirlerinizi enerjiyle savunuyor, hızlı çözümler buluyorsunuz. Müzakere, sunum ya da bir projeyi başlatmak için uygun bir gün.
+      hard:
+        keynote: Tartışma ve aceleci sözler
+        summary: Sabırsızlık sözlerinize yansıyabilir; küçük konular büyük tartışmalara dönebilir. Önemli mesajları sakinken yazın, trafikte ve işlerde acele etmeyin.
+    mercury-jupiter:
+      blend:
+        keynote: Büyük fikirler, iyi haberler
+        summary: Zihniniz geniş düşünüyor, iyimser haberler ya da fırsatlar gelebilir. Öğrenmek, yazmak, seyahat planlamak ya da bir fikri büyütmek için ideal.
+      soft:
+        keynote: Öğrenme ve paylaşma
+        summary: Bilgi kolayca akıyor; öğretmek, danışmak ve anlamak keyifli. Bir kursa yazılmak ya da önemli bir görüşme yapmak için uygun bir gün.
+      hard:
+        keynote: Ayrıntıları atlamayın
+        summary: Büyük resme bakarken küçük ama önemli ayrıntılar gözden kaçabilir; fazla söz verebilirsiniz. Belgeleri dikkatle okuyun, vaatlerinizi ölçülü tutun.
+    mercury-saturn:
+      blend:
+        keynote: Ciddi ve odaklı düşünce
+        summary: Zihniniz planlara, sorumluluklara ve gerçeklere yöneliyor; düşünceler ağırlaşabilir. Ayrıntılı işler, resmi yazışmalar ve uzun vadeli planlar için verimli.
+      soft:
+        keynote: Planlı ve güvenilir kararlar
+        summary: Düşüncelerinizi düzenlemek ve sağlam kararlar almak kolay. Sözleşme, bütçe ya da dikkat gerektiren bir iş için uygun bir gün.
+      hard:
+        keynote: Endişe ve engellenmiş iletişim
+        summary: Kaygılı düşünceler, gecikmeler ya da eleştiriler moralinizi bozabilir. Kendinize karşı sert olmayın; işleri küçük adımlara bölün ve sabırlı olun.
+    mercury-uranus:
+      blend:
+        keynote: Ani fikirler ve sürpriz haberler
+        summary: Zihniniz parlak ve özgün; beklenmedik bir haber ya da fikir gündeminizi değiştirebilir. İlhamlarınızı not edin ama her fikri anında uygulamayın.
+      soft:
+        keynote: Yaratıcı çözümler
+        summary: Farklı düşünmek ve yenilikçi yollar bulmak kolay. Teknoloji, yeni bir uygulama ya da sıra dışı bir fikir için güzel bir gün.
+      hard:
+        keynote: Sinirli ve dağınık bir zihin
+        summary: Planlar son anda değişebilir, gerginlik sözlerinize yansıyabilir. Esnek olun, aceleyle bir şey söylemeden önce durup düşünün.
+    mercury-neptune:
+      blend:
+        keynote: Sezgisel ve hayalci düşünce
+        summary: Zihniniz şiirsel ve duyarlı; ama ayrıntılar ve gerçekler bulanıklaşabilir. Yaratıcı işler için ilham verici, önemli imzalar için uygun olmayan bir gün.
+      soft:
+        keynote: İlhamlı sözler
+        summary: Hayal gücünüz ve empatiniz sözlerinize yansıyor. Yazmak, müzik dinlemek ya da birine şefkatle kulak vermek için güzel bir gün.
+      hard:
+        keynote: Yanlış anlamalara dikkat
+        summary: Bilgiler eksik ya da yanıltıcı olabilir; dalgınlık ve unutkanlık artabilir. Önemli ayrıntıları yazılı teyit edin, belirsiz sözlere güvenmeyin.
+    mercury-pluto:
+      blend:
+        keynote: Derinlere inen bir zihin
+        summary: Sorgulayıcı ve araştırmacı bir ruh halindesiniz; yüzeyin altını görmek istiyorsunuz. Araştırma, derin bir konuşma ya da bir sırrı çözmek için güçlü bir gün.
+      soft:
+        keynote: Etkili ve ikna edici sözler
+        summary: Sözleriniz ağırlık taşıyor, insanları etkileyebiliyorsunuz. Bir sorunun kökünü bulmak ya da önemli bir müzakere için uygun.
+      hard:
+        keynote: Saplantılı düşünceler
+        summary: Bir konuya fazla takılabilir ya da sözlerle güç mücadelesine girebilirsiniz. Kontrol etme isteğini fark edin; bazı konuşmaları zamana bırakın.
+    mercury-asc:
+      blend:
+        keynote: Konuşkan ve iletişime açık
+        summary: Kendinizi anlatmak ve insanlarla bağ kurmak kolay; telefonunuz ve mesajlarınız hareketli. Görüşmeler, tanışmalar ve kısa yolculuklar için uygun.
+      soft:
+        keynote: Rahat ve esprili
+        summary: Çevrenizle hafif ve keyifli bir iletişim kuruyorsunuz. Bir başvuru, görüşme ya da kendinizi tanıtmak için güzel bir gün.
+      hard:
+        keynote: Yanlış anlaşılmaya açık
+        summary: Söyledikleriniz farklı yorumlanabilir; birebir ilişkilerde fikir ayrılıkları çıkabilir. Açık ve sakin konuşun, karşınızdakinin ne demek istediğini sorun.
+    mercury-mc:
+      blend:
+        keynote: İşte iletişim öne çıkıyor
+        summary: Kariyerle ilgili görüşmeler, yazışmalar ve planlar hareketleniyor. Bir sunum, iş başvurusu ya da hedeflerinizi konuşmak için uygun bir gün.
+      soft:
+        keynote: Planlarınız netleşiyor
+        summary: İş ve özel hayatınız arasında zihinsel bir denge var; hedeflerinizi rahatça düşünebiliyorsunuz. Kariyer planı yapmak ya da bir yöneticiyle konuşmak için uygun.
+      hard:
+        keynote: İş ve ev arasında bölünen zihin
+        summary: İş gündemi ile ev meseleleri aklınızı aynı anda meşgul edebilir; iletişim aksaklıkları olabilir. Önemli e-postaları kontrol edin, öncelik listesi yapın.

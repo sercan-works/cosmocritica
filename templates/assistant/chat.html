@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if conversation %}{{ conversation }} · {% endif %}{% translate "AI asistan" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body %}
+{% include "partials/header.html" %}
+<main id="main" class="flex-1">
+  <div class="container-page assistant-layout py-6 sm:py-8">
+    <aside class="assistant-side" aria-label="{% translate 'Sohbetler' %}">
+      <a class="btn btn-primary btn-sm w-full justify-center" href="{% url 'assistant:index' %}">{% translate "Yeni sohbet" %}</a>
+      <ul class="assistant-list">
+        {% for item in conversations %}
+        <li><a href="{{ item.get_absolute_url }}"{% if item == conversation %} aria-current="page"{% endif %}>{{ item }}</a></li>
+        {% empty %}
+        <li class="px-3 text-sm text-muted">{% translate "Henüz sohbet yok." %}</li>
+        {% endfor %}
+      </ul>
+      <p class="help px-3">{% blocktranslate %}Bugün {{ used_today }} / {{ daily_messages }} mesaj{% endblocktranslate %}</p>
+    </aside>
+
+    <section class="assistant-main" data-assistant>
+      <header class="flex flex-wrap items-end justify-between gap-3">
+        <div class="flex min-w-0 flex-col gap-1">
+          <p class="eyebrow">{% translate "AI asistan · Human Design ve astroloji" %}</p>
+          <h1 class="truncate text-2xl sm:text-3xl" data-assistant-title>{% if conversation %}{{ conversation }}{% else %}{% translate "Yeni sohbet" %}{% endif %}</h1>
+          <p class="help" data-assistant-meta{% if not conversation %} hidden{% endif %}>{% if conversation %}{{ model_label }} · {{ conversation.get_depth_display }}{% endif %}</p>
+        </div>
+        {% if conversation %}
+        <form method="post" action="{% url 'assistant:delete' conversation.public_id %}">
+          {% csrf_token %}
+          <button class="btn btn-ghost btn-sm" type="submit">{% translate "Sohbeti sil" %}</button>
+        </form>
+        {% endif %}
+      </header>
+
+      {% include "partials/messages.html" with messages_class="" %}
+
+      <div class="assistant-log" data-assistant-log>
+        {% for turn in turns %}
+        {% include "assistant/partials/turn.html" %}
+        {% empty %}
+        <div class="card assistant-intro" data-assistant-intro>
+          <p>{% translate "Kayıtlı kişilerinizin ya da sohbete yazdığınız doğum bilgilerinin Human Design ve astroloji haritalarını sitenin kendi hesaplarıyla inceleyip yorumlar. Örnekler:" %}</p>
+          <ul>
+            <li>{% translate "Ayşe'nin Human Design tipini, otoritesini ve tanımlı merkezlerini yorumla." %}</li>
+            <li>{% translate "12 Mayıs 1990, 14:30, İzmir doğumlu birinin doğum haritasındaki öne çıkan açılar neler?" %}</li>
+            <li>{% translate "Bu ay benim için hangi transitler önemli?" %}</li>
+            <li>{% translate "Ayşe ile Can'ın sinastrisini ve HD kompozitini karşılaştır." %}</li>
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if not configured %}
+      <p class="notice notice--warning" role="note">{% translate "Asistan kapalı: sunucuda ANTHROPIC_API_KEY ayarlı değil ya da COSMO_ASSISTANT_ENABLED kapalı." %}</p>
+      {% elif cap_reached %}
+      <p class="notice notice--warning" role="note">{% translate "Bugünkü mesaj sınırına ulaştınız. Yarın devam edebilirsiniz." %}</p>
+      {% else %}
+      <form method="post" action="{{ send_url }}" class="assistant-form card" data-assistant-form>
+        {% csrf_token %}
+        {% if focus and not conversation %}
+        <p class="assistant-focus" data-assistant-new>
+          <input type="hidden" name="harita" value="{{ focus.chart.public_id }}">
+          <span class="text-muted">{% translate "İncelenecek harita:" %}</span>
+          <a href="{{ focus.chart.get_absolute_url }}">{{ focus.label }}</a>
+        </p>
+        {% endif %}
+        <div class="field">
+          <label class="sr-only" for="assistant-message">{% translate "Mesajınız" %}</label>
+          <textarea id="assistant-message" name="message" rows="3" maxlength="{{ max_chars }}" required{% if focus and not conversation %} autofocus{% endif %}
+            placeholder="{% translate 'Bir kişi, harita ya da konu hakkında sorun…' %}" data-assistant-input>{% if focus and not conversation %}{{ focus.question }}{% endif %}</textarea>
+        </div>
+        {% if not conversation %}
+        <div class="assistant-form__options" data-assistant-new>
+          <label class="field assistant-form__choice">
+            <span class="field-label">{% translate "Model" %}</span>
+            <select name="model">{% for value, label in model_choices %}<option value="{{ value }}"{% if value == default_model %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+          </label>
+          <label class="field assistant-form__choice">
+            <span class="field-label">{% translate "Derinlik" %}</span>
+            <select name="depth">{% for value, label in depths %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+          </label>
+          <p class="help assistant-form__note">{% translate "Model ve derinlik sohbet boyunca değişmez. Sonnet daha hızlı ve yarı fiyatına; Opus karmaşık karşılaştırmalarda daha güçlüdür." %}</p>
+        </div>
+        {% endif %}
+        <div class="assistant-form__actions">
+          <p class="help">{% translate "Enter ile gönderin, Shift+Enter ile yeni satır. Yanıtlar yapay zekâ ürünüdür; kesin bilgi ya da tavsiye değildir." %}</p>
+          <button class="btn btn-primary" type="submit" data-busy="{% translate 'Yanıtlanıyor…' %}">{% translate "Gönder" %}</button>
+        </div>
+        <p class="errorlist" data-assistant-error data-failed="{% translate 'Şu an yanıt oluşturulamadı. Biraz sonra yeniden deneyebilirsiniz.' %}" role="alert" hidden></p>
+      </form>
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% include "partials/footer.html" %}
+{% endblock body %}

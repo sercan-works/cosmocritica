@@ -40,3 +40,7 @@ const tarotAi = document.querySelector<HTMLElement>("[data-tarot-ai]");
 if (tarotAi) {
   void import("../tarot/ai").then(({ initAi }) => initAi(tarotAi));
 }
+const assistant = document.querySelector<HTMLElement>("[data-assistant]");
+if (assistant) {
+  void import("../assistant/chat").then(({ initAssistant }) => initAssistant(assistant));
+}

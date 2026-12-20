@@ -1,23 +1,33 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 {% block title %}{% translate "Astroloji" %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="container-page flex flex-col gap-10 py-10">
-  <header class="flex max-w-3xl flex-col gap-3">
-    <p class="eyebrow">{% translate "Modül" %}</p>
-    <h1 class="text-3xl sm:text-5xl">{{ module.name }}</h1>
-    <p class="text-lg text-muted">{{ module.description }}</p>
-  </header>
-  <ul class="grid gap-4 md:grid-cols-3">
+<section class="container-page page-hero" aria-labelledby="page-title">
+  <div class="page-hero__copy">
+    <p class="eyebrow">{% translate "Keşfet" %}</p>
+    <h1 id="page-title" class="display-md">{{ module.name }}</h1>
+    <p class="lead">{{ module.description }}</p>
+    {% with first=module.chart_kinds.0 %}{% with url=first.create_url %}{% if url %}
+    <a class="btn btn-primary" href="{{ url }}">{% translate "Doğum haritamı çıkar" %}{% icon "arrow" %}</a>
+    {% endif %}{% endwith %}{% endwith %}
+  </div>
+  <div class="page-hero__art">{% include "partials/illus/zodiac_wheel.html" %}</div>
+</section>
+
+<section class="container-page flex flex-col gap-8" aria-labelledby="kinds-title">
+  <div class="section-head"><h2 id="kinds-title">{% translate "Hangi haritayı çıkaralım?" %}</h2></div>
+  <ul class="kind-grid">
     {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
     <li>
-      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ url }}">
-        <strong class="font-display text-xl">{{ kind.title }}</strong>
-        <span class="text-sm text-muted">{{ kind.description }}</span>
-        <span class="mt-auto text-sm text-primary">{% translate "Oluştur →" %}</span>
+      <a class="card kind-card" href="{{ url }}">
+        <span class="kind-card__top">{% icon kind.icon "kind-card__icon" %}</span>
+        <strong class="kind-card__title">{{ kind.title }}</strong>
+        <span class="kind-card__text">{{ kind.description }}</span>
+        <span class="kind-card__cta link-arrow">{% translate "Oluştur" %}{% icon "arrow" %}</span>
       </a>
     </li>
     {% endif %}{% endwith %}{% endfor %}
+    {% for tool in module.tools %}{% include "charts/partials/tool_card.html" %}{% endfor %}
   </ul>
 </section>
 {% endblock %}

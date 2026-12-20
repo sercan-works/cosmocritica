@@ -1,0 +1,129 @@
+{% extends "admin/base.html" %}
+{% load i18n unfold %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block content %}
+{% with r=report a=report.accuracy t=report.tables %}
+<div class="flex flex-col gap-6" data-rectify-report>
+  <div class="flex flex-col gap-2 max-w-4xl">
+    <p class="text-sm">{% translate "Deneme oturumları, doğum saatini bilen birinin aracı saat olmadan kullandığı oturumlardır. Sonunda gerçek yükselen tahminle karşılaştırılır. Bu sayfadaki her rakam bu oturumlardan gelir." %}</p>
+    <p class="text-xs text-subtle">{% blocktranslate with n=r.min_answers %}Rakamlar az veriyle çok oynaktır: {{ n }} cevaptan azıyla bir soru hakkında karar vermeyin. “Bilgi kazancı”, verilen bilgilerin doğru burca başlangıç paylarına göre kaç bit kattığıdır; eksi değer yanılttığı anlamına gelir.{% endblocktranslate %}</p>
+  </div>
+
+  {% if r.versions %}
+  <form method="get" class="flex flex-wrap items-center gap-2 text-sm">
+    <label for="surum">{% translate "Motor sürümü" %}</label>
+    <select id="surum" name="surum" class="border border-base-200 rounded-default px-2 py-1 bg-white dark:bg-base-900 dark:border-base-700">
+      <option value="">{% translate "Hepsi" %}</option>
+      {% for version, n in r.versions %}<option value="{{ version }}"{% if version == r.version %} selected{% endif %}>{{ version }} ({{ n }})</option>{% endfor %}
+    </select>
+    <button type="submit" class="border border-base-200 rounded-default px-3 py-1 dark:border-base-700">{% translate "Göster" %}</button>
+  </form>
+  {% endif %}
+
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-4" data-kpis>
+    {% component "unfold/components/card.html" with size="md" %}
+      {% component "unfold/components/text.html" %}{% translate "Biten deneme oturumu" %}{% endcomponent %}
+      {% component "unfold/components/title.html" with class="tabular-nums" %}{{ a.n }}{% endcomponent %}
+      <p class="text-xs text-subtle mt-2">{% blocktranslate with n=r.min_sessions %}Ağırlık ayarı için en az {{ n }}{% endblocktranslate %}</p>
+    {% endcomponent %}
+    {% component "unfold/components/card.html" with size="md" %}
+      {% component "unfold/components/text.html" %}{% translate "İlk tahmin isabeti" %}{% endcomponent %}
+      {% component "unfold/components/title.html" with class="tabular-nums" %}{% if a.hit is not None %}%{{ a.hit }}{% else %}—{% endif %}{% endcomponent %}
+      <p class="text-xs text-subtle mt-2">{% if a.prior_hit is not None %}{% blocktranslate with p=a.prior_hit %}Yalnızca başlangıç paylarıyla: %{{ p }}{% endblocktranslate %}{% else %}{% translate "Tek burç tahmini, 12 seçenek" %}{% endif %}</p>
+    {% endcomponent %}
+    {% component "unfold/components/card.html" with size="md" %}
+      {% component "unfold/components/text.html" %}{% translate "İlk üç içinde" %}{% endcomponent %}
+      {% component "unfold/components/title.html" with class="tabular-nums" %}{% if a.top3 is not None %}%{{ a.top3 }}{% else %}—{% endif %}{% endcomponent %}
+      <p class="text-xs text-subtle mt-2">{% if a.rank %}{% blocktranslate with rank=a.rank %}Gerçek burcun ortalama sırası: {{ rank }}{% endblocktranslate %}{% endif %}</p>
+    {% endcomponent %}
+    {% component "unfold/components/card.html" with size="md" %}
+      {% component "unfold/components/text.html" %}{% translate "Bilgi kazancı" %}{% endcomponent %}
+      {% component "unfold/components/title.html" with class="tabular-nums" %}{% if a.gain is not None %}{{ a.gain|floatformat:"2" }} bit{% else %}—{% endif %}{% endcomponent %}
+      <p class="text-xs text-subtle mt-2">{% blocktranslate with n=a.gain_n %}Oturum başına; {{ n }} oturumda ölçüldü{% endblocktranslate %}</p>
+    {% endcomponent %}
+    {% component "unfold/components/card.html" with size="md" %}
+      {% component "unfold/components/text.html" %}{% translate "Doğru burcun ortalama payı" %}{% endcomponent %}
+      {% component "unfold/components/title.html" with class="tabular-nums" %}{% if a.share is not None %}%{{ a.share }}{% else %}—{% endif %}{% endcomponent %}
+      <p class="text-xs text-subtle mt-2">{% if a.prior_share is not None %}{% blocktranslate with p=a.prior_share %}Hiç bilgi verilmeseydi: %{{ p }}{% endblocktranslate %}{% endif %}</p>
+    {% endcomponent %}
+  </div>
+
+  {% if not a.n %}
+  {% component "unfold/components/card.html" %}
+    <p class="text-sm">{% translate "Henüz biten deneme oturumu yok. Doğum saatini kesin bilen kişiler (sen, ailen, gönüllüler) “Yükselenini bul” aracını saatleri kayıtlıyken kullandığında deneme modunda başlar; sonuçta gerçek yükselenle karşılaştırılır ve burada sayılır." %}</p>
+  {% endcomponent %}
+  {% endif %}
+
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="lg:w-1/2 min-w-0">
+      {% trans "Güvenilirlik" as t_rel %}{% trans "Sistem ilk tahmine %70 dediğinde gerçekten %70 civarında mı tutuyor?" as t_rel_note %}
+      {% component "unfold/components/card.html" with title=t_rel description=t_rel_note %}
+        {% component "unfold/components/table.html" with table=t.reliability card_included=1 striped=1 %}{% endcomponent %}
+      {% endcomponent %}
+    </div>
+    <div class="lg:w-1/2 min-w-0">
+      {% trans "Verilen bilgiye göre" as t_groups %}{% trans "Bir oturum birden çok satırda sayılabilir." as t_groups_note %}
+      {% component "unfold/components/card.html" with title=t_groups description=t_groups_note %}
+        {% component "unfold/components/table.html" with table=t.groups card_included=1 striped=1 %}{% endcomponent %}
+      {% endcomponent %}
+    </div>
+  </div>
+
+  {% trans "Soruların katkısı" as t_q %}{% trans "Katkı: cevap hesaptan çıkarılsaydı doğru burcun payı ortalama kaç puan değişirdi. Yanıltan ya da çoğu kişinin bilemediği soruları ayarlardan kapatabilirsiniz." as t_q_note %}
+  {% component "unfold/components/card.html" with title=t_q description=t_q_note %}
+    <div data-question-effects>{% component "unfold/components/table.html" with table=t.questions card_included=1 striped=1 %}{% endcomponent %}</div>
+  {% endcomponent %}
+
+  <div class="flex flex-col lg:flex-row gap-6">
+    <div class="lg:w-2/3 min-w-0">
+      {% trans "Doğum hikâyesi, aile ve hayat olaylarının katkısı" as t_src %}
+      {% component "unfold/components/card.html" with title=t_src %}
+        {% if r.sources %}
+        {% component "unfold/components/table.html" with table=t.sources card_included=1 striped=1 %}{% endcomponent %}
+        {% else %}<p class="text-sm text-subtle">{% translate "Henüz veri yok." %}</p>{% endif %}
+      {% endcomponent %}
+    </div>
+    <div class="lg:w-1/3 min-w-0">
+      {% trans "Ağırlıklar" as t_w %}
+      {% component "unfold/components/card.html" with title=t_w %}
+        <div class="flex flex-col gap-3 text-sm" data-tuning>
+          {% if r.tuning.active %}
+          <p>{% translate "Etkin ayar:" %} <a class="underline" href="{% url 'admin:astrology_rectificationtuning_change' r.tuning.active.pk %}">{{ r.tuning.active.name }}</a></p>
+          {% else %}
+          <p>{% translate "Etkin ayar yok: bütün ağırlıklar 1, bütün sorular açık." %}</p>
+          {% endif %}
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-1" data-weights>
+            {% for row in t.weights.rows %}<dt>{{ row.0 }}</dt><dd class="tabular-nums text-right">{{ row.1 }}</dd>{% endfor %}
+          </dl>
+          {% if r.disabled %}<p>{% translate "Kapalı sorular:" %} {{ r.disabled|join:", " }}</p>{% endif %}
+          {% with latest=r.tuning.latest %}
+          {% if latest %}
+          <p>{% translate "Son ayar çalışması:" %} <a class="underline" href="{% url 'admin:astrology_rectificationtuning_change' latest.pk %}">{{ latest.name }}</a>{% if latest.scores.cv_gain is not None %} · {% blocktranslate with g=latest.scores.cv_gain|floatformat:"3" %}ayrılan veride {{ g }} bit{% endblocktranslate %}{% endif %}{% if not latest.scores.enough %} · <strong>{% translate "önerilmez" %}</strong>{% endif %}</p>
+          {% endif %}
+          {% endwith %}
+          <p class="text-xs text-subtle">{% translate "Ağırlıkları deneme verisinden ayarlamak için sunucuda “python manage.py rectify_calibrate” çalıştırın. Sonuç etkin olmadan kaydedilir; “Yükselen bulucu ayarları” sayfasından inceleyip etkinleştirebilirsiniz." %}</p>
+          <p><a class="underline" href="{% url 'admin:astrology_rectificationtuning_changelist' %}">{% translate "Yükselen bulucu ayarları" %}</a></p>
+        </div>
+      {% endcomponent %}
+    </div>
+  </div>
+
+  {% with u=r.usage %}
+  {% blocktranslate with d=u.days asvar t_use %}Son {{ d }} günün bütün oturumları{% endblocktranslate %}
+  {% component "unfold/components/card.html" with title=t_use %}
+    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-sm" data-usage>
+      <li>{% translate "Başlatılan" %}: <strong class="tabular-nums">{{ u.started }}</strong></li>
+      <li>{% translate "Sonuca ulaşan" %}: <strong class="tabular-nums">{{ u.finished }}</strong></li>
+      <li>{% translate "Saati haritaya uygulanan" %}: <strong class="tabular-nums">{{ u.applied }}</strong></li>
+      <li>{% translate "Deneme modunda" %}: <strong class="tabular-nums">{{ u.trials }}</strong></li>
+      <li>{% translate "Yapay zekâ açılan" %}: <strong class="tabular-nums">{{ u.ai_on }}</strong></li>
+      <li>{% translate "Claude çağrısı" %}: <strong class="tabular-nums">{{ u.ai_calls }}</strong></li>
+      <li>{% translate "Tahmini maliyet" %}: <strong class="tabular-nums">${{ u.ai_cost }}</strong></li>
+    </ul>
+  {% endcomponent %}
+  {% endwith %}
+</div>
+{% endwith %}
+{% endblock %}

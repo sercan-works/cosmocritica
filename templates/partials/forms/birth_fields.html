@@ -14,6 +14,9 @@
     {% include "partials/forms/choices.html" with field=pf.time_accuracy span=True %}
     {% include "partials/forms/field.html" with field=pf.birth_time show_when="exact approx" %}
     {% include "partials/forms/field.html" with field=pf.time_window show_when="approx" %}
+    {% if rectify_url %}
+    <p class="notice sm:col-span-2" role="note" data-show-when="unknown" data-rectify-hint>{% blocktranslate %}Saat olmadan yükselen burç ve evler hesaplanamaz. <a class="underline" href="{{ rectify_url }}">Yükselenini bulmayı dene</a>: hatırlananlardan ve birkaç sorudan olası yükseleni yüzdelerle gösteririz.{% endblocktranslate %}</p>
+    {% endif %}
     <div class="field relative sm:col-span-2{% if pf.place.errors %} has-error{% endif %}" data-city-field>
       <label class="field-label" for="{{ pf.place.id_for_label }}">{{ pf.place.label }}</label>
       {{ pf.place }}{{ pf.city_id }}

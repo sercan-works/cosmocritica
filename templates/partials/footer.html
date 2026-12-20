@@ -1,12 +1,42 @@
 {% load i18n %}
-<footer class="mt-16 border-t border-border/60 py-8 text-sm text-muted">
-  <div class="container-page flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+<footer class="site-footer">
+  <div class="container-page site-footer__grid">
+    <div class="site-footer__brand">
+      {% include "partials/logo.html" %}
+      <p>{% translate "Doğum haritası, Human Design ve tarot; sade bir dille, kendi hızında." %}</p>
+    </div>
+    <nav aria-label="{% translate 'Keşfet' %}">
+      <p class="site-footer__title">{% translate "Keşfet" %}</p>
+      <ul>
+        {% for module in nav_modules %}{% with url=module.index_url %}{% if url %}
+        <li><a href="{{ url }}">{{ module.name }}</a></li>
+        {% endif %}{% endwith %}{% endfor %}
+        <li><a href="{% url 'charts:new' %}">{% translate "Yeni harita" %}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="{% translate 'Hesap' %}">
+      <p class="site-footer__title">{% translate "Hesap" %}</p>
+      <ul>
+        {% if user.is_authenticated %}
+        <li><a href="{% url 'accounts:panel' %}">{% translate "Panelim" %}</a></li>
+        {% else %}
+        <li><a href="{% url 'account_login' %}">{% translate "Giriş yap" %}</a></li>
+        <li><a href="{% url 'account_signup' %}">{% translate "Üye ol" %}</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    <nav aria-label="{% translate 'Hukuki metinler' %}">
+      <p class="site-footer__title">{% translate "Hukuki" %}</p>
+      <ul>
+        <li><a href="{% url 'legal:document' 'aydinlatma-metni' %}">{% translate "KVKK Aydınlatma Metni" %}</a></li>
+        <li><a href="{% url 'legal:document' 'gizlilik' %}">{% translate "Gizlilik" %}</a></li>
+        <li><a href="{% url 'legal:document' 'cerez-politikasi' %}">{% translate "Çerezler" %}</a></li>
+        <li><a href="{% url 'legal:document' 'kullanim-kosullari' %}">{% translate "Kullanım Koşulları" %}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container-page site-footer__base">
     <p>© {% now "Y" %} {{ SITE_NAME }}</p>
-    <ul class="flex flex-wrap gap-x-5 gap-y-1">
-      <li><a class="hover:text-primary" href="{% url 'legal:document' 'aydinlatma-metni' %}">{% translate "KVKK Aydınlatma Metni" %}</a></li>
-      <li><a class="hover:text-primary" href="{% url 'legal:document' 'gizlilik' %}">{% translate "Gizlilik" %}</a></li>
-      <li><a class="hover:text-primary" href="{% url 'legal:document' 'cerez-politikasi' %}">{% translate "Çerezler" %}</a></li>
-      <li><a class="hover:text-primary" href="{% url 'legal:document' 'kullanim-kosullari' %}">{% translate "Kullanım Koşulları" %}</a></li>
-    </ul>
+    <p>{% translate "Yorumlar kendini tanıman için bir çerçevedir; tıbbi, hukuki ya da mali tavsiye değildir." %}</p>
   </div>
 </footer>

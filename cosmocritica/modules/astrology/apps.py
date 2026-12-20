@@ -9,7 +9,7 @@ class AstrologyConfig(AppConfig):
     verbose_name = _("Astroloji")
 
     def ready(self) -> None:
-        from cosmocritica.core.registry import ChartKind, ModuleDescriptor, registry
+        from cosmocritica.core.registry import ChartKind, ModuleDescriptor, ModuleTool, registry
 
         from .kb_structure import on_post_migrate
 
@@ -24,6 +24,7 @@ class AstrologyConfig(AppConfig):
                     "Doğum haritası yorumu: gezegenleriniz hangi burçta ve evde, kişiliğinize ne anlatıyor."
                 ),
                 index_url_name="astrology:index",
+                icon="astrology",
                 order=20,
                 chart_detail_view=f"{prefix}.views.chart_detail",
                 chart_refresh=f"{prefix}.services.refresh_chart",
@@ -38,6 +39,7 @@ class AstrologyConfig(AppConfig):
                         _("Doğum haritası"),
                         _("Doğduğunuz andaki gökyüzü: Güneş, Ay ve yükselen burcunuz, evler ve açılar."),
                         "astrology:natal-create",
+                        icon="natal",
                         order=1,
                     ),
                     ChartKind(
@@ -48,6 +50,7 @@ class AstrologyConfig(AppConfig):
                             "önümüzdeki 12 ayın önemli geçişleri."
                         ),
                         "astrology:transit-create",
+                        icon="transit",
                         order=2,
                     ),
                     ChartKind(
@@ -59,7 +62,21 @@ class AstrologyConfig(AppConfig):
                         "astrology:synastry-create",
                         min_people=2,
                         max_people=2,
+                        icon="synastry",
                         order=3,
+                    ),
+                ),
+                tools=(
+                    ModuleTool(
+                        "rectify",
+                        _("Yükselenini bul"),
+                        _(
+                            "Doğum saatini bilmiyor musun? Hatırlananlardan ve birkaç sorudan hangi "
+                            "yükselenin daha olası olduğunu yüzdelerle bulalım."
+                        ),
+                        "astrology:rectify-start",
+                        cta=_("Başla"),
+                        icon="spark",
                     ),
                 ),
             )

@@ -5,6 +5,7 @@ onReady(() => {
   const frame = document.getElementById("cc-theme-preview") as HTMLIFrameElement | null;
   if (!frame) return;
   const fonts = readJson<Record<string, string>>("cc-font-stacks") ?? {};
+  const tracking = readJson<Record<string, string>>("cc-font-tracking") ?? {};
   const form = frame.closest("form") ?? document.querySelector("form");
   if (!form) return;
   const value = (name: string) => (form.querySelector(`[name="${name}"]`) as HTMLInputElement | null)?.value ?? "";
@@ -17,6 +18,8 @@ onReady(() => {
     const display = fonts[value("font_display")];
     const body = fonts[value("font_body")];
     if (display) vars["font-display"] = display;
+    const displayTracking = tracking[value("font_display")];
+    if (displayTracking) vars["display-tracking"] = displayTracking;
     if (body) vars["font-body"] = body;
     if (value("radius")) vars["radius"] = `${value("radius")}px`;
     if (value("glow_strength")) vars["glow-strength"] = value("glow_strength");

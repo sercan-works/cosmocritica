@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Yükselenini bul" %} · {% translate "Astroloji" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page form-split">
+  <div class="form-split__main">
+    <a class="back-link" href="{% url 'astrology:index' %}">{% icon "arrow" %}{% translate "Astroloji" %}</a>
+    <header class="flex flex-col gap-4">
+      <p class="eyebrow">{% translate "Astroloji" %}</p>
+      <h1 class="display-md">{% translate "Yükselenini bul" %}</h1>
+      <p class="lead">{% translate "Doğum saatini bilmiyorsan, hatırlananlardan ve birkaç sorudan yola çıkarak hangi yükselenin daha olası olduğunu yüzdelerle gösteririz." %}</p>
+    </header>
+    <form method="post" action="{% url 'astrology:rectify-start' %}" class="form-flat" data-chart-form novalidate>
+      {% csrf_token %}
+      <p class="form-section-label">{% translate "Doğum bilgileri" %}</p>
+      {% include "partials/forms/birth_fields.html" with pf=form show_is_self=True %}
+      <p class="form-section-label">{% translate "Önce iki kısa soru" %}</p>
+      <div class="flex flex-col gap-3">
+        <label class="choice" for="{{ form.document_time.id_for_label }}">{{ form.document_time }}<span>{{ form.document_time.label }}</span></label>
+        {% if form.document_time.errors %}
+        <div class="notice notice--warning" role="alert" data-time-documented>
+          {% for error in form.document_time.errors %}<p>{{ error }}</p>{% endfor %}
+          <a class="underline" href="{% url 'astrology:natal-create' %}">{% translate "Doğum haritasını çıkar" %}</a>
+        </div>
+        {% endif %}
+        <label class="choice" for="{{ form.date_uncertain.id_for_label }}">{{ form.date_uncertain }}<span>{{ form.date_uncertain.label }}</span></label>
+      </div>
+      {% include "charts/partials/antibot.html" %}
+      <button class="btn btn-primary w-full" type="submit" data-submit data-busy="{% translate 'Hazırlanıyor…' %}">{% translate "Başla" %}{% icon "arrow" %}</button>
+      {% include "charts/partials/privacy_note.html" %}
+    </form>
+  </div>
+  <aside class="form-split__aside">
+    <div class="note-list">
+      <h2>{% translate "Nasıl çalışır?" %}</h2>
+      <p>{% translate "Doğduğun gün 4 dakikalık dilimlere bölünür; her dilimin kendi yükseleni vardır. Başlangıçta her burcun payı, o gün doğu ufkunda kaldığı süreye göre belirlenir." %}</p>
+      <p>{% translate "Sonra anlattıkların ve sorulara verdiğin cevaplar bu payları değiştirir. Saatle ilgili somut hatıralar (“ikindi ezanından sonra haber gelmiş” gibi) en güçlü bilgidir; ezan ve güneş vakitlerini o gün ve o şehir için biz hesaplarız." %}</p>
+      <h2 class="mt-2">{% translate "Saatini biliyorsan" %}</h2>
+      <p>{% translate "Sistemi deneyebilirsin: saatin hesaba katılmaz, sonunda tahminle karşılaştırırız. Bu denemeler soruların ne kadar işe yaradığını ölçmemize de yardım eder." %}</p>
+      <h2 class="mt-2">{% translate "Dürüst bir not" %}</h2>
+      <p>{% translate "Sonuç bir olasılık tahminidir, kesin saat değildir. Mümkünse doğum saatini hastane kaydından ya da aileden öğrenmek her zaman daha iyidir." %}</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}

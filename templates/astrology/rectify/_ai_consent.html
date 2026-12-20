@@ -1,0 +1,8 @@
+{% load i18n %}{# The once-per-session consent to the Claude layer; ``form`` is an AIConsentForm. #}
+<div class="field{% if form.ai_consent.errors %} has-error{% endif %}">
+  <label class="choice items-start" for="ai-consent-{{ which }}">
+    <input type="checkbox" id="ai-consent-{{ which }}" name="ai_consent" value="1">
+    <span>{% translate "Bu oturum için yapay zekâ desteğini açıyorum: hikâyemin metni ve istersem sonucun özeti, işlenmek üzere yurt dışındaki yapay zekâ hizmet sağlayıcısına (Anthropic, ABD) gönderilebilir. Adım, doğum tarihim ve yerim, yakınlarımın bilgileri ve hayat olaylarım gönderilmez." %} <a class="underline" href="{{ document.get_absolute_url }}" target="_blank" rel="noopener">{% translate "Açık rıza metnini oku" %}</a></span>
+  </label>
+  {{ form.ai_consent.errors }}
+</div>

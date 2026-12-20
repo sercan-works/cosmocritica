@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!--
+  Procedural moon and star-dust textures for the site illustrations (static/img/illus/).
+  Original artwork generated from code: no photos or third-party images.
+  Driven by tools/illustrations/render.py through headless Chromium; window.render(opts)
+  returns a WebP data URL with an alpha channel.
+-->
+<html>
+<head><meta charset="utf-8"><title>moon</title></head>
+<body style="margin:0;background:#888">
+<canvas id="c"></canvas>
+<script>
+"use strict";
+
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// 3D value noise on a hashed lattice, smooth-stepped; fbm on top.
+function makeNoise(seed) {
+  const rand = mulberry32(seed);
+  const perm = new Uint8Array(512);
+  const vals = new Float32Array(256);
+  for (let i = 0; i < 256; i++) { perm[i] = i; vals[i] = rand(); }
+  for (let i = 255; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+  for (let i = 0; i < 256; i++) perm[256 + i] = perm[i];
+  const h = (x, y, z) => vals[perm[perm[perm[x & 255] + (y & 255)] + (z & 255)]];
+  const s = (t) => t * t * (3 - 2 * t);
+  function noise(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    const xf = x - xi, yf = y - yi, zf = z - zi;
+    const u = s(xf), v = s(yf), w = s(zf);
+    const l = (a, b, t) => a + (b - a) * t;
+    return l(
+      l(l(h(xi, yi, zi), h(xi + 1, yi, zi), u), l(h(xi, yi + 1, zi), h(xi + 1, yi + 1, zi), u), v),
+      l(l(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), u), l(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), u), v),
+      w,
+    );
+  }
+  return function fbm(x, y, z, octaves) {
+    let sum = 0, amp = 0.5, f = 1, norm = 0;
+    for (let o = 0; o < octaves; o++) { sum += amp * noise(x * f, y * f, z * f); norm += amp; amp *= 0.5; f *= 2.03; }
+    return sum / norm;
+  };
+}
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+function moon({ size = 800, seed = 1, phase = 0, maria = 1, tint = [1, 1, 1] }) {
+  const N = size, R = N / 2 - 2, C = N / 2;
+  const fbm = makeNoise(seed);
+  const rand = mulberry32(seed * 7919);
+  const albedo = new Float32Array(N * N);
+  const nz = new Float32Array(N * N);
+  // Light direction: phase 0 = full (from the viewer), 90 = half lit from the right, 150 = crescent.
+  const a = (phase * Math.PI) / 180;
+  const L = [Math.sin(a), -0.08, Math.cos(a)];
+
+  // Base albedo: highlands, maria, fine grain — sampled on the sphere so features wrap.
+  for (let py = 0; py < N; py++) {
+    for (let px = 0; px < N; px++) {
+      const x = (px - C) / R, y = (py - C) / R, d2 = x * x + y * y;
+      const i = py * N + px;
+      if (d2 > 1.02) { albedo[i] = -1; continue; }
+      const z = Math.sqrt(Math.max(0, 1 - d2));
+      nz[i] = z;
+      const big = fbm(x * 1.5 + 11, y * 1.5 + 3, z * 1.5 + 7, 5);
+      const patch = fbm(x * 3.2 + 5, y * 3.2 + 1, z * 3.2 + 8, 4);
+      const mare = smooth(0.47, 0.68, big) * (0.65 + 0.35 * patch) * maria;
+      const mid = fbm(x * 6 + 2, y * 6 + 9, z * 6 + 1, 5);
+      const grain = fbm(x * 44, y * 44, z * 44, 3);
+      albedo[i] = 0.84 - 0.36 * mare + (mid - 0.5) * 0.22 + (grain - 0.5) * 0.12;
+    }
+  }
+
+  // Craters: random points on the visible hemisphere. Relief comes from a parabolic bowl with a
+  // raised rim, lit from the side (also on the full moon, so the surface reads as an etching).
+  const craters = [];
+  const add = (count, rMin, rMax, strength) => {
+    for (let k = 0; k < count; k++) {
+      const u = rand() * 2 - 1, t = rand() * Math.PI * 2;
+      const s = Math.sqrt(1 - u * u);
+      const v = [s * Math.cos(t), s * Math.sin(t), Math.abs(u)];
+      if (v[2] < 0.04) continue;
+      craters.push({ v, r: rMin + (rMax - rMin) * Math.pow(rand(), 2.4), k: strength * (0.6 + 0.4 * rand()) });
+    }
+  };
+  add(5, 0.05, 0.1, 0.8);
+  add(40, 0.018, 0.045, 0.9);
+  add(700, 0.003, 0.016, 1);
+  // Relief light in the image plane: the real light where there is a terminator, else upper left.
+  let lx = phase === 0 ? -0.62 : L[0], ly = phase === 0 ? -0.5 : -0.35;
+  const ll = Math.hypot(lx, ly); lx /= ll; ly /= ll;
+  for (const cr of craters) {
+    const [cx, cy, cz] = cr.v;
+    const sx = C + cx * R, sy = C + cy * R, rad = Math.ceil(cr.r * R * 1.7) + 2;
+    const cosR = Math.cos(cr.r * 1.6);
+    for (let py = Math.max(0, Math.floor(sy - rad)); py < Math.min(N, sy + rad); py++) {
+      for (let px = Math.max(0, Math.floor(sx - rad)); px < Math.min(N, sx + rad); px++) {
+        const i = py * N + px;
+        if (albedo[i] < 0) continue;
+        const x = (px - C) / R, y = (py - C) / R, z = nz[i];
+        const dot = x * cx + y * cy + z * cz;
+        if (dot < cosR) continue;
+        const d = Math.acos(clamp(dot, -1, 1)) / cr.r; // 0 at centre, 1 at the rim
+        let gx = x - cx, gy = y - cy; const gl = Math.hypot(gx, gy) || 1; gx /= gl; gy /= gl;
+        const rim = Math.exp(-((d - 1) * (d - 1)) / 0.025);
+        // dh/dd of h = d² (inside) + 0.35·rim: the slope seen by the light.
+        const slope = (d < 1 ? 2 * d : 0) + 0.35 * rim * (-2 * (d - 1) / 0.025);
+        const facing = gx * lx + gy * ly;
+        // The near wall of the bowl faces away from a light on the far side, so it darkens.
+        let delta = -0.06 * slope * facing;
+        if (d < 1) delta -= 0.035 * (1 - d * d);
+        delta += 0.02 * rim;
+        albedo[i] += delta * cr.k;
+      }
+    }
+  }
+
+  const cv = document.getElementById("c");
+  cv.width = N; cv.height = N;
+  const ctx = cv.getContext("2d");
+  const img = ctx.createImageData(N, N);
+  for (let py = 0; py < N; py++) {
+    for (let px = 0; px < N; px++) {
+      const i = py * N + px, o = i * 4;
+      const x = (px - C) / R, y = (py - C) / R;
+      const dist = Math.hypot(px - C, py - C);
+      const edge = clamp(R - dist + 0.5, 0, 1);
+      if (edge <= 0 || albedo[i] < 0) { img.data[o + 3] = 0; continue; }
+      const z = nz[i];
+      const lambert = x * L[0] + y * L[1] + z * L[2];
+      const lit = phase === 0 ? 1 : smooth(-0.01, 0.07, lambert);
+      const limb = 0.8 + 0.2 * Math.pow(z, 0.5);
+      const shade = phase === 0 ? limb : limb * (0.62 + 0.38 * clamp(lambert, 0, 1));
+      const val = clamp(albedo[i] * shade, 0, 1);
+      const g = Math.round(255 * Math.pow(val, 1.35));
+      img.data[o] = Math.round(g * tint[0]);
+      img.data[o + 1] = Math.round(g * tint[1]);
+      img.data[o + 2] = Math.round(g * tint[2]);
+      img.data[o + 3] = Math.round(255 * edge * lit);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return cv;
+}
+
+// Ink-like star dust: fbm haze fading out from the centre, with a sprinkle of star specks.
+function dust({ width = 1200, height = 1200, seed = 5, ink = [17, 17, 17], density = 1 }) {
+  const fbm = makeNoise(seed);
+  const rand = mulberry32(seed * 31);
+  const cv = document.getElementById("c");
+  cv.width = width; cv.height = height;
+  const ctx = cv.getContext("2d");
+  const img = ctx.createImageData(width, height);
+  for (let py = 0; py < height; py++) {
+    for (let px = 0; px < width; px++) {
+      const x = px / width - 0.5, y = py / height - 0.5;
+      const r = Math.hypot(x * 1.1, y) * 2;
+      const n = fbm(px / 210, py / 210, seed, 6);
+      const wisps = fbm(px / 60 + 4, py / 60, seed + 3, 4);
+      const haze = smooth(0.42, 0.78, n) * (1 - smooth(0.25, 1, r)) * (0.55 + 0.45 * wisps);
+      const o = (py * width + px) * 4;
+      img.data[o] = ink[0]; img.data[o + 1] = ink[1]; img.data[o + 2] = ink[2];
+      img.data[o + 3] = Math.round(255 * clamp(haze * 0.42 * density, 0, 1));
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  // Specks: denser where the haze is.
+  ctx.fillStyle = `rgb(${ink.join(",")})`;
+  for (let k = 0; k < 900 * density; k++) {
+    const x = rand() * width, y = rand() * height;
+    const r = Math.hypot(x / width - 0.5, y / height - 0.5) * 2;
+    if (rand() < smooth(0.3, 1, r)) continue;
+    ctx.globalAlpha = 0.25 + rand() * 0.6;
+    ctx.beginPath();
+    ctx.arc(x, y, rand() < 0.9 ? 0.6 + rand() * 0.8 : 1.6 + rand() * 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  return cv;
+}
+
+window.render = function (opts) {
+  const cv = opts.kind === "dust" ? dust(opts) : moon(opts);
+  return cv.toDataURL("image/webp", opts.quality ?? 0.84);
+};
+</script>
+</body>
+</html>

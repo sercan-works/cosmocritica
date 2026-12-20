@@ -59,7 +59,8 @@ def test_preset_css_declares_all_tokens():
     for key in TOKEN_KEYS:
         assert f"--cc-{key}:" in css
     assert "--cc-font-display:" in css
-    assert "color-scheme:dark;" in css
+    assert "--cc-display-tracking:" in css
+    assert f"color-scheme:{PRESETS[DEFAULT_PRESET]['color_scheme']};" in css
 
 
 # --- model, CSS view, active theme --------------------------------------------------
@@ -84,7 +85,7 @@ def test_without_themes_site_falls_back_to_default_preset(client):
 
 def test_seed_is_idempotent_and_activates_default(themes):
     call_command("seed_themes", verbosity=0)
-    assert SiteTheme.objects.count() == 3
+    assert SiteTheme.objects.count() == len(PRESETS)
     assert SiteTheme.objects.get(is_active=True).slug == DEFAULT_PRESET
     assert all(t.is_preset for t in SiteTheme.objects.all())
 

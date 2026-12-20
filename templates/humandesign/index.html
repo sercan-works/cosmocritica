@@ -1,27 +1,54 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static ui hd %}
 {% block title %}Human Design · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="container-page flex flex-col gap-10 py-10">
-  <header class="flex max-w-3xl flex-col gap-3">
-    <p class="eyebrow">{% translate "Modül" %}</p>
-    <h1 class="text-3xl sm:text-5xl">Human Design</h1>
-    <p class="text-lg text-muted">{{ module.description }}</p>
-  </header>
-  <ul class="grid gap-4 md:grid-cols-3">
+<section class="container-page page-hero" aria-labelledby="page-title">
+  <div class="page-hero__copy">
+    <p class="eyebrow">{% translate "Keşfet" %}</p>
+    <h1 id="page-title" class="display-md" lang="en">Human Design</h1>
+    <p class="lead">{{ module.description }}</p>
+    {% with first=module.chart_kinds.0 %}{% with url=first.create_url %}{% if url %}
+    <a class="btn btn-primary" href="{{ url }}">{% translate "Bodygraph’ımı çiz" %}{% icon "arrow" %}</a>
+    {% endif %}{% endwith %}{% endwith %}
+  </div>
+  <div class="page-hero__art">
+    <div class="illus-bodygraph">
+      <img class="illus-bodygraph__moon" src="{% static 'img/illus/moon-full.webp' %}" alt="" width="1000" height="1000" decoding="async">
+      {% include "partials/illus/orbits_bodygraph.html" %}
+      {% translate "Örnek bodygraph (kimsenin gerçek haritası değil)" as sample_title %}
+      {% bodygraph sample_bodygraph prefix="sample" title=sample_title css_class="bodygraph--etched" %}
+    </div>
+  </div>
+</section>
+
+<section class="container-page flex flex-col gap-8" aria-labelledby="kinds-title">
+  <div class="section-head"><h2 id="kinds-title">{% translate "Hangi haritayı çıkaralım?" %}</h2></div>
+  <ul class="kind-grid">
     {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
     <li>
-      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ url }}">
-        <strong class="font-display text-xl">{{ kind.title }}</strong>
-        <span class="text-sm text-muted">{{ kind.description }}</span>
-        <span class="mt-auto text-sm text-primary">{% translate "Oluştur →" %}</span>
+      <a class="card kind-card" href="{{ url }}">
+        <span class="kind-card__top">{% icon kind.icon "kind-card__icon" %}</span>
+        <strong class="kind-card__title">{{ kind.title }}</strong>
+        <span class="kind-card__text">{{ kind.description }}</span>
+        <span class="kind-card__cta link-arrow">{% translate "Oluştur" %}{% icon "arrow" %}</span>
       </a>
     </li>
     {% endif %}{% endwith %}{% endfor %}
   </ul>
-  <a class="card flex flex-col gap-2 transition-colors hover:border-primary sm:flex-row sm:items-center sm:justify-between" href="{% url 'humandesign:kb-index' %}">
-    <span><strong class="font-display text-xl">{% translate "Bilgi bankası" %}</strong><br><span class="text-sm text-muted">{% translate "Tipler, otoriteler, profiller, merkezler, kanallar, 64 kapı ve 192 enkarnasyon haçı." %}</span></span>
-    <span class="text-sm text-primary">{% translate "Keşfet →" %}</span>
-  </a>
+</section>
+
+<section class="container-page mt-16">
+  <div class="promo">
+    <div class="promo__copy">
+      <p class="eyebrow">{% translate "Bilgi bankası" %}</p>
+      <h2 class="promo__title">{% translate "Haritandaki her parçanın anlamı." %}</h2>
+      <p class="max-w-lg text-muted">{% translate "Tipler, otoriteler, profiller, merkezler, kanallar, 64 kapı ve 192 enkarnasyon haçı." %}</p>
+      <a class="btn mt-2" href="{% url 'humandesign:kb-index' %}">{% translate "Keşfet" %}{% icon "arrow" %}</a>
+    </div>
+    <div class="promo__art" aria-hidden="true">
+      {% include "partials/illus/promo_sky.html" %}
+      <img class="relative mx-auto w-[70%]" src="{% static 'img/illus/moon-gibbous.webp' %}" alt="" width="560" height="560" loading="lazy" decoding="async">
+    </div>
+  </div>
 </section>
 {% endblock %}

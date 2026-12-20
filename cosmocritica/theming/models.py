@@ -69,6 +69,11 @@ class SiteTheme(models.Model):
                 type(self).objects.filter(is_active=True).exclude(pk=self.pk).update(is_active=False)
             super().save(*args, **kwargs)
 
+    def validate_constraints(self, exclude=None):
+        # save() switches the previously active theme off, so "only one active theme" must not
+        # reject a form that activates this one.
+        super().validate_constraints(exclude={*(exclude or ()), "is_active"})
+
     def clean(self):
         try:
             self.tokens = T.validate_tokens(self.tokens or {})

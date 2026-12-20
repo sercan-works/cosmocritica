@@ -1,13 +1,17 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 {% block title %}{{ chart_kind.title }} · Human Design · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="container-page flex flex-col gap-6 py-10">
-  <header class="flex max-w-3xl flex-col gap-2">
-    <p class="eyebrow">Human Design</p>
-    <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
-    <p class="text-muted">{{ chart_kind.description }}</p>
-  </header>
+<section class="container-page page-hero page-hero--compact" aria-labelledby="page-title">
+  <div class="page-hero__copy">
+    <a class="back-link" href="{% url 'humandesign:index' %}">{% icon "arrow" %}<span lang="en">Human Design</span></a>
+    <p class="eyebrow">{% if kind == "penta" %}{% translate "Aile" %}{% else %}{% translate "İki kişi" %}{% endif %}</p>
+    <h1 id="page-title" class="display-md">{{ chart_kind.title }}</h1>
+    <p class="lead">{{ chart_kind.description }}</p>
+  </div>
+  <div class="page-hero__art">{% include "partials/illus/twin_moons.html" %}</div>
+</section>
+<section class="container-page">
   {% partialdef form inline %}
   {% if kind == "penta" %}{% include "charts/partials/group_form.html" with show_roles=True %}{% else %}{% include "charts/partials/group_form.html" %}{% endif %}
   {% endpartialdef %}

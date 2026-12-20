@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Hayat olayları" %} · {% translate "Yükselenini bul" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page form-split">
+  <div class="form-split__main">
+    <form method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="back_to_family"><button class="back-link" type="submit">{% icon "arrow" %}{% translate "Aile tarihleri" %}</button></form>
+    <header class="flex flex-col gap-4">
+      <p class="eyebrow">{% translate "3. adım" %} · {{ person.name }}</p>
+      <h1 class="display-md">{% translate "Hayat olayları" %}</h1>
+      <p class="lead">{% translate "Hayatındaki önemli dönüm noktalarının tarihleri: evlilik, taşınma, yeni bir iş, bir kayıp… Ailende olanlar da sayılır. Günü hatırlamıyorsan ay ya da yıl da yeter." %}</p>
+    </header>
+
+    {% if events %}
+    <div class="flex flex-col gap-3">
+      <p class="form-section-label">{% translate "Eklediklerin" %}</p>
+      <ul class="flex flex-col gap-2" data-events>
+        {% for e in events %}
+        <li class="card flex items-center justify-between gap-4 px-4 py-3">
+          <strong>{{ e.title }}</strong>
+          <form method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="remove_event"><input type="hidden" name="key" value="{{ e.key }}"><button class="btn btn-ghost btn-sm" type="submit">{% translate "Kaldır" %}</button></form>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if can_add %}
+    <form method="post" action="{{ action_url }}" class="form-flat" novalidate data-chart-form data-event-form>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_event">
+      <p class="form-section-label">{% if events %}{% translate "Bir olay daha ekle" %}{% else %}{% translate "Bir olay ekle" %}{% endif %}</p>
+      {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="sm:col-span-3">{% include "partials/forms/field.html" with field=form.kind %}</div>
+        {% include "partials/forms/field.html" with field=form.year %}
+        {% include "partials/forms/field.html" with field=form.month %}
+        {% include "partials/forms/field.html" with field=form.day %}
+      </div>
+      <button class="btn btn-ghost" type="submit">{% translate "Ekle" %}</button>
+    </form>
+    {% else %}
+    <p class="help">{% blocktranslate with n=max_events %}En fazla {{ n }} olay ekleyebilirsin.{% endblocktranslate %}</p>
+    {% endif %}
+
+    <form method="post" action="{{ action_url }}" class="flex flex-col gap-2" data-chart-form>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="to_questions">
+      <button class="btn btn-primary w-full" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% if events %}{% translate "Sorulara geç" %}{% else %}{% translate "Atla, sorulara geç" %}{% endif %}{% icon "arrow" %}</button>
+    </form>
+  </div>
+  <aside class="form-split__aside">
+    <div class="note-list">
+      <h2>{% translate "Ne işe yarar?" %}</h2>
+      <p>{% translate "Klasik saat düzeltmenin temel yöntemi: önemli olaylar çoğu zaman yavaş bir gezegen haritanın bir köşesinden (yükselen, alçalan, tepe ya da dip noktası) geçerken ya da bu köşeler solar arc ile ilerleyip bir gezegene ulaştığında yaşanır. Her olay için bunun hangi doğum saatlerinde gerçekleştiğine bakarız." %}</p>
+      <p>{% translate "Evlilik ve ayrılık yükselen–alçalan eksenine, iş, taşınma ve aile olayları tepe–dip eksenine daha çok bakar." %}</p>
+      <h2 class="mt-2">{% translate "Kesinlik" %}</h2>
+      <p>{% translate "Gün biliniyorsa en iyisi; yalnızca ay ya da yıl da işe yarar ama etkisi azalır. Emin olmadığın bir tarihi eklememek, yanlış eklemekten iyidir." %}</p>
+      <h2 class="mt-2">{% translate "Dürüst bir not" %}</h2>
+      <p>{% translate "Bu yöntemin işe yaradığı kanıtlanmış değildir. Her olay en fazla 2 kat etki eder; doğum hikâyesindeki somut bir hatıra daha güçlüdür." %}</p>
+      <h2 class="mt-2">{% translate "Gizlilik" %}</h2>
+      <p>{% translate "Olayın türü ve tarihi, sonucu yeniden hesaplayabilmek için bu oturumda saklanır; başka hiçbir servise gönderilmez. Kaza gibi olaylarda yalnızca tarih sorulur, ayrıntı sorulmaz." %}</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}

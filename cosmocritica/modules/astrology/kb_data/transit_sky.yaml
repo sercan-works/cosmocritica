@@ -1,0 +1,88 @@
+# Gökyüzü olayları (herkes için aynı): ay evreleri, gezegenlerin geri harekete başlaması ve düz
+# harekete dönmesi; ve takvimde bir günün tonu. Ay evresinin hangi evinize düştüğü sayfada ayrıca
+# yazılır. Cosmo Critica için özgün Türkçe metin.
+status: review
+transits:
+  phases:
+    new_moon:
+      keynote: Tohum ekme zamanı
+      summary: Güneş ile Ay aynı noktada buluşuyor; yeni bir döngü başlıyor. Niyetlerinizi belirlemek, bir şeye başlamak ve içinize dönüp neyi büyütmek istediğinizi düşünmek için en uygun an.
+    first_quarter:
+      keynote: Harekete geçme zamanı
+      summary: Yeni ayda koyduğunuz niyetler ilk engellerle sınanıyor. Kararlı olun, gerekirse yön düzeltin; şimdi atılan adımlar dolunayda karşılığını verir.
+    full_moon:
+      keynote: Hasat ve farkındalık
+      summary: Güneş ile Ay karşı karşıya; duygular yükselir, olaylar doruğa ulaşır. Bir konunun sonucunu görmek, minnet duymak ve artık işe yaramayanı bırakmak için güçlü bir zaman.
+    last_quarter:
+      keynote: Bırakma ve toparlanma
+      summary: Döngü kapanmaya doğru gidiyor; geride kalanı değerlendirme zamanı. Dağınıklığı toplayın, eski işleri bitirin ve yeni aya yer açın.
+  stations:
+    mercury:
+      retro:
+        keynote: Gözden geçirme dönemi başlıyor
+        summary: Merkür üç hafta kadar geri gidecek; iletişim, ulaşım ve teknolojide aksaklıklar artabilir. Yeniden okumak, düzeltmek ve eski bağlantıları yoklamak için iyi; önemli imzalarda iki kez kontrol edin.
+      direct:
+        keynote: Zihin yeniden ileri akıyor
+        summary: Merkür düz harekete dönüyor; ertelenen planlar ve konuşmalar hız kazanmaya başlıyor. Birkaç gün daha sabırlı olun, ardından kararlarınızı netleştirin.
+    venus:
+      retro:
+        keynote: Sevgi ve değerlerin muhasebesi
+        summary: Venüs yaklaşık altı hafta geri gidecek; ilişkiler, zevkler ve parayla ilgili eski konular yeniden gündeme gelebilir. Büyük estetik değişiklikleri ve aceleci harcamaları erteleyin.
+      direct:
+        keynote: Kalp yeniden açılıyor
+        summary: Venüs düz harekete dönüyor; ilişkilerde ve parada belirsizlikler yavaşça netleşiyor. Geri dönüş döneminde fark ettiklerinizi yeni seçimlere dönüştürün.
+    mars:
+      retro:
+        keynote: Enerjiyi içe çevirme zamanı
+        summary: Mars iki ay kadar geri gidecek; girişimler yavaşlayabilir, eski öfkeler yüzeye çıkabilir. Yeni savaşlar başlatmak yerine stratejinizi gözden geçirin ve yarım işleri tamamlayın.
+      direct:
+        keynote: İleri hamle zamanı
+        summary: Mars düz harekete dönüyor; beklettiğiniz işlere enerji geri geliyor. Planladıklarınızı adım adım uygulamaya geçirin.
+    jupiter:
+      retro:
+        keynote: İçsel büyüme dönemi
+        summary: Jüpiter dört ay kadar geri gidecek; büyüme dışarıdan çok içeride, inançlarda ve anlam arayışında yaşanır. Planlarınızı olgunlaştırmak için iyi bir zaman.
+      direct:
+        keynote: Fırsatlar yeniden görünür
+        summary: Jüpiter düz harekete dönüyor; içeride olgunlaşan planlar dış dünyada karşılık bulmaya başlıyor. Cesaretle ilerleyin.
+    saturn:
+      retro:
+        keynote: Sorumlulukları gözden geçirin
+        summary: Satürn dört buçuk ay kadar geri gidecek; yapılar, kurallar ve taahhütler yeniden değerlendiriliyor. Eksik kalan temelleri sağlamlaştırmak için uygun bir dönem.
+      direct:
+        keynote: Yapılar yeniden kuruluyor
+        summary: Satürn düz harekete dönüyor; gözden geçirdiğiniz sorumluluklar netleşiyor. Kararlı ve sabırlı adımlarla ilerleyin.
+    uranus:
+      retro:
+        keynote: İçsel özgürleşme
+        summary: Uranüs beş ay kadar geri gidecek; değişim isteği dışarıdan çok içeride hissediliyor. Hangi kalıplardan sıyrılmak istediğinizi düşünün.
+      direct:
+        keynote: Değişim dışarıya taşıyor
+        summary: Uranüs düz harekete dönüyor; içinizde olgunlaşan yenilikler hayata geçmeye hazır. Sürprizlere açık olun.
+    neptune:
+      retro:
+        keynote: Hayalleri sınama zamanı
+        summary: Neptün beş ay kadar geri gidecek; yanılsamalar dağılabilir, gerçekler netleşebilir. Sezgilerinizi dinleyin ama gözünüzü açık tutun.
+      direct:
+        keynote: İlham yeniden akıyor
+        summary: Neptün düz harekete dönüyor; yaratıcılık ve şefkat yeniden dışa açılıyor. Hayallerinizi somut adımlarla besleyin.
+    pluto:
+      retro:
+        keynote: Derin bir iç temizlik
+        summary: Plüton beş ay kadar geri gidecek; bastırılmış konular ve güç meseleleri içeride işleniyor. Bırakmanız gerekeni fark etmek için güçlü bir dönem.
+      direct:
+        keynote: Dönüşüm dışarıda görünür
+        summary: Plüton düz harekete dönüyor; içeride yaşanan değişim dış hayata yansımaya başlıyor. Kararlarınızı cesaretle uygulayın.
+  days:
+    flow:
+      keynote: Rüzgâr arkanızda
+      summary: Bugün uyumlu etkiler ağır basıyor; işler daha kolay akıyor ve insanlar size açık. Önemli bir adım, bir rica ya da yeni bir başlangıç için bu akıştan yararlanın.
+    mixed:
+      keynote: Hem fırsat hem sınav
+      summary: Bugün kolaylıklar ile zorluklar bir arada. Neyin aktığını, neyin direndiğini fark edin; akan işlere yüklenin, direnen konularda acele etmeyin.
+    tense:
+      keynote: Dikkat ve sabır günü
+      summary: Bugün gergin etkiler ağır basıyor; sürtüşmeler ve engeller daha kolay çıkabilir. Bu bir kötü gün değil, bir büyüme fırsatı; tepki vermeden önce durun ve kendinize nazik olun.
+    quiet:
+      keynote: Sakin ve size ait bir gün
+      summary: Bugün doğum haritanıza belirgin bir etki yok; dış dünya sizi pek zorlamıyor. Kendi ritminizi dinlemek, dinlenmek ya da rutin işleri halletmek için uygun.

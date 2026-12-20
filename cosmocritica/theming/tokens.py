@@ -94,6 +94,8 @@ class Font:
     key: str
     label: str
     stack: str
+    # Letter-spacing for headings set in this font: tight for text serifs, open for capitals.
+    tracking: str = "0.01em"
 
 
 # Self-hosted variable fonts (latin + latin-ext → full Turkish coverage).
@@ -101,12 +103,15 @@ class Font:
 FONTS: dict[str, Font] = {
     f.key: f
     for f in (
-        Font("cinzel", "Cinzel", '"Cinzel Variable", "Cinzel", Georgia, serif'),
+        Font("cinzel", "Cinzel", '"Cinzel Variable", "Cinzel", Georgia, serif', "0.03em"),
         Font("cormorant-garamond", "Cormorant Garamond", '"Cormorant Garamond Variable", Georgia, serif'),
         Font("eb-garamond", "EB Garamond", '"EB Garamond Variable", Georgia, serif'),
         Font("fraunces", "Fraunces", '"Fraunces Variable", Georgia, serif'),
         Font("inter", "Inter", '"Inter Variable", system-ui, sans-serif'),
         Font("manrope", "Manrope", '"Manrope Variable", system-ui, sans-serif'),
+        Font(
+            "newsreader", "Newsreader", '"Newsreader Variable", "Iowan Old Style", Georgia, serif', "-0.02em"
+        ),
         Font("outfit", "Outfit", '"Outfit Variable", system-ui, sans-serif'),
     )
 }
@@ -114,9 +119,37 @@ FONTS: dict[str, Font] = {
 BACKGROUND_EFFECTS = {"none": "Yok", "stars": "Yıldızlar", "nebula": "Nebula", "paper": "Kâğıt dokusu"}
 COLOR_SCHEMES = {"dark": "Koyu", "light": "Açık"}
 
-DEFAULT_PRESET = "kozmik-altin"
+DEFAULT_PRESET = "ay-isigi"
 
 PRESETS: dict[str, dict] = {
+    "ay-isigi": {
+        "name": "Ay Işığı",
+        "color_scheme": "light",
+        "font_display": "newsreader",
+        "font_body": "inter",
+        "radius": 14,
+        "background_effect": "none",
+        "glow_strength": 0.15,
+        "tokens": {
+            "bg": "#fafaf7", "bg-elevated": "#fdfdfb", "surface": "#fdfdfb", "surface-2": "#f1f0ea",
+            "border": "#e4e3dc", "text": "#111111", "text-muted": "#66665f", "primary": "#111111",
+            "on-primary": "#fafaf7", "accent": "#5b5a54", "focus": "#111111", "success": "#2f6b45",
+            "warning": "#8a5d00", "danger": "#a8322d",
+            "hd-personality": "#111111", "hd-design": "#b0413e", "hd-transit": "#3c6496",
+            "hd-member-1": "#9a6b2f", "hd-member-2": "#3c6496", "hd-member-3": "#7a4f8f",
+            "hd-member-4": "#2f7a72", "hd-member-5": "#b0413e",
+            "hd-channel": "#e9e8e1", "hd-center-undefined": "#fdfdfb", "hd-center-stroke": "#a9a89f",
+            "hd-gate": "#f1f0ea", "hd-gate-text": "#66665f", "hd-gate-text-active": "#fafaf7",
+            "hd-glow": "#c9b98a",
+            "hd-center-head": "#e6d49a", "hd-center-ajna": "#a9c2a0", "hd-center-throat": "#cfb08a",
+            "hd-center-g": "#e6d49a", "hd-center-heart": "#d08a78", "hd-center-spleen": "#cfb08a",
+            "hd-center-solar_plexus": "#cfb08a", "hd-center-sacral": "#d08a78", "hd-center-root": "#cfb08a",
+            "wheel-fire": "#b4553a", "wheel-earth": "#5d7d45", "wheel-air": "#a07c2c", "wheel-water": "#3c6496",
+            "wheel-line": "#cfcec6", "wheel-angle": "#111111", "wheel-planet": "#111111", "wheel-planet-outer": "#8a3d63",
+            "wheel-aspect-soft": "#3c6496", "wheel-aspect-hard": "#b0413e", "wheel-aspect-minor": "#9a998f",
+            "fx-1": "#f1f0ea", "fx-2": "#e4e3dc",
+        },
+    },
     "kozmik-altin": {
         "name": "Kozmik Altın",
         "color_scheme": "dark",
@@ -249,6 +282,7 @@ def render_css(
     lines += [
         f"--cc-font-display:{FONTS.get(font_display, FONTS['inter']).stack};",
         f"--cc-font-body:{FONTS.get(font_body, FONTS['inter']).stack};",
+        f"--cc-display-tracking:{FONTS.get(font_display, FONTS['inter']).tracking};",
         f"--cc-radius:{max(0, min(int(radius), 40))}px;",
         f"--cc-glow-strength:{max(0.0, min(float(glow_strength), 1.0)):.2f};",
         f"color-scheme:{'light' if color_scheme == 'light' else 'dark'};",

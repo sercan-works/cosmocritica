@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ person.name }} · {% translate "Transit takvimi" %} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<article class="container-page flex flex-col gap-10 py-10" data-reading data-calendar>
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <p class="eyebrow">{% translate "Astroloji · Transit takvimi" %}</p>
+      <h1 class="text-3xl sm:text-5xl">{{ person.name }}</h1>
+      <p class="text-sm text-muted">{{ birth_line }}</p>
+    </div>
+    {% include "charts/partials/chart_actions.html" %}
+  </header>
+  {% include "astrology/partials/natal_tabs.html" with active="calendar" %}
+
+  {% if calendar_invalid %}<p class="notice notice--warning" role="alert">{% blocktranslate with start=transit_range.0|date:"Y" end=transit_range.1|date:"Y" %}Tarih anlaşılamadı ya da {{ start }}–{{ end }} aralığının dışında; bugün gösteriliyor.{% endblocktranslate %}</p>{% endif %}
+
+  <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+    <section class="card flex flex-col gap-4 lg:col-start-1 lg:row-start-1" aria-labelledby="month-h">
+      <div class="cal-head">
+        {% if previous_month %}<a class="cal-head__step" href="{{ previous_month.url }}" rel="prev" data-month-prev><span aria-hidden="true">‹</span><span class="sr-only">{{ previous_month.label }}</span></a>{% else %}<span></span>{% endif %}
+        <h2 id="month-h" class="cal-head__title" data-month="{{ month|date:'Y-m' }}">{{ month_label }}</h2>
+        {% if next_month %}<a class="cal-head__step" href="{{ next_month.url }}" rel="next" data-month-next><span aria-hidden="true">›</span><span class="sr-only">{{ next_month.label }}</span></a>{% else %}<span></span>{% endif %}
+      </div>
+      <table class="cal" data-calendar-grid>
+        <thead>
+          <tr>{% for name in weekdays %}<th scope="col">{{ name }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for week in weeks %}
+          <tr>
+            {% for c in week %}
+            <td>
+              {% if c.url %}
+              <a class="cal-day cal-day--{{ c.band }}{% if not c.in_month %} is-outside{% endif %}{% if c.is_today %} is-today{% endif %}{% if c.is_selected %} is-selected{% endif %}" href="{{ c.url }}#gun" aria-label="{{ c.aria }}"{% if c.is_selected %} aria-current="date"{% endif %} data-day="{{ c.date|date:'Y-m-d' }}" data-band="{{ c.band }}">
+                <span class="cal-day__top">
+                  <span class="cal-day__num">{{ c.number }}</span>
+                  {% if c.phase %}{% include "astrology/partials/moon_phase.html" with phase=c.phase %}{% endif %}
+                </span>
+                <span class="cal-day__moon astro-glyph" title="{% blocktranslate with sign=c.moon_sign %}Ay {{ sign }} burcunda{% endblocktranslate %}" aria-hidden="true">{{ c.moon_symbol }}</span>
+                {% if c.peaks or c.marks %}
+                <span class="cal-day__peaks" aria-hidden="true">
+                  {% for p in c.peaks %}<span class="cal-peak" title="{{ p.label }}"><span class="astro-glyph">{{ p.a }}</span><span class="tone-mark{% if p.tone %} tone-mark--{{ p.tone }}{% endif %}"></span><span class="astro-glyph">{{ p.b }}</span></span>{% endfor %}
+                  {% if c.more %}<span class="cal-peak cal-peak--more">+{{ c.more }}</span>{% endif %}
+                  {% for m in c.marks %}<span class="cal-mark cal-mark--{{ m.kind }}" title="{{ m.label }}"><span class="astro-glyph">{{ m.symbol }}</span>{% if m.kind == "station" %}<span class="cal-mark__sub">℞</span>{% endif %}</span>{% endfor %}
+                </span>
+                {% endif %}
+              </a>
+              {% else %}
+              <span class="cal-day is-outside is-disabled" aria-hidden="true"><span class="cal-day__num">{{ c.number }}</span></span>
+              {% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <ul class="cal-legend" aria-label="{% translate 'Günlerin tonu' %}">
+          {% for t in tones %}<li><span class="cal-swatch cal-swatch--{{ t.key }}" aria-hidden="true"></span><span><strong>{{ t.label }}</strong> <span class="text-muted">{{ t.note }}</span></span></li>{% endfor %}
+        </ul>
+        {% if today_url %}<a class="btn btn-ghost !px-3 !py-1.5" href="{{ today_url }}#gun" data-today>{% translate "Bugüne git" %}</a>{% endif %}
+      </div>
+      <p class="help">{% translate "Hücrelerde Ay’ın burcu, ay evreleri ve o gün tam olan transitler görünür; ℞ bir gezegenin yön değiştirdiği günü gösterir. Gün sınırları Türkiye saatine göredir." %}</p>
+    </section>
+
+    {% with d=day %}
+    <section id="gun" class="reading-section flex flex-col gap-8 lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-labelledby="day-h" data-day-reading="{{ d.date|date:'Y-m-d' }}">
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="eyebrow">{% if d.is_today %}{% translate "Bugün" %} · {% endif %}{{ d.date|date:"l" }}</p>
+          <nav class="flex gap-2" aria-label="{% translate 'Günler arasında' %}">
+            {% if d.previous %}<a class="btn btn-ghost !px-3 !py-1.5" href="{{ d.previous.url }}#gun" rel="prev" data-day-prev>‹ {{ d.previous.label }}</a>{% endif %}
+            {% if d.next %}<a class="btn btn-ghost !px-3 !py-1.5" href="{{ d.next.url }}#gun" rel="next" data-day-next>{{ d.next.label }} ›</a>{% endif %}
+          </nav>
+        </div>
+        <h2 id="day-h" class="text-3xl sm:text-4xl">{{ d.date|date:"j F Y" }}</h2>
+        <div class="card day-tone day-tone--{{ d.band }}" data-day-band="{{ d.band }}">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="day-tone__label"><span class="cal-swatch cal-swatch--{{ d.band }}" aria-hidden="true"></span>{% blocktranslate with band=d.band_label %}Günün tonu: {{ band }}{% endblocktranslate %}</p>
+            {% if d.band != "quiet" %}<p class="text-sm text-muted" data-split>{% blocktranslate with h=d.harmony_pct t=d.tension_pct %}Uyum %{{ h }} · Gerilim %{{ t }}{% endblocktranslate %}</p>{% endif %}
+          </div>
+          {% if d.band != "quiet" %}<span class="split-bar" aria-hidden="true"><svg viewBox="0 0 100 4" preserveAspectRatio="none" focusable="false"><rect class="split-bar__harmony" width="{{ d.harmony_pct }}" height="4"/><rect class="split-bar__tension" x="{{ d.harmony_pct }}" width="{{ d.tension_pct }}" height="4"/></svg></span>{% endif %}
+          {% if d.band_text %}<p class="font-semibold">{{ d.band_text.keynote }}</p>{% if d.band_text.summary %}<p class="leading-relaxed text-muted">{{ d.band_text.summary }}</p>{% endif %}{% endif %}
+        </div>
+      </div>
+
+      <section class="flex flex-col gap-3" aria-labelledby="moon-h" data-day-moon>
+        <h3 id="moon-h" class="text-xl">{% translate "Ay bugün" %}</h3>
+        <div class="card flex flex-col gap-4">
+          <div class="flex items-start gap-4">
+            <span class="trio__glyph astro-glyph" aria-hidden="true">{{ d.moon.symbol }}</span>
+            <div class="flex min-w-0 flex-col gap-1">
+              <p class="font-semibold">{% blocktranslate with sign=d.moon.sign %}Ay {{ sign }} burcunda{% endblocktranslate %}{% if d.moon.house %} · {% blocktranslate with n=d.moon.house.number %}{{ n }}. evinizde{% endblocktranslate %}{% endif %}</p>
+              {% if d.moon.text %}<p class="placement__keynote">{{ d.moon.text.keynote }}</p>{% endif %}
+              {% for line in d.moon.changes %}<p class="text-sm text-muted" data-moon-change>{{ line }}</p>{% endfor %}
+            </div>
+          </div>
+          {% if d.moon.text.summary %}<p class="leading-relaxed">{{ d.moon.text.summary }}</p>{% endif %}
+          {% with h=d.moon.house %}{% if h and h.text %}
+          <div class="placement__part" data-part="moon-house">
+            <h4 class="placement__sub">{% blocktranslate with n=h.number %}{{ n }}. evinizde{% endblocktranslate %}{% if h.area %} · {{ h.area }}{% endif %}</h4>
+            <p class="placement__keynote">{{ h.text.keynote }}</p>
+            {% if h.text.summary %}<p>{{ h.text.summary }}</p>{% endif %}
+          </div>
+          {% endif %}{% endwith %}
+        </div>
+      </section>
+
+      {% if d.sky %}
+      <section class="flex flex-col gap-3" aria-labelledby="day-sky-h" data-day-sky>
+        <h3 id="day-sky-h" class="text-xl">{% translate "Gökyüzünde" %}</h3>
+        <div class="flex flex-col gap-3">
+          {% for e in d.sky %}
+          <div class="card flex items-start gap-4" data-sky-event="{{ e.kind }}">
+            <span class="trio__glyph" aria-hidden="true">{% if e.phase %}{% include "astrology/partials/moon_phase.html" with phase=e.phase %}{% else %}<span class="astro-glyph">{{ e.symbol }}</span>{% endif %}</span>
+            <div class="flex min-w-0 flex-col gap-1">
+              <p class="font-semibold">{{ e.label }} <span class="text-sm font-normal text-muted">{{ e.time }}</span></p>
+              {% if e.house %}<p class="text-sm text-muted">{% blocktranslate with n=e.house %}{{ n }}. evinizde{% endblocktranslate %}{% if e.house_area %} · {{ e.house_area }}{% endif %}</p>{% endif %}
+              {% if e.text %}<p class="placement__keynote">{{ e.text.keynote }}</p>{% if e.text.summary %}<p class="leading-relaxed">{{ e.text.summary }}</p>{% endif %}{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="flex flex-col gap-3" aria-labelledby="transits-h" data-day-transits>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 id="transits-h" class="text-xl">{% translate "Bugün etkili transitler" %}</h3>
+          <button type="button" class="btn btn-ghost !px-3 !py-1.5" data-expand-all aria-pressed="false" data-open-label="{% translate 'Tüm yorumları aç' %}" data-close-label="{% translate 'Tüm yorumları kapat' %}" hidden>{% translate "Tüm yorumları aç" %}</button>
+        </div>
+        {% if d.cards %}
+        <div class="flex flex-col gap-3">
+          {% for card in d.main %}{% include "astrology/partials/transit_card.html" %}{% endfor %}
+        </div>
+        {% if d.more %}
+        <details class="reading-more" data-more>
+          <summary class="reading-more__summary">
+            <span>{% blocktranslate count n=d.more|length %}Daha hafif etkiler · {{ n }}{% plural %}Daha hafif etkiler · {{ n }}{% endblocktranslate %}</span>
+            <span class="reading-card__chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="flex flex-col gap-3 pt-3">
+            {% for card in d.more %}{% include "astrology/partials/transit_card.html" %}{% endfor %}
+          </div>
+        </details>
+        {% endif %}
+        {% else %}
+        <p class="text-muted">{% translate "Bugün hızlı gezegenlerden doğum haritanıza dar orb içinde bir açı yok: kendi ritminizi dinlemek için iyi bir gün." %}</p>
+        {% endif %}
+        <p class="help">{% translate "Güneş, Merkür, Venüs ve Mars’ın doğum haritanızdaki gezegenlere ve açı noktalarına yaptığı ana açılar; Ay’ın yalnızca Güneş’inize, Ay’ınıza ve yükseleninize kavuşumu ya da karşıtlığı. Yavaş gezegenlerin uzun dönemli etkileri Transitler sekmesinde." %}</p>
+      </section>
+
+      {% if d.sun.house %}
+      {% with h=d.sun.house %}
+      <section class="flex flex-col gap-3" aria-labelledby="sun-h" data-day-sun>
+        <h3 id="sun-h" class="text-xl">{% translate "Dönemin teması" %}</h3>
+        <div class="card flex flex-col gap-3">
+          <div class="flex items-start gap-4">
+            <span class="trio__glyph astro-glyph" aria-hidden="true">☉&#xFE0E;</span>
+            <div class="flex min-w-0 flex-col gap-1">
+              <p class="font-semibold">{% blocktranslate with n=h.number %}Güneş {{ n }}. evinizde{% endblocktranslate %}</p>
+              {% if h.text %}<p class="placement__keynote">{{ h.text.keynote }}</p>{% endif %}
+              {% for line in d.sun.changes %}<p class="text-sm text-muted">{{ line }}</p>{% endfor %}
+            </div>
+          </div>
+          {% if h.text.summary %}<p class="leading-relaxed">{{ h.text.summary }}</p>{% endif %}
+          <p class="help">{% translate "Güneş her evde yaklaşık bir ay kalır ve o ayın konularını aydınlatır." %}</p>
+        </div>
+      </section>
+      {% endwith %}
+      {% endif %}
+
+      {% if not time_known %}<p class="notice">{% translate "Doğum saatiniz bilinmediği için ev geçişleri ile yükselen ve tepe noktası transitleri gösterilmiyor. Ay’ınızın yeri de gün içinde değiştiğinden, ona yapılan transitler tarihi günlerce kayabileceği için okunmuyor." %}</p>{% endif %}
+    </section>
+    {% endwith %}
+
+    <div class="flex flex-col gap-8 lg:col-start-1 lg:row-start-2">
+      {% if highlights %}
+      <section class="flex flex-col gap-3" aria-labelledby="highlights-h" data-highlights>
+        <h2 id="highlights-h" class="text-xl">{% translate "Ayın öne çıkan günleri" %}</h2>
+        <ul class="flex flex-col gap-2">
+          {% for h in highlights %}
+          <li>
+            <a class="top-contact" href="{{ h.url }}#gun">
+              <span class="cal-date">{{ h.day_label }}</span>
+              <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="flex items-center gap-1.5 text-sm font-medium"><span class="astro-glyph" aria-hidden="true">{{ h.a }}</span><span class="tone-mark{% if h.tone %} tone-mark--{{ h.tone }}{% endif %}" aria-hidden="true"></span><span class="astro-glyph" aria-hidden="true">{{ h.b }}</span> {{ h.label }}</span>
+                {% if h.keynote %}<span class="text-sm text-muted">{{ h.keynote }}</span>{% endif %}
+              </span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if month_sky %}
+      <section class="flex flex-col gap-3" aria-labelledby="sky-h" data-month-sky>
+        <h2 id="sky-h" class="text-xl">{% translate "Gökyüzünde bu ay" %}</h2>
+        <ul class="sky-list">
+          {% for e in month_sky %}
+          <li><a href="{{ e.url }}#gun"><span class="cal-date">{{ e.day_label }}</span><span class="sky-list__icon" aria-hidden="true">{% if e.phase %}{% include "astrology/partials/moon_phase.html" with phase=e.phase %}{% else %}<span class="astro-glyph">{{ e.symbol }}</span>{% endif %}</span><span>{{ e.label }}</span><span class="sky-list__time">{{ e.time }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+
+  <footer class="flex max-w-3xl flex-col gap-2 border-t border-border pt-6 text-sm text-muted">
+    <p>{% translate "Transitler kaderi değil, günün havasını anlatır: aynı etkiyi her insan kendi koşullarında farklı yaşar. Gergin bir gün kötü bir gün değildir; çoğu zaman dikkat ve sabır ister." %}</p>
+    {% if in_review %}<p>{% translate "Yorum metinleri uzman incelemesinden geçiyor; yayımlanana kadar değişebilir." %}</p>{% endif %}
+    <p><a class="text-primary underline underline-offset-4" href="{{ chart.get_absolute_url }}?transit=">{% translate "Gökyüzü çarkı, gezegen konumları ve yavaş gezegenlerin 12 aylık takvimi için Transitler" %}</a></p>
+  </footer>
+</article>
+{% endblock %}

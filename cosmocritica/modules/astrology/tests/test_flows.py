@@ -93,7 +93,8 @@ def test_natal_post_redirects_to_chart_page(client, cities):
     assert "data-aspect-card=" in html  # aspects read in plain words
     # Every interpretation card opens on click: 14 placements, the nodes, money, 12 houses, the aspects.
     assert html.count("data-card") == 28 + html.count("data-aspect-card=")  # … and the money card
-    assert html.count("<details ") == html.count("data-card") + html.count("data-more")
+    main = html.split('<main id="main"', 1)[1].split("</main>", 1)[0]  # the header has a menu <details>
+    assert main.count("<details ") == main.count("data-card") + main.count("data-more")
     assert "Daha hafif açılar · " in html  # the wider aspects fold away
     assert "data-expand-all" in html
     assert "İkizler" in html  # Sun in Gemini

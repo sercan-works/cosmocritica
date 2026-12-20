@@ -7,6 +7,8 @@
 @import "./reading.css";
 @import "./tarot.css";
 @import "./panel.css";
+@import "./assistant.css";
+@import "./editorial.css";
 
 @source "../../templates";
 @source "../../cosmocritica";
@@ -62,10 +64,14 @@
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
   h1, h2, h3, .font-display {
     font-family: var(--cc-font-display);
-    letter-spacing: 0.01em;
+    font-weight: 400;
+    letter-spacing: var(--cc-display-tracking, 0.01em);
+    line-height: 1.12;
     text-wrap: balance;
   }
   :focus-visible {
@@ -82,37 +88,62 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    @apply mx-auto w-full max-w-[77.5rem] px-5 sm:px-8;
   }
   .skip-link {
     @apply absolute -top-20 left-4 z-50 rounded-theme bg-primary px-4 py-2 text-on-primary focus:top-4;
   }
+  /* Buttons are pills; an arrow icon inside nudges right on hover. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-theme border border-border px-5 py-2.5 text-sm font-semibold transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-text/25 bg-transparent px-6 py-3 text-[0.9375rem] leading-tight font-medium transition-[background-color,border-color,color] duration-200 hover:border-text disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn .icon {
+    @apply size-4 transition-transform duration-200;
+  }
+  .btn:hover .icon-arrow,
+  .btn:hover .icon:last-child {
+    transform: translateX(3px);
   }
   .btn-primary {
-    @apply border-transparent bg-primary text-on-primary hover:bg-primary/85;
+    @apply border-transparent bg-primary text-on-primary hover:border-transparent hover:bg-primary/85;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-sm;
   }
   .btn-ghost {
-    @apply border-transparent bg-transparent hover:bg-surface-2;
+    @apply border-transparent bg-transparent hover:border-transparent hover:bg-surface-2;
+  }
+  /* A quiet text link with an arrow ("Başla →"). */
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-text;
+  }
+  .link-arrow .icon {
+    @apply size-3.5 transition-transform duration-200;
+  }
+  .link-arrow:hover .icon,
+  a:hover > .link-arrow .icon {
+    transform: translateX(3px);
   }
   .btn-danger {
     @apply border-danger text-danger hover:bg-danger hover:text-bg;
   }
   .card {
-    @apply rounded-theme border border-border bg-surface/90 p-5 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.5)] backdrop-blur-sm sm:p-6;
+    @apply rounded-theme border border-border bg-surface p-5 sm:p-6;
+  }
+  a.card {
+    @apply transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-text/35;
   }
   .field {
     @apply flex flex-col gap-1.5;
   }
   .field-label {
-    @apply text-sm font-medium text-text;
+    @apply text-sm text-muted;
   }
   .input,
   .field input:not([type="checkbox"], [type="radio"], [type="hidden"]),
   .field select,
   .field textarea {
-    @apply w-full rounded-theme border border-border bg-bg-elevated px-3.5 py-2.5 text-text placeholder:text-muted/70 focus:border-focus focus:outline-none;
+    @apply min-h-12 w-full rounded-[calc(var(--cc-radius)*0.85)] border border-text/15 bg-bg-elevated px-4 py-2.5 text-[0.9375rem] text-text transition-colors placeholder:text-muted/70 hover:border-text/30 focus:border-text focus:outline-none;
   }
   .help {
     @apply text-xs text-muted;
@@ -133,8 +164,13 @@
   .notice--denied {
     @apply border-danger/60;
   }
+  /* "—— SECTION": small spaced capitals behind a hairline. */
   .eyebrow {
-    @apply text-xs font-semibold tracking-[0.2em] text-primary uppercase;
+    @apply text-[0.6875rem] leading-normal font-medium tracking-[0.18em] text-muted uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply mr-3 inline-block h-px w-7 bg-current align-middle opacity-70;
   }
   /* Honeypot: off-screen but focusable-free, so naive bots still fill it. */
   .cc-hp {

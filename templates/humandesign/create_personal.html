@@ -1,36 +1,43 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static ui hd %}
 {% block title %}{{ chart_kind.title }} · Human Design · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="container-page grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-  <div class="flex flex-col gap-6">
-    <header class="flex flex-col gap-2">
-      <p class="eyebrow">Human Design</p>
-      <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
-      <p class="text-muted">{{ chart_kind.description }}</p>
+<section class="container-page form-split">
+  <div class="form-split__main">
+    <a class="back-link" href="{% url 'humandesign:index' %}">{% icon "arrow" %}<span lang="en">Human Design</span></a>
+    <header class="flex flex-col gap-4">
+      <p class="eyebrow" lang="en">Human Design</p>
+      <h1 class="display-md">{{ chart_kind.title }}</h1>
+      <p class="lead">{{ chart_kind.description }}</p>
     </header>
     {% partialdef form inline %}
-    <form method="post" action="{% url 'humandesign:personal-create' %}" class="card flex flex-col gap-6" data-chart-form novalidate>
+    <form method="post" action="{% url 'humandesign:personal-create' %}" class="form-flat" data-chart-form novalidate>
       {% csrf_token %}
+      <p class="form-section-label">{% translate "Doğum bilgileri" %}</p>
       {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       {% include "partials/forms/birth_fields.html" with pf=form show_is_self=True %}
       {% include "charts/partials/antibot.html" %}
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritamı hesapla" %}</button>
-        {% include "charts/partials/privacy_note.html" %}
-      </div>
+      <button class="btn btn-primary w-full" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Haritamı hesapla" %}{% icon "arrow" %}</button>
+      {% include "charts/partials/privacy_note.html" %}
     </form>
     {% endpartialdef %}
   </div>
-  <aside class="flex flex-col gap-4 text-sm">
-    <div class="card flex flex-col gap-3">
-      <h2 class="text-lg">{% translate "Neye ihtiyacınız var?" %}</h2>
-      <ul class="flex list-disc flex-col gap-1.5 pl-5 text-muted">
-        <li>{% translate "Doğum tarihi ve doğum yeri." %}</li>
-        <li>{% translate "Doğum saati: ne kadar kesinse harita o kadar güvenilir. Bilmiyorsanız yine de hesaplarız ve günün hangi saatine göre neyin değiştiğini gösteririz." %}</li>
-      </ul>
+  <aside class="form-split__aside">
+    <figure class="flex w-full flex-col items-center gap-4">
+      <div class="illus-bodygraph">
+        <img class="illus-bodygraph__moon" src="{% static 'img/illus/moon-full.webp' %}" alt="" width="1000" height="1000" decoding="async">
+        {% include "partials/illus/orbits_bodygraph.html" %}
+        {% translate "Örnek bodygraph (kimsenin gerçek haritası değil)" as sample_title %}
+        {% bodygraph sample_bodygraph prefix="sample" title=sample_title css_class="bodygraph--etched" %}
+      </div>
+      <figcaption class="illus-caption__note">{% translate "Örnek çizim — sizin haritanız değil" %}</figcaption>
+    </figure>
+    <div class="note-list">
+      <h2>{% translate "Neye ihtiyacınız var?" %}</h2>
+      <p>{% translate "Doğum tarihi ve doğum yeri." %}</p>
+      <p>{% translate "Doğum saati: ne kadar kesinse harita o kadar güvenilir. Bilmiyorsanız yine de hesaplarız ve günün hangi saatine göre neyin değiştiğini gösteririz." %}</p>
+      <a class="link-arrow mt-1" href="{% url 'humandesign:kb-index' %}">{% translate "Bilgi bankasına göz atın" %}{% icon "arrow" %}</a>
     </div>
-    <a class="btn btn-ghost w-fit" href="{% url 'humandesign:kb-index' %}">{% translate "Bilgi bankasına göz atın" %}</a>
   </aside>
 </section>
 {% endblock %}

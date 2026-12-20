@@ -11,12 +11,11 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime
 
-import numpy as np
-
 from cosmocritica.astro.bodies import WESTERN_BODIES
-from cosmocritica.astro.houses import DEFAULT_SYSTEM, HouseSystem, houses_from_ramc
-from cosmocritica.astro.provider import EphemerisProvider, NodeMode, normalize
+from cosmocritica.astro.houses import DEFAULT_SYSTEM, HouseSystem
+from cosmocritica.astro.provider import EphemerisProvider, NodeMode
 
+from .sampling import sample_window
 from .zodiac import sign_of
 
 
@@ -31,13 +30,17 @@ def scan_window(
     step_minutes: float = 4.0,
     node_mode: NodeMode = NodeMode.TRUE,
 ) -> dict:
-    start, end = provider.to_tt(start_utc), provider.to_tt(end_utc)
-    # The small epsilon keeps float noise (119.99999… minutes) from dropping the last sample.
-    count = max(2, int((end - start) * 1440 / step_minutes + 1e-6) + 1)
-    jds = np.linspace(start, end, count)
-    lons = provider.longitudes(jds, WESTERN_BODIES, node_mode=node_mode)
-    ramcs = normalize(np.asarray(provider.sidereal_time(jds)) + longitude)
-    obliquities = np.asarray(provider.true_obliquity(jds))
+    samples = sample_window(
+        provider,
+        start_utc,
+        end_utc,
+        latitude,
+        longitude,
+        house_system=house_system,
+        step_minutes=step_minutes,
+        node_mode=node_mode,
+    )
+    count = samples.count
 
     sequences: dict[str, list] = {}
     tallies: dict[str, Counter] = {}
@@ -48,12 +51,11 @@ def scan_window(
         if not seq or seq[-1] != value:
             seq.append(value)
 
-    for i in range(count):
-        houses = houses_from_ramc(float(ramcs[i]), float(obliquities[i]), latitude, house_system)
+    for i, houses in enumerate(samples.houses):
         record("asc_sign", sign_of(houses.asc))
         record("mc_sign", sign_of(houses.mc))
         for body in WESTERN_BODIES:
-            lon = float(lons[body][i])
+            lon = float(samples.lons[body][i])
             record(f"sign:{body}", sign_of(lon))
             record(f"house:{body}", houses.house_of(lon))
 

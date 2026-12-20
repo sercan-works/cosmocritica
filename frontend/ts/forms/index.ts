@@ -1,3 +1,4 @@
+import { initAnchorForms } from "./anchor-form";
 import { initCityAutocomplete } from "./city-autocomplete";
 import { initMembers } from "./members";
 import { initPersonBlocks } from "./person-block";
@@ -7,6 +8,7 @@ export function initChartForms(root: ParentNode = document): void {
   initPersonBlocks(root);
   initCityAutocomplete(root);
   initMembers(root);
+  initAnchorForms(root);
   root.querySelectorAll<HTMLFormElement>("form[data-chart-form]").forEach((form) => {
     if (form.dataset.submitBound) return;
     form.dataset.submitBound = "1";

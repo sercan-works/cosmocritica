@@ -107,7 +107,11 @@ class SiteThemeAdmin(ModelAdmin):
         return [general, *groups]
 
     def changeform_view(self, request, object_id=None, form_url="", extra_context=None):
-        extra_context = {**(extra_context or {}), "font_stacks": {k: f.stack for k, f in T.FONTS.items()}}
+        extra_context = {
+            **(extra_context or {}),
+            "font_stacks": {k: f.stack for k, f in T.FONTS.items()},
+            "font_tracking": {k: f.tracking for k, f in T.FONTS.items()},
+        }
         return super().changeform_view(request, object_id, form_url, extra_context)
 
     def has_delete_permission(self, request, obj=None):

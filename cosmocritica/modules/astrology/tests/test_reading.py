@@ -49,11 +49,21 @@ def test_catalogue_has_every_combination_once():
     # alone explains, three tones each; 10 planets in the other's 12 houses; six areas in four
     # bands; three overall bands.
     synastry = (66 - 14) * 3 + 10 * 12 + 6 * 4 + 3
+    # Daily transits: Sun, Mercury, Venus and Mars to the 10 planets and 2 angles in three tones, the
+    # Moon's conjunction and opposition to the Sun, Moon and Ascendant; the Moon in 12 signs; the Moon
+    # and the Sun in 12 houses; four phases; eight planets turning retrograde and direct; four day tones.
+    transits = 4 * 12 * 3 + 3 * 2 + 12 + 2 * 12 + 4 + 8 * 2 + 4
     assert (
         len(keys)
         == len(set(keys))
-        == (12 + 16 + 12 + 4 + 3 + 15 * 12 + 13 * 12 + 5 + pairs + money + synastry)
+        == (12 + 16 + 12 + 4 + 3 + 15 * 12 + 13 * 12 + 5 + pairs + money + synastry + transits)
     )
+    assert "tr_pair:moon:sun:hard" in keys
+    assert "tr_pair:moon:moon:soft" not in keys  # the Moon is read only head on
+    assert "tr_pair:moon:venus:blend" not in keys
+    assert "tr_pair:venus:mc:hard" in keys
+    assert "sky:retro:mercury" in keys
+    assert "sky:retro:sun" not in keys  # the Sun never turns back
     assert "in_sign:asc:leo" in keys
     assert "in_house:north_node:7" in keys
     assert "in_house:asc:1" not in keys  # the angles make the houses
@@ -97,6 +107,19 @@ def test_generated_titles_are_turkish():
     )
     assert row_for("syn_area:duty:low")[1] == "Sinastri · Sorumluluk duygusu · emek istiyor"
     assert row_for("syn_all:mid")[1] == "Sinastri · genel · uyum ve gerilim dengede"
+    assert row_for("tr_pair:venus:sun:soft") == (
+        {"kind": "tr_pair", "body": "venus", "sign": "", "house": None, "other": "sun", "tone": "soft"},
+        "Transit · Venüs → doğum haritasında Güneş · uyumlu açı",
+    )
+    assert row_for("tr_sign:moon:leo")[1] == "Transit · Ay Aslan burcunda"
+    assert row_for("tr_house:sun:5")[0]["house"] == 5
+    assert row_for("tr_house:sun:5")[1] == "Transit · Güneş 5. evinizde"
+    assert row_for("sky:full_moon")[1] == "Gökyüzü · Dolunay"
+    assert row_for("sky:retro:mercury") == (
+        {"kind": "sky", "body": "mercury", "sign": "", "house": None, "other": "", "tone": ""},
+        "Gökyüzü · Merkür geri harekete başlıyor",
+    )
+    assert row_for("day:tense")[1] == "Günün tonu · gergin"
 
 
 @pytest.mark.django_db

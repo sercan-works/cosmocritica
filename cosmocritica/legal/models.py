@@ -23,6 +23,7 @@ class DocumentKind(models.TextChoices):
     MARKETING_CONSENT = "marketing_consent", _("Ticari Elektronik İleti Açık Rıza Metni")
     THIRD_PARTY = "third_party", _("Üçüncü Kişi Verisi Beyanı")
     AI_PROCESSING = "ai_processing", _("Yapay Zekâ Yorumu Açık Rıza Metni")
+    AI_RECTIFY = "ai_rectify", _("Yükselen Bulucu Yapay Zekâ Açık Rıza Metni")
 
 
 # Public URL slug per kind (/kvkk/<slug>/).
@@ -34,6 +35,7 @@ KIND_SLUGS = {
     DocumentKind.MARKETING_CONSENT: "acik-riza-ticari-ileti",
     DocumentKind.THIRD_PARTY: "ucuncu-kisi-beyani",
     DocumentKind.AI_PROCESSING: "acik-riza-yapay-zeka",
+    DocumentKind.AI_RECTIFY: "acik-riza-yukselen-bulucu",
 }
 SLUG_KINDS = {slug: kind for kind, slug in KIND_SLUGS.items()}
 

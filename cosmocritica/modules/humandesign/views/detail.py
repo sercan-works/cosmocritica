@@ -7,6 +7,7 @@ from django.shortcuts import render
 from cosmocritica.core.registry import registry
 
 from .. import presenters, services
+from ..bodygraph.demo import personal_state
 
 
 def chart_detail(request, chart):
@@ -23,4 +24,7 @@ def chart_detail(request, chart):
 
 def index(request):
     descriptor = registry.get(services.MODULE)
-    return render(request, "humandesign/index.html", {"module": descriptor})
+    # A fixed sample (no ephemeris) drawn as line art for the page's illustration.
+    return render(
+        request, "humandesign/index.html", {"module": descriptor, "sample_bodygraph": personal_state()}
+    )

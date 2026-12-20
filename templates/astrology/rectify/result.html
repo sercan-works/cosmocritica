@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Sonuç" %} · {% translate "Yükselenini bul" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page form-split">
+  <div class="form-split__main">
+    <a class="back-link" href="{% url 'astrology:rectify-start' %}">{% icon "arrow" %}{% translate "Yeni bir deneme" %}</a>
+    <header class="flex flex-col gap-4">
+      <p class="eyebrow">{% translate "Sonuç" %} · {{ person.name }}</p>
+      {% with top=signs.0 %}
+      <h1 class="display-md">{% blocktranslate with sign=top.label pct=top.pct %}En olası yükselen: {{ sign }} (%{{ pct }}){% endblocktranslate %}</h1>
+      {% endwith %}
+      {% if stop_text %}<p class="lead">{{ stop_text }}</p>{% endif %}
+    </header>
+
+    {% if calibration %}
+    <div class="notice{% if calibration.hit %} notice--success{% endif %}" role="status" data-calibration>
+      {% if calibration.hit %}
+      {% blocktranslate with sign=calibration.true pct=calibration.pct %}Tuttu: kayıtlı saatine göre yükselenin {{ sign }}; sistem ona %{{ pct }} verdi.{% endblocktranslate %}
+      {% else %}
+      {% blocktranslate with sign=calibration.true pct=calibration.pct rank=calibration.rank %}Kayıtlı saatine göre yükselenin {{ sign }}; sistem ona %{{ pct }} verdi ({{ rank }}. sırada).{% endblocktranslate %}
+      {% endif %}
+      {% translate "Teşekkürler: bu deneme soruların ne kadar işe yaradığını ölçmemize yardım ediyor." %}
+    </div>
+    {% endif %}
+
+    <div class="flex flex-col gap-3">
+      <p class="form-section-label">{% translate "Yükselen burç olasılıkları" %}</p>
+      <ul class="flex flex-col gap-3" data-signs>
+        {% for s in signs %}
+        <li class="flex flex-col gap-1" data-sign="{{ s.key }}">
+          <span class="flex justify-between gap-4"><span>{{ s.symbol }} {{ s.label }}</span><span class="tabular-nums">%{{ s.pct }}</span></span>
+          {% include "astrology/partials/score_bar.html" with value=s.pct band="" %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <p class="form-section-label">{% translate "En olası saat aralığı" %}</p>
+      {% if informative %}
+      <ul class="flex flex-col gap-1" data-ranges>
+        {% for r in ranges %}<li class="tabular-nums">{{ r.start|time:"H:i" }}–{{ r.end|time:"H:i" }}</li>{% endfor %}
+      </ul>
+      <p class="text-sm text-muted">{% translate "Olasılığın en az %80’i bu aralıkta (yerel saat)." %}</p>
+      {% else %}
+      <p>{% translate "Belirgin bir saat aralığı çıkarmak için henüz yeterli bilgi yok. Doğum hikâyesine bir bilgi eklemek en çok bu konuda işe yarar." %}</p>
+      {% endif %}
+    </div>
+
+    <div class="flex flex-col gap-2" data-explanation>
+      <p class="form-section-label">{% translate "Neden bu sonuç?" %}</p>
+      {% for line in explanation %}<p>{{ line }}</p>{% endfor %}
+    </div>
+
+    {% if claude.paragraphs %}
+    <div class="card flex flex-col gap-2 px-5 py-4" data-ai-explanation>
+      <p class="form-section-label">{% translate "Claude’un açıklaması" %}</p>
+      {% for p in claude.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      <p class="text-sm text-muted">{% translate "Bu metni bir yapay zekâ (Claude) yukarıdaki sonuçtan yazdı. Oranları sitenin hesap motoru hesaplar; metin yalnızca onları açıklar." %}</p>
+    </div>
+    {% elif claude.show_form %}
+    <form method="post" action="{{ action_url }}" class="card flex flex-col gap-3 px-5 py-4" novalidate data-chart-form data-explain-ai>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="explain">
+      <p class="form-section-label">{% translate "Claude ile açıkla" %}</p>
+      <p class="text-sm text-muted">{% translate "Claude, sonucu ve onu en çok etkileyen bilgileri sade bir dille anlatsın. Oranlar değişmez." %}</p>
+      {% if not claude.consented %}{% include "astrology/rectify/_ai_consent.html" with form=None document=claude.document which="explain" %}{% endif %}
+      {% if claude.cap_reached %}
+      <p class="help">{% translate "Bugünkü yapay zekâ kotası doldu. Yarın yeniden deneyebilirsin." %}</p>
+      {% else %}
+      <div><button class="btn btn-ghost" type="submit" data-submit data-busy="{% translate 'Claude yazıyor…' %}">{% translate "Claude ile açıkla" %}</button></div>
+      {% endif %}
+    </form>
+    {% endif %}
+
+    {% if suggestion %}
+    <form method="post" action="{{ action_url }}" class="card flex flex-col gap-3 px-5 py-4" data-chart-form data-apply>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="apply">
+      <p><strong>{% blocktranslate with time=suggestion.time window=suggestion.window %}Önerilen doğum saati: {{ time }} ({{ window }}){% endblocktranslate %}</strong></p>
+      <p class="text-sm text-muted">{% translate "Bu saati kişinin bilgilerine “yaklaşık” olarak kaydeder ve doğum haritasını açarız. Harita bu aralıkta değişebilecek yerleşimleri ayrıca gösterir. Saati istediğin zaman panelinden değiştirebilirsin." %}</p>
+      <button class="btn btn-primary" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Bu saatle haritamı oluştur" %}{% icon "arrow" %}</button>
+    </form>
+    {% endif %}
+
+    {% if can_resume %}
+    <form method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="resume"><button class="btn btn-ghost" type="submit">{% translate "Sorulara devam et" %}</button></form>
+    {% endif %}
+  </div>
+  <aside class="form-split__aside">
+    <div class="note-list">
+      <h2>{% translate "Verdiğin bilgiler" %}</h2>
+      {% if anchors %}<ul class="flex flex-col gap-1">{% for a in anchors %}<li>{{ a }}</li>{% endfor %}</ul>{% else %}<p>{% translate "Doğum hikâyesi eklenmedi." %}</p>{% endif %}
+      {% if events %}
+      <h2 class="mt-2">{% translate "Hayat olayları" %}</h2>
+      <ul class="flex flex-col gap-1" data-events>{% for e in events %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if relatives %}
+      <h2 class="mt-2">{% translate "Aile" %}</h2>
+      <ul class="flex flex-col gap-1" data-relatives>{% for r in relatives %}<li><span class="text-muted">{{ r.title }}:</span> {{ r.points }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if answers %}
+      <h2 class="mt-2">{% translate "Cevapların" %}</h2>
+      <ul class="flex flex-col gap-1">{% for a in answers %}<li><span class="text-muted">{{ a.title }}:</span> {{ a.answer }}</li>{% endfor %}</ul>
+      {% endif %}
+      <h2 class="mt-2">{% translate "Bu yüzdeler ne anlatır?" %}</h2>
+      <p>{% translate "Verdiğin bilgilere göre her yükselenin ne kadar olası olduğunu. Kesinlik değil, bir tahmin: saatle ilgili somut bir hatıra genellikle sorulardan çok daha fazla şey söyler." %}</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}

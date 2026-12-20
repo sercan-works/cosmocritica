@@ -1,0 +1,15 @@
+{% load i18n %}
+<article class="assistant-turn" data-turn>
+  <div class="assistant-prompt"><p>{{ turn.prompt|linebreaksbr }}</p></div>
+  <div class="assistant-answer">
+    {% for part in turn.parts %}
+    {% if part.kind == "text" %}
+    <div class="assistant-text prose-cc">{{ part.html }}</div>
+    {% else %}
+    <p class="assistant-tool{% if part.failed %} is-failed{% endif %}">{{ part.label }}{% if part.failed %} · {% translate "hata" %}{% endif %}</p>
+    {% endif %}
+    {% endfor %}
+    {% if not turn.answered %}<p class="assistant-note">{% translate "Bu mesaja yanıt alınamadı." %}</p>{% endif %}
+    {% if turn.truncated %}<p class="assistant-note">{% translate "Yanıt uzunluk sınırında kesildi." %}</p>{% endif %}
+  </div>
+</article>

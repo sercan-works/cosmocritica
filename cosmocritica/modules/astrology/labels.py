@@ -219,3 +219,40 @@ OWNED: dict[str, Term] = {
     "pluto": Term(_("Plüton’u")),
     "asc": Term(_("yükseleni")),
 }
+
+
+# --- daily transits ----------------------------------------------------------------------
+
+#: "Venüs ve Güneş’iniz": a natal point as the reader's own, mid-sentence.
+YOUR: dict[str, Term] = {
+    "sun": Term(_("Güneş’iniz")),
+    "moon": Term(_("Ay’ınız")),
+    "mercury": Term(_("Merkür’ünüz")),
+    "venus": Term(_("Venüs’ünüz")),
+    "mars": Term(_("Mars’ınız")),
+    "jupiter": Term(_("Jüpiter’iniz")),
+    "saturn": Term(_("Satürn’ünüz")),
+    "uranus": Term(_("Uranüs’ünüz")),
+    "neptune": Term(_("Neptün’ünüz")),
+    "pluto": Term(_("Plüton’unuz")),
+    "asc": Term(_("yükseleniniz")),
+    "mc": Term(_("tepe noktanız (MC)")),
+}
+PHASES: dict[str, Term] = {
+    "new_moon": Term(_("Yeni Ay")),
+    "first_quarter": Term(_("İlk dördün")),
+    "full_moon": Term(_("Dolunay")),
+    "last_quarter": Term(_("Son dördün")),
+}
+#: A planet's station, after its name: "Merkür geri harekete başlıyor".
+STATIONS: dict[str, Term] = {
+    "retro": Term(_("geri harekete başlıyor")),
+    "direct": Term(_("düz harekete dönüyor")),
+}
+#: A day's tone on the calendar.
+DAY_TONES: dict[str, Term] = {
+    "flow": Term(_("Akıcı")),
+    "mixed": Term(_("Karışık")),
+    "tense": Term(_("Gergin")),
+    "quiet": Term(_("Sakin")),
+}

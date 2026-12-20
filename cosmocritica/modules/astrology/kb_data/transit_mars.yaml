@@ -1,0 +1,126 @@
+# Günlük transitler: gökteki Mars doğum haritanızdaki noktalara. Mars bir açıda bir hafta kadar
+# kalır (geri hareketinde haftalarca); enerjiyi, isteği, cesareti ve gerilimi hareketlendirir.
+# Cosmo Critica için özgün Türkçe metin.
+status: review
+transits:
+  pairs:
+    mars-sun:
+      blend:
+        keynote: Güç ve cesaret dolu günler
+        summary: Enerjiniz ve iradeniz yükseliyor; kendinizi ortaya koymak için hazırsınız. Yeni bir işe girişin, spor yapın; sabırsızlık ve aşırı yüklenmeye dikkat edin.
+      soft:
+        keynote: Kararlı ve üretken
+        summary: Hedeflerinize ulaşmak için gereken enerji ve özgüven elinizde. Zor bir işi bitirmek, rekabet etmek ya da bir adım atmak için uygun.
+      hard:
+        keynote: Sürtüşme ve aşırı yüklenme
+        summary: Engellenmiş hissedebilir, öfkeniz çabuk parlayabilir; yorgunluk ve küçük kazalar olasıdır. Gücünüzü akıllıca harcayın, tartışmalara girmeden önce durun.
+    mars-moon:
+      blend:
+        keynote: Duygular hızla alevleniyor
+        summary: Hisleriniz yoğun ve tepkileriniz ani olabilir; evde ya da ailede hareketlilik var. Duygusal enerjiyi ev işlerine ya da spora yönlendirin.
+      soft:
+        keynote: Duygusal cesaret
+        summary: İhtiyaçlarınızı açıkça dile getirmek ve harekete geçmek kolay. Ev düzenlemesi, ailenizle bir etkinlik ya da kendinizi savunmak için uygun.
+      hard:
+        keynote: Alınganlık ve evde gerginlik
+        summary: Küçük şeyler sizi kolayca kızdırabilir; aile içinde sürtüşmeler çıkabilir. Kendinize zaman tanıyın, tepki vermeden önce bir nefes alın.
+    mars-mercury:
+      blend:
+        keynote: Hızlı düşünce, keskin söz
+        summary: Zihniniz hızlı ve kararlı; konuşmalarınız doğrudan. Tartışmalarda haklı olabilirsiniz ama sertlikten kaçının; yazışmaları acele göndermeyin.
+      soft:
+        keynote: Etkili ve kararlı iletişim
+        summary: Fikirlerinizi enerjiyle savunuyor, hızlı karar veriyorsunuz. Müzakere, yazı ya da zihinsel bir yarış için güçlü bir zaman.
+      hard:
+        keynote: Tartışma ve aceleye dikkat
+        summary: Sözler sertleşebilir, sinir ve acele hata yaptırabilir. Trafikte, e-postalarda ve tartışmalarda bir adım geri durun.
+    mars-venus:
+      blend:
+        keynote: Tutku ve arzu yükseliyor
+        summary: Romantik ve cinsel enerjiniz güçleniyor; çekim duygusu yoğun. Aşk ve yaratıcılık için canlı günler; istediğiniz şeyin peşine cesaretle gidebilirsiniz.
+      soft:
+        keynote: Sevgide canlılık
+        summary: İlişkilerinize enerji ve heyecan geliyor; ilk adımı atmak kolay. Bir buluşma, dans ya da birlikte yapılacak bir macera için ideal.
+      hard:
+        keynote: Arzu ile uyum çekişiyor
+        summary: İstekleriniz ilişkide gerginlik yaratabilir; kıskançlık ya da aceleci harcamalar gündeme gelebilir. Tutkuyu yönlendirin, karşınızdakinin ritmine de saygı gösterin.
+    mars-mars:
+      blend:
+        keynote: Enerjide yeni bir sayfa
+        summary: Mars doğduğunuz andaki yerine dönüyor; iki yıllık yeni bir eylem döngüsü başlıyor. Yeni bir hedef belirleyin, bedeninizi harekete geçirin ve cesur bir ilk adım atın.
+      soft:
+        keynote: Akan bir motivasyon
+        summary: Ne istediğinizi biliyor ve onun için harekete geçmekte zorlanmıyorsunuz. Spor, fiziksel işler ve ertelenen girişimler için uygun.
+      hard:
+        keynote: Eylemde engel
+        summary: Çabalarınız engellenebilir ya da enerjiniz dağılabilir; sabırsızlık artar. Öfkeyi bastırmak yerine bedeninizle boşaltın, stratejinizi gözden geçirin.
+    mars-jupiter:
+      blend:
+        keynote: Cesur girişimler
+        summary: Büyük düşünüyor ve büyük hareket etmek istiyorsunuz; şans cesurlardan yana. Yeni bir projeye girişmek için güçlü, aşırı riskten kaçınılması gereken günler.
+      soft:
+        keynote: Başarıya giden enerji
+        summary: Çabalarınız karşılık buluyor; spor, seyahat ve girişimler için olumlu bir hava var. Hedeflerinize iyimserlikle yönelin.
+      hard:
+        keynote: Aşırıya kaçma riski
+        summary: Kendinize fazla güvenebilir, gereğinden büyük işlere girişebilirsiniz. Coşkunuzu koruyun ama risklerinizi hesaplayın.
+    mars-saturn:
+      blend:
+        keynote: Disiplinli ama zorlu çaba
+        summary: Enerjiniz yavaşlıyor ya da engellerle karşılaşıyor gibi hissedebilirsiniz; ama sabırlı çaba kalıcı sonuç verir. Dikkat gerektiren işler için uygun, aceleye gelmeyin.
+      soft:
+        keynote: Sağlam ve kontrollü güç
+        summary: Enerjinizi planlı ve verimli kullanıyorsunuz; zor işlere dayanıklısınız. Uzun soluklu bir projeyi ilerletmek için çok uygun.
+      hard:
+        keynote: Engellenmiş hissetmek
+        summary: Kurallar, otorite ya da koşullar sizi frenleyebilir; hayal kırıklığı ve yorgunluk olabilir. Zorlamak yerine bekleyin; güvenliğe ve bedeninize dikkat edin.
+    mars-uranus:
+      blend:
+        keynote: Ani hamleler ve sürprizler
+        summary: Beklenmedik olaylar ve ani istekler gündemi değiştirebilir; elektrikli bir enerji var. Yeni bir şey denemek için heyecan verici, dikkatsizliğe ve kazalara karşı uyanık olun.
+      soft:
+        keynote: Cesur yenilikler
+        summary: Farklı bir yol denemek ve hızlı hareket etmek kolay. Teknolojiyle ilgili bir iş ya da sıra dışı bir girişim için ideal.
+      hard:
+        keynote: Sabırsızlık ve patlamalar
+        summary: Gerginlik ani çıkışlara dönüşebilir; planlar bozulabilir. Riskli hareketlerden kaçının, sinirinizi spora ya da bir yürüyüşe aktarın.
+    mars-neptune:
+      blend:
+        keynote: Enerji ve ilham karışıyor
+        summary: Enerjiniz düşebilir ya da belirsiz bir hedefe yönelebilir; ama sanat ve şefkat için güzel bir itki var. Yaratıcı ya da ruhsal bir işe enerji verin.
+      soft:
+        keynote: İlhamla hareket etmek
+        summary: Hayallerinizin peşinden gitmek ve başkalarına yardım etmek için motivasyon buluyorsunuz. Dans, yüzme ya da sanatsal bir uğraş iyi gelir.
+      hard:
+        keynote: Belirsiz yönler, düşen enerji
+        summary: Ne istediğinizden emin olamayabilir, yorgun ya da kafası karışık hissedebilirsiniz. Önemli kararları erteleyin, gizli niyetlere karşı dikkatli olun.
+    mars-pluto:
+      blend:
+        keynote: Yoğun bir güç dalgası
+        summary: Kararlılığınız ve gücünüz çok yüksek; bir şeyi kökten değiştirmek istiyorsunuz. Büyük bir işi tamamlamak için güçlü, güç mücadelelerine karşı dikkatli olunması gereken günler.
+      soft:
+        keynote: Dönüştüren kararlılık
+        summary: Derin bir motivasyonla zor engelleri aşabilirsiniz. Bir alışkanlığı bırakmak, yoğun bir antrenman ya da kriz yönetimi için uygun.
+      hard:
+        keynote: Güç savaşı ve öfke
+        summary: Başkalarıyla kontrol mücadelesine girebilir ya da bastırılmış öfke yüzeye çıkabilir. Gücünüzü yıkıcı değil yapıcı kullanın; tehlikeli durumlardan uzak durun.
+    mars-asc:
+      blend:
+        keynote: Harekete geçme zamanı
+        summary: Enerjiniz ve cesaretiniz görünür; kendinizi öne koymaktan çekinmiyorsunuz. Yeni bir başlangıç ya da fiziksel bir hedef için ideal, kavgacı görünmemeye dikkat edin.
+      soft:
+        keynote: Dinamik ve kendinden emin
+        summary: Kendinizi rahatça ortaya koyuyor ve insanları harekete geçirebiliyorsunuz. Spor, liderlik ya da girişimcilik için uygun günler.
+      hard:
+        keynote: İlişkilerde sürtüşme
+        summary: Başkalarıyla fikir ayrılıkları ya da rekabet gerginleşebilir. Kendinizi savunurken saldırgan olmamaya çalışın, karşı tarafın sınırlarına saygı gösterin.
+    mars-mc:
+      blend:
+        keynote: Kariyerde güçlü bir itki
+        summary: Hedeflerinize ulaşmak için yoğun bir enerji duyuyorsunuz; işte inisiyatif alıyorsunuz. Bir projeyi başlatmak ya da kendinizi kanıtlamak için güçlü bir zaman.
+      soft:
+        keynote: Hedeflere doğru verimli adımlar
+        summary: Çabanız işte görünür sonuçlar veriyor, ev ile iş arasında enerjinizi dengeleyebiliyorsunuz. Bir sorumluluk almak ya da ilerleme için uygun.
+      hard:
+        keynote: İşte gerilim ve rekabet
+        summary: Otoriteyle ya da rakiplerle çekişmeler çıkabilir; iş ve ev arasında enerji bölünebilir. Mücadeleleri seçin, her kavgaya girmeyin.

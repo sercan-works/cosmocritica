@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Aile tarihleri" %} · {% translate "Yükselenini bul" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page form-split">
+  <div class="form-split__main">
+    <form method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="back_to_story"><button class="back-link" type="submit">{% icon "arrow" %}{% translate "Doğum hikâyesi" %}</button></form>
+    <header class="flex flex-col gap-4">
+      <p class="eyebrow">{% translate "2. adım" %} · {{ person.name }}</p>
+      <h1 class="display-md">{% translate "Aile tarihleri" %}</h1>
+      <p class="lead">{% translate "Annenin, babanın, kardeşlerinin, eşinin ya da çocuklarının doğum tarihlerini biliyorsan ekleyebilirsin. Hepsi isteğe bağlı; saatlerini bilmen gerekmez." %}</p>
+    </header>
+
+    {% if relatives %}
+    <div class="flex flex-col gap-3">
+      <p class="form-section-label">{% translate "Eklediklerin" %}</p>
+      <ul class="flex flex-col gap-2" data-relatives>
+        {% for r in relatives %}
+        <li class="card flex items-start justify-between gap-4 px-4 py-3">
+          <span class="flex flex-col"><strong>{{ r.title }}</strong><span class="text-sm">{{ r.points }}</span><span class="text-sm text-muted">{{ r.note }}</span></span>
+          <form method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="remove_relative"><input type="hidden" name="key" value="{{ r.key }}"><button class="btn btn-ghost btn-sm" type="submit">{% translate "Kaldır" %}</button></form>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if can_add %}
+    <form method="post" action="{{ action_url }}" class="form-flat" novalidate data-chart-form data-relative-form>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_relative">
+      <p class="form-section-label">{% if relatives %}{% translate "Birini daha ekle" %}{% else %}{% translate "Bir aile üyesi ekle" %}{% endif %}</p>
+      {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "partials/forms/field.html" with field=form.kin span=True %}
+        {% if form.people %}{% include "partials/forms/field.html" with field=form.saved span=True %}{% else %}{{ form.saved }}{% endif %}
+        {% include "partials/forms/field.html" with field=form.birth_date %}
+        {% include "partials/forms/field.html" with field=form.birth_time %}
+      </div>
+      {% if form.people %}<p class="help">{% translate "Kayıtlı kişilerinden birini seçersen onun tarihi, saati ve doğum yeri kullanılır; aşağıdaki alanlar boş kalabilir." %}</p>{% endif %}
+      <button class="btn btn-ghost" type="submit">{% translate "Ekle" %}</button>
+    </form>
+    {% else %}
+    <p class="help">{% blocktranslate with n=max_relatives %}En fazla {{ n }} kişi ekleyebilirsin.{% endblocktranslate %}</p>
+    {% endif %}
+
+    <form method="post" action="{{ action_url }}" class="flex flex-col gap-2" data-chart-form>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="to_events">
+      <button class="btn btn-primary w-full" type="submit">{% if relatives %}{% translate "Devam et" %}{% else %}{% translate "Atla, devam et" %}{% endif %}{% icon "arrow" %}</button>
+    </form>
+  </div>
+  <aside class="form-split__aside">
+    <div class="note-list">
+      <h2>{% translate "Ne işe yarar?" %}</h2>
+      <p>{% translate "Astrolojide eski bir saat düzeltme ipucu: bir ebeveynin Güneş’i, Ay’ı ya da Satürn’ü çoğu zaman çocuğun yükseleni, alçalanı, tepe ya da dip noktası üzerine düşer. Eşinki yükselen–alçalan eksenine, çocuklarınki 5.–11. eve, kardeşlerinki 3.–9. eve bakılarak değerlendirilir." %}</p>
+      <p>{% translate "Yalnızca tarih yeterli: Güneş’in yeri yarım derece içinde bellidir. Saat bilinmezse Ay’ın yeri yaklaşık kalır ve etkisi buna göre azalır." %}</p>
+      <h2 class="mt-2">{% translate "Dürüst bir not" %}</h2>
+      <p>{% translate "Bu ipucunun işe yaradığı kanıtlanmış değildir; bu yüzden etkisi düşük tutulur. Bir ebeveyn en fazla 1,5 kat, diğer yakınlar daha az etki eder. Doğum hikâyesindeki somut bir hatıra her zaman daha güçlüdür." %}</p>
+      <h2 class="mt-2">{% translate "Gizlilik" %}</h2>
+      <p>{% translate "Yazdığın tarihler kaydedilmez: yalnızca onlardan hesaplanan gezegen konumları bu oturumda tutulur. Bu bilgiler başka hiçbir servise gönderilmez." %}</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // Keep in sync with cosmocritica/theming/tokens.py FONTS.
-const FONTS = ["cinzel", "cormorant-garamond", "eb-garamond", "fraunces", "inter", "manrope", "outfit"];
+const FONTS = ["cinzel", "cormorant-garamond", "eb-garamond", "fraunces", "inter", "manrope", "newsreader", "outfit"];
 const SUBSETS = /-(latin|latin-ext)-wght-normal \*\//;
 
 const outFonts = join(root, "static", "fonts");

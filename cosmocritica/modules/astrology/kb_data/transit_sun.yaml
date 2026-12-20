@@ -1,0 +1,163 @@
+# Günlük transitler: gökteki Güneş doğum haritanızdaki noktalara. Güneş bir açıda iki üç gün
+# kalır; o konuya ışık tutar, görünür kılar ve enerji verir. Cosmo Critica için özgün Türkçe metin.
+status: review
+transits:
+  pairs:
+    sun-sun:
+      blend:
+        keynote: Yeni yaşınızın eşiği
+        summary: Güneş doğduğunuz gündeki yerine dönüyor; kişisel yeni yılınız başlıyor. Önümüzdeki yıl için neyi büyütmek istediğinizi düşünün, bir niyet yazın ve kendinizi kutlamaya izin verin.
+      soft:
+        keynote: Kendinizle barışık, enerjik günler
+        summary: Kim olduğunuzla ne yaptığınız aynı yönü gösteriyor; özgüveniniz kendiliğinden yükseliyor. Kendinizi göstermek, bir işi sahiplenmek ya da yardım istemek için uygun bir zaman.
+      hard:
+        keynote: Yönünüzü sorgulatan bir sürtünme
+        summary: Dış koşullar ya da başkalarının beklentileri sizi kendi rotanızdan çekiştirebilir. Enerjiniz dalgalanırsa dinlenmeye öncelik verin; inat yerine küçük bir rota düzeltmesi daha çok işe yarar.
+    sun-moon:
+      blend:
+        keynote: Kalbinizin sesi duyuluyor
+        summary: İhtiyaçlarınız ve duygularınız bu günlerde daha görünür. Ev, aile ve kendinize bakım konuları öne çıkıyor; içinizden geleni yapmak sizi tazeler.
+      soft:
+        keynote: İçinizle dışınız uyumlu
+        summary: İstekleriniz ile duygularınız arasında rahat bir denge var; ailenizle ve yakınlarınızla ilişkiler kolay akar. Evde küçük bir düzenleme ya da sevdiklerinizle bir sofra iyi gelir.
+      hard:
+        keynote: İstekle ihtiyaç çekişiyor
+        summary: Yapmanız gerekenle içinizden gelen farklı yönlere çekebilir; alınganlık ya da yorgunluk artabilir. Bedeninizin ritmine kulak verin, kendinize sakin bir köşe ayırın.
+    sun-mercury:
+      blend:
+        keynote: Zihniniz parlak, sözünüz net
+        summary: Düşüncelerinizi toparlamak ve dile getirmek kolaylaşıyor. Konuşma, yazışma, sunum ya da bir planı netleştirmek için verimli bir zaman.
+      soft:
+        keynote: Akıcı iletişim
+        summary: Fikirleriniz kolayca anlaşılıyor, insanlarla rahat anlaşıyorsunuz. Ertelediğiniz bir telefonu açmak ya da bir öğrenmeye başlamak için iyi bir fırsat.
+      hard:
+        keynote: Söz ile niyet arasında mesafe
+        summary: Söylediğiniz şey niyetinizden farklı anlaşılabilir; fikirler çatışabilir. Önemli konuşmalarda acele etmeyin, yazdığınızı göndermeden bir kez daha okuyun.
+    sun-venus:
+      blend:
+        keynote: Çekici ve sevilesi günler
+        summary: Sıcaklığınız ve zarafetiniz bu günlerde daha çok fark ediliyor. Sevdiklerinizle vakit geçirmek, kendinizi şımartmak ya da güzel bir şey yaratmak için ideal.
+      soft:
+        keynote: Keyif ve uyum
+        summary: İlişkilerde yumuşak ve tatlı bir hava var; insanlar size iyi niyetle yaklaşıyor. Bir buluşma, bir hediye ya da küçük bir keyif günü ruhunuzu besler.
+      hard:
+        keynote: Keyif ile görev arasında
+        summary: Rahatlık isteği ile sorumluluklar çekişebilir; harcamalarda ya da tatlılarda ölçü kaçabilir. Kendinize güzel bir şey yapın ama bütçeyi ve dengeyi gözden kaçırmayın.
+    sun-mars:
+      blend:
+        keynote: Enerjiniz yüksek, harekete geçin
+        summary: Cesaretiniz ve girişim gücünüz artıyor; ertelediğiniz işlere başlamak kolaylaşıyor. Fazla enerjiyi spora ya da somut bir işe yönlendirin, sabırsızlığa dikkat edin.
+      soft:
+        keynote: Verimli ve kararlı
+        summary: İstediğinizi elde etmek için gereken enerjiyi rahatça buluyorsunuz. Fiziksel aktivite, rekabet ya da zor bir işi bitirmek için uygun günler.
+      hard:
+        keynote: Sabırsızlık ve çatışma riski
+        summary: Kolay kızabilir, aceleyle hareket edebilirsiniz; başkalarının iradesiyle karşı karşıya gelebilirsiniz. Gerginliği bedeninizle atın, tartışmaya girmeden önce bir nefes alın.
+    sun-jupiter:
+      blend:
+        keynote: Şansın ve iyimserliğin günleri
+        summary: Önünüzde kapılar açılıyor, kendinizi geniş ve umutlu hissediyorsunuz. Büyük düşünün, bir fırsatın peşine düşün; yalnızca gereğinden fazla söz vermemeye dikkat edin.
+      soft:
+        keynote: Büyüme ve destek
+        summary: Çevrenizden destek görüyor, işlerinizin kolay yürüdüğünü fark ediyorsunuz. Öğrenmek, seyahat planlamak ya da birine cömert davranmak için güzel bir zaman.
+      hard:
+        keynote: Fazlası bazen az
+        summary: Aşırı iyimserlik, abartı ya da savurganlık eğilimi artabilir. Fırsatları değerlendirin ama gerçekçi sınırlar koyun; vaatlerinizi tartarak verin.
+    sun-saturn:
+      blend:
+        keynote: Sorumluluk ve olgunluk zamanı
+        summary: Görevler ve beklentiler ağırlaşabilir; yorgun ya da ciddi hissedebilirsiniz. Sabırla yapılan işler kalıcı sonuç verir; kendinize karşı da sert olmayın.
+      soft:
+        keynote: Disiplinle gelen başarı
+        summary: Odaklanmak ve düzen kurmak kolaylaşıyor; emekleriniz somut karşılık buluyor. Uzun vadeli bir plan yapmak ya da bir işi sağlamlaştırmak için ideal.
+      hard:
+        keynote: Engeller ve sınırlar
+        summary: İşler yavaş ilerleyebilir, otoriteyle ya da kurallarla sürtüşme yaşayabilirsiniz. Gücünüzü zorlamak yerine önceliklerinizi belirleyin; bu dönem sabır isteyen bir sınav gibidir.
+    sun-uranus:
+      blend:
+        keynote: Beklenmedik bir uyanış
+        summary: İçinizde değişim ve özgürlük isteği kabarıyor; sürprizlere açık olun. Yeni bir şey denemek için güzel bir zaman, ani kararlarda yine de bir gün bekleyin.
+      soft:
+        keynote: Taze fikirler ve özgürlük
+        summary: Rutinden çıkmak, farklı bir yol denemek size ilham veriyor. Yaratıcı bir fikri hayata geçirmek ya da yeni insanlarla tanışmak için uygun günler.
+      hard:
+        keynote: Huzursuzluk ve ani değişimler
+        summary: Planlar beklenmedik biçimde değişebilir, içinizde bir kıpırtı ya da sabırsızlık olabilir. Esnek kalın; her şeyi bir anda değiştirmek yerine küçük bir yenilikle rahatlayın.
+    sun-neptune:
+      blend:
+        keynote: Hayaller ve sezgiler güçleniyor
+        summary: Sezgileriniz açık, hayal gücünüz zengin; ama enerjiniz düşebilir ve sınırlar bulanıklaşabilir. Sanat, müzik ya da sessiz bir dinlenme size iyi gelir; önemli kararları erteleyin.
+      soft:
+        keynote: İlham ve şefkat
+        summary: Duyarlılığınız ve yaratıcılığınız artıyor; başkalarına yardım etmek içinizi ısıtıyor. Meditasyon, sanat ya da doğada vakit geçirmek için güzel günler.
+      hard:
+        keynote: Belirsizlik ve dağınıklık
+        summary: Ne istediğinizi bilmekte zorlanabilir, yanılgılara ya da hayal kırıklığına açık olabilirsiniz. Gerçekleri kontrol edin, kendinizi yormayın ve sınırlarınızı koruyun.
+    sun-pluto:
+      blend:
+        keynote: Derin bir güç ve dönüşüm
+        summary: İçinizde yoğun bir irade ve derinleşme isteği var; yüzeyde kalmak size yetmiyor. Bir şeyi kökten değiştirmek için güçlü bir zaman, güç savaşlarına girmemeye dikkat edin.
+      soft:
+        keynote: Odaklı ve etkili
+        summary: Kararlılığınız ve sezgileriniz yüksek; zor bir konuyu çözmek için gereken derinliği buluyorsunuz. Araştırma, arınma ya da bir alışkanlığı bırakmak için uygun.
+      hard:
+        keynote: Güç ve kontrol sınavı
+        summary: Başkalarının baskısıyla ya da kendi kontrol isteğinizle yüzleşebilirsiniz. Gerginliği bastırmak yerine kaynağını anlamaya çalışın; bırakmak bazen kazanmaktır.
+    sun-asc:
+      blend:
+        keynote: Görünürlüğünüz artıyor
+        summary: Enerjiniz ve kişisel çekiciliğiniz yükseliyor, insanlar sizi daha çok fark ediyor. Kendinize dair yeni bir başlangıç yapmak ya da görünüşünüzü tazelemek için ideal.
+      soft:
+        keynote: Rahat ve kendinden emin
+        summary: Kendinizi kolayca ifade ediyor, çevrenizle doğal bir uyum yakalıyorsunuz. Tanışmalar, görüşmeler ve sosyal ortamlar size kolay gelir.
+      hard:
+        keynote: İlişkilerde ve imajda sürtünme
+        summary: Başkalarının beklentileri ya da tepkileri sizi zorlayabilir; kendinizi savunma ihtiyacı duyabilirsiniz. Karşı tarafı dinleyin, kendi tarzınızdan da vazgeçmeyin.
+    sun-mc:
+      blend:
+        keynote: Kariyerde ışık sizin üzerinizde
+        summary: İşiniz, hedefleriniz ve toplumdaki yeriniz öne çıkıyor; emekleriniz görünür oluyor. Bir başvuru, sunum ya da adım atmak için güçlü bir zaman.
+      soft:
+        keynote: Hedeflerinize destek
+        summary: İş ve özel hayatınız arasında rahat bir denge var; çabalarınız takdir ediliyor. Kariyerle ilgili bir planı ilerletmek ya da bir yöneticiyle konuşmak için uygun.
+      hard:
+        keynote: İş ile ev arasında gerginlik
+        summary: İş beklentileri ile özel hayatınızın ihtiyaçları çatışabilir. Önceliklerinizi açıkça belirleyin; her şeyi aynı anda yetiştirmeye çalışmayın.
+  houses:
+    sun:
+      1:
+        keynote: Kendinizi yenileme ayı
+        summary: Güneş birinci evinizden geçerken ilgi sizin üzerinizde; enerjiniz ve görünürlüğünüz artıyor. Yeni bir başlangıç, imaj tazeleme ya da kendinize dair bir karar için ideal bir dönem.
+      2:
+        keynote: Para, değer ve güvence
+        summary: Gelirleriniz, harcamalarınız ve sizi neyin güvende hissettirdiği öne çıkıyor. Bütçenizi gözden geçirmek, yeteneklerinizi değerlendirmek ve bedeninizi şımartmak için uygun bir ay.
+      3:
+        keynote: Konuşma, öğrenme ve yakın çevre
+        summary: Telefonlar, mesajlar, kısa yolculuklar ve kardeşler ya da komşularla ilişkiler hareketleniyor. Bir kurs, yazı ya da ertelenen yazışmaları tamamlamak için verimli bir dönem.
+      4:
+        keynote: Ev, aile ve kökler
+        summary: İlginiz eve, aileye ve iç dünyanıza dönüyor. Evde düzenleme yapmak, ailenizle vakit geçirmek ve kendinizi dinlendirmek için en uygun ay.
+      5:
+        keynote: Keyif, aşk ve yaratıcılık
+        summary: Eğlenmek, sevmek ve kendinizi ifade etmek için ışık yanıyor. Hobiler, romantizm, çocuklarla vakit ve yaratıcı işler bu ay sizi canlandırır.
+      6:
+        keynote: Düzen, iş ve sağlık
+        summary: Günlük rutinleriniz, işleriniz ve bedeninizin bakımı öne çıkıyor. Alışkanlıklarınızı toparlamak, sağlık kontrolü yaptırmak ve işlerinizi düzenlemek için verimli bir ay.
+      7:
+        keynote: İlişkiler ve ortaklıklar
+        summary: Eşiniz, ortaklarınız ve birebir ilişkileriniz gündemin merkezinde. İş birliği yapmak, ilişkinizi konuşmak ve karşınızdakini anlamak için uygun bir dönem.
+      8:
+        keynote: Derinlik, paylaşım ve dönüşüm
+        summary: Ortak paralar, borçlar, mahremiyet ve derin bağlar öne çıkıyor. İçinizi temizlemek, bir şeyi bırakmak ve güveni derinleştirmek için güçlü bir ay.
+      9:
+        keynote: Ufuk açma zamanı
+        summary: Seyahat, eğitim, inançlar ve hayatın anlamı ilginizi çekiyor. Yeni bir şey öğrenmek, uzaklara gitmek ya da bakış açınızı genişletmek için ideal bir dönem.
+      10:
+        keynote: Kariyer ve hedefler
+        summary: İşiniz, sorumluluklarınız ve toplumdaki yeriniz ön planda. Emeklerinizin görünür olduğu bu ayda hedeflerinize odaklanın ve adım atmaktan çekinmeyin.
+      11:
+        keynote: Dostlar, gruplar ve gelecek
+        summary: Arkadaşlarınız, topluluklar ve gelecek planlarınız canlanıyor. Bir gruba katılmak, ağınızı genişletmek ve hayallerinizi gözden geçirmek için uygun bir ay.
+      12:
+        keynote: İçe dönüş ve tamamlanma
+        summary: Güneş doğum gününüzden önceki son evde; enerjiniz düşebilir, içe dönme ihtiyacınız artar. Dinlenin, eski işleri kapatın ve yeni yaşınıza hazırlanın.

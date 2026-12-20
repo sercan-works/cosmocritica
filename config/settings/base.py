@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "cosmocritica.legal",
     "cosmocritica.theming",
     "cosmocritica.kb",
+    "cosmocritica.assistant",
     # Modules
     "cosmocritica.modules.humandesign",
     "cosmocritica.modules.astrology",
@@ -264,6 +265,9 @@ COSMO_RATE_LIMITS = {
     "account.delete": ("10/h",),  # password attempts on the delete-account form
     "person.edit": ("60/h",),  # every edit recomputes the person's results
     "tarot.ai": ("10/h", "30/d"),  # each AI summary is a paid API call
+    "rectify.start": ("20/h", "60/d"),  # a "find my rising sign" session
+    "rectify.step": ("600/h",),  # every answer re-scores a whole day of slices
+    "rectify.ai": ("20/h", "60/d"),  # each story reading or explanation is a paid API call
 }
 # Retention in days, used by prune_activity / purge_unclaimed / purge_deleted (run them daily).
 # Keep in step with the privacy notice ("Saklama süreleri"); legal review pending.
@@ -288,6 +292,60 @@ COSMO_TAROT_AI = {
     "fallbacks": env.bool("COSMO_TAROT_AI_FALLBACKS", default=True),
     # Summaries per day for the whole site; the button hides when it is reached.
     "daily_cap": env.int("COSMO_TAROT_AI_DAILY_CAP", default=300),
+    "prices": {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.2},
+}
+
+# Private AI assistant (Claude) for Human Design and astrology: the owner and accounts given the
+# "assistant.use_assistant" permission. Claude reads charts only through tools that run our own
+# engines; the people it can see are the asking account's own. Shown only with ANTHROPIC_API_KEY.
+COSMO_ASSISTANT = {
+    "enabled": env.bool("COSMO_ASSISTANT_ENABLED", default=True),
+    # Chosen per conversation from "models"; this one is preselected.
+    "model": env("COSMO_ASSISTANT_MODEL", default="claude-sonnet-5-5"),
+    # USD per million tokens; cache_write is the five-minute cache (1.25 × input).
+    "models": {
+        "claude-opus-5-5": {
+            "label": "Claude Opus 5.5",
+            "prices": {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.2},
+        },
+        "claude-sonnet-5-5": {
+            "label": "Claude Sonnet 5.5",
+            "prices": {"input": 2.0, "output": 10.0, "cache_write": 2.5, "cache_read": 0.1},
+        },
+    },
+    # Thinking depth per conversation: "standard" and "deep" (low … max on both models).
+    "efforts": {
+        "standard": env("COSMO_ASSISTANT_EFFORT", default="medium"),
+        "deep": env("COSMO_ASSISTANT_DEEP_EFFORT", default="high"),
+    },
+    "max_tokens": env.int("COSMO_ASSISTANT_MAX_TOKENS", default=32000),
+    # Seconds without data on the stream before the call fails (thinking can be quiet for a while).
+    "timeout": env.float("COSMO_ASSISTANT_TIMEOUT", default=300.0),
+    # Tool rounds per message; the next answer then has to come without tools.
+    "max_rounds": env.int("COSMO_ASSISTANT_MAX_ROUNDS", default=8),
+    "fallbacks": env.bool("COSMO_ASSISTANT_FALLBACKS", default=True),
+    # Messages per account per day (staff are exempt from COSMO_RATE_LIMITS, so this is the guard).
+    "daily_messages": env.int("COSMO_ASSISTANT_DAILY_MESSAGES", default=100),
+    "max_message_chars": 6000,
+}
+
+# Claude in the rising-sign finder: reads a free-text birth story into proposed anchors (the
+# person confirms each) and explains the result from the engine's numbers. "staff" is the owner
+# and accounts given "astrology.use_rectify_ai"; "public" opens it to every visitor. Either way
+# the person consents once per session (legal: ai_rectify). Shown only with ANTHROPIC_API_KEY.
+COSMO_RECTIFY_AI = {
+    "enabled": env.bool("COSMO_RECTIFY_AI_ENABLED", default=True),
+    "audience": env("COSMO_RECTIFY_AI_AUDIENCE", default="staff"),
+    "model": env("COSMO_RECTIFY_AI_MODEL", default="claude-opus-5-5"),
+    "effort": env("COSMO_RECTIFY_AI_EFFORT", default="low"),
+    "max_tokens": env.int("COSMO_RECTIFY_AI_MAX_TOKENS", default=4000),
+    "timeout": env.float("COSMO_RECTIFY_AI_TIMEOUT", default=60.0),
+    "fallbacks": env.bool("COSMO_RECTIFY_AI_FALLBACKS", default=True),
+    # Calls per day for the whole site (staff are exempt from COSMO_RATE_LIMITS).
+    "daily_cap": env.int("COSMO_RECTIFY_AI_DAILY_CAP", default=300),
+    # Story readings per session; an explanation is written once per result.
+    "story_reads": 5,
+    "max_story_chars": 1500,
     "prices": {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.2},
 }
 

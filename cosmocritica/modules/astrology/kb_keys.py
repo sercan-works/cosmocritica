@@ -19,6 +19,13 @@ band). Pair and house texts name the two people through placeholders: in a pair 
 the owner of the key's first point and ``{b}`` of the second; in a house text ``{a}`` owns
 the planet and ``{b}`` the house (``{a:nin}`` and the other case endings of
 ``cosmocritica.core.turkish``).
+
+Daily transits (the calendar): ``tr_pair:venus:sun:soft`` (a transiting fast planet to a
+natal point, by tone; the Moon only conjunct or opposite the natal Sun, Moon and
+Ascendant, so its ``hard`` texts speak of the opposition), ``tr_sign:moon:leo`` (the
+Moon's sign that day), ``tr_house:moon:5`` (the Moon or the Sun passing one of your
+houses), ``sky:new_moon`` (a moon phase), ``sky:retro:mercury`` / ``sky:direct:mercury``
+(a planet turning retrograde or direct) and ``day:flow`` (a day's tone).
 """
 
 from __future__ import annotations
@@ -26,6 +33,7 @@ from __future__ import annotations
 from itertools import combinations
 
 from .engine import compatibility as C
+from .engine import daily as D
 from .engine.data.signs import ELEMENTS, MODALITIES, PLANETS, SIGNS
 
 HOUSES: tuple[int, ...] = tuple(range(1, 13))
@@ -60,6 +68,15 @@ AREA_BANDS: tuple[str, ...] = ("high", "mid", "low", "quiet")
 HARMONY_BANDS: tuple[str, ...] = ("high", "mid", "low")
 #: Texts that name the two people (``{a}``, ``{b:e}``…).
 NAMED_PREFIXES: tuple[str, ...] = ("syn_pair:", "syn_house:")
+#: Daily transits: the transiting bodies, the natal points they are read against, and the rest.
+TRANSIT_BODIES: tuple[str, ...] = tuple(str(b) for b in D.FAST_BODIES)
+TRANSIT_TARGETS: tuple[str, ...] = D.TARGETS
+TRANSIT_HOUSE_BODIES: tuple[str, ...] = tuple(str(b) for b in D.HOUSE_BODIES)
+MOON_TONES: tuple[str, ...] = ("blend", "hard")
+PHASE_KEYS: tuple[str, ...] = tuple(kind for _angle, kind in D.PHASES)
+STATION_KEYS: tuple[str, ...] = tuple(str(b) for b in D.STATION_BODIES)
+STATION_DIRECTIONS: tuple[str, ...] = ("retro", "direct")
+DAY_BANDS: tuple[str, ...] = D.DAY_BANDS
 
 
 def sign_key(sign: str) -> str:
@@ -159,6 +176,41 @@ def syn_pairs() -> list[tuple[str, str]]:
     return [(a, b) for i, a in enumerate(points) for b in points[i:] if (a, b) not in C.AGE_PAIRS]
 
 
+def tr_pair_key(body: str, target: str, tone: str) -> str:
+    return f"tr_pair:{body}:{target}:{tone}"
+
+
+def tr_sign_key(body: str, sign: str) -> str:
+    return f"tr_sign:{body}:{sign}"
+
+
+def tr_house_key(body: str, house: int) -> str:
+    return f"tr_house:{body}:{house}"
+
+
+def phase_key(phase: str) -> str:
+    return f"sky:{phase}"
+
+
+def station_key(direction: str, body: str) -> str:
+    return f"sky:{direction}:{body}"
+
+
+def day_key(band: str) -> str:
+    return f"day:{band}"
+
+
+def tr_pair_tones(body: str, target: str) -> tuple[str, ...]:
+    """Tones read for a transit: every tone, but the Moon only meets a few points head on."""
+    if body == "moon":
+        return MOON_TONES if target in D.MOON_TARGETS else ()
+    return TONE_KEYS
+
+
+def tr_pairs() -> list[tuple[str, str]]:
+    return [(b, t) for b in TRANSIT_BODIES for t in TRANSIT_TARGETS if tr_pair_tones(b, t)]
+
+
 def has_names(key: str) -> bool:
     return key.startswith(NAMED_PREFIXES)
 
@@ -186,4 +238,10 @@ def all_keys() -> list[str]:
     keys += [syn_house_key(p, h) for p in PLANET_KEYS for h in HOUSES]
     keys += [syn_area_key(area, band) for area in C.AREA_KEYS for band in AREA_BANDS]
     keys += [syn_all_key(band) for band in HARMONY_BANDS]
+    keys += [tr_pair_key(b, t, tone) for b, t in tr_pairs() for tone in tr_pair_tones(b, t)]
+    keys += [tr_sign_key("moon", s) for s in SIGNS]
+    keys += [tr_house_key(b, h) for b in TRANSIT_HOUSE_BODIES for h in HOUSES]
+    keys += [phase_key(p) for p in PHASE_KEYS]
+    keys += [station_key(d, b) for b in STATION_KEYS for d in STATION_DIRECTIONS]
+    keys += [day_key(band) for band in DAY_BANDS]
     return keys

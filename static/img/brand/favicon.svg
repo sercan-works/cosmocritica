@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>.i{fill:#111111}.o{fill:none;stroke:#111111;stroke-width:1.3}@media (prefers-color-scheme:dark){.i{fill:#fafaf7}.o{stroke:#fafaf7}}</style>
+  <circle class="o" cx="16" cy="16" r="14.25"/>
+  <path class="i" d="M14.27 8.65A8.2 8.2 0 1 0 22.89 19.65A7 7 0 0 1 14.27 8.65Z"/>
+  <path class="i" d="M25.6 3Q26.03 6.17 29.2 6.6Q26.03 7.03 25.6 10.2Q25.17 7.03 22 6.6Q25.17 6.17 25.6 3Z"/>
+  <circle class="i" cx="5.3" cy="24.6" r="1.05"/>
+</svg>

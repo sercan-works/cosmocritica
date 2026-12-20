@@ -82,6 +82,61 @@ Okur açılım sayfasında "Kartlarımı yorumla" düğmesine basarsa Claude kı
   - Yönetim panelinde bugünkü, son 7 ve son 30 günün özet sayıları ile tahmini maliyet görünür.
 - **Sunucu:** Üretim imajı gunicorn'u `gthread` worker'larıyla çalıştırır (`GUNICORN_THREADS`, varsayılan 8). Bir yorum akışı 10–30 saniye boyunca bütün bir worker'ı değil, tek bir iş parçacığını meşgul eder.
 
+## Yükselenini bul
+
+`/astroloji/yukselen-bul/`: doğum saatini bilmeyen biri için yükselen burç olasılıkları. Adımlar sırasıyla doğum hikâyesi (ezan, gün doğumu, haberin geldiği vakit), aile tarihleri, hayat olayları ve uyarlamalı sorulardır. Bütün yüzdeleri Django'dan bağımsız motor hesaplar (`cosmocritica/modules/astrology/engine/rectification/`). Saatini bilen biri aracı deneme modunda kullanabilir; gerçek yükselen sonuçla karşılaştırılır (`Rectification.true_*`).
+
+### Yapay zekâ desteği (isteğe bağlı)
+
+Claude iki iş yapar ve ikisi de oranları değiştirmez:
+
+- **Hikâyeyi çevirme:** Kişinin kendi cümleleriyle yazdığı hikâyeyi önerilere dönüştürür (structured output). Motor her öneriyi denetler: alanlar geçerli mi, o vakit o gün o yerde var mı, öneri yinelenmiş mi. Kişi önerileri tek tek onaylar; onaylanmayan öneri hesaba girmez.
+- **Sonucu açıklama:** Motorun sonucunu ve farkı yaratan bilgileri sade bir dille anlatır. Açıklama sonuca bağlıdır; sonuç değişirse yeniden yazdırılması gerekir.
+
+1. `ANTHROPIC_API_KEY` tarot ve asistanla ortaktır. `python manage.py seed_legal`, "Yükselen Bulucu Yapay Zekâ Açık Rıza Metni" taslağını ekler; bu metin yoksa özellik görünmez.
+2. **Kimler kullanabilir:** `COSMO_RECTIFY_AI_AUDIENCE=staff` (varsayılan) seçiliyse site sahibi ve izni olan hesaplar kullanabilir. İzin admin'de "astrology | yükselen bulma | Yükselen bulucuda yapay zekâ desteğini kullanabilir" olarak verilir. `public` seçilirse anonim ziyaretçiler dahil herkes kullanabilir.
+3. Ayarlar `COSMO_RECTIFY_AI_*` değişkenleriyle değiştirilir: model `claude-opus-5-5`, effort `low`, yedek modele geçiş açık.
+
+- **Veri:**
+  - Gönderilenler: hikâyenin metni; açıklama için burç yüzdeleri, saat aralıkları, doğum hikâyesi cümleleri ve sorulara verilen cevaplar.
+  - Gönderilmeyenler: ad, doğum tarihi ve yeri, hesap ve ziyaretçi kimliği.
+  - Yakınlar ve hayat olayları yalnızca "aile" ve "hayat olayı" diye, ayrıntısız anılır.
+  - Hikâyenin metni saklanmaz. Öneriler kısa alıntılarıyla, açıklama ve token kullanımı ise `Rectification.ai` alanında tutulur.
+- **Rıza:** Oturum başına bir kez alınır, `ConsentRecord` olarak kaydedilir ve `Rectification.ai_consent_at` alanına yazılır. Aydınlatma metni taslağına yükselen bulma satırları eklendi. Veritabanındaki aydınlatma metni için admin'den yeni sürüm yayımlanmalı; `seed_legal` var olan metne dokunmaz.
+- **Maliyet:** Hikâye okuma ve açıklama çağrılarının her biri yaklaşık $0,01–0,03 tutar.
+  - Sınırlar: `rectify.ai` oran sınırı (saatte 20, günde 60), site geneli günlük 300 çağrı ve oturum başına 5 hikâye okuma.
+
+### Kalibrasyon ve ağırlıklar
+
+Doğum saati kayıtlı biri aracı kullanırsa oturum deneme modunda çalışır: saat hesaba katılmaz ve sonunda gerçek yükselen tahminle karşılaştırılır. Bu oturumlar aracın ne kadar iyi tahmin ettiğini ölçmeye yarar.
+
+- **Rapor:** Admin → Yükselen bulma oturumları → "Kalibrasyon raporu" (`/yonetim/astrology/rectification/rapor/`). Rapor şunları gösterir:
+  - isabet: ilk tahmin ve ilk üç;
+  - bilgi kazancı: verilen bilgilerin başlangıç paylarına göre doğru burca kaç bit kattığı;
+  - güvenilirlik tablosu;
+  - her sorunun ve kaynağın doğru burcun payını kaç puan değiştirdiği.
+  
+  Sorular durumlarıyla işaretlenir: "işe yarıyor", "etkisiz", "yanıltıyor", "çoğu bilmiyor", "az veri". Rapor yalnızca kayıtlı sonuçları okur; sayfa açılırken yeniden hesap yapılmaz.
+- **Ağırlık ayarı:** `python manage.py rectify_calibrate` komutu deneme oturumlarını güncel motorla yeniden hesaplar. Sonra dört kanıt türü için birer ağırlık bulur: doğum hikâyesi, aile, hayat olayları ve sorular. Sonuç **etkin olmadan** "Yükselen bulucu ayarları" altına kaydedilir. Komut, oturumları katmanlara ayırarak çapraz doğrulama yapar. 30 oturumdan azıyla ya da ayrılan veride kazanç yoksa sonuç "önerilmez" diye işaretlenir. `--dry-run` seçeneği hiçbir şey kaydetmez.
+- **Uygulama:** Ayar admin'de incelenir ve "Etkinleştir" ile devreye alınır. Aynı anda yalnızca bir ayar etkin olabilir. Etkin ayar yoksa bütün ağırlıklar 1 olur. Ayar elle de yazılabilir: ağırlıklar ve "Sorulmayacak sorular" seçilir. Kapatılan soru yeni oturumlarda sorulmaz, ama önceden verilmiş cevaplar sayılmaya devam eder. Her sonuç, kullanılan ağırlıkları ve başlangıç paylarını raporuyla birlikte saklar.
+
+## AI asistan (özel)
+
+`/asistan/`: site sahibi ve yetki verilen hesaplar için Human Design ve astroloji sohbeti. Claude haritaları kendisi hesaplamaz. Sitenin motorlarını çalıştıran araçları çağırır: kişi listesi, şehir arama, doğum haritası, transit, sinastri, HD haritası, HD transiti, HD kompozit/penta ve site metinleri. Döngü Django içinde Messages API ile çalışır (`cosmocritica/assistant/`).
+
+1. `ANTHROPIC_API_KEY` tarot ile ortaktır. Anahtar boşsa sayfa açılır ama mesaj gönderilemez.
+2. **Yetki:** Süper kullanıcılar her zaman kullanabilir. Başka bir hesaba açmak için admin'de hesabın ya da grubun izinlerine "assistant | sohbet | AI asistanı kullanabilir" eklenir. Yetkisi olmayan hesaplar 404 alır. Yetkili hesapların panel menüsünde "AI asistan" bağlantısı görünür.
+3. Ayarlar `COSMO_ASSISTANT_*` değişkenleriyle değiştirilir (bkz. `.env.example`).
+   - Model ve derinlik sohbet başında seçilir ve sohbet boyunca değişmez. Model: Claude Sonnet 5.5 (varsayılan, `COSMO_ASSISTANT_MODEL`) ya da Claude Opus 5.5. Derinlik: Standart (effort `medium`) ya da Derin analiz (`high`).
+   - Listeye yeni bir model eklemek için `COSMO_ASSISTANT["models"]` içine adı ve fiyatları yazılır. Maliyet her sohbetin kendi modelinin fiyatıyla hesaplanır. Varsayılan model listede yoksa `manage.py check` hata verir.
+   - Hesap başına günde 100 mesaj. Mesaj başına en çok 8 araç turu; sonrasında model araçsız yanıt verir.
+
+- **Harita sayfasından:** Yetkili hesap kendi Human Design (kişisel, ilişki, penta) ya da astroloji (doğum haritası, sinastri) haritasının sayfasında "AI ile incele" düğmesini görür. Düğme asistanı o haritaya göre hazırlanmış bir soruyla açar. Soru düzenlenebilir; model ve derinlik seçildikten sonra gönderilir. Kişilerin kimlikleri ilk mesajın bağlamına eklenir, böylece Claude doğru haritayı adından tahmin etmek zorunda kalmaz.
+- **Veri:** Asistan yalnızca soran hesabın kendi kişilerini görür. Sohbete yazılan doğum bilgileri bellekte hesaplanır, kaydedilmez. Araç sonuçlarında koordinat ve doğum yeri yoktur. Gönderilenler: mesajlar, kişi adları, doğum tarihi/saati ve hesaplanan harita bilgileri.
+- **Rıza:** Asistan yalnızca site sahibi ve yetki verilen hesaplar için olduğundan rıza adımı yoktur. Başkalarının verilerinin yurt dışına (Anthropic, ABD) aktarılması için hukukçu görüşü alınmalıdır.
+- **Geçmiş:** Mesajlar API'ye giden ve gelen hâliyle, yalnızca sona eklenerek saklanır (`assistant.Message`). Claude'un düşünme blokları ancak geçmiş değişmezse geçerli kalır. Bu yüzden sistem talimatı (`prompts.py`) ve araç listesi istek başına değiştirilmez; tarih her mesajın içinde gider.
+- **Maliyet:** Her sohbetin token kullanımı ve tahmini maliyeti admin'de "AI asistan → Sohbetler" altında görünür. Okuma yalnızca dökümdür; düzenleme yoktur.
+
 ## Yönetim paneli
 
 `/yonetim/` (Unfold). Personel hesapları için iki adımlı doğrulama zorunludur (`COSMO_REQUIRE_STAFF_MFA`).

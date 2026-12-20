@@ -1,0 +1,125 @@
+# Günlük transitler: gökteki Venüs doğum haritanızdaki noktalara. Venüs bir açıda iki üç gün kalır;
+# sevgiyi, keyfi, güzelliği, uyumu ve parayı hareketlendirir. Cosmo Critica için özgün Türkçe metin.
+status: review
+transits:
+  pairs:
+    venus-sun:
+      blend:
+        keynote: Sevilen ve parlayan siz
+        summary: Çekiciliğiniz ve sıcaklığınız artıyor; insanlar size kendiliğinden yaklaşıyor. Kendinizi şımartmak, bir buluşma ya da sosyal bir davet için ideal günler.
+      soft:
+        keynote: Keyifli ve uyumlu bir hava
+        summary: İçiniz rahat, ilişkileriniz tatlı; küçük mutluluklar kolayca geliyor. Sevdiklerinizle vakit geçirin, güzel bir şey satın alın ya da yaratın.
+      hard:
+        keynote: Kendini kanıtlama ile sevilme arasında
+        summary: Onay görme isteği ile kendi doğrularınız çekişebilir; harcamalarda ölçü kaçabilir. Sevgiyi dışarıda aramadan önce kendinize iyi davranın.
+    venus-moon:
+      blend:
+        keynote: Şefkatli ve huzurlu
+        summary: Duygularınız yumuşak, sevgi alıp vermek kolay. Evde güzel bir akşam, sevdiklerinizle bir sofra ya da kendinize özen göstermek için ideal.
+      soft:
+        keynote: Duygusal uyum
+        summary: Ailenizle ve yakınlarınızla aranız sıcak; küçük jestler büyük mutluluk veriyor. Evinizi güzelleştirmek ya da birine iyilik yapmak için güzel bir gün.
+      hard:
+        keynote: Rahatlık isteği ağır basıyor
+        summary: Duygusal olarak şımartılmak isteyebilir, tatlıya ya da alışverişe yönelebilirsiniz. Kendinize iyi davranın ama duygusal boşluğu tüketimle doldurmamaya dikkat edin.
+    venus-mercury:
+      blend:
+        keynote: Tatlı dil, güzel sözler
+        summary: Sözleriniz yumuşak ve ikna edici; zarif bir iletişim kuruyorsunuz. Bir iltifat, bir mektup ya da estetik bir proje için uygun bir gün.
+      soft:
+        keynote: Diplomatik ve sevimli
+        summary: Anlaşmazlıkları yumuşatmak ve insanlarla hoş sohbetler etmek kolay. Sosyal planlar ve güzel haberler için olumlu günler.
+      hard:
+        keynote: Hoş görünmek ile dürüst olmak
+        summary: Kimseyi kırmamak için düşüncelerinizi geri tutabilirsiniz; küçük kararsızlıklar olabilir. Nazik kalarak açık olun.
+    venus-venus:
+      blend:
+        keynote: Sevgide ve keyifte yeni bir döngü
+        summary: Venüs doğduğunuz andaki yerine dönüyor; neyi sevdiğinizi ve neye değer verdiğinizi yeniden hissediyorsunuz. Kendinizi güzelleştirmek, ilişkinizi kutlamak ya da bir hobiye başlamak için ideal.
+      soft:
+        keynote: Uyumun ve zevkin günleri
+        summary: Hayattan keyif almak kolaylaşıyor; ilişkiler ve sosyal ortamlar tatlı. Sanat, alışveriş ya da bir buluşma için güzel bir zaman.
+      hard:
+        keynote: İstekler ve değerler sınanıyor
+        summary: Ne istediğinizle neye sahip olduğunuz arasında bir boşluk hissedebilirsiniz; ilişkilerde küçük memnuniyetsizlikler olabilir. Beklentilerinizi gözden geçirin, aşırı harcamadan kaçının.
+    venus-mars:
+      blend:
+        keynote: Tutku ve çekim yükseliyor
+        summary: Arzularınız ve romantik enerjiniz güçleniyor; çekiciliğiniz dikkat çekiyor. Aşk, flört ya da yaratıcı bir girişim için canlı günler.
+      soft:
+        keynote: Sevgi ile istek uyumlu
+        summary: İstediğiniz şeyi zarafetle elde edebilirsiniz; ilişkilerde sıcak bir enerji var. Bir buluşma, dans ya da birlikte yapılacak bir etkinlik için ideal.
+      hard:
+        keynote: Arzu ve sürtüşme
+        summary: Çekim güçlü ama sabırsızlık ve kıskançlık da kolay alevlenebilir. Tutkuyu yaratıcı bir işe ya da bedensel bir aktiviteye yönlendirin, kırıcı sözlerden kaçının.
+    venus-jupiter:
+      blend:
+        keynote: Bolluk ve neşe
+        summary: Şans, cömertlik ve keyif bir arada; sosyal ortamlarda parlıyorsunuz. Kutlamalar, davetler ve iyi niyetli girişimler için harika günler.
+      soft:
+        keynote: Tatlı fırsatlar
+        summary: İlişkilerde ve parada olumlu bir akış var; insanlar size cömert davranıyor. Bir hediye, bir tatil planı ya da iyi bir anlaşma için uygun.
+      hard:
+        keynote: Aşırılığa dikkat
+        summary: Keyif almak güzel ama yemekte, harcamada ya da söz vermekte ölçü kaçabilir. Tadında bırakmayı hatırlayın.
+    venus-saturn:
+      blend:
+        keynote: Sevgide ciddiyet ve bağlılık
+        summary: Duygular ağırlaşabilir, ilişkilerde sorumluluk ve gerçekçilik öne çıkar. Kalıcı bağları güçlendirmek ve bütçeyi düzenlemek için uygun, ama yalnızlık hissine karşı kendinize nazik olun.
+      soft:
+        keynote: Sağlam ve güvenilir bağlar
+        summary: İlişkilerde sadakat ve istikrar kolay hissediliyor; para konusunda akıllıca kararlar verebilirsiniz. Uzun vadeli bir ilişki ya da yatırım planı için iyi bir gün.
+      hard:
+        keynote: Soğukluk ve kısıtlama
+        summary: Sevgi gösterilmiyor gibi hissedebilir ya da kendinizi geri çekebilirsiniz; harcamalar kısıtlanabilir. Beklentilerinizi açıkça konuşun, kendinize de şefkat gösterin.
+    venus-uranus:
+      blend:
+        keynote: Sürpriz çekimler
+        summary: Beklenmedik bir karşılaşma, ani bir hoşlanma ya da farklı bir zevk hayatınıza girebilir. Yeniliğe açık olun ama her heyecanı kalıcı sanmayın.
+      soft:
+        keynote: İlişkilerde taze bir rüzgâr
+        summary: Rutinden çıkmak ve ilişkinize heyecan katmak kolay. Farklı bir etkinlik, yeni bir stil ya da sıra dışı bir buluşma için güzel bir gün.
+      hard:
+        keynote: Sevgide özgürlük çekişmesi
+        summary: Yakınlık isteği ile özgürlük ihtiyacı çatışabilir; ani harcamalar ya da kararlar gelebilir. Duygusal kararlarda biraz bekleyin.
+    venus-neptune:
+      blend:
+        keynote: Romantik ve rüya gibi
+        summary: Sevgi, sanat ve güzellik duygunuz yükseliyor; idealize etmeye de açıksınız. Müzik, sanat ya da romantik bir akşam için büyülü, mali kararlar için uygun olmayan bir gün.
+      soft:
+        keynote: Şefkat ve ilham
+        summary: Kalbiniz açık, empatiniz yüksek; yaratıcılığınız akıyor. Sanatla uğraşmak, birine yardım etmek ya da sevdiğinizle baş başa kalmak için güzel.
+      hard:
+        keynote: Hayal kırıklığına dikkat
+        summary: Birini ya da bir durumu olduğundan güzel görebilirsiniz; parayla ilgili belirsizlikler olabilir. Gözünüzü açık tutun, sınırlarınızı koruyun.
+    venus-pluto:
+      blend:
+        keynote: Yoğun ve derin duygular
+        summary: Çekim, tutku ve bağlılık isteği güçleniyor; ilişkiler derinleşiyor. Samimi bir paylaşım için güçlü, sahiplenme duygusuna dikkat etmeniz gereken bir zaman.
+      soft:
+        keynote: Dönüştüren bir yakınlık
+        summary: İlişkilerinizde derin ve iyileştirici bir bağ kurabilirsiniz. Değerlerinizi yenilemek ya da parasal bir konuyu kökten çözmek için uygun.
+      hard:
+        keynote: Kıskançlık ve güç oyunları
+        summary: Sevgide kontrol, kıskançlık ya da saplantılı duygular yüzeye çıkabilir. Hislerinizi bastırmadan ama yönlendirmeden konuşun; bırakmayı deneyin.
+    venus-asc:
+      blend:
+        keynote: Çekiciliğiniz zirvede
+        summary: Görünüşünüz ve tavrınızla ilgi çekiyorsunuz; insanlar size sıcak davranıyor. Saç, kıyafet, tanışma ya da önemli bir görüşme için ideal günler.
+      soft:
+        keynote: Hoş ve uyumlu bir izlenim
+        summary: Kendinizi rahat ve güzel hissediyorsunuz; ilişkiler kolay akıyor. Sosyal davetler ve iş birlikleri için güzel bir zaman.
+      hard:
+        keynote: İlişkilerde küçük pürüzler
+        summary: Başkalarını memnun etme isteği sizi yorabilir ya da birebir ilişkilerde beklentiler çatışabilir. Kendi tarzınızı koruyarak uzlaşma arayın.
+    venus-mc:
+      blend:
+        keynote: İşte sevilen ve takdir edilen siz
+        summary: Kariyerinizde ilişkiler ve uyum öne çıkıyor; çevrenizde olumlu bir izlenim bırakıyorsunuz. İş görüşmeleri, sosyal ağ ve tanıtım için uygun.
+      soft:
+        keynote: İş ve özel hayatta denge
+        summary: İş ortamında hoş bir hava var, ev hayatınız da sizi besliyor. Bir iş birliği önermek ya da emeğinizin karşılığını istemek için güzel bir gün.
+      hard:
+        keynote: İşte uyum çabası
+        summary: İş ile özel hayatın talepleri çekişebilir ya da iş yerinde ilişkiler gerginleşebilir. Diplomatik olun, kendinizi küstürmeyin.

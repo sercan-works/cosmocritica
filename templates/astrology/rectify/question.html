@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{{ wording.title }} · {% translate "Yükselenini bul" %} · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container-page form-split">
+  <div class="form-split__main">
+    <header class="flex flex-col gap-4">
+      <p class="eyebrow">{% translate "4. adım" %} · {% blocktranslate with n=number max=max_questions %}Soru {{ n }} / en çok {{ max }}{% endblocktranslate %}</p>
+      <h1 class="display-md">{{ wording.title }}</h1>
+    </header>
+    <form method="post" action="{{ action_url }}" class="form-flat" novalidate data-chart-form data-question="{{ question.key }}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="answer">
+      <input type="hidden" name="question" value="{{ question.key }}">
+      <fieldset class="field">
+        <legend class="lead mb-3">{{ form.option.label }}</legend>
+        {% if wording.quote %}<blockquote class="card mb-4 px-4 py-3 italic">“{{ wording.quote }}”</blockquote>{% endif %}
+        <div class="flex flex-col gap-2">
+          {% for radio in form.option %}
+          <label class="choice" for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>
+          {% endfor %}
+        </div>
+        {{ form.option.errors }}
+      </fieldset>
+      <button class="btn btn-primary w-full" type="submit" data-submit data-busy="{% translate 'Hesaplanıyor…' %}">{% translate "Cevapla" %}{% icon "arrow" %}</button>
+    </form>
+    <div class="flex flex-wrap gap-3">
+      <form method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="finish"><button class="btn btn-ghost" type="submit">{% translate "Sonucu şimdi göster" %}</button></form>
+      <form method="post" action="{{ action_url }}">{% csrf_token %}<input type="hidden" name="action" value="back_to_events"><button class="btn btn-ghost" type="submit">{% translate "Hayat olaylarına dön" %}</button></form>
+    </div>
+  </div>
+  <aside class="form-split__aside">
+    <div class="note-list">
+      <h2>{% translate "Şu an öne çıkanlar" %}</h2>
+      <ul class="flex flex-col gap-3" data-leaders>
+        {% for s in leaders %}
+        <li class="flex flex-col gap-1">
+          <span class="flex justify-between gap-4"><span>{{ s.symbol }} {{ s.label }}</span><span class="tabular-nums">%{{ s.pct }}</span></span>
+          {% include "astrology/partials/score_bar.html" with value=s.pct band="" %}
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="text-sm text-muted">{% translate "Her cevaptan sonra yeniden hesaplanır. Bir sonraki soru, kalan belirsizliği en çok azaltacak olandır." %}</p>
+      <p class="text-sm text-muted">{% translate "Emin değilsen “Bilmiyorum” de: yanlış bir cevap, cevapsızlıktan daha çok yanıltır." %}</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}

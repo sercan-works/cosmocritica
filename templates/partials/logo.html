@@ -1,0 +1,10 @@
+{% load i18n %}{# Cosmo Critica logo: original mark (orbit, crescent, star) + wordmark set in the theme's display font. #}
+<a href="{% url 'core:home' %}" class="logo" aria-label="{% blocktranslate %}{{ SITE_NAME }} ana sayfa{% endblocktranslate %}">
+  <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle class="logo__orbit" cx="16" cy="16" r="14.25"/>
+    <path class="logo__ink" d="M14.27 8.65A8.2 8.2 0 1 0 22.89 19.65A7 7 0 0 1 14.27 8.65Z"/>
+    <path class="logo__ink" d="M25.6 3Q26.03 6.17 29.2 6.6Q26.03 7.03 25.6 10.2Q25.17 7.03 22 6.6Q25.17 6.17 25.6 3Z"/>
+    <circle class="logo__ink" cx="5.3" cy="24.6" r="1.05"/>
+  </svg>
+  <span class="logo__word" lang="it" translate="no">{{ SITE_NAME }}</span>
+</a>

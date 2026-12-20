@@ -54,6 +54,19 @@ two people (``{a}`` owns the pair's first point, ``{b}`` the second; see ``named
         moods: {high: {…}, mid: {…}, low: {…}, quiet: {…}}
       overall: {high: {…}, mid: {…}, low: {…}}
 
+Daily-transit texts sit under ``transits`` in a file without ``body:``::
+
+    transits:
+      pairs:                  # a transiting planet → one of your natal points, by tone
+        venus-sun: {blend: {…}, soft: {…}, hard: {…}}
+        moon-sun: {blend: {…}, hard: {…}}   # the Moon: conjunction and opposition only
+      moon_signs: {leo: {…}}  # the Moon's sign that day
+      houses:                 # the Moon or the Sun passing one of your houses
+        moon: {5: {…}}
+      phases: {new_moon: {…}, first_quarter: {…}, full_moon: {…}, last_quarter: {…}}
+      stations: {mercury: {retro: {…}, direct: {…}}}
+      days: {flow: {…}, mixed: {…}, tense: {…}, quiet: {…}}
+
 Ownership works as in the Human Design KB (see ``cosmocritica.kb.seeding``): once an
 editor changes a row in the admin, the seed skips it and reports a conflict unless
 ``force`` is given. The status is set once, when a row first gets text.
@@ -167,6 +180,22 @@ def _synastry_entries(raw: dict, status: str) -> dict[str, dict]:
     return entries
 
 
+def _transit_entries(raw: dict, status: str) -> dict[str, dict]:
+    transits = raw.get("transits") or {}
+    found: list[tuple[str, dict]] = []
+    for pair, tones in (transits.get("pairs") or {}).items():
+        body, _sep, target = str(pair).partition("-")
+        found += [(K.tr_pair_key(body, target, tone), v) for tone, v in (tones or {}).items()]
+    found += [(K.tr_sign_key("moon", sign), v) for sign, v in (transits.get("moon_signs") or {}).items()]
+    for body, houses in (transits.get("houses") or {}).items():
+        found += [(K.tr_house_key(body, house), v) for house, v in (houses or {}).items()]
+    found += [(K.phase_key(phase), v) for phase, v in (transits.get("phases") or {}).items()]
+    for body, directions in (transits.get("stations") or {}).items():
+        found += [(K.station_key(d, body), v) for d, v in (directions or {}).items()]
+    found += [(K.day_key(band), v) for band, v in (transits.get("days") or {}).items()]
+    return {key: {"status": status, **_joined(values or {})} for key, values in found}
+
+
 def load_data(data_dir: Path = DATA_DIR) -> tuple[dict[str, dict], list[str]]:
     """``({key: values}, errors)`` from every YAML file."""
     data: dict[str, dict] = {}
@@ -180,6 +209,7 @@ def load_data(data_dir: Path = DATA_DIR) -> tuple[dict[str, dict], list[str]]:
             groups["pairs"] = _pair_entries(raw, status)
             groups["money"] = _money_entries(raw, status)
             groups["synastry"] = _synastry_entries(raw, status)
+            groups["transits"] = _transit_entries(raw, status)
         else:
             groups = {
                 "signs": _entries(raw, "signs", lambda s, b=body: K.in_sign_key(b, s), status),

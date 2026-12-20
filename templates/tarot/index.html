@@ -1,38 +1,61 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static ui %}
 {% block title %}{% translate "Tarot" %} · {{ SITE_NAME }}{% endblock %}
 {% block content %}
-<section class="container-page flex flex-col gap-10 py-10">
-  <header class="flex max-w-3xl flex-col gap-3">
-    <p class="eyebrow">{% translate "Modül" %}</p>
-    <h1 class="text-3xl sm:text-5xl">{{ module.name }}</h1>
-    <p class="text-lg text-muted">{{ module.description }}</p>
-  </header>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<section class="container-page page-hero" aria-labelledby="page-title">
+  <div class="page-hero__copy">
+    <p class="eyebrow">{% translate "Keşfet" %}</p>
+    <h1 id="page-title" class="display-md">{{ module.name }}</h1>
+    <p class="lead">{{ module.description }}</p>
+  </div>
+  <div class="page-hero__art" aria-hidden="true">
+    <div class="illus-tarot">
+      <img class="illus-tarot__moon" src="{% static 'img/illus/moon-full.webp' %}" alt="" width="1000" height="1000" decoding="async">
+      {% include "partials/illus/tarot_sky.html" %}
+      <div class="illus-tarot__card illus-tarot__card--left"><img src="{% static 'img/tarot/major-19.webp' %}" alt="" width="480" height="828" decoding="async"></div>
+      <div class="illus-tarot__card illus-tarot__card--mid"><img src="{% static 'img/tarot/major-18.webp' %}" alt="" width="480" height="828" decoding="async"></div>
+      <div class="illus-tarot__card illus-tarot__card--right"><img src="{% static 'img/tarot/major-17.webp' %}" alt="" width="480" height="828" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="container-page flex flex-col gap-8" aria-labelledby="kinds-title">
+  <div class="section-head"><h2 id="kinds-title">{% translate "Bir açılım seç" %}</h2></div>
+  <ul class="kind-grid lg:grid-cols-4">
     {% for kind in module.chart_kinds %}{% with url=kind.create_url %}{% if url %}
     <li>
       {% if kind.key == "daily" and daily %}
-      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ daily.get_absolute_url }}" data-daily-drawn>
-        <strong class="font-display text-xl">{{ kind.title }}</strong>
-        <span class="text-sm text-muted">{% translate "Bugünün kartını çektiniz. Yarın yeni bir kart sizi bekliyor." %}</span>
-        <span class="mt-auto text-sm text-primary">{% translate "Bugünün kartını aç →" %}</span>
+      <a class="card kind-card" href="{{ daily.get_absolute_url }}" data-daily-drawn>
+        <span class="kind-card__top">{% icon kind.icon "kind-card__icon" %}<span class="kind-card__badge">{% translate "Bugün çekildi" %}</span></span>
+        <strong class="kind-card__title">{{ kind.title }}</strong>
+        <span class="kind-card__text">{% translate "Bugünün kartını çektiniz. Yarın yeni bir kart sizi bekliyor." %}</span>
+        <span class="kind-card__cta link-arrow">{% translate "Bugünün kartını aç" %}{% icon "arrow" %}</span>
       </a>
       {% else %}
-      <a class="card flex h-full flex-col gap-3 transition-colors hover:border-primary" href="{{ url }}">
-        <strong class="font-display text-xl">{{ kind.title }}</strong>
-        <span class="text-sm text-muted">{{ kind.description }}</span>
-        <span class="mt-auto text-sm text-primary">{% if kind.key == "daily" %}{% translate "Kartını çek →" %}{% else %}{% translate "Açılımı başlat →" %}{% endif %}</span>
+      <a class="card kind-card" href="{{ url }}">
+        <span class="kind-card__top">{% icon kind.icon "kind-card__icon" %}</span>
+        <strong class="kind-card__title">{{ kind.title }}</strong>
+        <span class="kind-card__text">{{ kind.description }}</span>
+        <span class="kind-card__cta link-arrow">{% if kind.key == "daily" %}{% translate "Kartını çek" %}{% else %}{% translate "Açılımı başlat" %}{% endif %}{% icon "arrow" %}</span>
       </a>
       {% endif %}
     </li>
     {% endif %}{% endwith %}{% endfor %}
   </ul>
-  <a class="card flex flex-col gap-2 transition-colors hover:border-primary sm:flex-row sm:items-center sm:justify-between" href="{% url 'tarot:cards' %}" data-library-link>
-    <span class="flex flex-col gap-1">
-      <strong class="font-display text-xl">{% translate "Kartlar ve anlamları" %}</strong>
-      <span class="text-sm text-muted">{% translate "78 kartın her birinin düz ve ters anlamı; genel, aşk ve kariyer yorumları." %}</span>
-    </span>
-    <span class="text-sm text-primary">{% translate "Kartlara göz atın →" %}</span>
-  </a>
+</section>
+
+<section class="container-page mt-16">
+  <div class="promo">
+    <div class="promo__copy">
+      <p class="eyebrow">{% translate "Kart kütüphanesi" %}</p>
+      <h2 class="promo__title">{% translate "Kartlar ve anlamları" %}</h2>
+      <p class="max-w-lg text-muted">{% translate "78 kartın her birinin düz ve ters anlamı; genel, aşk ve kariyer yorumları." %}</p>
+      <a class="btn mt-2" href="{% url 'tarot:cards' %}" data-library-link>{% translate "Kartlara göz atın" %}{% icon "arrow" %}</a>
+    </div>
+    <div class="promo__art" aria-hidden="true">
+      {% include "partials/illus/promo_sky.html" %}
+      <div class="promo-card"><img src="{% static 'img/tarot/major-00.webp' %}" alt="" width="480" height="828" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
 </section>
 {% endblock %}

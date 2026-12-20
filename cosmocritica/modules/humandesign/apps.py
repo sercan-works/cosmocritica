@@ -21,6 +21,7 @@ class HumanDesignConfig(AppConfig):
                 name="Human Design",
                 description=_("Bodygraph, tip, strateji, otorite, profil ve ilişki haritaları."),
                 index_url_name="humandesign:index",
+                icon="humandesign",
                 order=10,
                 chart_detail_view=f"{prefix}.views.detail.chart_detail",
                 chart_refresh=f"{prefix}.services.refresh_chart",
@@ -38,6 +39,7 @@ class HumanDesignConfig(AppConfig):
                         _("Kişisel harita"),
                         _("Tek kişinin bodygraph'ı: tip, strateji, otorite, profil, haç ve değişkenler."),
                         "humandesign:personal-create",
+                        icon="personal",
                         order=1,
                     ),
                     ChartKind(
@@ -49,6 +51,7 @@ class HumanDesignConfig(AppConfig):
                         "humandesign:composite-create",
                         min_people=2,
                         max_people=2,
+                        icon="composite",
                         order=2,
                     ),
                     ChartKind(
@@ -60,6 +63,7 @@ class HumanDesignConfig(AppConfig):
                         "humandesign:penta-create",
                         min_people=3,
                         max_people=5,
+                        icon="penta",
                         order=3,
                     ),
                 ),

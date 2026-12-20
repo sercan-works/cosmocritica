@@ -382,4 +382,156 @@
   .overlay-house {
     @apply flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-surface-2 font-display text-xl text-primary tabular-nums;
   }
+
+  /* Transit calendar: a month of days tinted by their tone, and the chosen day's reading. */
+  .cal-head {
+    @apply grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-2;
+  }
+  .cal-head__title {
+    @apply text-center text-2xl;
+  }
+  .cal-head__step {
+    @apply flex size-10 items-center justify-center rounded-full border border-border text-xl no-underline transition-colors hover:border-primary;
+  }
+  .cal {
+    @apply w-full table-fixed border-separate border-spacing-1;
+  }
+  .cal th {
+    @apply pb-1 text-center text-xs font-semibold tracking-[0.08em] text-muted uppercase;
+  }
+  .cal td {
+    @apply p-0 align-top;
+  }
+  .cal-day {
+    @apply flex aspect-square min-h-12 flex-col gap-0.5 overflow-hidden rounded-md border border-transparent p-1 text-xs leading-none no-underline transition-colors sm:p-1.5;
+    background: var(--cal-tint, transparent);
+  }
+  a.cal-day:hover {
+    @apply border-primary/60;
+  }
+  .cal-day--flow {
+    --cal-tint: color-mix(in srgb, var(--cc-wheel-aspect-soft) 22%, transparent);
+  }
+  .cal-day--tense {
+    --cal-tint: color-mix(in srgb, var(--cc-wheel-aspect-hard) 22%, transparent);
+  }
+  .cal-day--mixed {
+    --cal-tint: color-mix(in srgb, var(--cc-primary) 14%, transparent);
+  }
+  .cal-day--quiet {
+    --cal-tint: color-mix(in srgb, var(--cc-surface-2) 70%, transparent);
+  }
+  .cal-day.is-outside {
+    @apply opacity-45;
+  }
+  .cal-day.is-today .cal-day__num {
+    @apply rounded-full bg-primary px-1 text-on-primary;
+  }
+  .cal-day.is-selected {
+    @apply border-primary;
+    box-shadow: 0 0 0 1px var(--cc-primary);
+  }
+  .cal-day__top {
+    @apply flex items-center justify-between gap-0.5;
+  }
+  .cal-day__num {
+    @apply font-semibold tabular-nums;
+  }
+  .cal-day__moon {
+    @apply text-[0.7rem] text-muted;
+  }
+  .cal-day__peaks {
+    @apply mt-auto hidden flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.65rem] sm:flex;
+  }
+  .cal-peak {
+    @apply inline-flex items-center gap-px;
+  }
+  .cal-peak .tone-mark {
+    @apply h-0.5 w-1.5;
+  }
+  .cal-peak--more,
+  .cal-mark {
+    @apply text-muted;
+  }
+  .cal-mark {
+    @apply inline-flex items-start;
+  }
+  .cal-mark__sub {
+    @apply text-[0.5rem];
+  }
+  .cal-legend {
+    @apply flex flex-col gap-1 text-xs;
+  }
+  .cal-legend li {
+    @apply flex items-center gap-2;
+  }
+  .cal-swatch {
+    @apply inline-block size-3 shrink-0 rounded-sm border border-border;
+    background: var(--cal-tint, transparent);
+  }
+  .cal-swatch--flow {
+    --cal-tint: color-mix(in srgb, var(--cc-wheel-aspect-soft) 55%, transparent);
+  }
+  .cal-swatch--tense {
+    --cal-tint: color-mix(in srgb, var(--cc-wheel-aspect-hard) 55%, transparent);
+  }
+  .cal-swatch--mixed {
+    --cal-tint: color-mix(in srgb, var(--cc-primary) 40%, transparent);
+  }
+  .cal-swatch--quiet {
+    --cal-tint: var(--cc-surface-2);
+  }
+  .cal-date {
+    @apply w-16 shrink-0 text-sm font-semibold tabular-nums;
+  }
+  .moon-phase {
+    @apply inline-block size-3.5 shrink-0;
+  }
+  .trio__glyph .moon-phase {
+    @apply size-6;
+  }
+  .moon-phase__dark {
+    fill: var(--cc-surface-2);
+  }
+  .moon-phase__lit {
+    fill: var(--cc-text);
+  }
+  .moon-phase__rim {
+    fill: none;
+    stroke: var(--cc-text-muted);
+    stroke-width: 1;
+  }
+  .sky-list {
+    @apply flex flex-col text-sm;
+  }
+  .sky-list a {
+    @apply flex items-center gap-3 border-b border-border py-2 no-underline hover:text-primary;
+  }
+  .sky-list__icon {
+    @apply flex w-5 shrink-0 justify-center;
+  }
+  .sky-list__time {
+    @apply ml-auto text-xs text-muted tabular-nums;
+  }
+  .day-tone {
+    @apply flex flex-col gap-3 border-l-4;
+  }
+  .day-tone--flow {
+    border-left-color: var(--cc-wheel-aspect-soft);
+  }
+  .day-tone--tense {
+    border-left-color: var(--cc-wheel-aspect-hard);
+  }
+  .day-tone--mixed {
+    border-left-color: var(--cc-primary);
+  }
+  .day-tone__label {
+    @apply flex items-center gap-2 font-semibold;
+  }
+  .transit-when {
+    @apply text-muted;
+  }
+  .transit-when--exact {
+    @apply font-semibold text-primary;
+  }
 }

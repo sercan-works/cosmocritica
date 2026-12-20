@@ -70,7 +70,7 @@
         </div>
       </dl>
       {% if not time_known %}
-      <p class="notice" role="note">{% translate "Doğum saati bilinmediği için yükselen burç ve evler hesaplanamadı. Gezegenlerin burçları yine de okunabilir; Ay hızlı ilerlediği için onun burcu kesin olmayabilir." %}</p>
+      <p class="notice" role="note">{% translate "Doğum saati bilinmediği için yükselen burç ve evler hesaplanamadı. Gezegenlerin burçları yine de okunabilir; Ay hızlı ilerlediği için onun burcu kesin olmayabilir." %}{% if is_own %} <a class="underline" href="{% url 'astrology:rectify-start' %}" data-rectify-hint>{% translate "Yükselenini bulmayı dene" %}</a>{% endif %}</p>
       {% elif not time_certain %}
       <p class="notice notice--warning" role="note">{% translate "Doğum saati kesin olmadığı için bazı burç ya da evler değişebilir; ilgili kartlarda belirtildi." %}</p>
       {% endif %}

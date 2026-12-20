@@ -5,6 +5,7 @@
     {% url 'accounts:panel' as u %}<li><a href="{{ u }}" {% nav_current u "overview" %}>{% translate "Genel bakış" %}</a></li>
     {% url 'accounts:charts' as u %}<li><a href="{{ u }}" {% nav_current u "charts" %}>{% translate "Haritalarım" %}</a></li>
     {% url 'accounts:people' as u %}<li><a href="{{ u }}" {% nav_current u "people" %}>{% translate "Kişilerim" %}</a></li>
+    {% if perms.assistant.use_assistant %}<li><a href="{% url 'assistant:index' %}">{% translate "AI asistan" %}</a></li>{% endif %}
   </ul>
   <p class="panel-nav__group">{% translate "Hesap" %}</p>
   <ul>

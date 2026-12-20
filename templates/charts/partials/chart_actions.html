@@ -1,6 +1,7 @@
-{% load i18n %}
+{% load i18n assistant %}
 {% if is_own %}
 <div class="flex flex-wrap items-center gap-2" data-chart-actions>
+  {% assistant_chart_button chart %}
   <form method="post" action="{% url 'charts:share' chart.public_id %}">
     {% csrf_token %}
     <input type="hidden" name="visibility" value="{% if chart.visibility == 'link' %}private{% else %}link{% endif %}">

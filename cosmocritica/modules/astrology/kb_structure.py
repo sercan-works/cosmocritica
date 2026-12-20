@@ -98,6 +98,26 @@ def syn_all_title(band: str) -> str:
     return _("Sinastri · genel · %(band)s") % {"band": L.label(L.HARMONY_BANDS, band).lower()}
 
 
+def tr_pair_title(body: str, target: str, tone: str) -> str:
+    return _("Transit · %(a)s → doğum haritasında %(b)s · %(tone)s") % {
+        "a": L.label(L.TEXT_BODIES, body),
+        "b": L.label(L.TEXT_BODIES, target),
+        "tone": L.label(L.PAIR_TONES, tone),
+    }
+
+
+def sky_row(parts: list[str]) -> tuple[dict, str]:
+    """Structural fields and title of a ``sky:<phase>`` or ``sky:<direction>:<body>`` key."""
+    if len(parts) == 1:
+        return {}, _("Gökyüzü · %(phase)s") % {"phase": L.label(L.PHASES, parts[0])}
+    direction, body = parts
+    title = _("Gökyüzü · %(body)s %(station)s") % {
+        "body": L.label(L.TEXT_BODIES, body),
+        "station": L.label(L.STATIONS, direction),
+    }
+    return {"body": body}, title
+
+
 def row_for(key: str) -> tuple[dict, str]:
     """``(structural fields, title)`` for one key of :func:`kb_keys.all_keys`."""
     kind, *parts = key.split(":")
@@ -139,6 +159,26 @@ def row_for(key: str) -> tuple[dict, str]:
         title = syn_area_title(*parts)
     elif kind == TextKind.SYN_ALL:
         title = syn_all_title(*parts)
+    elif kind == TextKind.TR_PAIR:
+        fields["body"], fields["other"], fields["tone"] = parts
+        title = tr_pair_title(*parts)
+    elif kind == TextKind.TR_SIGN:
+        fields["body"], fields["sign"] = parts
+        title = _("Transit · %(body)s %(sign)s burcunda") % {
+            "body": L.label(L.TEXT_BODIES, parts[0]),
+            "sign": L.label(L.SIGNS, parts[1]),
+        }
+    elif kind == TextKind.TR_HOUSE:
+        fields["body"], fields["house"] = parts[0], int(parts[1])
+        title = _("Transit · %(body)s %(n)s. evinizde") % {
+            "body": L.label(L.TEXT_BODIES, parts[0]),
+            "n": parts[1],
+        }
+    elif kind == TextKind.SKY:
+        extra, title = sky_row(parts)
+        fields.update(extra)
+    elif kind == TextKind.DAY:
+        title = _("Günün tonu · %(band)s") % {"band": L.label(L.DAY_TONES, parts[0]).lower()}
     else:  # pragma: no cover - kb_keys builds every key
         raise ValueError(key)
     return fields, title

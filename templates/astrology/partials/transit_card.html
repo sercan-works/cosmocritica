@@ -1,0 +1,26 @@
+{% load i18n %}
+{% comment %}card from daily_reading.transit_card: a transiting planet in aspect to one of the reader's natal points on the chosen day.{% endcomment %}
+<details class="reading-card message message--{{ card.effect }}" id="t-{{ card.key }}" data-transit-card="{{ card.a.key }}-{{ card.b.key }}" data-card>
+  <summary class="reading-card__summary">
+    <span class="flex min-w-0 flex-1 flex-col gap-2">
+      <span class="message__route">
+        <span class="message__side"><span class="astro-glyph" aria-hidden="true">{{ card.a.symbol }}</span> {{ card.a.label }}</span>
+        <span class="message__aspect"><span class="tone-mark{% if card.tone %} tone-mark--{{ card.tone }}{% endif %}" aria-hidden="true"></span><span class="astro-glyph" aria-hidden="true">{{ card.symbol }}</span> {{ card.aspect }}</span>
+        <span class="message__side"><span class="astro-glyph" aria-hidden="true">{{ card.b.symbol }}</span> {{ card.b.label }}</span>
+      </span>
+      {% with keynote=card.text.keynote|default:card.aspect_text.keynote %}{% if keynote %}<span class="message__text">{{ keynote }}</span>{% endif %}{% endwith %}
+      <span class="message__meta">
+        <span class="badge">{{ card.strength }}</span>
+        <span class="effect effect--{{ card.effect }}"><span class="effect__dot" aria-hidden="true"></span>{{ card.effect_label }}</span>
+        <span class="transit-when transit-when--{{ card.status }}">{{ card.when }}</span>
+      </span>
+    </span>
+    <span class="reading-card__chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="reading-card__body">
+    {% if card.text.summary %}<p class="leading-relaxed">{{ card.text.summary }}</p>{% endif %}
+    {% if card.aspect_text %}<p class="placement__part text-sm text-muted"><strong class="text-text">{{ card.aspect }}:</strong> {{ card.aspect_text.summary }}</p>{% endif %}
+    <p class="text-xs text-muted">{% blocktranslate with span=card.span %}Etki aralığı: {{ span }}{% endblocktranslate %}</p>
+    {% if card.uncertain %}<p class="help">{% translate "Doğum saatiniz yaklaşık olduğu için yükselen ve tepe noktası transitlerinin tarihi bir iki gün kayabilir." %}</p>{% endif %}
+  </div>
+</details>

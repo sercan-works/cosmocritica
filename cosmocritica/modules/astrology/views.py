@@ -1,9 +1,10 @@
 """Astrology pages: landing page, the chart forms and the chart pages.
 
 * valid POST → 302 to ``/harita/<uuid>/`` (works without JavaScript); the transit
-  entry lands on the natal chart's transit view (``?transit=``)
+  entry lands on the natal chart's transit calendar (``?takvim=``)
 * a natal or synastry chart opens on its plain-language reading; ``?teknik``
-  shows the calculation details
+  shows the calculation details; a natal chart's ``?takvim=`` is the transit calendar
+  (a month of days and the chosen day's reading)
 * invalid → 422 with the form re-rendered
 * access policy denial → 403/429
 """
@@ -22,7 +23,7 @@ from cosmocritica.core.registry import registry
 from cosmocritica.legal.models import DocumentKind
 from cosmocritica.legal.services import current_document
 
-from . import presenters, reading, services, synastry_reading
+from . import daily_reading, presenters, reading, services, synastry_reading
 from .forms import NatalChartForm, SynastryChartForm, SynastryFormSet
 
 #: Query flag of the natal chart's technical view (degrees, cusps, aspects, settings).
@@ -82,7 +83,7 @@ def natal_create(request):
 
 @require_http_methods(["GET", "POST"])
 def transit_create(request):
-    return _person_chart(request, services.TRANSIT, services.open_transits, suffix="?transit=")
+    return _person_chart(request, services.TRANSIT, services.open_transits, suffix=f"?{daily_reading.FLAG}=")
 
 
 @require_http_methods(["GET", "POST"])
@@ -120,6 +121,17 @@ def chart_detail(request, chart):
         context = {**base, **synastry_reading.synastry_reading_context(pairs, chart.result)}
         return render(request, "astrology/chart_synastry.html", context)
     member, natal = services.chart_natal(chart)
+    if daily_reading.FLAG in request.GET:
+        raw = request.GET.get(daily_reading.FLAG, "")
+        month, selected, invalid = services.parse_calendar(raw)
+        sky = services.calendar_sky(natal, *daily_reading.grid_span(month))
+        context = {
+            **base,
+            **daily_reading.calendar_context(member, natal, month, selected, sky),
+            "calendar_invalid": invalid,
+            "transit_range": services.TRANSIT_RANGE,
+        }
+        return render(request, "astrology/chart_calendar.html", context)
     if "transit" in request.GET:
         raw = request.GET.get("transit", "")
         day = services.parse_transit_day(raw)

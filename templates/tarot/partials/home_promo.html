@@ -1,0 +1,13 @@
+{% load i18n static ui %}{# Home-page band for the daily card (ModuleDescriptor.extra["home_promo"]). #}
+<div class="promo" aria-labelledby="promo-daily-title">
+  <div class="promo__copy">
+    <p class="eyebrow">{% translate "Bugün için" %}</p>
+    <h2 id="promo-daily-title" class="promo__title">{% translate "Bu an için tek bir kart." %}</h2>
+    <p class="max-w-lg text-muted">{% translate "Bir soru düşün, desteden kendi kartını seç. Günün kartı gün boyunca seninle kalır; yarın yenisi seni bekler." %}</p>
+    <a class="btn btn-primary mt-2" href="{% url 'tarot:daily-create' %}">{% translate "Kartımı çek" %}{% icon "arrow" %}</a>
+  </div>
+  <div class="promo__art" aria-hidden="true">
+    {% include "partials/illus/promo_sky.html" %}
+    <div class="promo-card"><img src="{% static 'img/tarot/major-17.webp' %}" alt="" width="480" height="828" loading="lazy" decoding="async"></div>
+  </div>
+</div>

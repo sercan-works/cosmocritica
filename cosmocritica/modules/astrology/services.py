@@ -6,6 +6,8 @@
 * :func:`open_transits` — the "transits" entry: the person's natal chart (reused
   when the owner already has one), whose page has a transit view.
 * :func:`transits_for` — transits at a moment and the slow-planet timeline.
+* :func:`parse_calendar` / :func:`calendar_sky` — the transit calendar: which month and
+  day to show, and the fast transits and sky events of its weeks.
 * :func:`refresh_chart` / :func:`refresh_person` / :func:`person_summaries` /
   :func:`export_person` — hooks the registry calls.
 """
@@ -14,7 +16,7 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Sequence
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 
 from django.db import transaction
 from django.utils import timezone
@@ -36,6 +38,7 @@ from cosmocritica.core.ephemeris import get_provider
 
 from . import engine
 from . import labels as L
+from .engine.daily import daily_sky, day_scores
 from .engine.synastry import compute_synastry
 from .engine.transits import compute_transits, transit_timeline
 from .engine.uncertainty import scan_window
@@ -291,6 +294,44 @@ def transits_for(natal: PersonNatal, at: datetime) -> dict:
         "transits": compute_transits(provider, natal.result, at, node_mode=NODE_MODE),
         "timeline": transit_timeline(provider, natal.result, at, node_mode=NODE_MODE),
     }
+
+
+# --- transit calendar ------------------------------------------------------------
+
+
+def parse_calendar(value: str | None) -> tuple[date, date, bool]:
+    """``(first of the month, chosen day, invalid)`` from ``YYYY-MM-DD``, ``YYYY-MM`` or nothing.
+
+    A month alone chooses today when today is in it, else its first day. Anything else,
+    or a date outside :data:`TRANSIT_RANGE`, falls back to today (``invalid`` tells when
+    something was given but not understood).
+    """
+    raw = (value or "").strip()
+    today = timezone.localdate()
+    day = None
+    try:
+        if len(raw) == 7:
+            month = date.fromisoformat(f"{raw}-01")
+            day = today if (today.year, today.month) == (month.year, month.month) else month
+        elif raw:
+            day = date.fromisoformat(raw)
+    except ValueError:
+        day = None
+    if day is None or not TRANSIT_RANGE[0] <= day <= TRANSIT_RANGE[1]:
+        return today.replace(day=1), today, bool(raw)
+    return day.replace(day=1), day, False
+
+
+def day_boundaries(first: date, n_days: int) -> list[datetime]:
+    """Local midnights (site time zone) from ``first`` through the day after the last."""
+    tz = timezone.get_current_timezone()
+    return [datetime.combine(first + timedelta(days=d), time(0), tzinfo=tz) for d in range(n_days + 1)]
+
+
+def calendar_sky(natal: PersonNatal, first: date, n_days: int) -> dict:
+    """Fast transits, the Moon and sky events for ``n_days`` local days, with each day's score."""
+    sky = daily_sky(get_provider(), natal.result, day_boundaries(first, n_days))
+    return {**sky, "first": first, "scores": day_scores(sky["transits"], sky["n_days"])}
 
 
 def refresh_person(person: Person, reason: str = "edit") -> bool:
