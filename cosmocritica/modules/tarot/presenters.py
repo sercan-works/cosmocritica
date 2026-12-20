@@ -44,6 +44,11 @@ class DrawnCard:
     url: str = ""
 
     @property
+    def image(self) -> str:
+        """Static path of the card's face (``tools/fetch_tarot_images.py``)."""
+        return f"img/tarot/{self.key}.webp"
+
+    @property
     def orientation_name(self) -> str:
         return L.label(L.ORIENTATIONS, L.REVERSED if self.reversed else L.UPRIGHT)
 

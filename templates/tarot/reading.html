@@ -1,9 +1,12 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block title %}{{ chart.title }} · {% translate "Tarot" %} · {{ SITE_NAME }}{% endblock %}
-{% block meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">
+{# Cards start face down only when script can turn them; set before the first paint. #}
+<script nonce="{{ csp_nonce }}">document.documentElement.classList.add("js")</script>{% endblock %}
 {% block content %}
-<article class="container-page flex flex-col gap-10 py-10" data-tarot-reading>
+<article class="container-page flex flex-col gap-10 py-10" data-tarot-reading{% if reveal %} data-reveal{% endif %}>
+  {% include "tarot/partials/card_back.html" %}
   <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div class="flex flex-col gap-2">
       <p class="eyebrow">{% translate "Tarot" %} · {{ spread_name }}</p>
@@ -18,14 +21,8 @@
   <ol class="tarot-spread tarot-spread--{{ spread_key }}" aria-label="{% translate 'Açılım' %}">
     {% for c in cards %}
     <li class="tarot-slot tarot-slot--{{ c.position }}">
-      <a class="tarot-card{% if c.reversed %} is-reversed{% endif %}{% if c.crossing %} is-crossing{% endif %}" href="#k-{{ c.index }}" data-card="{{ c.key }}">
-        <span class="tarot-card__face">
-          {% if c.numeral %}<span class="tarot-card__numeral">{{ c.numeral }}</span>{% endif %}
-          <span class="tarot-card__name">{{ c.name }}</span>
-        </span>
-        <span class="sr-only">{% if c.reversed %} ({% translate "ters" %}){% endif %}</span>
-      </a>
-      <span class="tarot-slot__label">{{ c.index }}. {{ c.position_name }}</span>
+      {% include "tarot/partials/card.html" %}
+      <span class="tarot-slot__label"><span class="tarot-slot__num">{{ c.index }}</span><span class="tarot-slot__name">{{ c.position_name }}</span></span>
     </li>
     {% endfor %}
   </ol>
@@ -63,6 +60,7 @@
   {% endif %}
 
   <footer class="flex max-w-3xl flex-col gap-2 border-t border-border pt-6 text-sm text-muted">
+    <p>{% translate "Kart görselleri: Pamela Colman Smith, 1909 Smith–Waite destesi (kamu malı)." %}</p>
     <p>{% translate "Tarot geleceği kesin olarak söylemez. Kartlar bir durumu farklı açılardan düşünmeniz için bir aynadır; kararlar sizindir." %}</p>
     {% if in_review %}<p>{% translate "Yorum metinleri uzman incelemesinden geçiyor; yayımlanana kadar değişebilir." %}</p>{% endif %}
     <p><a class="text-primary underline underline-offset-4" href="{% url 'tarot:index' %}">{% translate "Yeni bir açılım yapın" %}</a></p>

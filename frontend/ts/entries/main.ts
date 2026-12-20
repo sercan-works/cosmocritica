@@ -28,3 +28,11 @@ const reading = document.querySelector<HTMLElement>("[data-reading]");
 if (reading) {
   void import("../reading/index").then(({ initReading }) => initReading(reading));
 }
+const tarotForm = document.querySelector<HTMLFormElement>("[data-tarot-form]");
+if (tarotForm) {
+  void import("../tarot/deck").then(({ initDeck }) => initDeck(tarotForm));
+}
+const tarotReading = document.querySelector<HTMLElement>("[data-tarot-reading]");
+if (tarotReading) {
+  void import("../tarot/reveal").then(({ initReveal }) => initReveal(tarotReading));
+}

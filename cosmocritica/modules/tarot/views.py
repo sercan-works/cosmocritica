@@ -94,5 +94,11 @@ def relationship_create(request):
 def chart_detail(request, chart):
     """Registry hook: render one reading (ownership was checked by the dispatcher)."""
     is_own = getattr(request, "chart_is_own", False)
-    context = {"chart": chart, "is_own": is_own, **presenters.reading_context(chart, is_own=is_own)}
+    context = {
+        "chart": chart,
+        "is_own": is_own,
+        # The owner's first look turns the cards over one by one (the view is counted after this).
+        "reveal": is_own and chart.view_count == 0,
+        **presenters.reading_context(chart, is_own=is_own),
+    }
     return render(request, "tarot/reading.html", context)

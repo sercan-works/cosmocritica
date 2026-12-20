@@ -1,0 +1,8 @@
+{% load i18n static %}{# One drawn card: the face (1909 scan) and our back. Expects ``c`` from presenters.DrawnCard. #}
+<a class="tarot-card{% if c.reversed %} is-reversed{% endif %}{% if c.crossing %} is-crossing{% endif %}{% if reveal %} is-face-down{% endif %}" href="#k-{{ c.index }}" data-card="{{ c.key }}">
+  <span class="tarot-card__inner">
+    <span class="tarot-card__front"><img class="tarot-card__img" src="{% static c.image %}" alt="{{ c.name }}" width="480" height="828" decoding="async"></span>
+    <span class="tarot-card__back" aria-hidden="true"><svg viewBox="0 0 120 200" focusable="false"><use href="#tarot-back"/></svg></span>
+  </span>
+  {% if c.reversed %}<span class="sr-only"> ({% translate "ters" %})</span>{% endif %}
+</a>

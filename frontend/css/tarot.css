@@ -1,0 +1,251 @@
+/*
+ * Tarot: cards, the four spread layouts and the deck fan on the reading form.
+ * Layout is per position class (the CSP allows no inline styles). Colours are theme tokens.
+ * A card is a 1909 scan inside a themed frame; its back is the #tarot-back symbol.
+ */
+
+.tarot-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+:root {
+  --tarot-ratio: 480 / 828;
+}
+
+/* --- one card ----------------------------------------------------------------------- */
+.tarot-card {
+  position: relative;
+  display: block;
+  width: var(--tarot-w, 8rem);
+  aspect-ratio: var(--tarot-ratio);
+  perspective: 900px;
+  border-radius: calc(var(--cc-radius) * 0.6);
+  outline-offset: 4px;
+}
+
+.tarot-card__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tarot-card__front,
+.tarot-card__back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  border-radius: calc(var(--cc-radius) * 0.6);
+  box-shadow:
+    0 0 0 1px var(--cc-border),
+    0 10px 24px -12px rgb(0 0 0 / 0.55);
+}
+
+.tarot-card__front {
+  padding: 4%;
+  background: var(--cc-surface);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--cc-primary) 55%, transparent),
+    inset 0 0 0 2px color-mix(in oklab, var(--cc-primary) 25%, transparent),
+    0 10px 24px -12px rgb(0 0 0 / 0.55);
+}
+
+.tarot-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--cc-radius) * 0.35);
+}
+
+.tarot-card.is-reversed .tarot-card__img {
+  transform: rotate(180deg);
+}
+
+.tarot-card__back {
+  display: grid;
+  place-items: center;
+  color: var(--cc-primary);
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--cc-primary) 18%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--cc-surface-2), var(--cc-bg-elevated));
+  transform: rotateY(180deg);
+}
+
+.tarot-card__back svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Face down only when script can turn the card over (html.js is set in the page head). */
+.js .tarot-card.is-face-down .tarot-card__inner {
+  transform: rotateY(180deg);
+}
+
+/* The Celtic Cross card that lies across the first one. */
+.tarot-card.is-crossing {
+  transform: rotate(90deg);
+  z-index: 2;
+}
+
+a.tarot-card:hover .tarot-card__front {
+  box-shadow:
+    0 0 0 2px var(--cc-primary),
+    0 14px 28px -12px rgb(0 0 0 / 0.6);
+}
+
+/* --- spreads ------------------------------------------------------------------------ */
+.tarot-spread {
+  --tarot-w: clamp(5.25rem, 22vw, 9rem);
+  display: grid;
+  justify-content: center;
+  align-items: start;
+  gap: 1.25rem clamp(0.75rem, 3vw, 2rem);
+  padding: 1rem 0;
+}
+
+.tarot-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tarot-slot__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  max-width: calc(var(--tarot-w) + 2rem);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--cc-text-muted);
+}
+
+.tarot-slot__num {
+  font-family: var(--cc-font-display);
+  color: var(--cc-primary);
+}
+
+.tarot-spread--daily {
+  --tarot-w: clamp(9rem, 46vw, 14rem);
+}
+
+.tarot-spread--three {
+  grid-template-columns: repeat(3, auto);
+}
+
+.tarot-spread--relationship {
+  grid-template-columns: repeat(3, auto);
+  grid-template-areas:
+    ".   potential .      "
+    "you bond      partner"
+    ".   challenge .      ";
+}
+.tarot-spread--relationship .tarot-slot--you { grid-area: you; }
+.tarot-spread--relationship .tarot-slot--partner { grid-area: partner; }
+.tarot-spread--relationship .tarot-slot--bond { grid-area: bond; }
+.tarot-spread--relationship .tarot-slot--challenge { grid-area: challenge; }
+.tarot-spread--relationship .tarot-slot--potential { grid-area: potential; }
+
+/*
+ * Celtic Cross: the cross on the left (three rows, centred), the staff of four on the right,
+ * read from the bottom up. Eight half rows let both stand on the same baseline.
+ */
+.tarot-spread--celtic {
+  --tarot-w: clamp(3.5rem, 13vw, 7rem);
+  grid-template-columns: repeat(3, var(--tarot-w)) clamp(0.5rem, 3vw, 2.5rem) var(--tarot-w);
+  grid-template-rows: repeat(8, auto);
+  column-gap: clamp(0.9rem, 4vw, 2.75rem);
+  row-gap: 0.4rem;
+}
+.tarot-spread--celtic .tarot-slot__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tarot-spread--celtic .tarot-slot--crown { grid-area: 2 / 2 / span 2; }
+.tarot-spread--celtic .tarot-slot--past { grid-area: 4 / 1 / span 2; }
+.tarot-spread--celtic .tarot-slot--present,
+.tarot-spread--celtic .tarot-slot--challenge { grid-area: 4 / 2 / span 2; }
+.tarot-spread--celtic .tarot-slot--near_future { grid-area: 4 / 3 / span 2; }
+.tarot-spread--celtic .tarot-slot--foundation { grid-area: 6 / 2 / span 2; }
+.tarot-spread--celtic .tarot-slot--outcome { grid-area: 1 / 5 / span 2; }
+.tarot-spread--celtic .tarot-slot--hopes_fears { grid-area: 3 / 5 / span 2; }
+.tarot-spread--celtic .tarot-slot--environment { grid-area: 5 / 5 / span 2; }
+.tarot-spread--celtic .tarot-slot--self { grid-area: 7 / 5 / span 2; }
+/* The crossing card shares the centre; its number sits to the right of the cross. */
+.tarot-spread--celtic .tarot-slot--challenge { z-index: 2; }
+.tarot-spread--celtic .tarot-slot--challenge .tarot-slot__label {
+  position: absolute;
+  margin-top: calc(var(--tarot-w) * 0.62);
+  margin-left: calc(var(--tarot-w) * 1.05);
+}
+
+.tarot-question {
+  max-width: 42rem;
+  font-family: var(--cc-font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--cc-text);
+}
+
+/* --- the deck on the reading form ---------------------------------------------------- */
+.tarot-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tarot-fan {
+  --tarot-w: clamp(2.6rem, 7vw, 4rem);
+  position: relative;
+  height: calc(var(--tarot-w) * 3.2);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.tarot-fan__card {
+  position: absolute;
+  left: calc(50% - var(--tarot-w) / 2);
+  bottom: 0.5rem;
+  width: var(--tarot-w);
+  aspect-ratio: var(--tarot-ratio);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--cc-radius) * 0.4);
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 340%;
+}
+
+.tarot-fan__card .tarot-card__back {
+  transform: none;
+  backface-visibility: visible;
+}
+
+.tarot-fan__card[aria-pressed="true"] .tarot-card__back {
+  box-shadow:
+    0 0 0 2px var(--cc-primary),
+    0 0 18px color-mix(in oklab, var(--cc-primary) 60%, transparent);
+}
+
+.tarot-fan__card:focus-visible {
+  outline: 2px solid var(--cc-focus);
+  outline-offset: 2px;
+}
+
+.tarot-fan__card:disabled {
+  cursor: default;
+}
+
+.tarot-deck__status {
+  font-size: 0.875rem;
+  color: var(--cc-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarot-card__inner {
+    transition: none;
+  }
+}

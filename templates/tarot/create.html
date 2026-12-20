@@ -9,6 +9,7 @@
       <h1 class="text-3xl sm:text-4xl">{{ chart_kind.title }}</h1>
       <p class="text-muted">{{ chart_kind.description }}</p>
     </header>
+    {% include "tarot/partials/card_back.html" %}
     <form method="post" action="{{ chart_kind.create_url }}" class="card flex flex-col gap-6" data-tarot-form novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="notice notice--error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
@@ -18,7 +19,14 @@
         <label class="choice w-fit" for="{{ form.reversals.id_for_label }}">{{ form.reversals }}<span>{{ form.reversals.label }}</span></label>
         <p class="help">{{ form.reversals.help_text }}</p>
       </div>
-      <div class="tarot-deck" data-tarot-deck data-count="{{ spread_size }}" hidden></div>
+      <div class="tarot-deck" data-tarot-deck data-count="{{ spread_size }}" hidden
+           data-label-group="{% translate 'Ters yüz duran deste' %}"
+           data-label-card="{% translate 'Kart %(n)s' %}"
+           data-label-status="{% blocktranslate count total=spread_size %}Kartınızı seçin{% plural %}Kartlarınızı seçin: %(n)s / {{ total }}{% endblocktranslate %}"
+           data-label-done="{% translate 'Hazır. Kartları çekebilirsiniz.' %}"
+           data-label-missing="{% blocktranslate count total=spread_size %}Önce desteden bir kart seçin.{% plural %}Önce desteden {{ total }} kart seçin.{% endblocktranslate %}"
+           data-label-reshuffle="{% translate 'Yeniden karıştır' %}"
+           data-label-random="{% translate 'Benim yerime seç' %}"></div>
       {{ form.picks }}
       {% include "charts/partials/antibot.html" %}
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">

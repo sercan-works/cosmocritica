@@ -41,6 +41,14 @@ JPL Horizons on-line solar system data and ephemeris computation service (Solar 
 Group, NASA/JPL-Caltech). `cosmocritica/astro/tests/fixtures/chiron_horizons.json` holds
 Horizons apparent positions used as a test reference. Both are included in this repository.
 
+## Tarot card images (1909 Smith–Waite deck)
+`static/img/tarot/*.webp` are reduced copies of the 78 cards drawn by Pamela Colman Smith for
+the deck first published in London in 1909 (scans of a 1910 printing). Both the artist
+(d. 1951) and the deck are in the public domain. The scans come from Wikimedia Commons,
+where they are tagged public domain. `tools/fetch_tarot_images.py` downloads them, checks the
+SHA-256 pins in `tools/data/tarot_images.json` and converts them to WebP. The card backs and
+frames are original artwork made for this project.
+
 ## Skyfield
 Skyfield (https://rhodesmill.org/skyfield/) © Brandon Rhodes — MIT License.
 
