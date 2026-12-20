@@ -59,6 +59,31 @@
   </section>
   {% endif %}
 
+  {% if ai_summary or ai_available %}
+  <section class="card flex flex-col gap-4" id="yorum" aria-labelledby="tarot-ai-heading" data-tarot-ai>
+    <h2 class="text-2xl" id="tarot-ai-heading">{% translate "Yapay zekâ yorumu" %}</h2>
+    {% if ai_summary %}
+    <div class="tarot-ai__text" data-ai-summary>{{ ai_summary.text|linebreaks }}</div>
+    <p class="help">{% translate "Bu yorumu bir yapay zekâ (Claude), kartlarınızdan ve sitenin metinlerinden yazdı. Kesin bilgi ya da tavsiye değildir; yalnızca siz görürsünüz." %}</p>
+    {% elif ai_cap_reached %}
+    <p class="text-muted" data-ai-cap>{% translate "Bugünkü yorum kotası doldu. Yarın yeniden deneyebilirsiniz." %}</p>
+    {% else %}
+    <p class="max-w-prose text-muted">{% translate "Kartlarınızı ve bu sayfadaki metinleri bir yapay zekâ bir arada okuyup size kısa bir yorum yazsın. Yorum bu açılımla birlikte saklanır ve yalnızca size görünür." %}</p>
+    <form method="post" action="{% url 'tarot:ai' chart.public_id %}" class="flex flex-col gap-4" data-ai-form>
+      {% csrf_token %}
+      <label class="choice items-start" for="ai-consent">
+        <input type="checkbox" id="ai-consent" name="ai_consent" value="1" required>
+        <span>{% if question %}{% translate "Kartlarımın ve sorumun, yorum yazılması için yurt dışındaki yapay zekâ hizmet sağlayıcısına (Anthropic, ABD) gönderilmesine açıkça rıza veriyorum." %}{% else %}{% translate "Kartlarımın, yorum yazılması için yurt dışındaki yapay zekâ hizmet sağlayıcısına (Anthropic, ABD) gönderilmesine açıkça rıza veriyorum." %}{% endif %} <a class="underline" href="{{ ai_document.get_absolute_url }}" target="_blank" rel="noopener">{% translate "Açık rıza metnini okuyun" %}</a></span>
+      </label>
+      <div><button class="btn btn-primary" type="submit" data-busy="{% translate 'Yorum yazılıyor…' %}">{% translate "Kartlarımı yorumla" %}</button></div>
+    </form>
+    <div class="tarot-ai__text" data-ai-output aria-live="polite" hidden></div>
+    <p class="help" data-ai-note hidden>{% translate "Bu yorumu bir yapay zekâ (Claude), kartlarınızdan ve sitenin metinlerinden yazdı. Kesin bilgi ya da tavsiye değildir; yalnızca siz görürsünüz." %}</p>
+    <p class="errorlist" data-ai-error data-failed="{% translate 'Şu an bu açılım için yorum oluşturulamadı. Biraz sonra yeniden deneyebilirsiniz.' %}" role="alert" hidden></p>
+    {% endif %}
+  </section>
+  {% endif %}
+
   <footer class="flex max-w-3xl flex-col gap-2 border-t border-border pt-6 text-sm text-muted">
     <p>{% translate "Kart görselleri: Pamela Colman Smith, 1909 Smith–Waite destesi (kamu malı)." %}</p>
     <p>{% translate "Tarot geleceği kesin olarak söylemez. Kartlar bir durumu farklı açılardan düşünmeniz için bir aynadır; kararlar sizindir." %}</p>

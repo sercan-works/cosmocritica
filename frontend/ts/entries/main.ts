@@ -36,3 +36,7 @@ const tarotReading = document.querySelector<HTMLElement>("[data-tarot-reading]")
 if (tarotReading) {
   void import("../tarot/reveal").then(({ initReveal }) => initReveal(tarotReading));
 }
+const tarotAi = document.querySelector<HTMLElement>("[data-tarot-ai]");
+if (tarotAi) {
+  void import("../tarot/ai").then(({ initAi }) => initAi(tarotAi));
+}

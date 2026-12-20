@@ -39,7 +39,8 @@ ENV PATH=/opt/venv/bin:$PATH \
     PYTHONTZPATH="" \
     DJANGO_SETTINGS_MODULE=config.settings.prod \
     PORT=8000 \
-    WEB_CONCURRENCY=3
+    WEB_CONCURRENCY=3 \
+    GUNICORN_THREADS=8
 RUN useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin cosmo
 WORKDIR /app
 COPY --from=deps /opt/venv /opt/venv
@@ -54,4 +55,5 @@ USER cosmo
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD ["python", "tools/docker/healthcheck.py"]
-CMD ["sh", "-c", "exec gunicorn config.wsgi --bind 0.0.0.0:${PORT} --workers ${WEB_CONCURRENCY} --access-logfile - --max-requests 2000 --max-requests-jitter 200 --no-control-socket"]
+# Threaded workers: a streamed tarot AI summary holds a thread, not a whole worker, for its 10–30 s.
+CMD ["sh", "-c", "exec gunicorn config.wsgi --bind 0.0.0.0:${PORT} --workers ${WEB_CONCURRENCY} --worker-class gthread --threads ${GUNICORN_THREADS} --access-logfile - --max-requests 2000 --max-requests-jitter 200 --no-control-socket"]

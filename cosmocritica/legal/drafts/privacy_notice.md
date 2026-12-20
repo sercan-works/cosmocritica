@@ -14,6 +14,7 @@ Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. ma
 | İşlem güvenliği | IP adresi, tarayıcı ve cihaz bilgisi, ziyaretçi çerezi kimliği, oturum kayıtları, başarısız giriş denemeleri |
 | Kullanım | Ziyaret edilen sayfalar, oluşturulan/görüntülenen haritalar, geldiğiniz sayfa ve kampanya parametreleri |
 | Pazarlama | Yalnızca açık rıza verdiyseniz: ticari elektronik ileti tercihi |
+| Tarot açılımı | Çekilen kartlar, seçtiğiniz konu ve isteğe bağlı olarak yazdığınız soru; istediyseniz yapay zekâ yorumu |
 
 Aile ya da uyum haritası oluştururken **başka kişilere** ait doğum bilgilerini de girebilirsiniz. Bu durumda o kişileri bilgilendirmek ve gerekli izni almak sizin sorumluluğunuzdadır; 18 yaşından küçükler için bu bilgileri yalnızca veli veya vasi girmelidir.
 
@@ -25,10 +26,12 @@ Aile ya da uyum haritası oluştururken **başka kişilere** ait doğum bilgiler
 - **Trafik bilgilerini mevzuatın öngördüğü şekilde saklamak** — hukuki yükümlülük (m. 5/2-ç), 5651 sayılı Kanun ve ilgili mevzuat.
 - **Hizmeti geliştirmek için kullanım istatistiği çıkarmak** — meşru menfaat (m. 5/2-f).
 - **Size kampanya ve haber e-postası göndermek** — yalnızca açık rızanız (m. 5/1) ile; rızanızı dilediğiniz an geri alabilirsiniz.
+- **Tarot açılımınız için yapay zekâ yorumu hazırlamak** — yalnızca siz istediğinizde ve açık rızanızla (m. 5/1, yurt dışına aktarım için m. 9).
 
 ## 4. Verileri kimlere aktarıyoruz?
 
 - Altyapı hizmeti aldığımız **barındırma ve e-posta gönderim sağlayıcılarına**, yalnızca hizmetin sunulması için gerekli ölçüde. [Sağlayıcıların adı ve bulunduğu ülke belirtilecek. Yurt dışında ise KVKK m. 9 kapsamındaki aktarım mekanizması açıklanacak.]
+- Bir tarot açılımı için **yapay zekâ yorumu istediğinizde**, yalnızca o açılımın kartları, bu kartlar için yazdığımız metinler ve varsa sorunuz, yorumu yazan yapay zekâ hizmet sağlayıcısı Anthropic PBC'ye (ABD) aktarılır. Adınız, e-posta adresiniz, IP adresiniz veya hesap bilgileriniz gönderilmez. Bu aktarım yalnızca [Yapay Zekâ Yorumu Açık Rıza Metni](/kvkk/acik-riza-yapay-zeka/)'ni onaylamanız hâlinde yapılır. [Sağlayıcının saklama süresi ve KVKK m. 9 kapsamındaki aktarım dayanağı hukuki incelemede netleştirilecek.]
 - Talep halinde, mevzuat gereği yetkili **kamu kurum ve kuruluşlarına** ve yargı mercilerine.
 
 Verilerinizi satmıyor, reklam amacıyla üçüncü kişilerle paylaşmıyoruz.

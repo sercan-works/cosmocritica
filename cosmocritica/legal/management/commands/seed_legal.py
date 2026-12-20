@@ -29,6 +29,11 @@ SEED = {
         "Üçüncü Kişi Verisi Beyanı",
         "Eklediğim kişilerin bilgilerini onların izniyle girdiğimi beyan ederim.",
     ),
+    DocumentKind.AI_PROCESSING: (
+        "Yapay Zekâ Yorumu Açık Rıza Metni",
+        "Tarot açılımımın yorumlanması için kartlarımın ve sorumun yurt dışındaki yapay zekâ "
+        "hizmet sağlayıcısına aktarılmasına rıza veriyorum.",
+    ),
 }
 
 

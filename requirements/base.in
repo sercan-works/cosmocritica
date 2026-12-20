@@ -18,3 +18,4 @@ nh3
 PyYAML
 anyascii
 babel
+anthropic~=2.23  # tarot AI summary (optional: off without ANTHROPIC_API_KEY)

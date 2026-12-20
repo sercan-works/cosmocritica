@@ -263,6 +263,7 @@ COSMO_RATE_LIMITS = {
     "account.export": ("5/h",),
     "account.delete": ("10/h",),  # password attempts on the delete-account form
     "person.edit": ("60/h",),  # every edit recomputes the person's results
+    "tarot.ai": ("10/h", "30/d"),  # each AI summary is a paid API call
 }
 # Retention in days, used by prune_activity / purge_unclaimed / purge_deleted (run them daily).
 # Keep in step with the privacy notice ("Saklama süreleri"); legal review pending.
@@ -272,6 +273,23 @@ COSMO_RETENTION_DAYS = {
     "deleted": env.int("COSMO_RETENTION_DELETED_DAYS", default=30),  # soft-deleted people and charts
 }
 COSMO_ANTIBOT_MIN_SECONDS = env.float("COSMO_ANTIBOT_MIN_SECONDS", default=2.0)
+
+# Tarot AI summary (Claude). Shown only when ANTHROPIC_API_KEY is set and the AI consent
+# text (legal: ai_processing) exists. Prices are USD per million tokens, for the admin's
+# cost estimate; keep them in step with the model.
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
+COSMO_TAROT_AI = {
+    "enabled": env.bool("COSMO_TAROT_AI_ENABLED", default=True),
+    "model": env("COSMO_TAROT_AI_MODEL", default="claude-opus-5-5"),
+    "effort": env("COSMO_TAROT_AI_EFFORT", default="low"),
+    "max_tokens": env.int("COSMO_TAROT_AI_MAX_TOKENS", default=4000),
+    "timeout": env.float("COSMO_TAROT_AI_TIMEOUT", default=60.0),
+    # Server-side retry on another model when the requested one declines (refusal).
+    "fallbacks": env.bool("COSMO_TAROT_AI_FALLBACKS", default=True),
+    # Summaries per day for the whole site; the button hides when it is reached.
+    "daily_cap": env.int("COSMO_TAROT_AI_DAILY_CAP", default=300),
+    "prices": {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.2},
+}
 
 # ---------------------------------------------------------------------------
 # Logging
